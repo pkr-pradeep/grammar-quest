@@ -6,47 +6,19 @@ The **short descriptions** are suitable for app-store release summaries, update 
 
 ---
 
-# Version 1.0.3
+# Version 1.0
 
 ## Short description
 
-Refreshed Mira and Arjun artwork, improved avatar presentation and noticeboard usability, refined mobile spacing, introduced character-specific sound cues, learning feedback sounds and optional haptics, added saved Guide-page preferences, and updated typography for a clearer, more engaging educational experience.
+Initial release of Grammar Quest, introducing the core English grammar learning experience and the application's initial navigation and learning flow.
 
 ## Long description
 
-Version 1.0.3 focuses on strengthening Grammar Quest’s character presentation, mobile usability, and interactive learning experience.
+Version 1.0 was the first public release of Grammar Quest.
 
-### Character artwork and presentation
-- Refreshed the artwork for Mira and Arjun.
-- Improved character and avatar cropping so the artwork is presented more consistently in the interface.
-- Retained the character-led approach while improving how the characters appear across the application.
+It introduced the application's core English grammar learning experience and the initial structure through which learners could access the available learning areas and move through the application.
 
-### Noticeboard usability
-- Improved the noticeboard to make its content easier to read.
-- Added zoom support so users can enlarge the noticeboard when they need to inspect its details.
-
-### Mobile layout and spacing
-- Refined the mobile footer positioning.
-- Improved safe-area handling to better accommodate device insets.
-- Adjusted header spacing to improve the use of available screen space on mobile devices.
-
-### Sound effects and haptic feedback
-- Added subtle sound effects associated with individual characters.
-- Added learning feedback sounds to provide audio responses during learning interactions.
-- Introduced optional haptic feedback.
-- Added controls on the Guide page for sound and haptic preferences.
-- Saved these preferences so the user's selections can persist between sessions.
-
-### Event-based character sound cues
-- Implemented event-based playback for character sound cues.
-- A cue is associated with a specific application event.
-- Whenever that tagged event is triggered, its assigned cue is played again.
-- Playback is based on the event occurrence, rather than whether the same cue has played previously.
-- Events without an assigned cue do not trigger a character cue.
-
-### Typography
-- Updated typography to improve readability and make the learning experience more engaging.
-- The refreshed type style aims to add a playful character while keeping the application recognisably educational and easy to read.
+This release established the starting point for subsequent improvements to mobile usability, Guided Practice, learning feedback, character presentation, and interactive features.
 
 ---
 
@@ -54,7 +26,7 @@ Version 1.0.3 focuses on strengthening Grammar Quest’s character presentation,
 
 ## Short description
 
-Improved the mobile learning experience with clearer safe-area spacing, smoother scrolling, more consistent navigation and progress indicators, activity-specific Guided Practice interactions, clearer answer feedback, and refinements across Learn, Independent Practice, Test, and completion screens.
+Improved mobile usability, navigation, Guided Practice and learning feedback; refreshed character artwork and noticeboard access; added character sounds, learning feedback sounds and optional haptics; and updated typography for a clearer, more engaging learning experience.
 
 ## Long description
 
@@ -63,9 +35,10 @@ Version 1.0.2 focused on improving the clarity, consistency, and usability of th
 ### Language default
 - Set the default application language to `en-US`.
 
-### Mobile layout and navigation
+### Mobile layout, navigation and spacing
 - Improved mobile layout and safe-area spacing.
 - Refined footer positioning.
+- Adjusted header spacing to make better use of mobile screen space.
 - Smoothed scrolling behaviour.
 - Clarified the up/down navigation cues to make it easier to understand when more content is available and how to move through a screen.
 
@@ -93,31 +66,57 @@ Version 1.0.2 focused on improving the clarity, consistency, and usability of th
 - Improved readability across the application.
 - Refined visual consistency between screens and learning stages.
 
+### Character artwork and presentation
+- Refreshed the artwork for Mira and Arjun.
+- Improved character and avatar cropping so the artwork is presented more consistently in the interface.
+- Retained the character-led approach while improving how the characters appear across the application.
+
+### Noticeboard usability
+- Improved the noticeboard to make its content easier to read.
+- Added zoom support so users can enlarge the noticeboard when they need to inspect its details.
+
+### Sound effects and haptic feedback
+- Added subtle sound effects associated with individual characters.
+- Added learning feedback sounds to provide audio responses during learning interactions.
+- Introduced optional haptic feedback.
+
+### Event-based character sound cues
+- Implemented event-based playback for character sound cues.
+- A cue is associated with a specific application event.
+- Whenever that tagged event is triggered, its assigned cue is played again.
+- Playback is based on the event occurrence, rather than whether the same cue has played previously.
+- Events without an assigned cue do not trigger a character cue.
+
+### Typography
+- Updated typography to improve readability and make the learning experience more engaging.
+- The refreshed type style aims to add a playful character while keeping the application recognisably educational and easy to read.
+
+### Saved Guide preferences
+- Added Guide-page controls for sound and haptic preferences.
+- Saved these preferences so the user's selections persist between sessions.
+
 ---
 
-# Version 1.0.1
+# Version 1.0.3
 
 ## Short description
 
-Initial public release of Grammar Quest, introducing the core English grammar learning experience and the application's initial navigation and learning flow.
+Reworked long Learn screens into measured multiple pages, with page navigation using the existing Back and Next controls while preserving lesson content and interaction state.
 
 ## Long description
 
-Version 1.0.1 was the first public release of Grammar Quest.
+Version 1.0.3 updates the Learn screen layout so long lesson steps are split into multiple sub-pages instead of requiring a long single scroll.
 
-It introduced the application's core English grammar learning experience and the initial structure through which learners could access the available learning areas and move through the application.
-
-This release established the starting point for subsequent improvements to mobile usability, Guided Practice, learning feedback, character presentation, and interactive features.
-
-### Android release information
-- Version name: `1.0.1`
-- Version code: `2` (as previously recorded for the Android release)
+### Learn-step pagination
+- Added measured sub-pages for Learn steps that exceed the available content height.
+- Reused the existing Back and Next controls for page and lesson-step navigation.
+- Preserved lesson content and interactive state while navigating between sub-pages.
 
 ---
 
 ## Release documentation notes
 
-- This file records the release information supplied for versions 1.0.1, 1.0.2, and 1.0.3.
+- The released versions documented here are 1.0, 1.0.2, and 1.0.3.
 - Android version code information is included only where it has been provided.
-- No version code is stated here for versions 1.0.2 or 1.0.3 because those values have not been confirmed.
+- No version code is stated here because those values have not been confirmed in this release record.
 - The descriptions document the changes listed for each release; they do not claim additional features or implementation details beyond those records.
