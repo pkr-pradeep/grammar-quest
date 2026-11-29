@@ -62,6 +62,7 @@ export const TopAppBar: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => onNavigate(id)}
               aria-current={isActive ? 'page' : undefined}
+              data-tour={`nav-${id}`}
               className={[
                 'inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-[12px]',
                 'text-sm font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer',
@@ -94,6 +95,7 @@ export const MobileBottomNav: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => onNavigate(id)}
             aria-current={isActive ? 'page' : undefined}
+            data-tour={`nav-${id}`}
             className={[
               'flex flex-col items-center justify-center min-h-[44px] rounded-[12px] mx-0.5 transition-colors duration-150 cursor-pointer',
               isActive

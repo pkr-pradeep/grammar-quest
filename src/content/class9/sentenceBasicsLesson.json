@@ -705,7 +705,7 @@
       "correctFeedback": "Well done! 'Fresh vegetables from the garden' is the Subject, and 'keep us strong' is the Predicate.",
       "incorrectSubjectFeedback": "Check where the verb 'keep' begins. Everything describing the vegetables ('Fresh vegetables from the garden') belongs to the Subject.",
       "incorrectPredicateFeedback": "Select all words from the verb 'keep' through 'strong.' to complete the Predicate.",
-      "hint": "Find the main verb ('keep') first. Everything before it is the Subject; everything from 'keep' onward is the Predicate."
+      "hint": "Find the verb 'keep' first — everything before it is the Subject!"
     },
     {
       "id": "c9-lab-categorise",
@@ -732,28 +732,28 @@
           "text": "The school cricket team",
           "correctCategory": "subject",
           "explanation": "'The school cricket team' names who we are talking about (noun group, no verb).",
-          "hint": "Ask who the sentence is about — there is no verb here."
+          "hint": "Who is this about? Notice there's no verb."
         },
         {
           "id": "cat-2",
           "text": "drinks clean water after practice",
           "correctCategory": "predicate",
           "explanation": "Starts with the verb 'drinks' and tells what the team does.",
-          "hint": "Spot the action word 'drinks' right at the start."
+          "hint": "Starts right with the action word 'drinks'."
         },
         {
           "id": "cat-3",
           "text": "Warm milk and curd",
           "correctCategory": "subject",
           "explanation": "Names the healthy foods being talked about.",
-          "hint": "Names two healthy foods — there is no action verb yet."
+          "hint": "Names two foods without any action verb."
         },
         {
           "id": "cat-4",
           "text": "provide daily nutrition",
           "correctCategory": "predicate",
           "explanation": "Starts with the verb 'provide' and explains what they do.",
-          "hint": "Begins with the verb 'provide' telling what the foods do."
+          "hint": "Starts with 'provide' telling what the foods do."
         }
       ],
       "sentencePairs": [

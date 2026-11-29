@@ -47,6 +47,7 @@ export interface TeachingSequenceProps {
   onGuideModalOpenChange?: (isOpen: boolean) => void;
   onStepChange?: (stepNumber: number) => void;
   onUserEngage?: () => void;
+  suppressAutoPopup?: boolean;
 }
 
 const seenLearnStepKeys = new Set<string>();
@@ -85,6 +86,7 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
   onGuideModalOpenChange,
   onStepChange,
   onUserEngage,
+  suppressAutoPopup = false,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { scrollToTop } = useAppScroll();
@@ -110,23 +112,27 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
   const [animationSeed, setAnimationSeed] = useState(0);
   const [stepsDrawerOpen, setStepsDrawerOpen] = useState(false);
 
-  // Guide note popup & bottom-right button state: auto-open immediately if unseen
+  // Guide note popup & bottom-right button state: auto-open immediately if unseen (unless suppressed)
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(() => {
+    if (suppressAutoPopup) return false;
     const initialStep = steps[resolveStepIndex(initialStepNumber)] ?? steps[0];
     if (!initialStep) return false;
     return !hasSeenStepPopup(lesson.lessonId, initialStep.id);
   });
   const [isPopupMounted, setIsPopupMounted] = useState<boolean>(() => {
+    if (suppressAutoPopup) return false;
     const initialStep = steps[resolveStepIndex(initialStepNumber)] ?? steps[0];
     if (!initialStep) return false;
     return !hasSeenStepPopup(lesson.lessonId, initialStep.id);
   });
   const [isAutoOpened, setIsAutoOpened] = useState<boolean>(() => {
+    if (suppressAutoPopup) return false;
     const initialStep = steps[resolveStepIndex(initialStepNumber)] ?? steps[0];
     if (!initialStep) return false;
     return !hasSeenStepPopup(lesson.lessonId, initialStep.id);
   });
   const [isInitialAutoOpen, setIsInitialAutoOpen] = useState<boolean>(() => {
+    if (suppressAutoPopup) return false;
     const initialStep = steps[resolveStepIndex(initialStepNumber)] ?? steps[0];
     if (!initialStep) return false;
     return !hasSeenStepPopup(lesson.lessonId, initialStep.id);
@@ -261,6 +267,15 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
 
   // Auto-open guide note popup ONCE per step per session (with immediate blurred backdrop)
   useEffect(() => {
+    if (suppressAutoPopup) {
+      setIsPopupOpen(false);
+      setIsPopupMounted(false);
+      setIsAutoOpened(false);
+      setIsInitialAutoOpen(false);
+      setShowHint(false);
+      return;
+    }
+
     const key = `${lesson.lessonId}:${currentStep.id}`;
     if (activeStepPopupRef.current === key) {
       return;
@@ -284,7 +299,7 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
     setIsInitialAutoOpen(true);
     setIsPopupMounted(true);
     setIsPopupOpen(true);
-  }, [lesson.lessonId, currentStep.id, clearAllGuideTimers]);
+  }, [lesson.lessonId, currentStep.id, clearAllGuideTimers, suppressAutoPopup]);
 
   const isPopupVisible = isPopupOpen || isPopupMounted;
 

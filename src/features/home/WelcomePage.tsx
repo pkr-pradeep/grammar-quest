@@ -2,9 +2,12 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AppShell } from '../../components';
 import shukaMainArtwork from '../../assets/shukaji/main.png';
+import appTourHand from '../../assets/walkthrough/grammar_quest_app_tour_hand.png';
+import compassNavigationIcon from '../../assets/walkthrough/grammar_quest_compass_navigation_icon.png';
 
 interface WelcomePageProps {
   onStartLearning: () => void;
+  onStartTour?: () => void;
 }
 
 const TOPIC_CHIPS = [
@@ -25,7 +28,7 @@ const SPARKLES = [
   { top: '40%', left: '8%', size: 7, delay: '1s' },
 ];
 
-export const WelcomePage: React.FC<WelcomePageProps> = ({ onStartLearning }) => (
+export const WelcomePage: React.FC<WelcomePageProps> = ({ onStartLearning, onStartTour }) => (
   <AppShell
     ariaLabelledBy="welcome-title"
     className="gq-welcome bg-[#1F2A68] text-white"
@@ -75,10 +78,10 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onStartLearning }) => 
         ))}
       </div>
 
-      <div className="gq-welcome-enter relative z-10 mx-auto flex flex-1 w-full max-w-[430px] flex-col items-center justify-between pt-[max(28px,env(safe-area-inset-top,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))]">
-        <div className="flex w-full flex-1 flex-col items-center justify-center pt-6 pb-2">
-          <div className="relative z-20 mb-3 w-[min(260px,calc(100vw-80px))]">
-            <p className="rounded-[22px] bg-white px-4 py-4 text-center text-[16px] font-extrabold leading-tight text-[#1F2A68] shadow-lg">
+      <div className="gq-welcome-enter relative z-10 mx-auto flex flex-1 w-full max-w-[430px] flex-col items-center justify-between pt-[max(20px,env(safe-area-inset-top,0px))] pb-[max(20px,env(safe-area-inset-bottom,0px))]">
+        <div className="flex w-full flex-1 flex-col items-center justify-center pt-2 pb-1">
+          <div className="relative z-20 mb-2 w-[min(260px,calc(100vw-80px))]">
+            <p className="rounded-[22px] bg-white px-4 py-3 text-center text-[15px] font-extrabold leading-tight text-[#1F2A68] shadow-lg">
               namaskāraḥ, learner! I'm Śukadeva, <br /> call me Śukaji.
             </p>
             <span
@@ -91,31 +94,66 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onStartLearning }) => 
             src={shukaMainArtwork}
             alt="Śukaji, the Grammar Quest parrot guide, perched on a branch"
             draggable={false}
-            className="gq-welcome-mascot block h-[clamp(150px,26dvh,235px)] w-[min(64vw,270px)] object-contain"
+            className="gq-welcome-mascot block h-[clamp(130px,22dvh,200px)] w-[min(56vw,240px)] object-contain"
           />
 
           <h1
             id="welcome-title"
-            className="gq-welcome-title mt-2 whitespace-nowrap text-[36px] font-semibold leading-[1.1] tracking-normal min-[360px]:text-[36px] sm:text-[44px]"
+            className="gq-welcome-title mt-1 whitespace-nowrap text-[32px] font-semibold leading-[1.1] tracking-normal sm:text-[38px]"
           >
             <span className="text-white">Grammar</span>{' '}
             <span className="text-[#FFC83D]">Quest</span>
           </h1>
 
-          <p className="mt-2 text-center text-[16px] font-bold leading-snug text-[#D9DDFF] sm:text-[18px]">
+          <p className="mt-1 text-center text-[15px] font-bold leading-snug text-[#D9DDFF] sm:text-[17px]">
             Grammar that makes you giggle.
           </p>
         </div>
 
-        <div className="flex w-full flex-col items-center gap-4 pt-4">
-          <button
-            type="button"
-            onClick={onStartLearning}
-            className="gq-welcome-button inline-flex h-[58px] min-h-[44px] w-full max-w-[280px] items-center justify-center gap-2.5 rounded-full bg-[#FFC83D] px-5 text-[20px] font-extrabold text-[#1F2A68] shadow-[0_6px_0_#C9970A] transition-[filter,transform,box-shadow] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#C9970A] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white cursor-pointer"
-          >
-            Start learning
-            <ArrowRight className="h-[22px] w-[22px]" strokeWidth={3} aria-hidden="true" />
-          </button>
+        <div className="flex w-full flex-col items-center gap-3 pt-2">
+          <div className="flex w-full items-center justify-center gap-3 pr-2">
+            <button
+              type="button"
+              onClick={onStartLearning}
+              className="gq-welcome-button inline-flex h-[50px] min-h-[44px] flex-1 max-w-[224px] sm:max-w-[250px] items-center justify-center gap-2.5 rounded-full bg-[#FFC83D] px-5 text-[18px] font-extrabold text-[#1F2A68] shadow-[0_5px_0_#C9970A] transition-[filter,transform,box-shadow] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#C9970A] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white"
+            >
+              Start learning
+              <ArrowRight className="h-5 w-5" strokeWidth={3} aria-hidden="true" />
+            </button>
+
+            {onStartTour ? (
+              <div className="relative flex shrink-0 flex-col items-center">
+                <div className="pointer-events-none absolute bottom-full left-1/2 mb-[5px] flex -translate-x-1/2 flex-col items-center">
+                  <span className="font-heading gq-tour-label-pulse inline-flex h-[34px] min-w-[96px] max-w-[120px] items-center justify-center whitespace-nowrap rounded-full border-[2.5px] border-[#FFC83D] bg-[#FFFDF7] px-3.5 text-[15px] font-semibold leading-none text-[#1F2A68] shadow-md">
+                    App Tour
+                  </span>
+
+                  <img
+                    src={appTourHand}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="gq-tour-hand-tap mt-[7px] block h-auto w-[28px] select-none object-contain"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onStartTour}
+                  aria-label="App Tour"
+                  className="gq-tour-compass-glow inline-flex h-[52px] w-[52px] shrink-0 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white"
+                >
+                  <img
+                    src={compassNavigationIcon}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="block h-full w-full select-none object-contain"
+                  />
+                </button>
+              </div>
+            ) : null}
+          </div>
 
           <p className="text-center text-[13px] font-bold leading-snug text-[#D9DDFF]">
             English grammar for all

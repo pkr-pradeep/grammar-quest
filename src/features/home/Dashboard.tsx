@@ -96,6 +96,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {/* 1. Hero Card */}
       <motion.section
         aria-label="Welcome to Grammar Quest"
+        data-tour="home-dashboard"
         {...fadeUpProps(0)}
         className="relative overflow-hidden rounded-[22px] bg-[#FFFDF6] border-[1.5px] border-[#E9E1CB] px-4 py-3.5 sm:px-5 sm:py-4 min-h-[124px] sm:min-h-[154px] flex items-center"
       >
@@ -172,6 +173,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {upNext ? (
             <motion.article
               aria-labelledby="up-next-heading"
+              data-tour="home-up-next"
               {...fadeUpProps(0.12)}
               className="rounded-[22px] bg-[#FDEBC0] border-[1.5px] border-[#F0CF86] p-4 space-y-3"
             >
@@ -236,6 +238,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           ) : allEligibleCompleted ? (
             <motion.article
               aria-labelledby="caught-up-heading"
+              data-tour="home-up-next"
               {...fadeUpProps(0.12)}
               className="rounded-[22px] bg-[#E2F5EE] border-[1.5px] border-[#9ADFD0] p-4 sm:p-5 space-y-3"
             >

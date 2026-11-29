@@ -76,6 +76,7 @@ export interface GrammarTeachingEngineProps {
   ) => void;
   onRecordMissionCompleted?: (lesson: GrammarLessonDefinition) => void;
   onCompleteLessonPractice: (lesson: GrammarLessonDefinition) => void;
+  suppressGuideAutoPopup?: boolean;
 }
 
 export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
@@ -94,6 +95,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
   onRecordIndependentSolvedIds,
   onRecordMissionCompleted,
   onCompleteLessonPractice,
+  suppressGuideAutoPopup = false,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const hasStory = Boolean(lesson.storyIntro && lesson.storyIntro.beats.length > 0);
@@ -267,6 +269,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
         <div
           role="tablist"
           aria-label="Lesson stages"
+          data-tour="lesson-stage-tabs"
           className="grid gap-1 p-1 rounded-[12px] bg-[#F5F2EA] border border-[#E5E2D9]"
           style={{
             gridTemplateColumns: `repeat(${visibleTabs.length}, minmax(0, 1fr))`,
@@ -334,6 +337,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
             lesson={lesson}
             initialStepNumber={learnJump.stepNumber ?? learnStepNumber}
             stepJumpNonce={learnJump.nonce}
+            suppressAutoPopup={suppressGuideAutoPopup}
             finalNextLabel={
               hasGuided ? 'Guided' : hasIndependent ? 'Practice' : 'Finish Learn'
             }

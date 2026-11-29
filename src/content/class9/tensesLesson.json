@@ -1186,7 +1186,7 @@
       "correctTokenIds": ["c9m2a-t1", "c9m2a-t4"],
       "correctFeedback": "Spot on! 'Yesterday' is the past time clue, and 'planted' is the matching Past Simple verb.",
       "incorrectFeedback": "Select exactly two words: the time word at the start ('Yesterday') and the finite verb ('planted').",
-      "hint": "Ask: Which word tells WHEN it happened, and which word is the action verb?",
+      "hint": "Look for the time word and the action verb.",
       "provenance": "original-practice",
       "sourceRefIds": ["src-od9-ch3"]
     },

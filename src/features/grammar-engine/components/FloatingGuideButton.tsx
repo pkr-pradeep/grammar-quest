@@ -91,6 +91,7 @@ export const FloatingGuideButton: React.FC<FloatingGuideButtonProps> = ({
         <button
           ref={buttonRef}
           type="button"
+          data-tour="lesson-guide-button"
           tabIndex={isPopupOpen ? -1 : 0}
           onClick={onOpenPopup}
           aria-label={`Open ${theme.name}'s note: ${noteTitle}`}
@@ -132,6 +133,7 @@ export const FloatingGuideButton: React.FC<FloatingGuideButtonProps> = ({
           {/* Top-right Amber "i" Badge (22px) */}
           <span
             aria-hidden="true"
+            data-tour="lesson-info-badge"
             className="absolute -top-1 -right-1 w-[22px] h-[22px] rounded-full bg-[#FFC64B] text-[#1B2559] text-[12px] font-extrabold border-2 border-white flex items-center justify-center shadow-xs pointer-events-none"
           >
             i

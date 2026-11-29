@@ -937,7 +937,7 @@
       "correctTokenIds": ["c10m3a-t6"],
       "correctFeedback": "Exact! 'who' stands for 'athletes' (plural), which is why the verb is plural 'play'.",
       "incorrectFeedback": "Tap ONLY the plural noun standing right before 'who' ('athletes').",
-      "hint": "Ask: Does ONLY one athlete play kho-kho, or do ALL the 'athletes' play kho-kho?",
+      "hint": "Does only one athlete play, or do all the 'athletes' play?",
       "provenance": "textbook-derived",
       "sourceRefIds": ["src-od10-ch3"]
     },

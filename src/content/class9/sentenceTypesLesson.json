@@ -2909,56 +2909,56 @@
           "text": "Fresh guavas grow in our school orchard.",
           "correctCategory": "declarative",
           "explanation": "It states a clear fact in Subject + Verb order and ends with a full stop.",
-          "hint": "Does it state a fact, ask something, give an order, or show sudden wonder?"
+          "hint": "Is it telling a fact, asking a question, giving an order, or shouting with surprise?"
         },
         {
           "id": "stcp-sort-2",
           "text": "Did you wash the fruit before lunch?",
           "correctCategory": "interrogative",
           "explanation": "Helping verb 'Did' sits before Subject 'you' to ask a direct question.",
-          "hint": "Look at 'Did you...' and the question mark at the end."
+          "hint": "Check the question mark and 'Did you...'"
         },
         {
           "id": "stcp-sort-3",
           "text": "Drink clean water during sports practice.",
           "correctCategory": "imperative",
           "explanation": "It opens with the base verb 'Drink' to give healthy advice with understood '(You)'.",
-          "hint": "Notice it begins right at the verb 'Drink' to advise someone."
+          "hint": "Starts right with the verb 'Drink' giving advice."
         },
         {
           "id": "stcp-sort-4",
           "text": "What a bright rainbow appeared after the rain!",
           "correctCategory": "exclamatory",
           "explanation": "It expresses sudden wonder using 'What a...' with Subject before verb.",
-          "hint": "It admires a rainbow with 'What a...!' rather than asking for information."
+          "hint": "It's admiring a rainbow with 'What a...!' instead of asking."
         },
         {
           "id": "stcp-sort-5",
           "text": "Every classroom keeps a clean rainwater jar.",
           "correctCategory": "declarative",
           "explanation": "It calmly informs the reader of a routine habit.",
-          "hint": "Check whether it tells a regular fact about classrooms."
+          "hint": "Does this state a regular classroom fact?"
         },
         {
           "id": "stcp-sort-6",
           "text": "How do coastal farmers protect mango blossoms?",
           "correctCategory": "interrogative",
           "explanation": "Notice 'do' comes before Subject 'coastal farmers'—that inversion marks a real question.",
-          "hint": "Look right after 'How': the helping verb 'do' sits before the Subject!"
+          "hint": "Look at 'do' sitting right before the Subject after 'How'."
         },
         {
           "id": "stcp-sort-7",
           "text": "Please arrange the library chairs neatly.",
           "correctCategory": "imperative",
           "explanation": "Even with polite 'Please', it requests an action with understood Subject '(You)'.",
-          "hint": "Polite requests starting with 'Please + verb' are still instructions."
+          "hint": "Even with 'Please', it's still telling you to do something."
         },
         {
           "id": "stcp-sort-8",
           "text": "How neatly Arjun arranged the science charts!",
           "correctCategory": "exclamatory",
           "explanation": "Subject 'Arjun' stays before verb 'arranged' after 'How neatly'—it expresses admiration, not a question!",
-          "hint": "Compare with card 6: is 'do/did' inverting the Subject here, or does 'Arjun arranged' stay in admiring order?"
+          "hint": "Does 'Arjun arranged' stay in normal order to show wonder (unlike a question)?"
         }
       ],
       "completeFeedback": "Well sorted! You separated facts, questions, commands, and tricky 'What/How' exclamations by checking both purpose and word order."
@@ -2969,7 +2969,7 @@
       "tabLabel": "B. Verbs",
       "title": "B. Tap Only the Finite Verb (Phrase vs Clause Test)",
       "instruction": "Read carefully and tap ONLY the single finite verb that locks to a Subject and builds the Clause.",
-      "hint": "Try shifting time to 'tomorrow' or Subject to 'she': 'Walking' never changes for tense or person, whereas the finite verb after 'we' does!",
+      "hint": "Try changing the tense to 'tomorrow': 'Walking' never changes, but the finite verb does!",
       "characterTip": {
         "characterId": "arjun",
         "expression": "curious",
@@ -3099,7 +3099,7 @@
       "tabLabel": "C. Swap",
       "title": "C. Swap the Verb: Object vs Complement",
       "instruction": "Tap different verbs below and watch how 'the team captain' changes between Direct Object (O) and Subject Complement (C).",
-      "hint": "Use the Equals Test: if Mira = the team captain, the noun phrase is a Subject Complement (C); if Mira ≠ the team captain, it is a Direct Object (O).",
+      "hint": "Try the Equals Test: does Mira equal the team captain?",
       "characterTip": {
         "characterId": "mira",
         "expression": "explaining",
@@ -3155,7 +3155,7 @@
       "title": "D. Build an SVOC Clause Pattern",
       "instruction": "Tap the scrambled tiles in order to build an SVOC sentence where the final word describes the Object.",
       "promptContext": "Pattern order: Subject (S) → Verb (V) → Direct Object (O) → Object Complement (C).",
-      "hint": "Put the doer first ('The villagers'), then the verb ('kept'), then the thing acted on ('the pond'), and end with the word describing its condition ('clean.').",
+      "hint": "Order: doer first, then action, then object, then its condition ('clean').",
       "characterTip": {
         "characterId": "shuka",
         "expression": "explaining",
@@ -3185,7 +3185,7 @@
       "tabLabel": "E. Fix",
       "title": "E. Diagnose the Dependent-Clause Fragment",
       "instruction": "Arjun wrote this noticeboard strip and thought it was finished because it has 'the rain' and 'stopped'. Diagnose the real problem!",
-      "hint": "Read the VERY FIRST word aloud: 'Although...'. Ask yourself whether this strip can stand alone or expects a second clause after a comma.",
+      "hint": "Read 'Although' aloud — can this stand alone or is it waiting for another part?",
       "characterTip": {
         "characterId": "arjun",
         "expression": "thinking",
@@ -3233,7 +3233,7 @@
       "tabLabel": "F. Bridge",
       "title": "F. Pick the Accurate Clause Bridge",
       "instruction": "Complete this two-clause school note so the second clause gives the CAUSE (reason) for moving indoors.",
-      "hint": "Coordinators ('and, but, or') link two equal Independent Clauses for addition, contrast, or choice. Which subordinator introduces a REASON?",
+      "hint": "Which word introduces a reason instead of just adding or contrasting?",
       "characterTip": {
         "characterId": "shuka",
         "expression": "explaining",
@@ -3280,7 +3280,7 @@
       "mode": "choice-diagnose",
       "cueLevel": "gentle",
       "cueText": "Light cue: Look at 'What crisp air' followed by Subject 'we' before verb 'breathed'—does it ask or admire?",
-      "hint": "Questions ask for missing information using inversion ('What did we breathe?'). Exclamatory sentences keep 'we breathed' in normal order to express strong feeling.",
+      "hint": "Notice 'we breathed' stays in normal order to show strong feeling rather than asking a question.",
       "title": "Chilika Lake Diary Card",
       "instruction": "Read the diary line and diagnose its sentence type using the grammatical clues.",
       "provenance": "original-practice",
@@ -3336,7 +3336,7 @@
       "mode": "token-and-choice",
       "cueLevel": "gentle",
       "cueText": "Light cue: 'To protect' expresses a goal without tense or a Subject—look after the comma for the finite past verb.",
-      "hint": "Test both action words: 'To protect' never changes if we change 'villagers' to 'she', whereas 'built' is the finite past-tense verb of Subject 'villagers'.",
+      "hint": "'To protect' doesn't change with tense, but 'built' agrees with 'villagers'.",
       "title": "Riverbank Conservation Note",
       "instruction": "First tap the finite verb in the sentence, then explain why the opening group is a Phrase.",
       "provenance": "original-practice",
@@ -3466,7 +3466,7 @@
       "mode": "token-and-choice",
       "cueLevel": "minimal",
       "cueText": "Minimal cue: Test '=' between 'Arjun' and the final noun to check whether it is a second gift (SVOO) or a role label (SVOC).",
-      "hint": "Ask: Did the class give a gift named 'monitor' TO Arjun, or did Arjun BECOME monitor?",
+      "hint": "Did they hand a gift named 'monitor' to Arjun, or did Arjun become monitor?",
       "title": "Class Election Notice",
       "instruction": "First tap the Object Complement word, then identify the full clause pattern.",
       "provenance": "textbook-derived",
@@ -3568,7 +3568,7 @@
       "mode": "choice-diagnose",
       "cueLevel": "minimal",
       "cueText": "Minimal cue: Ask what questions 'along the quiet canal' and 'every morning' answer.",
-      "hint": "Objects answer 'whom?' or 'what?' after an action. Phrases answering 'where?' or 'when?' are Adverbials (A), leaving the verb intransitive!",
+      "hint": "Do place and time phrases answer 'where/when', or are they objects?",
       "title": "Morning Cycling Note",
       "instruction": "Read the sentence and spot why extra place/time phrases do NOT turn it into SVO or SVOO.",
       "provenance": "original-practice",
@@ -3618,7 +3618,7 @@
       "mode": "dual-identify",
       "cueLevel": "minimal",
       "cueText": "Minimal cue: Spot the hook word 'because'—keep it attached to the Dependent Clause!",
-      "hint": "First select the standalone Independent Clause ('We carried umbrellas'). Then select every word from the subordinator 'because' through 'sky.' for the Dependent Clause.",
+      "hint": "Find the part that stands alone first, then grab everything from 'because' onwards.",
       "title": "Monsoon Weather Check",
       "instruction": "First tap all words in the Independent (Main) Clause, then tap all words in the Dependent Clause.",
       "part1Label": "Independent Clause",
@@ -3747,7 +3747,7 @@
       "id": "stcp-ind-6",
       "mode": "choice-diagnose",
       "cueLevel": "none",
-      "hint": "Count the finite verbs in the sentence: does 'and' connect two separate verbs/clauses, or two ingredients inside one Subject?",
+      "hint": "Count the action verbs: is 'and' joining two clauses or just two subjects?",
       "title": "Final Detective Challenge · The 'and' Trap",
       "instruction": "On your own: examine 'and' closely and count the finite verbs before choosing your answer.",
       "provenance": "supplementary-bridge",

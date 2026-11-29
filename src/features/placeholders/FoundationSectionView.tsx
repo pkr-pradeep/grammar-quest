@@ -33,7 +33,7 @@ import {
 } from '../../content/curriculumCatalog';
 import { getLessonForMission } from '../../content/lessons/lessonRegistry';
 import { getMissionProgressDetail } from '../../storage/progressRepository';
-import { Badge, Button, Card, MissionIllustration, Progress } from '../../components';
+import { Badge, Button, Card, Character, MissionIllustration, Progress } from '../../components';
 import { TopicExplorer } from '../missions/TopicExplorer';
 import { FeedbackPreferences } from '../preferences/FeedbackPreferences';
 
@@ -68,6 +68,7 @@ interface FoundationSectionViewProps {
   onStartLesson: (missionId: string) => void;
   onOpenAssessment?: (missionId: string) => void;
   onBackHome: () => void;
+  onStartTour?: () => void;
 }
 
 export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
@@ -80,6 +81,7 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
   onStartLesson,
   onOpenAssessment,
   onBackHome,
+  onStartTour,
 }) => {
   const availableLessons = getAvailableLessons();
   const completedCount = availableLessons.filter(
@@ -197,6 +199,24 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
             <p className="text-sm text-[#333333] pt-1">
               Explore clear explanations and interactive sentences step by step.
             </p>
+          </Card>
+
+          {/* App Tour Revisit Card */}
+          <Card surface="cream" padding="md" className="space-y-3" data-tour="replay-tour-section">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#FFF1D5] flex items-center justify-center shrink-0">
+                  <Character characterId="shuka" expression="happy" size={36} />
+                </div>
+                <div>
+                  <h2 className="font-heading text-base font-bold text-[#263A70]">App Tour</h2>
+                  <p className="text-xs text-[#4B5C8A]">Revisit the guided tour with Śukaji anytime.</p>
+                </div>
+              </div>
+              <Button variant="primary" size="sm" onClick={onStartTour} data-tour="replay-tour-btn">
+                Start Tour
+              </Button>
+            </div>
           </Card>
 
           <FeedbackPreferences />

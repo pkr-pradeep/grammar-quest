@@ -933,7 +933,7 @@
       "correctTokenIds": ["c9m3a-t2"],
       "correctFeedback": "Sharp detective work! 'quality' (singular) controls 'is', even though 'mangoes' is plural.",
       "incorrectFeedback": "Tap ONLY the single head-noun before 'of' that controls 'is'.",
-      "hint": "Ask: What IS wonderful—the mangoes or their quality?",
+      "hint": "What is wonderful: the mangoes or their quality?",
       "provenance": "textbook-derived",
       "sourceRefIds": ["src-pseb9-concord"]
     },

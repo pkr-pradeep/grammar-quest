@@ -30,6 +30,7 @@ import { installAudioGestureUnlock } from './services/feedback/feedbackService';
 import { Dashboard } from './features/home/Dashboard';
 import { WelcomePage } from './features/home/WelcomePage';
 import { FoundationSectionView } from './features/placeholders/FoundationSectionView';
+import { OnboardingWalkthrough } from './components/Walkthrough/OnboardingWalkthrough';
 import { getLessonForMission } from './content/lessons/lessonRegistry';
 import {
   GrammarTeachingEngine,
@@ -141,6 +142,24 @@ export default function App() {
   const [hasStartedLearning, setHasStartedLearning] = useState<boolean>(
     () => isDevCharacterSheetRoute() || Boolean(parseMissionHash()),
   );
+  const [isWalkthroughOpen, setIsWalkthroughOpen] = useState<boolean>(false);
+  const [isInitialIntro, setIsInitialIntro] = useState<boolean>(true);
+
+  const handleStartTour = () => {
+    setIsInitialIntro(true);
+    setIsWalkthroughOpen(true);
+  };
+
+  const handleCompleteTour = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('grammar_quest_walkthrough_completed', 'true');
+    }
+    setIsWalkthroughOpen(false);
+    setIsInitialIntro(false);
+    handleExitLesson();
+    handleNavigate('home');
+  };
+
   const mainScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => installAudioGestureUnlock(), []);
@@ -224,6 +243,19 @@ export default function App() {
     };
     setActiveLesson(nextState);
     writeMissionHash(nextState, 'push');
+  };
+
+  const handleOpenWalkthroughLesson = (
+    missionId: string,
+    phase?: EnginePhase,
+  ) => {
+    if (isDevSheetOpen) closeDevSheet();
+    setPreviewMission(null);
+    const normalizedId = normalizeCanonicalMissionId(missionId);
+    setActiveLesson({
+      missionId: normalizedId,
+      phase,
+    });
   };
 
   const handleExitLesson = () => {
@@ -327,12 +359,20 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       {!hasStartedLearning && !resolvedLesson ? (
-        <WelcomePage onStartLearning={() => setHasStartedLearning(true)} />
+        <WelcomePage
+          onStartLearning={() => setHasStartedLearning(true)}
+          onStartTour={() => {
+            setHasStartedLearning(true);
+            setIsInitialIntro(true);
+            setIsWalkthroughOpen(true);
+          }}
+        />
       ) : resolvedLesson ? (
         <GrammarTeachingEngine
           key={resolvedLesson.missionId}
           lesson={resolvedLesson}
           initialPhase={activeLesson?.phase}
+          suppressGuideAutoPopup={isWalkthroughOpen}
           missionProgress={getMissionProgressDetail(progress, resolvedLesson.missionId)}
           assessmentAttempt={
             assessmentAttemptsByMission[resolvedLesson.missionId] ?? null
@@ -436,6 +476,7 @@ export default function App() {
                   onStartLesson={(missionId) => handleStartLesson(missionId)}
                   onOpenAssessment={(missionId) => handleStartLesson(missionId, 'assess')}
                   onBackHome={() => handleNavigate('home')}
+                  onStartTour={handleStartTour}
                 />
               )}
             </main>
@@ -449,6 +490,15 @@ export default function App() {
           </div>
         </AppShell>
       )}
+
+      <OnboardingWalkthrough
+        isOpen={isWalkthroughOpen}
+        isInitialIntro={isInitialIntro}
+        onClose={() => setIsWalkthroughOpen(false)}
+        onComplete={handleCompleteTour}
+        onNavigateSection={handleNavigate}
+        onOpenLesson={handleOpenWalkthroughLesson}
+      />
     </MotionConfig>
   );
 }

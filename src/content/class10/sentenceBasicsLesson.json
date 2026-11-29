@@ -711,7 +711,7 @@
       "correctFeedback": "Excellent! 'The young athletes from Manipur' is the enlarged Subject, and 'win medals every year' is the Predicate.",
       "incorrectSubjectFeedback": "Include the post-modifier 'from Manipur' because it tells which athletes we mean—stop right before the finite verb 'win'.",
       "incorrectPredicateFeedback": "Select all words from the finite verb 'win' through 'year.' to form the Predicate.",
-      "hint": "Find the finite verb ('win') first; everything before it belongs to the Subject, and everything from 'win' onward is the Predicate."
+      "hint": "Find the verb 'win' first — everything before it is the Subject!"
     },
     {
       "id": "c10-lab-categorise",
@@ -738,28 +738,28 @@
           "text": "ISRO engineers in Bengaluru",
           "correctCategory": "subject",
           "explanation": "Noun group with head-word 'engineers' and modifier 'in Bengaluru' — no finite verb yet.",
-          "hint": "Noun group with head-word 'engineers' — there is no finite verb yet."
+          "hint": "A noun group about engineers with no finite verb."
         },
         {
           "id": "c10-cat-2",
           "text": "designed a reliable weather satellite",
           "correctCategory": "predicate",
           "explanation": "Begins with the finite verb 'designed' + Direct Object.",
-          "hint": "Look at the first word: 'designed' is a finite action verb."
+          "hint": "Starts with the finite action verb 'designed'."
         },
         {
           "id": "c10-cat-3",
           "text": "A balanced meal of rice, dal, and greens",
           "correctCategory": "subject",
           "explanation": "Names the healthy meal being discussed.",
-          "hint": "Names the meal being talked about — no finite verb is included."
+          "hint": "Names the meal with no action verb."
         },
         {
           "id": "c10-cat-4",
           "text": "is essential for growing teenagers",
           "correctCategory": "predicate",
           "explanation": "Begins with the linking verb 'is' + Subject Complement.",
-          "hint": "Begins with the linking verb 'is' describing the Subject."
+          "hint": "Starts with the linking verb 'is'."
         }
       ],
       "sentencePairs": [

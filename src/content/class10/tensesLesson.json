@@ -1003,7 +1003,7 @@
       "correctTokenIds": ["c10m2a-t6", "c10m2a-t7"],
       "correctFeedback": "Exact! 'had repaired' happened first, before 'the monsoon arrived'.",
       "incorrectFeedback": "Tap only the two words of the earlier past verb phrase: 'had' and 'repaired'.",
-      "hint": "Which two-word verb tells what the farmers finished BEFORE the rains arrived?",
+      "hint": "Which two-word verb shows what was finished before the rain?",
       "provenance": "original-practice",
       "sourceRefIds": ["src-od10-ch1"]
     },
