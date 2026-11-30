@@ -856,11 +856,17 @@ a {
 }
 
 .gq-welcome {
-  font-family: var(--gq-font-sans);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.gq-welcome :where(button, a):focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
 .gq-welcome-title {
-  font-family: var(--gq-font-heading);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(34px, 10.8vw, 42px);
 }
 
 @keyframes gq-welcome-bob {
@@ -868,55 +874,96 @@ a {
     translate: 0 0;
   }
   50% {
-    translate: 0 -10px;
+    translate: 0 -6px;
   }
 }
 
-@keyframes gq-welcome-chip-float {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -12px;
-  }
-}
-
-@keyframes gq-welcome-sparkle {
-  0%, 100% {
-    opacity: 0.15;
-    scale: 0.6;
-  }
-  50% {
-    opacity: 0.9;
-    scale: 1.2;
-  }
-}
-
-@keyframes gq-welcome-rise {
+@keyframes gq-welcome-fade-up {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.96);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
   }
 }
 
 .gq-welcome-mascot {
-  animation: gq-welcome-bob 2.4s ease-in-out infinite;
+  animation: gq-welcome-bob 3.4s ease-in-out infinite;
 }
 
-.gq-welcome-chip {
-  animation: gq-welcome-chip-float 4.4s ease-in-out infinite;
+.gq-welcome-bubble {
+  animation: gq-welcome-bubble-in 0.55s cubic-bezier(0.3, 1.3, 0.5, 1) 0.15s both;
 }
 
-.gq-welcome-spark {
-  animation: gq-welcome-sparkle 2.6s ease-in-out infinite;
+@keyframes gq-welcome-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.gq-welcome-enter {
-  animation: gq-welcome-rise 0.7s cubic-bezier(0.2, 1, 0.4, 1) both;
+.gq-welcome-mascot-enter {
+  animation: gq-welcome-fade-up 0.6s ease-out 0.3s both;
+}
+
+.gq-welcome-title-block {
+  animation: gq-welcome-fade-up 0.6s ease-out 0.45s both;
+}
+
+.gq-welcome-actions {
+  animation: gq-welcome-fade-up 0.6s ease-out 0.6s both;
+}
+
+@keyframes gq-welcome-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gq-welcome-ring-glow {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.gq-welcome-ring-spin {
+  animation: gq-welcome-ring-spin 60s linear infinite;
+}
+
+.gq-welcome-ring-glow {
+  animation: gq-welcome-ring-glow 6s ease-in-out infinite;
+}
+
+@media (max-height: 699px) {
+  .gq-welcome-mascot-stage {
+    width: 140px;
+    height: 156px;
+    margin-top: 24px;
+  }
+
+  .gq-welcome-mascot-stage > svg {
+    left: -17.5px;
+    top: -24.2px;
+    width: 175px;
+    height: 175px;
+  }
+
+  .gq-welcome-mascot {
+    width: 140px;
+  }
+
+  .gq-welcome-title-block {
+    margin-top: 16px;
+  }
 }
 
 @keyframes gq-tour-label-pulse {
@@ -1046,6 +1093,13 @@ a {
   .gq-sort-shuka-hop,
   .gq-tour-label-pulse,
   .gq-tour-hand-tap,
+  .gq-welcome-bubble,
+  .gq-welcome-mascot,
+  .gq-welcome-mascot-enter,
+  .gq-welcome-title-block,
+  .gq-welcome-actions,
+  .gq-welcome-ring-spin,
+  .gq-welcome-ring-glow,
   .gq-tour-hand-tap-down,
   .gq-tour-hand-tap-up,
   .gq-tour-hand-tap-left,
