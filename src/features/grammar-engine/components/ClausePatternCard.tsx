@@ -13,7 +13,7 @@
  * ============================================================================
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
@@ -129,6 +129,14 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
     checkpointData && selectedOptionId
       ? checkpointData.options.find((o) => o.id === selectedOptionId) ?? null
       : null;
+
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (selectedOption) {
+      feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [selectedOption]);
 
   return (
     <div className="space-y-2.5">
@@ -458,12 +466,15 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
             })}
           </div>
 
+
           {selectedOption ? (
-            <PracticeFeedback
-              status={selectedOption.isCorrect ? 'correct' : 'try-again'}
-              title={selectedOption.isCorrect ? 'Spot on!' : 'Try another option'}
-              message={selectedOption.explanation}
-            />
+            <div ref={feedbackRef}>
+              <PracticeFeedback
+                status={selectedOption.isCorrect ? 'correct' : 'try-again'}
+                title={selectedOption.isCorrect ? 'Spot on!' : 'Try another option'}
+                message={selectedOption.explanation}
+              />
+            </div>
           ) : null}
         </section>
       ) : null}

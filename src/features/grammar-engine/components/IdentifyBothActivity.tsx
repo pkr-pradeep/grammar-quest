@@ -10,7 +10,7 @@
  * ============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HelpCircle, Layers, MessageSquare, RotateCcw } from 'lucide-react';
 import type { IdentifyBothActivity as IdentifyBothActivityData } from '../../../schemas/grammarEngine.schema';
 import { Button } from '../../../components';
@@ -39,6 +39,14 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
   const [predicateSelection, setPredicateSelection] = useState<string[]>([]);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
+
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (errorMsg || phase === 'done') {
+      feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [errorMsg, phase]);
 
   const toggleToken = (tokenId: string) => {
     if (phase === 'done') return;
@@ -218,15 +226,17 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
 
       {/* Immediate Feedback */}
       {errorMsg ? (
-        <PracticeFeedback
-          status="try-again"
-          title="Check the boundary"
-          message={errorMsg}
-        />
+        <div ref={feedbackRef}>
+          <PracticeFeedback
+            status="try-again"
+            title="Check the boundary"
+            message={errorMsg}
+          />
+        </div>
       ) : null}
 
       {phase === 'done' ? (
-        <div className="space-y-3">
+        <div ref={feedbackRef} className="space-y-3">
           <PracticeFeedback
             status="correct"
             title="Both parts identified!"

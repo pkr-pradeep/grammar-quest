@@ -360,7 +360,19 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {!hasStartedLearning && !resolvedLesson ? (
         <WelcomePage
-          onStartLearning={() => setHasStartedLearning(true)}
+          onStartLearning={() => {
+            const walkthroughDone =
+              typeof window !== 'undefined'
+                ? localStorage.getItem('grammar_quest_walkthrough_completed')
+                : 'true';
+            if (!walkthroughDone) {
+              setHasStartedLearning(true);
+              setIsInitialIntro(true);
+              setIsWalkthroughOpen(true);
+            } else {
+              setHasStartedLearning(true);
+            }
+          }}
           onStartTour={() => {
             setHasStartedLearning(true);
             setIsInitialIntro(true);

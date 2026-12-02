@@ -8,7 +8,7 @@
  * ============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HelpCircle, RotateCcw } from 'lucide-react';
 import type { IdentifyGroupActivity as IdentifyGroupActivityData } from '../../../schemas/grammarEngine.schema';
 import { Button } from '../../../components';
@@ -32,6 +32,14 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [showHint, setShowHint] = useState(false);
+
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (checkedState !== 'idle') {
+      feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [checkedState]);
 
   const toggleToken = (tokenId: string) => {
     setCheckedState('idle');
@@ -146,7 +154,7 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
 
       {/* Immediate Feedback */}
       {checkedState === 'correct' ? (
-        <div className="space-y-3">
+        <div ref={feedbackRef} className="space-y-3">
           <PracticeFeedback
             status="correct"
             title={activity.correctTitle ?? 'Correct group selected'}
@@ -170,11 +178,13 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
       ) : null}
 
       {checkedState === 'incorrect' ? (
-        <PracticeFeedback
-          status="try-again"
-          title={activity.incorrectTitle ?? 'Look closely at the boundary'}
-          message={activity.incorrectFeedback}
-        />
+        <div ref={feedbackRef}>
+          <PracticeFeedback
+            status="try-again"
+            title={activity.incorrectTitle ?? 'Look closely at the boundary'}
+            message={activity.incorrectFeedback}
+          />
+        </div>
       ) : null}
     </div>
   );

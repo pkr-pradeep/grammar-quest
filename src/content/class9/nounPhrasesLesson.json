@@ -1,0 +1,238 @@
+{
+  "lessonId": "c9-lesson-noun-phrases",
+  "missionId": "c9-mission-08",
+  "classLevel": 9,
+  "moduleId": "cat-nouns-modifiers",
+  "moduleTitle": "Nouns, Pronouns & Modifiers",
+  "missionTitle": "Noun Phrases & Modifiers",
+  "topic": "Head Nouns, Determiners, Pre-Modifiers and Post-Modifiers",
+  "estimatedMinutes": 8,
+  "situationBrief": {
+    "title": "Noun Phrases & Modifiers",
+    "description": "Learn how single head nouns expand into rich noun phrases using determiners and adjectives before the head, and prepositional phrases after the head.",
+    "characterId": "arjun",
+    "characterExpression": "explaining"
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Identify the central Head-Noun inside any Noun Phrase.",
+      "Recognize Pre-Modifiers (determiners, possessives, adjectives, noun adjuncts) placed before the head noun.",
+      "Recognize Post-Modifiers (prepositional phrases, relative clauses) placed after the head noun."
+    ],
+    "knowledgeOutcome": "Analyze extended scientific and literary descriptions used in school textbook passages."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od9-ch5-nounphrases",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
+      "chapter": "Chapter 5 & 6: The Noun Phrase & Modifiers",
+      "bookPages": "45-60",
+      "pdfPages": "51-66",
+      "provenance": "textbook-derived",
+      "note": "Covers head nouns, pre-modifiers, and post-modifier prepositional phrases."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "determiner-noun",
+    "adjective-noun",
+    "preposition-relation"
+  ],
+  "sentences": [
+    {
+      "id": "np-s1",
+      "title": "Extended Noun Phrase Sentence",
+      "rawText": "The tall girl in the front row won the prize.",
+      "contextTag": "School Assembly",
+      "note": "'The tall girl in the front row' is an expanded noun phrase with pre-modifiers and a post-modifier.",
+      "tokens": [
+        {
+          "id": "np-t1",
+          "text": "The",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to the specific girl.",
+          "grammaticalRoleExplanation": "Opens noun phrase."
+        },
+        {
+          "id": "np-t2",
+          "text": "tall",
+          "category": "adjective",
+          "groupRole": "subject",
+          "roleLabel": "Pre-Modifier",
+          "meaningInSentence": "Describes height.",
+          "grammaticalRoleExplanation": "Pre-modifier before head noun."
+        },
+        {
+          "id": "np-t3",
+          "text": "girl",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Head Noun",
+          "meaningInSentence": "Core subject noun.",
+          "grammaticalRoleExplanation": "Head-word of the noun phrase."
+        },
+        {
+          "id": "np-t4",
+          "text": "in",
+          "category": "preposition",
+          "groupRole": "subject",
+          "roleLabel": "Post-Modifier Prep",
+          "meaningInSentence": "Starts location phrase.",
+          "grammaticalRoleExplanation": "Heads post-modifier prepositional phrase."
+        },
+        {
+          "id": "np-t5",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to row.",
+          "grammaticalRoleExplanation": "Inside prep phrase."
+        },
+        {
+          "id": "np-t6",
+          "text": "front",
+          "category": "adjective",
+          "groupRole": "subject",
+          "roleLabel": "Modifier",
+          "meaningInSentence": "Position.",
+          "grammaticalRoleExplanation": "Modifies row."
+        },
+        {
+          "id": "np-t7",
+          "text": "row",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": false,
+          "roleLabel": "Object Noun",
+          "meaningInSentence": "Row in assembly.",
+          "grammaticalRoleExplanation": "Object of 'in'."
+        },
+        {
+          "id": "np-t8",
+          "text": "won",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Action.",
+          "grammaticalRoleExplanation": "Predicate head."
+        },
+        {
+          "id": "np-t9",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to prize.",
+          "grammaticalRoleExplanation": "Opens object NP."
+        },
+        {
+          "id": "np-t10",
+          "text": "prize",
+          "category": "noun",
+          "groupRole": "predicate",
+          "isHeadWord": false,
+          "roleLabel": "Object Noun",
+          "meaningInSentence": "Award.",
+          "grammaticalRoleExplanation": "Direct object.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "np-g1",
+          "role": "subject",
+          "label": "Subject Noun Phrase",
+          "tokenIds": ["np-t1", "np-t2", "np-t3", "np-t4", "np-t5", "np-t6", "np-t7"],
+          "questionPrompt": "Who won the prize?",
+          "plainExplanation": "'The tall girl in the front row' is the full noun phrase subject with head noun 'girl'.",
+          "textbookRule": "A noun phrase consists of a head noun with optional pre-modifiers before it and post-modifiers after it (Odisha Class IX, Ch. 5).",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od9-ch5-nounphrases"]
+        },
+        {
+          "id": "np-g2",
+          "role": "predicate",
+          "label": "Predicate",
+          "tokenIds": ["np-t8", "np-t9", "np-t10"],
+          "questionPrompt": "What did she do?",
+          "plainExplanation": "'won the prize' is the predicate.",
+          "textbookRule": "Finite verb 'won' links with direct object 'the prize'.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od9-ch5-nounphrases"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "np-r1",
+          "type": "adjective-noun",
+          "label": "Adjective → Head Noun",
+          "fromTokenIds": ["np-t2"],
+          "toTokenIds": ["np-t3"],
+          "explanation": "'tall' pre-modifies the head noun 'girl'.",
+          "activeInLesson": true
+        }
+      ],
+      "structureSummary": {
+        "subjectText": "The tall girl in the front row",
+        "subjectHeadWord": "girl",
+        "predicateText": "won the prize",
+        "predicateHeadWord": "won",
+        "patternNote": "Noun Phrase (Determiner + Pre-modifier + Head Noun + Post-modifier) + Verb + Object"
+      }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "stepNumber": 1,
+      "title": "Finding the Head Noun",
+      "subtitle": "The core word in a noun phrase",
+      "teachingNotes": [
+        "Every noun phrase has one central Head Noun that all modifiers point to.",
+        "In 'The tall girl in the front row', the head noun is 'girl'."
+      ],
+      "targetSentenceId": "np-s1",
+      "interactiveKind": "highlight",
+      "instruction": "Tap the head noun 'girl'."
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "activityId": "np-lab-1",
+      "title": "Pre-Modifier vs Post-Modifier Lab",
+      "instruction": "Identify whether the modifier comes before or after the head noun.",
+      "activityKind": "categorisation",
+      "items": [
+        { "id": "npi1", "text": "tall", "correctCategory": "pre-modifier", "explanation": "'tall' comes before the head noun 'girl'." },
+        { "id": "npi2", "text": "in the front row", "correctCategory": "post-modifier", "explanation": "Prepositional phrase comes after the head noun." }
+      ]
+    }
+  ],
+  "independentPractice": {
+    "title": "Noun Phrase Quiz",
+    "instructions": "Test your understanding of noun phrases and modifiers.",
+    "questions": [
+      {
+        "id": "np-q1",
+        "questionText": "In the noun phrase 'A basket of fresh mangoes', what is the head noun?",
+        "options": [
+          { "id": "opt-a", "label": "basket", "isCorrect": true, "feedback": "Correct! 'basket' is the head noun being modified by 'of fresh mangoes'." },
+          { "id": "opt-b", "label": "mangoes", "isCorrect": false, "feedback": "'mangoes' is inside the post-modifier prepositional phrase." },
+          { "id": "opt-c", "label": "fresh", "isCorrect": false, "feedback": "'fresh' is an adjective." }
+        ],
+        "explanation": "The head noun is 'basket'."
+      }
+    ]
+  },
+  "missionCompletion": {
+    "headline": "Noun Phrases Mastered!",
+    "celebrationMessage": "You successfully parsed head nouns, pre-modifiers, and post-modifiers across extended noun phrases!",
+    "rewardLabel": "Noun Phrase Builder Trophy",
+    "sceneVariant": "noticeboard"
+  }
+}
