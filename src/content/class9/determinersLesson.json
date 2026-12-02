@@ -1,0 +1,182 @@
+{
+  "lessonId": "c9-lesson-determiners",
+  "missionId": "c9-mission-10",
+  "classLevel": 9,
+  "moduleId": "cat-nouns-modifiers",
+  "moduleTitle": "Nouns, Pronouns & Modifiers",
+  "missionTitle": "Choose the Right Determiner",
+  "topic": "Articles, Demonstratives, Possessives and Quantifiers",
+  "estimatedMinutes": 8,
+  "situationBrief": {
+    "title": "Choose the Right Determiner",
+    "description": "See how short words before nouns point things out, show ownership or tell how many or how much.",
+    "characterId": "arjun",
+    "characterExpression": "explaining"
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Use a or an before a singular count noun according to its first sound, and use the for a specific noun.",
+      "Recognize demonstratives, possessives, numerals and quantifiers that specify nouns.",
+      "Match quantity words to countable and uncountable nouns, such as many books and much water."
+    ],
+    "knowledgeOutcome": "Choose a clear determiner for everyday school and nature examples."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od9-ch8-determiners",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
+      "chapter": "Chapter 8: Determiners",
+      "bookPages": "92-103",
+      "pdfPages": "98-109",
+      "provenance": "textbook-derived",
+      "note": "Covers articles, demonstratives, numerals, quantifiers, possessives, distributives and wh-determiners."
+    },
+    {
+      "id": "src-pseb9-ch1-determiners",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board",
+      "bookTitle": "A Practice Book of English Grammar & Composition (Grammar in Use) for Class IX",
+      "chapter": "Chapter 1: Determiners",
+      "bookPages": "1-11",
+      "pdfPages": "7-17",
+      "provenance": "textbook-derived",
+      "note": "Class IX reference for articles, demonstratives, possessives, numerals and quantifiers. Examples here are newly written."
+    },
+    {
+      "id": "src-assam-ch6-determinatives",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam",
+      "bookTitle": "A New Method English Grammar",
+      "chapter": "Chapter 6: Determinatives",
+      "bookPages": "74-101",
+      "pdfPages": "83-110",
+      "provenance": "textbook-derived",
+      "note": "Combined Class IX–X reference for articles and other determinatives; the lesson uses original examples."
+    }
+  ],
+  "activeRelationshipTypes": ["determiner-noun", "verb-subject"],
+  "sentences": [
+    {
+      "id": "det-s1",
+      "title": "Three Students and Some Water",
+      "rawText": "Those three students carried some water.",
+      "contextTag": "School Garden",
+      "note": "Those points to particular students; three gives their number; some works with the uncountable noun water.",
+      "tokens": [
+        { "id": "det1-t1", "text": "Those", "category": "determiner", "groupRole": "subject", "roleLabel": "Demonstrative", "meaningInSentence": "Points to particular students.", "grammaticalRoleExplanation": "Demonstratives such as this, that, these and those point out nouns." },
+        { "id": "det1-t2", "text": "three", "category": "determiner", "groupRole": "subject", "roleLabel": "Numeral", "meaningInSentence": "Gives the number of students.", "grammaticalRoleExplanation": "A cardinal numeral gives an exact number." },
+        { "id": "det1-t3", "text": "students", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Plural Count Noun", "meaningInSentence": "Names the people carrying the water.", "grammaticalRoleExplanation": "The plural count noun is specified by 'those' and 'three'." },
+        { "id": "det1-t4", "text": "carried", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what the students did.", "grammaticalRoleExplanation": "Completes the predicate." },
+        { "id": "det1-t5", "text": "some", "category": "determiner", "groupRole": "predicate", "roleLabel": "Quantifier", "meaningInSentence": "Gives an unspecified amount of water.", "grammaticalRoleExplanation": "Some can specify an amount of an uncountable noun." },
+        { "id": "det1-t6", "text": "water", "category": "noun", "groupRole": "predicate", "roleLabel": "Uncountable Noun", "meaningInSentence": "Names what they carried.", "grammaticalRoleExplanation": "Water is usually uncountable; use a measure phrase to count it.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "det1-g1", "role": "subject", "label": "Subject", "tokenIds": ["det1-t1", "det1-t2", "det1-t3"], "questionPrompt": "Who carried the water?", "plainExplanation": "'Those three students' is the subject noun phrase.", "textbookRule": "Demonstratives and numerals can specify nouns; many, few, much and little are quantity words used with different noun types.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch8-determiners", "src-pseb9-ch1-determiners"] },
+        { "id": "det1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["det1-t4", "det1-t5", "det1-t6"], "questionPrompt": "What did they carry?", "plainExplanation": "'carried some water' tells what the students did.", "textbookRule": "Some can be used before both plural count nouns and uncountable nouns.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch8-determiners", "src-pseb9-ch1-determiners"] }
+      ],
+      "relationships": [
+        { "id": "det1-r1", "type": "determiner-noun", "label": "Demonstrative → Noun", "fromTokenIds": ["det1-t1"], "toTokenIds": ["det1-t3"], "explanation": "'Those' points to which students.", "activeInLesson": true },
+        { "id": "det1-r2", "type": "determiner-noun", "label": "Numeral → Noun", "fromTokenIds": ["det1-t2"], "toTokenIds": ["det1-t3"], "explanation": "'Three' gives the exact number of students.", "activeInLesson": true },
+        { "id": "det1-r3", "type": "determiner-noun", "label": "Quantifier → Noun", "fromTokenIds": ["det1-t5"], "toTokenIds": ["det1-t6"], "explanation": "'Some' gives an unspecified amount of water.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "Those three students", "subjectHeadWord": "students", "predicateText": "carried some water", "predicateHeadWord": "carried", "patternNote": "Demonstrative + Numeral + Noun + Verb + Quantifier + Noun" }
+    },
+    {
+      "id": "det-s2",
+      "title": "An Owl by the Fort",
+      "rawText": "An owl perched beside the old fort.",
+      "contextTag": "Nature Walk",
+      "note": "An comes before owl because owl begins with a vowel sound; the points to the particular fort.",
+      "tokens": [
+        { "id": "det2-t1", "text": "An", "category": "determiner", "groupRole": "subject", "roleLabel": "Indefinite Article", "meaningInSentence": "Introduces one owl without specifying which one.", "grammaticalRoleExplanation": "Use an before a singular count noun beginning with a vowel sound." },
+        { "id": "det2-t2", "text": "owl", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Singular Count Noun", "meaningInSentence": "Names the bird that perched.", "grammaticalRoleExplanation": "A singular count noun can take a or an." },
+        { "id": "det2-t3", "text": "perched", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what the owl did.", "grammaticalRoleExplanation": "Completes the predicate." },
+        { "id": "det2-t4", "text": "beside", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Shows the owl's position.", "grammaticalRoleExplanation": "Begins a phrase that shows location." },
+        { "id": "det2-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Definite Article", "meaningInSentence": "Points to a particular fort.", "grammaticalRoleExplanation": "The is used when the noun is specific or known in context." },
+        { "id": "det2-t6", "text": "old", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Describes the fort.", "grammaticalRoleExplanation": "Adds a quality before the noun." },
+        { "id": "det2-t7", "text": "fort", "category": "noun", "groupRole": "predicate", "roleLabel": "Common Noun", "meaningInSentence": "Names the place beside which the owl perched.", "grammaticalRoleExplanation": "The article 'the' specifies this fort.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "det2-g1", "role": "subject", "label": "Subject", "tokenIds": ["det2-t1", "det2-t2"], "questionPrompt": "What perched beside the fort?", "plainExplanation": "'An owl' is the subject noun phrase.", "textbookRule": "A and an are used with singular count nouns; choose between them by sound, not only by spelling.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch8-determiners", "src-pseb9-ch1-determiners"] },
+        { "id": "det2-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["det2-t3", "det2-t4", "det2-t5", "det2-t6", "det2-t7"], "questionPrompt": "Where did the owl perch?", "plainExplanation": "'perched beside the old fort' tells where it perched.", "textbookRule": "The is used to point to a specific or already known countable or uncountable noun.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch8-determiners", "src-pseb9-ch1-determiners"] }
+      ],
+      "relationships": [
+        { "id": "det2-r1", "type": "determiner-noun", "label": "Article → Noun", "fromTokenIds": ["det2-t1"], "toTokenIds": ["det2-t2"], "explanation": "'An' introduces the singular count noun 'owl'.", "activeInLesson": true },
+        { "id": "det2-r2", "type": "determiner-noun", "label": "Article → Noun", "fromTokenIds": ["det2-t5"], "toTokenIds": ["det2-t7"], "explanation": "'The' points to the particular fort in the scene.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "An owl", "subjectHeadWord": "owl", "predicateText": "perched beside the old fort", "predicateHeadWord": "perched", "patternNote": "Article + Count Noun + Verb + Location" }
+    },
+    {
+      "id": "det-s3",
+      "title": "A Few Books",
+      "rawText": "A few books are on our shelf.",
+      "contextTag": "Classroom Library",
+      "note": "A few is used with plural count nouns; our shows ownership.",
+      "tokens": [
+        { "id": "det3-t1", "text": "A", "category": "determiner", "groupRole": "subject", "roleLabel": "Quantifier", "meaningInSentence": "Part of the quantity expression 'a few'.", "grammaticalRoleExplanation": "A few means a small number and is used with plural count nouns." },
+        { "id": "det3-t2", "text": "few", "category": "determiner", "groupRole": "subject", "roleLabel": "Quantifier", "meaningInSentence": "Shows a small number of books.", "grammaticalRoleExplanation": "Few and a few are used with plural count nouns; a few means some." },
+        { "id": "det3-t3", "text": "books", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Plural Count Noun", "meaningInSentence": "Names what is on the shelf.", "grammaticalRoleExplanation": "Books are countable, so 'a few' is suitable." },
+        { "id": "det3-t4", "text": "are", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Links the subject to its location.", "grammaticalRoleExplanation": "The plural verb agrees with 'books'." },
+        { "id": "det3-t5", "text": "on", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Shows the books' location.", "grammaticalRoleExplanation": "Begins a location phrase." },
+        { "id": "det3-t6", "text": "our", "category": "determiner", "groupRole": "predicate", "roleLabel": "Possessive Determiner", "meaningInSentence": "Shows whose shelf it is.", "grammaticalRoleExplanation": "A possessive determiner comes before and specifies a noun." },
+        { "id": "det3-t7", "text": "shelf", "category": "noun", "groupRole": "predicate", "roleLabel": "Common Noun", "meaningInSentence": "Names the place holding the books.", "grammaticalRoleExplanation": "The possessive determiner 'our' specifies this noun.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "det3-g1", "role": "subject", "label": "Subject", "tokenIds": ["det3-t1", "det3-t2", "det3-t3"], "questionPrompt": "What is on the shelf?", "plainExplanation": "'A few books' is a plural count noun phrase.", "textbookRule": "A few is used with plural count nouns; a little is used with uncountable nouns.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch8-determiners", "src-pseb9-ch1-determiners"] },
+        { "id": "det3-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["det3-t4", "det3-t5", "det3-t6", "det3-t7"], "questionPrompt": "Where are the books?", "plainExplanation": "'are on our shelf' tells where the books are.", "textbookRule": "Possessive determiners such as my, your, our and their specify a noun.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch8-determiners", "src-pseb9-ch1-determiners"] }
+      ],
+      "relationships": [
+        { "id": "det3-r1", "type": "determiner-noun", "label": "Quantifier → Noun", "fromTokenIds": ["det3-t1", "det3-t2"], "toTokenIds": ["det3-t3"], "explanation": "'A few' tells how many books.", "activeInLesson": true },
+        { "id": "det3-r2", "type": "determiner-noun", "label": "Possessive → Noun", "fromTokenIds": ["det3-t6"], "toTokenIds": ["det3-t7"], "explanation": "'Our' shows whose shelf it is.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "A few books", "subjectHeadWord": "books", "predicateText": "are on our shelf", "predicateHeadWord": "are", "patternNote": "Quantifier + Plural Noun + Verb + Possessive + Noun" }
+    }
+  ],
+  "teachingSequence": [
+    { "stepNumber": 1, "title": "Articles Point to Nouns", "subtitle": "A, an and the", "teachingNotes": ["Use a or an with a singular count noun when it is not specific. Choose a or an by the noun's first sound: 'an owl', but 'a map'.", "Use the when the listener can identify which person or thing you mean."], "targetSentenceId": "det-s2", "interactiveKind": "highlight", "instruction": "Tap the article 'An'." },
+    { "stepNumber": 2, "title": "Determiners Add Clues", "subtitle": "Which one? Whose? How many or how much?", "teachingNotes": ["Demonstratives point out nouns; possessives show ownership; numerals give number.", "Many and a few go with plural count nouns. Much and a little go with uncountable nouns. Some can be used with both."], "targetSentenceId": "det-s1", "interactiveKind": "highlight", "instruction": "Tap the demonstrative 'Those'." },
+    { "stepNumber": 3, "title": "Quantity and Ownership", "subtitle": "Match the determiner to its noun", "teachingNotes": ["A few means some, while few means almost none. A little means some amount; little means almost none.", "Possessive determiners such as 'our' come before the noun they specify."], "targetSentenceId": "det-s3", "interactiveKind": "highlight", "instruction": "Tap the possessive determiner 'our'." }
+  ],
+  "wordLabActivities": [
+    {
+      "activityId": "det-lab-1",
+      "title": "Sort the Determiners",
+      "instruction": "Sort each word or phrase by the clue it gives about a noun.",
+      "activityKind": "categorisation",
+      "completeFeedback": "Well done. You matched each determiner to the clue it gives.",
+      "incorrectFeedback": "Check whether the word names an article, points out a noun, shows ownership or gives quantity.",
+      "items": [
+        { "id": "det-i1", "text": "an", "correctCategory": "article", "explanation": "An is an indefinite article used before a singular count noun beginning with a vowel sound." },
+        { "id": "det-i2", "text": "the", "correctCategory": "article", "explanation": "The is the definite article for a specific or known noun." },
+        { "id": "det-i3", "text": "those", "correctCategory": "demonstrative", "explanation": "Those points out particular plural nouns." },
+        { "id": "det-i4", "text": "this", "correctCategory": "demonstrative", "explanation": "This points out a nearby singular noun or an uncountable noun." },
+        { "id": "det-i5", "text": "our", "correctCategory": "possessive", "explanation": "Our shows ownership or association." },
+        { "id": "det-i6", "text": "many", "correctCategory": "quantity", "explanation": "Many asks or tells how many plural count nouns." },
+        { "id": "det-i7", "text": "a little", "correctCategory": "quantity", "explanation": "A little tells a small amount of an uncountable noun." }
+      ]
+    }
+  ],
+  "independentPractice": {
+    "title": "Determiner Check",
+    "instructions": "Choose the determiner that fits the noun and meaning.",
+    "sentenceId": "det-s1",
+    "questions": [
+      { "id": "det-q1", "sentenceId": "det-s2", "questionText": "Why is 'an' used before 'owl'?", "options": [{ "id": "a", "label": "Owl begins with a vowel sound", "isCorrect": true, "feedback": "Correct. The first sound in 'owl' is a vowel sound." }, { "id": "b", "label": "Owl is plural", "isCorrect": false, "feedback": "'Owl' is singular here; the choice depends on its first sound." }, { "id": "c", "label": "The owl is specific", "isCorrect": false, "feedback": "A is used with a singular count noun when it is not specific." }], "explanation": "Choose a or an by sound: an owl, a map." },
+      { "id": "det-q2", "sentenceId": "det-s3", "questionText": "Which phrase correctly tells a small number of books?", "options": [{ "id": "a", "label": "a few books", "isCorrect": true, "feedback": "Yes. A few is used with plural count nouns." }, { "id": "b", "label": "a little books", "isCorrect": false, "feedback": "A little is used with uncountable nouns." }, { "id": "c", "label": "much books", "isCorrect": false, "feedback": "Much is used with uncountable nouns." }], "explanation": "Use a few with plural count nouns and a little with uncountable nouns." },
+      { "id": "det-q3", "sentenceId": "det-s1", "questionText": "What does 'Those' do in the sentence?", "options": [{ "id": "a", "label": "Points out particular students", "isCorrect": true, "feedback": "Correct. Those is a demonstrative determiner." }, { "id": "b", "label": "Shows ownership", "isCorrect": false, "feedback": "Possessives such as our show ownership." }, { "id": "c", "label": "Names an action", "isCorrect": false, "feedback": "Carried is the action verb." }], "explanation": "Demonstratives point out which person or thing is meant." },
+      { "id": "det-q4", "sentenceId": "det-s1", "questionText": "What does 'three' tell us about students?", "options": [{ "id": "a", "label": "Their exact number", "isCorrect": true, "feedback": "Yes. Three is a cardinal numeral giving an exact count." }, { "id": "b", "label": "Who owns them", "isCorrect": false, "feedback": "Possessives show ownership." }, { "id": "c", "label": "Which direction they went", "isCorrect": false, "feedback": "Three gives a number, not a direction." }], "explanation": "Cardinal numerals such as one, two and three give exact numbers." },
+      { "id": "det-q5", "sentenceId": "det-s1", "questionText": "What does 'some' tell us about water?", "options": [{ "id": "a", "label": "An unspecified amount", "isCorrect": true, "feedback": "Correct. Some gives an unspecified quantity of water." }, { "id": "b", "label": "An exact number of separate waters", "isCorrect": false, "feedback": "Water is uncountable in this sentence." }, { "id": "c", "label": "Who owns the water", "isCorrect": false, "feedback": "Some does not show ownership." }], "explanation": "Some can be used with uncountable nouns to indicate an unspecified amount." },
+      { "id": "det-q6", "sentenceId": "det-s1", "questionText": "Which phrase correctly tells a small amount of water?", "options": [{ "id": "a", "label": "a little water", "isCorrect": true, "feedback": "Yes. A little is used with uncountable nouns such as water." }, { "id": "b", "label": "a few water", "isCorrect": false, "feedback": "A few is used with plural count nouns." }, { "id": "c", "label": "many water", "isCorrect": false, "feedback": "Many is used with plural count nouns." }], "explanation": "Use a little with uncountable nouns and a few with plural count nouns." },
+      { "id": "det-q7", "sentenceId": "det-s3", "questionText": "What does 'our' tell us about the shelf?", "options": [{ "id": "a", "label": "Who it belongs to or is associated with", "isCorrect": true, "feedback": "Correct. Our is a possessive determiner." }, { "id": "b", "label": "How many shelves there are", "isCorrect": false, "feedback": "A numeral would tell the number." }, { "id": "c", "label": "Which shelf is far away", "isCorrect": false, "feedback": "Demonstratives such as that can point out a shelf." }], "explanation": "Possessive determiners such as my, your and our show ownership or association." },
+      { "id": "det-q8", "sentenceId": "det-s2", "questionText": "Which word is the definite article in the sentence?", "options": [{ "id": "a", "label": "the", "isCorrect": true, "feedback": "Yes. The is the definite article and points to a particular fort." }, { "id": "b", "label": "an", "isCorrect": false, "feedback": "An is the indefinite article before owl." }, { "id": "c", "label": "old", "isCorrect": false, "feedback": "Old is an adjective describing fort." }], "explanation": "The is used when the listener can identify the specific noun meant." }
+    ]
+  },
+  "missionCompletion": {
+    "headline": "Determiners Made Clear!",
+    "celebrationMessage": "You can choose words that point out nouns, show ownership, and express the right amount.",
+    "rewardLabel": "Determiner Detective Badge",
+    "sceneVariant": "noticeboard"
+  }
+}

@@ -8,9 +8,8 @@
  *   B. Screen header (shrink-0, top safe-area aware)
  *   C. Optional sub-header / stage tabs / step bar (prop or portal slot)
  *   D. Main content region with ONE primary vertical scrolling container,
- *      automatic bottom clearance spacer when floating controls are visible,
- *      and a transparent pointer-events-none floating control layer (zero
- *      ivory horizontal strip / zero gradient fade)
+ *      optional dedicated scroll-control strip, automatic bottom clearance
+ *      spacer for overlay controls, and a transparent floating control layer
  *   E. Reserved screen-specific bottom action region (prop or portal slot)
  *   F. Application bottom navigation (shrink-0, mobile only, bottom safe-area)
  * ============================================================================
@@ -24,6 +23,7 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useLayoutEffect,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Capacitor } from '@capacitor/core';
@@ -35,7 +35,9 @@ interface AppShellContextValue {
   notifyLayoutChange: () => void;
   registerUtilityPortal: () => () => void;
   registerFooterPortal: () => () => void;
+  setScrollStripVisible: (visible: boolean) => void;
   subHeaderHost: HTMLDivElement | null;
+  scrollStripHost: HTMLDivElement | null;
   utilityBarHost: HTMLDivElement | null;
   footerHost: HTMLDivElement | null;
 }
@@ -99,6 +101,30 @@ export const AppShellSubHeader: React.FC<AppShellSlotProps> = ({
 
   if (!isActive || !ctx?.subHeaderHost) return null;
   return createPortal(children, ctx.subHeaderHost);
+};
+
+export interface AppShellScrollStripProps extends AppShellSlotProps {
+  /** Whether the scroll affordance has overflow content and no blocking overlay. */
+  isVisible: boolean;
+}
+
+/** Portals a control into the non-scrolling row between Region D and the footer. */
+export const AppShellScrollStrip: React.FC<AppShellScrollStripProps> = ({
+  isActive = true,
+  isVisible,
+  children,
+}) => {
+  const ctx = useContext(AppShellContext);
+  useLayoutEffect(() => {
+    ctx?.setScrollStripVisible(isActive && isVisible);
+  }, [ctx, isActive, isVisible]);
+  useLayoutEffect(
+    () => () => ctx?.setScrollStripVisible(false),
+    [ctx],
+  );
+
+  if (!isActive || !ctx?.scrollStripHost) return null;
+  return createPortal(children, ctx.scrollStripHost);
 };
 
 /**
@@ -173,6 +199,8 @@ export interface AppShellProps {
   utilityMaxWidthClassName?: string;
   /** Optional external ref forwarded to the primary scroll container. */
   scrollContainerRef?: React.RefObject<HTMLDivElement | null>;
+  /** Additional classes for the portal footer region (e.g. a custom action bar). */
+  footerPortalClassName?: string;
   /** Whether to enable the two-direction floating scroll indicator. Defaults to true. */
   showScrollHint?: boolean;
   /** Accessible label for the downward scroll indicator button. */
@@ -198,6 +226,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   scrollContainerClassName = '',
   utilityMaxWidthClassName = 'max-w-[1120px]',
   scrollContainerRef: externalScrollRef,
+  footerPortalClassName = '',
   showScrollHint = true,
   scrollHintAriaLabel = 'Scroll down to see more content',
   scrollHintReturnToTopAriaLabel = 'Scroll back to top',
@@ -213,12 +242,14 @@ export const AppShell: React.FC<AppShellProps> = ({
     null,
   );
   const [subHeaderHost, setSubHeaderHost] = useState<HTMLDivElement | null>(null);
+  const [scrollStripHost, setScrollStripHost] = useState<HTMLDivElement | null>(null);
   const [utilityBarHost, setUtilityBarHost] = useState<HTMLDivElement | null>(null);
   const [footerHost, setFooterHost] = useState<HTMLDivElement | null>(null);
   const [layoutRevision, setLayoutRevision] = useState(0);
   const [utilityPortalCount, setUtilityPortalCount] = useState(0);
   const [footerPortalCount, setFooterPortalCount] = useState(0);
   const [isScrollIndicatorVisible, setIsScrollIndicatorVisible] = useState(false);
+  const [isScrollStripVisible, setIsScrollStripVisible] = useState(false);
 
   const handleScrollContainerNode = useCallback(
     (node: HTMLDivElement | null) => {
@@ -270,7 +301,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       notifyLayoutChange,
       registerUtilityPortal,
       registerFooterPortal,
+      setScrollStripVisible: setIsScrollStripVisible,
       subHeaderHost,
+      scrollStripHost,
       utilityBarHost,
       footerHost,
     }),
@@ -280,7 +313,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       notifyLayoutChange,
       registerUtilityPortal,
       registerFooterPortal,
+      setIsScrollStripVisible,
       subHeaderHost,
+      scrollStripHost,
       utilityBarHost,
       footerHost,
     ],
@@ -320,7 +355,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         {subHeader ? <div className="relative shrink-0 z-30">{subHeader}</div> : null}
         <div ref={setSubHeaderHost} className="relative shrink-0 z-30 empty:hidden" />
 
-        {/* D. Main Content Region (ONE primary scrolling container + transparent floating control layer) */}
+        {/* D. Main Content Region (ONE primary scrolling container + optional control strip) */}
         <div className="relative flex-1 min-h-0 flex flex-col">
           <div
             ref={handleScrollContainerNode}
@@ -333,13 +368,23 @@ export const AppShell: React.FC<AppShellProps> = ({
               .join(' ')}
           >
             {children}
-            {/* Bottom clearance spacer so final cards/questions scroll completely above floating controls */}
-            <div
-              ref={clearanceSpacerRef}
-              aria-hidden="true"
-              className={needsBottomClearance ? 'h-14 shrink-0' : 'hidden'}
-            />
+            {needsBottomClearance ? (
+              <div
+                ref={clearanceSpacerRef}
+                aria-hidden="true"
+                className="h-14 shrink-0"
+              />
+            ) : null}
           </div>
+
+          <div
+            ref={setScrollStripHost}
+            aria-hidden={!isScrollStripVisible}
+            className={[
+              'relative z-20 w-full shrink-0 overflow-visible transition-none',
+              isScrollStripVisible ? 'h-14' : 'h-0',
+            ].join(' ')}
+          />
 
           {/* Transparent Floating Control Layer (no background, no ivory strip, no gradient fade) */}
           <div
@@ -397,6 +442,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           className={[
             'shrink-0 z-20 empty:hidden bg-white/95 backdrop-blur-md border-t border-[#E5E2D9]',
             hasBottomNav ? '' : 'pb-[env(safe-area-inset-bottom,0px)]',
+            footerPortalClassName,
           ]
             .filter(Boolean)
             .join(' ')}

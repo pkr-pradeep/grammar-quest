@@ -26,6 +26,10 @@ export interface ScrollMoreHintProps {
   returnToTopAriaLabel?: string;
   /** Minimum overflow in pixels required before showing the button */
   minOverflowPx?: number;
+  /** Height reserved for the control strip, independent of its current height. */
+  reservedSpacePx?: number;
+  /** Overflow tolerance used to keep visibility stable near the threshold. */
+  overflowHysteresisPx?: number;
   /** Distance from the bottom (px) within which the arrow switches to upward */
   bottomBufferPx?: number;
   /** Primary scrollable container element owned by AppShell */
@@ -49,6 +53,8 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
   ariaLabel = 'Scroll down to see more content',
   returnToTopAriaLabel = 'Scroll back to top',
   minOverflowPx = DEFAULT_MIN_OVERFLOW_PX,
+  reservedSpacePx = 0,
+  overflowHysteresisPx = 0,
   bottomBufferPx = DEFAULT_BOTTOM_BUFFER_PX,
   scrollContainerEl,
   scrollTargetRef,
@@ -93,7 +99,22 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
 
     const spacerHeight = clearanceSpacerRef?.current?.offsetHeight ?? 0;
     const rawScrollHeight = Math.max(0, target.scrollHeight - spacerHeight);
-    const hasOverflow = rawScrollHeight > clientHeight + minOverflowPx;
+    const firstContentChild = target.firstElementChild as HTMLElement | null;
+    const contentHeight = reservedSpacePx
+      ? (firstContentChild?.scrollHeight ?? rawScrollHeight)
+      : rawScrollHeight;
+    const availableHeight = reservedSpacePx
+      ? Math.max(
+          0,
+          (target.parentElement?.clientHeight ?? clientHeight + reservedSpacePx) -
+            reservedSpacePx,
+        )
+      : clientHeight;
+    const overflow = contentHeight - availableHeight;
+    const hysteresis = Math.max(0, overflowHysteresisPx);
+    const hasOverflow = lastVisibleRef.current
+      ? overflow > minOverflowPx - hysteresis
+      : overflow > minOverflowPx + hysteresis;
 
     if (!hasOverflow) {
       setMode('hidden');
@@ -101,7 +122,12 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
       return;
     }
 
-    const actualMaxScrollTop = Math.max(0, target.scrollHeight - clientHeight);
+    const actualMaxScrollTop = Math.max(
+      0,
+      reservedSpacePx
+        ? contentHeight - availableHeight
+        : target.scrollHeight - clientHeight,
+    );
     const scrollTop = Math.max(0, target.scrollTop);
     const remaining = actualMaxScrollTop - scrollTop;
 
@@ -114,6 +140,8 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
     getTarget,
     clearanceSpacerRef,
     minOverflowPx,
+    reservedSpacePx,
+    overflowHysteresisPx,
     bottomBufferPx,
     reportVisibility,
   ]);
@@ -128,6 +156,7 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
 
     let rafId = 0;
     let observedFirstChild: Element | null = null;
+    let disposed = false;
 
     const syncObservedChildren = (ro: ResizeObserver | null) => {
       if (!ro) return;
@@ -142,6 +171,7 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
     };
 
     const scheduleMeasure = () => {
+      if (disposed) return;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         rafId = 0;
@@ -152,6 +182,8 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
     // Immediate post-frame check + delayed check for late fonts/images/animations
     scheduleMeasure();
     const settleTimer = window.setTimeout(scheduleMeasure, 160);
+    void document.fonts?.ready.then(scheduleMeasure);
+    document.fonts?.addEventListener('loadingdone', scheduleMeasure);
 
     target.addEventListener('scroll', scheduleMeasure, { passive: true });
     window.addEventListener('resize', scheduleMeasure, { passive: true });
@@ -181,11 +213,13 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
     }
 
     return () => {
+      disposed = true;
       if (rafId) cancelAnimationFrame(rafId);
       window.clearTimeout(settleTimer);
       target.removeEventListener('scroll', scheduleMeasure);
       window.removeEventListener('resize', scheduleMeasure);
       window.removeEventListener('orientationchange', scheduleMeasure);
+      document.fonts?.removeEventListener('loadingdone', scheduleMeasure);
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
     };

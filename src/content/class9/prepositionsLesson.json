@@ -101,7 +101,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to one specific bottle.",
           "grammaticalRoleExplanation": "Opens the Subject noun phrase.",
-          "linkedTokenIds": ["ps1-t3"]
+          "linkedTokenIds": [
+            "ps1-t3"
+          ]
         },
         {
           "id": "ps1-t2",
@@ -111,7 +113,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Tells what the bottle is made of.",
           "grammaticalRoleExplanation": "Modifies 'bottle'.",
-          "linkedTokenIds": ["ps1-t3"]
+          "linkedTokenIds": [
+            "ps1-t3"
+          ]
         },
         {
           "id": "ps1-t3",
@@ -122,7 +126,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names what the sentence is about.",
           "grammaticalRoleExplanation": "Singular Subject taking 'sits'.",
-          "linkedTokenIds": ["ps1-t4"]
+          "linkedTokenIds": [
+            "ps1-t4"
+          ]
         },
         {
           "id": "ps1-t4",
@@ -133,7 +139,10 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Tells the bottle's resting action.",
           "grammaticalRoleExplanation": "Verb linked to place by 'on'.",
-          "linkedTokenIds": ["ps1-t3", "ps1-t5"]
+          "linkedTokenIds": [
+            "ps1-t3",
+            "ps1-t5"
+          ]
         },
         {
           "id": "ps1-t5",
@@ -143,7 +152,10 @@
           "roleLabel": "Preposition Bridge",
           "meaningInSentence": "Shows top-surface contact.",
           "grammaticalRoleExplanation": "Connects 'the wooden bench' to 'sits'. Swapping 'on' for 'under' or 'beside' changes the scene!",
-          "linkedTokenIds": ["ps1-t4", "ps1-t8"]
+          "linkedTokenIds": [
+            "ps1-t4",
+            "ps1-t8"
+          ]
         },
         {
           "id": "ps1-t6",
@@ -153,7 +165,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the bench.",
           "grammaticalRoleExplanation": "Part of the Preposition's Object noun group.",
-          "linkedTokenIds": ["ps1-t8"]
+          "linkedTokenIds": [
+            "ps1-t8"
+          ]
         },
         {
           "id": "ps1-t7",
@@ -163,7 +177,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the bench.",
           "grammaticalRoleExplanation": "Part of the Object noun group 'the wooden bench'.",
-          "linkedTokenIds": ["ps1-t8"]
+          "linkedTokenIds": [
+            "ps1-t8"
+          ]
         },
         {
           "id": "ps1-t8",
@@ -174,7 +190,9 @@
           "meaningInSentence": "Completes the relation after 'on'.",
           "grammaticalRoleExplanation": "Head-noun of the Prepositional Phrase 'on the wooden bench'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps1-t5"]
+          "linkedTokenIds": [
+            "ps1-t5"
+          ]
         }
       ],
       "groups": [
@@ -182,23 +200,38 @@
           "id": "ps1-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps1-t1", "ps1-t2", "ps1-t3"],
+          "tokenIds": [
+            "ps1-t1",
+            "ps1-t2",
+            "ps1-t3"
+          ],
           "questionPrompt": "What sits there?",
           "plainExplanation": "'The brass bottle' is the Subject.",
           "textbookRule": "Subjects name who or what the sentence is about.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps1-pred",
           "role": "predicate",
           "label": "Predicate (Verb + Prepositional Phrase)",
-          "tokenIds": ["ps1-t4", "ps1-t5", "ps1-t6", "ps1-t7", "ps1-t8"],
+          "tokenIds": [
+            "ps1-t4",
+            "ps1-t5",
+            "ps1-t6",
+            "ps1-t7",
+            "ps1-t8"
+          ],
           "questionPrompt": "Where does it sit?",
           "plainExplanation": "'sits' + Prepositional Phrase 'on the wooden bench' (Preposition 'on' + Object 'the wooden bench').",
           "textbookRule": "A preposition joins a noun or noun group to show a spatial, time, or logical relation.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [
@@ -206,8 +239,12 @@
           "id": "ps1-rel-1",
           "type": "preposition-relation",
           "label": "Preposition bridge",
-          "fromTokenIds": ["ps1-t5"],
-          "toTokenIds": ["ps1-t8"],
+          "fromTokenIds": [
+            "ps1-t5"
+          ],
+          "toTokenIds": [
+            "ps1-t8"
+          ],
           "explanation": "'on' bridges 'sits' to 'the wooden bench'.",
           "activeInLesson": true
         }
@@ -235,7 +272,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the bottle.",
           "grammaticalRoleExplanation": "Opens Subject.",
-          "linkedTokenIds": ["ps1u-t3"]
+          "linkedTokenIds": [
+            "ps1u-t3"
+          ]
         },
         {
           "id": "ps1u-t2",
@@ -245,7 +284,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Describes the bottle.",
           "grammaticalRoleExplanation": "Modifies 'bottle'.",
-          "linkedTokenIds": ["ps1u-t3"]
+          "linkedTokenIds": [
+            "ps1u-t3"
+          ]
         },
         {
           "id": "ps1u-t3",
@@ -256,7 +297,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the bottle.",
           "grammaticalRoleExplanation": "Singular Subject.",
-          "linkedTokenIds": ["ps1u-t4"]
+          "linkedTokenIds": [
+            "ps1u-t4"
+          ]
         },
         {
           "id": "ps1u-t4",
@@ -267,7 +310,9 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Resting action.",
           "grammaticalRoleExplanation": "Finite verb.",
-          "linkedTokenIds": ["ps1u-t5"]
+          "linkedTokenIds": [
+            "ps1u-t5"
+          ]
         },
         {
           "id": "ps1u-t5",
@@ -277,7 +322,9 @@
           "roleLabel": "Preposition (Changed!)",
           "meaningInSentence": "Moves the bottle below the bench.",
           "grammaticalRoleExplanation": "Swapping the preposition shifts the spatial relationship completely.",
-          "linkedTokenIds": ["ps1u-t8"]
+          "linkedTokenIds": [
+            "ps1u-t8"
+          ]
         },
         {
           "id": "ps1u-t6",
@@ -287,7 +334,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the bench.",
           "grammaticalRoleExplanation": "Opens Object of 'under'.",
-          "linkedTokenIds": ["ps1u-t8"]
+          "linkedTokenIds": [
+            "ps1u-t8"
+          ]
         },
         {
           "id": "ps1u-t7",
@@ -297,7 +346,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the bench.",
           "grammaticalRoleExplanation": "Modifies 'bench'.",
-          "linkedTokenIds": ["ps1u-t8"]
+          "linkedTokenIds": [
+            "ps1u-t8"
+          ]
         },
         {
           "id": "ps1u-t8",
@@ -308,7 +359,9 @@
           "meaningInSentence": "Completes 'under the wooden bench'.",
           "grammaticalRoleExplanation": "Head-noun of the phrase.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps1u-t5"]
+          "linkedTokenIds": [
+            "ps1u-t5"
+          ]
         }
       ],
       "groups": [
@@ -316,23 +369,37 @@
           "id": "ps1u-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps1u-t1", "ps1u-t2", "ps1u-t3"],
+          "tokenIds": [
+            "ps1u-t1",
+            "ps1u-t2",
+            "ps1u-t3"
+          ],
           "questionPrompt": "What sits?",
           "plainExplanation": "'The brass bottle' (unchanged).",
           "textbookRule": "Prepositions control the relationship between unchanged nouns.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps1u-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps1u-t4", "ps1u-t5", "ps1u-t6", "ps1u-t7", "ps1u-t8"],
+          "tokenIds": [
+            "ps1u-t4",
+            "ps1u-t5",
+            "ps1u-t6",
+            "ps1u-t7",
+            "ps1u-t8"
+          ],
           "questionPrompt": "What changed the picture?",
           "plainExplanation": "'under' replaced 'on', placing the bottle underneath instead of on top.",
           "textbookRule": "Swapping a preposition alters meaning directly.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -359,7 +426,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the spinach.",
           "grammaticalRoleExplanation": "Modifies 'spinach'.",
-          "linkedTokenIds": ["ps2-t2"]
+          "linkedTokenIds": [
+            "ps2-t2"
+          ]
         },
         {
           "id": "ps2-t2",
@@ -370,7 +439,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the healthy green crop.",
           "grammaticalRoleExplanation": "Uncountable singular Subject.",
-          "linkedTokenIds": ["ps2-t3"]
+          "linkedTokenIds": [
+            "ps2-t3"
+          ]
         },
         {
           "id": "ps2-t3",
@@ -381,7 +452,9 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Tells what the spinach does.",
           "grammaticalRoleExplanation": "Finite verb in Predicate.",
-          "linkedTokenIds": ["ps2-t2"]
+          "linkedTokenIds": [
+            "ps2-t2"
+          ]
         },
         {
           "id": "ps2-t4",
@@ -391,7 +464,9 @@
           "roleLabel": "Preposition",
           "meaningInSentence": "Shows close distance.",
           "grammaticalRoleExplanation": "Starts the Prepositional Phrase 'near the water tank' (no finite verb inside!).",
-          "linkedTokenIds": ["ps2-t7"]
+          "linkedTokenIds": [
+            "ps2-t7"
+          ]
         },
         {
           "id": "ps2-t5",
@@ -401,7 +476,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the tank.",
           "grammaticalRoleExplanation": "Inside the Object noun group.",
-          "linkedTokenIds": ["ps2-t7"]
+          "linkedTokenIds": [
+            "ps2-t7"
+          ]
         },
         {
           "id": "ps2-t6",
@@ -411,7 +488,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Tells the kind of tank.",
           "grammaticalRoleExplanation": "Inside the Object noun group.",
-          "linkedTokenIds": ["ps2-t7"]
+          "linkedTokenIds": [
+            "ps2-t7"
+          ]
         },
         {
           "id": "ps2-t7",
@@ -422,7 +501,9 @@
           "meaningInSentence": "Completes 'near the water tank'.",
           "grammaticalRoleExplanation": "Ends the Prepositional Phrase.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps2-t4"]
+          "linkedTokenIds": [
+            "ps2-t4"
+          ]
         }
       ],
       "groups": [
@@ -430,23 +511,38 @@
           "id": "ps2-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps2-t1", "ps2-t2"],
+          "tokenIds": [
+            "ps2-t1",
+            "ps2-t2"
+          ],
           "questionPrompt": "What grows?",
           "plainExplanation": "'Fresh spinach' is the Subject.",
           "textbookRule": "Prepositional phrases inside a Subject or Predicate keep their full noun group together.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od9-wordclass-prep", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od9-wordclass-prep",
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps2-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps2-t3", "ps2-t4", "ps2-t5", "ps2-t6", "ps2-t7"],
+          "tokenIds": [
+            "ps2-t3",
+            "ps2-t4",
+            "ps2-t5",
+            "ps2-t6",
+            "ps2-t7"
+          ],
           "questionPrompt": "What is the complete Prepositional Phrase?",
           "plainExplanation": "'near the water tank' (Preposition 'near' + full Object 'the water tank').",
           "textbookRule": "A Prepositional Phrase = Preposition + Noun / Noun Group / Object Pronoun (no finite verb).",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -474,7 +570,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names who shared.",
           "grammaticalRoleExplanation": "Subject.",
-          "linkedTokenIds": ["ps2p-t2"]
+          "linkedTokenIds": [
+            "ps2p-t2"
+          ]
         },
         {
           "id": "ps2p-t2",
@@ -485,7 +583,9 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Past action.",
           "grammaticalRoleExplanation": "Transitive verb.",
-          "linkedTokenIds": ["ps2p-t4"]
+          "linkedTokenIds": [
+            "ps2p-t4"
+          ]
         },
         {
           "id": "ps2p-t3",
@@ -495,7 +595,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the mangoes.",
           "grammaticalRoleExplanation": "Modifies 'mangoes'.",
-          "linkedTokenIds": ["ps2p-t4"]
+          "linkedTokenIds": [
+            "ps2p-t4"
+          ]
         },
         {
           "id": "ps2p-t4",
@@ -505,7 +607,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Names what was shared.",
           "grammaticalRoleExplanation": "Direct Object.",
-          "linkedTokenIds": ["ps2p-t2"]
+          "linkedTokenIds": [
+            "ps2p-t2"
+          ]
         },
         {
           "id": "ps2p-t5",
@@ -515,7 +619,10 @@
           "roleLabel": "Preposition",
           "meaningInSentence": "Links two recipients.",
           "grammaticalRoleExplanation": "Forces any following pronoun into Object case.",
-          "linkedTokenIds": ["ps2p-t6", "ps2p-t8"]
+          "linkedTokenIds": [
+            "ps2p-t6",
+            "ps2p-t8"
+          ]
         },
         {
           "id": "ps2p-t6",
@@ -525,7 +632,9 @@
           "roleLabel": "Object 1",
           "meaningInSentence": "First recipient.",
           "grammaticalRoleExplanation": "Part of the compound object after 'between'.",
-          "linkedTokenIds": ["ps2p-t5"]
+          "linkedTokenIds": [
+            "ps2p-t5"
+          ]
         },
         {
           "id": "ps2p-t7",
@@ -535,7 +644,10 @@
           "roleLabel": "Conjunction",
           "meaningInSentence": "Joins Arjun and me.",
           "grammaticalRoleExplanation": "Coordinates the two objects.",
-          "linkedTokenIds": ["ps2p-t6", "ps2p-t8"]
+          "linkedTokenIds": [
+            "ps2p-t6",
+            "ps2p-t8"
+          ]
         },
         {
           "id": "ps2p-t8",
@@ -546,7 +658,9 @@
           "meaningInSentence": "Second recipient (speaker).",
           "grammaticalRoleExplanation": "Must be Object case 'me' after 'between' (never 'I').",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps2p-t5"]
+          "linkedTokenIds": [
+            "ps2p-t5"
+          ]
         }
       ],
       "groups": [
@@ -554,23 +668,37 @@
           "id": "ps2p-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps2p-t1"],
+          "tokenIds": [
+            "ps2p-t1"
+          ],
           "questionPrompt": "Who shared the mangoes?",
           "plainExplanation": "'Mira' is the Subject.",
           "textbookRule": "Pronouns after prepositions take Object case.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps2p-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps2p-t2", "ps2p-t3", "ps2p-t4", "ps2p-t5", "ps2p-t6", "ps2p-t7", "ps2p-t8"],
+          "tokenIds": [
+            "ps2p-t2",
+            "ps2p-t3",
+            "ps2p-t4",
+            "ps2p-t5",
+            "ps2p-t6",
+            "ps2p-t7",
+            "ps2p-t8"
+          ],
           "questionPrompt": "Why 'me' instead of 'I'?",
           "plainExplanation": "Because 'between' is a preposition, its object pronouns take Object case ('between Arjun and me').",
           "textbookRule": "Always use Object-case pronouns (me, us, him, her, them, whom) after a preposition.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -597,7 +725,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Shows our school's assembly.",
           "grammaticalRoleExplanation": "Opens Subject.",
-          "linkedTokenIds": ["ps3-t2"]
+          "linkedTokenIds": [
+            "ps3-t2"
+          ]
         },
         {
           "id": "ps3-t2",
@@ -608,7 +738,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the school gathering.",
           "grammaticalRoleExplanation": "Singular Subject.",
-          "linkedTokenIds": ["ps3-t3"]
+          "linkedTokenIds": [
+            "ps3-t3"
+          ]
         },
         {
           "id": "ps3-t3",
@@ -619,7 +751,9 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Tells when it starts.",
           "grammaticalRoleExplanation": "Singular present verb.",
-          "linkedTokenIds": ["ps3-t2"]
+          "linkedTokenIds": [
+            "ps3-t2"
+          ]
         },
         {
           "id": "ps3-t4",
@@ -629,7 +763,9 @@
           "roleLabel": "Time Point (at)",
           "meaningInSentence": "Pinpoints the clock hour.",
           "grammaticalRoleExplanation": "Use 'at' for clock times, noon, midnight, and 'at night'.",
-          "linkedTokenIds": ["ps3-t5"]
+          "linkedTokenIds": [
+            "ps3-t5"
+          ]
         },
         {
           "id": "ps3-t5",
@@ -639,7 +775,9 @@
           "roleLabel": "Clock Time",
           "meaningInSentence": "8:00 a.m.",
           "grammaticalRoleExplanation": "Object of 'at'.",
-          "linkedTokenIds": ["ps3-t4"]
+          "linkedTokenIds": [
+            "ps3-t4"
+          ]
         },
         {
           "id": "ps3-t6",
@@ -649,7 +787,9 @@
           "roleLabel": "Day / Date (on)",
           "meaningInSentence": "Marks the specific weekday.",
           "grammaticalRoleExplanation": "Use 'on' for weekdays and calendar dates (on Monday, on 15 August).",
-          "linkedTokenIds": ["ps3-t7"]
+          "linkedTokenIds": [
+            "ps3-t7"
+          ]
         },
         {
           "id": "ps3-t7",
@@ -659,7 +799,9 @@
           "roleLabel": "Day of Week",
           "meaningInSentence": "Every Monday.",
           "grammaticalRoleExplanation": "Object of 'on'.",
-          "linkedTokenIds": ["ps3-t6"]
+          "linkedTokenIds": [
+            "ps3-t6"
+          ]
         },
         {
           "id": "ps3-t8",
@@ -669,7 +811,9 @@
           "roleLabel": "Longer Span (in)",
           "meaningInSentence": "Places it inside a month.",
           "grammaticalRoleExplanation": "Use 'in' for months, seasons, years, and 'in the morning/evening'.",
-          "linkedTokenIds": ["ps3-t9"]
+          "linkedTokenIds": [
+            "ps3-t9"
+          ]
         },
         {
           "id": "ps3-t9",
@@ -680,7 +824,9 @@
           "meaningInSentence": "Month span.",
           "grammaticalRoleExplanation": "Object of 'in'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps3-t8"]
+          "linkedTokenIds": [
+            "ps3-t8"
+          ]
         }
       ],
       "groups": [
@@ -688,23 +834,40 @@
           "id": "ps3-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps3-t1", "ps3-t2"],
+          "tokenIds": [
+            "ps3-t1",
+            "ps3-t2"
+          ],
           "questionPrompt": "What begins?",
           "plainExplanation": "'Our assembly' is the Subject.",
           "textbookRule": "Match 'at, on, in' to clock points, days/dates, and longer spans.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-pseb9-ch3-prepositions"
+          ]
         },
         {
           "id": "ps3-pred",
           "role": "predicate",
           "label": "Predicate (at + on + in)",
-          "tokenIds": ["ps3-t3", "ps3-t4", "ps3-t5", "ps3-t6", "ps3-t7", "ps3-t8", "ps3-t9"],
+          "tokenIds": [
+            "ps3-t3",
+            "ps3-t4",
+            "ps3-t5",
+            "ps3-t6",
+            "ps3-t7",
+            "ps3-t8",
+            "ps3-t9"
+          ],
           "questionPrompt": "Which three time prepositions appear?",
           "plainExplanation": "'at eight' (clock), 'on Mondays' (day), and 'in July' (month).",
           "textbookRule": "Do NOT add at/on/in before 'yesterday, today, tomorrow, last/next week, every day'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-pseb9-ch3-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-pseb9-ch3-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -732,7 +895,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names who practises.",
           "grammaticalRoleExplanation": "Singular Subject.",
-          "linkedTokenIds": ["ps4-t3"]
+          "linkedTokenIds": [
+            "ps4-t3"
+          ]
         },
         {
           "id": "ps4-t2",
@@ -742,7 +907,9 @@
           "roleLabel": "Present Perfect Helper",
           "meaningInSentence": "Links past start to now.",
           "grammaticalRoleExplanation": "Common partner with 'since' and 'for'.",
-          "linkedTokenIds": ["ps4-t3"]
+          "linkedTokenIds": [
+            "ps4-t3"
+          ]
         },
         {
           "id": "ps4-t3",
@@ -753,7 +920,9 @@
           "roleLabel": "Main Verb",
           "meaningInSentence": "Names the action.",
           "grammaticalRoleExplanation": "Past participle in Present Perfect.",
-          "linkedTokenIds": ["ps4-t2"]
+          "linkedTokenIds": [
+            "ps4-t2"
+          ]
         },
         {
           "id": "ps4-t4",
@@ -763,7 +932,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Names what Mira practises.",
           "grammaticalRoleExplanation": "Object of 'practised'.",
-          "linkedTokenIds": ["ps4-t3"]
+          "linkedTokenIds": [
+            "ps4-t3"
+          ]
         },
         {
           "id": "ps4-t5",
@@ -773,7 +944,9 @@
           "roleLabel": "Start Point (since)",
           "meaningInSentence": "Points to when it began.",
           "grammaticalRoleExplanation": "Always followed by a point on the calendar/clock ('since June', 'since 2021').",
-          "linkedTokenIds": ["ps4-t6"]
+          "linkedTokenIds": [
+            "ps4-t6"
+          ]
         },
         {
           "id": "ps4-t6",
@@ -783,7 +956,9 @@
           "roleLabel": "Starting Point",
           "meaningInSentence": "Month when practice started.",
           "grammaticalRoleExplanation": "Point in time after 'since'.",
-          "linkedTokenIds": ["ps4-t5"]
+          "linkedTokenIds": [
+            "ps4-t5"
+          ]
         },
         {
           "id": "ps4-t7",
@@ -793,7 +968,9 @@
           "roleLabel": "Duration (for)",
           "meaningInSentence": "Measures how long.",
           "grammaticalRoleExplanation": "Always followed by a measured length of time ('for one hour', 'for three years').",
-          "linkedTokenIds": ["ps4-t9"]
+          "linkedTokenIds": [
+            "ps4-t9"
+          ]
         },
         {
           "id": "ps4-t8",
@@ -803,7 +980,9 @@
           "roleLabel": "Numeral",
           "meaningInSentence": "Counts 1 hour.",
           "grammaticalRoleExplanation": "Measures length.",
-          "linkedTokenIds": ["ps4-t9"]
+          "linkedTokenIds": [
+            "ps4-t9"
+          ]
         },
         {
           "id": "ps4-t9",
@@ -813,7 +992,9 @@
           "roleLabel": "Duration Noun",
           "meaningInSentence": "Length of daily practice.",
           "grammaticalRoleExplanation": "Object of 'for'.",
-          "linkedTokenIds": ["ps4-t7"]
+          "linkedTokenIds": [
+            "ps4-t7"
+          ]
         },
         {
           "id": "ps4-t10",
@@ -824,7 +1005,9 @@
           "meaningInSentence": "Every day.",
           "grammaticalRoleExplanation": "No preposition before 'daily / every day'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps4-t3"]
+          "linkedTokenIds": [
+            "ps4-t3"
+          ]
         }
       ],
       "groups": [
@@ -832,23 +1015,41 @@
           "id": "ps4-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps4-t1"],
+          "tokenIds": [
+            "ps4-t1"
+          ],
           "questionPrompt": "Who has practised?",
           "plainExplanation": "'Mira' is the Subject.",
           "textbookRule": "Use 'since' + starting point, and 'for' + total length of time.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps4-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps4-t2", "ps4-t3", "ps4-t4", "ps4-t5", "ps4-t6", "ps4-t7", "ps4-t8", "ps4-t9", "ps4-t10"],
+          "tokenIds": [
+            "ps4-t2",
+            "ps4-t3",
+            "ps4-t4",
+            "ps4-t5",
+            "ps4-t6",
+            "ps4-t7",
+            "ps4-t8",
+            "ps4-t9",
+            "ps4-t10"
+          ],
           "questionPrompt": "How do 'since' and 'for' differ?",
           "plainExplanation": "'since June' names when it began; 'for one hour' counts how long each session lasts.",
           "textbookRule": "Use 'during' inside a named event ('during monsoon'), 'by' for a deadline, and 'until' for continuous duration up to a stop point.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-pseb9-ch3-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-pseb9-ch3-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -876,7 +1077,9 @@
           "roleLabel": "Imperative Verb",
           "meaningInSentence": "Polite library rule.",
           "grammaticalRoleExplanation": "Understood Subject is 'you'.",
-          "linkedTokenIds": ["ps4c-t4"]
+          "linkedTokenIds": [
+            "ps4c-t4"
+          ]
         },
         {
           "id": "ps4c-t2",
@@ -886,7 +1089,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the books.",
           "grammaticalRoleExplanation": "Determiner in Object.",
-          "linkedTokenIds": ["ps4c-t4"]
+          "linkedTokenIds": [
+            "ps4c-t4"
+          ]
         },
         {
           "id": "ps4c-t3",
@@ -896,7 +1101,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Specifies library books.",
           "grammaticalRoleExplanation": "Modifies 'books'.",
-          "linkedTokenIds": ["ps4c-t4"]
+          "linkedTokenIds": [
+            "ps4c-t4"
+          ]
         },
         {
           "id": "ps4c-t4",
@@ -906,7 +1113,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Names what to return.",
           "grammaticalRoleExplanation": "Object of 'Return'.",
-          "linkedTokenIds": ["ps4c-t1"]
+          "linkedTokenIds": [
+            "ps4c-t1"
+          ]
         },
         {
           "id": "ps4c-t5",
@@ -916,7 +1125,9 @@
           "roleLabel": "Deadline (by)",
           "meaningInSentence": "Means 'not later than Friday'.",
           "grammaticalRoleExplanation": "Use 'by' for a single-action deadline (submit by, finish by).",
-          "linkedTokenIds": ["ps4c-t6"]
+          "linkedTokenIds": [
+            "ps4c-t6"
+          ]
         },
         {
           "id": "ps4c-t6",
@@ -926,7 +1137,9 @@
           "roleLabel": "Deadline Day",
           "meaningInSentence": "Final due day.",
           "grammaticalRoleExplanation": "Object of 'by'.",
-          "linkedTokenIds": ["ps4c-t5"]
+          "linkedTokenIds": [
+            "ps4c-t5"
+          ]
         },
         {
           "id": "ps4c-t7",
@@ -937,7 +1150,9 @@
           "roleLabel": "Subject (Clause 2)",
           "meaningInSentence": "Refers to the library staff.",
           "grammaticalRoleExplanation": "Subject of the second clause.",
-          "linkedTokenIds": ["ps4c-t8"]
+          "linkedTokenIds": [
+            "ps4c-t8"
+          ]
         },
         {
           "id": "ps4c-t8",
@@ -947,7 +1162,9 @@
           "roleLabel": "Continuous Verb",
           "meaningInSentence": "Continues open.",
           "grammaticalRoleExplanation": "Continuous state pairing with 'until'.",
-          "linkedTokenIds": ["ps4c-t7"]
+          "linkedTokenIds": [
+            "ps4c-t7"
+          ]
         },
         {
           "id": "ps4c-t9",
@@ -957,7 +1174,9 @@
           "roleLabel": "Complement",
           "meaningInSentence": "Describes the library state.",
           "grammaticalRoleExplanation": "Complement of 'stay'.",
-          "linkedTokenIds": ["ps4c-t8"]
+          "linkedTokenIds": [
+            "ps4c-t8"
+          ]
         },
         {
           "id": "ps4c-t10",
@@ -967,7 +1186,9 @@
           "roleLabel": "Endpoint (until)",
           "meaningInSentence": "Continues up to 4 p.m.",
           "grammaticalRoleExplanation": "Use 'until/till' when an ongoing state stops at that time.",
-          "linkedTokenIds": ["ps4c-t11"]
+          "linkedTokenIds": [
+            "ps4c-t11"
+          ]
         },
         {
           "id": "ps4c-t11",
@@ -978,7 +1199,9 @@
           "meaningInSentence": "Closing hour.",
           "grammaticalRoleExplanation": "Object of 'until'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps4c-t10"]
+          "linkedTokenIds": [
+            "ps4c-t10"
+          ]
         }
       ],
       "groups": [
@@ -986,23 +1209,41 @@
           "id": "ps4c-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps4c-t7"],
+          "tokenIds": [
+            "ps4c-t7"
+          ],
           "questionPrompt": "Who stays open?",
           "plainExplanation": "'we' is the Subject of the second clause (understood 'you' in the first).",
           "textbookRule": "Separate one-time deadlines ('by') from continuous states ('until').",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps4c-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps4c-t1", "ps4c-t2", "ps4c-t3", "ps4c-t4", "ps4c-t5", "ps4c-t6", "ps4c-t8", "ps4c-t9", "ps4c-t10", "ps4c-t11"],
+          "tokenIds": [
+            "ps4c-t1",
+            "ps4c-t2",
+            "ps4c-t3",
+            "ps4c-t4",
+            "ps4c-t5",
+            "ps4c-t6",
+            "ps4c-t8",
+            "ps4c-t9",
+            "ps4c-t10",
+            "ps4c-t11"
+          ],
           "questionPrompt": "Why 'by Friday' vs 'until four'?",
           "plainExplanation": "Returning a book is a single act ('by Friday'); staying open continues up to a stop point ('until four').",
           "textbookRule": "'by' = not later than; 'until / till' = continuing up to.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1030,7 +1271,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names who waited.",
           "grammaticalRoleExplanation": "Main Subject.",
-          "linkedTokenIds": ["ps5-t2"]
+          "linkedTokenIds": [
+            "ps5-t2"
+          ]
         },
         {
           "id": "ps5-t2",
@@ -1041,7 +1284,9 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Static waiting action.",
           "grammaticalRoleExplanation": "Paired with meeting point 'at the gate'.",
-          "linkedTokenIds": ["ps5-t1"]
+          "linkedTokenIds": [
+            "ps5-t1"
+          ]
         },
         {
           "id": "ps5-t3",
@@ -1051,7 +1296,9 @@
           "roleLabel": "Point (at)",
           "meaningInSentence": "Marks the exact meeting spot.",
           "grammaticalRoleExplanation": "Use 'at' for spots, gates, bus stops, desks, and events.",
-          "linkedTokenIds": ["ps5-t5"]
+          "linkedTokenIds": [
+            "ps5-t5"
+          ]
         },
         {
           "id": "ps5-t4",
@@ -1061,7 +1308,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the gate.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps5-t5"]
+          "linkedTokenIds": [
+            "ps5-t5"
+          ]
         },
         {
           "id": "ps5-t5",
@@ -1071,7 +1320,9 @@
           "roleLabel": "Location Point",
           "meaningInSentence": "The school entrance spot.",
           "grammaticalRoleExplanation": "Object of 'at'.",
-          "linkedTokenIds": ["ps5-t3"]
+          "linkedTokenIds": [
+            "ps5-t3"
+          ]
         },
         {
           "id": "ps5-t6",
@@ -1081,7 +1332,9 @@
           "roleLabel": "Linker",
           "meaningInSentence": "Joins the second scene.",
           "grammaticalRoleExplanation": "Subordinating conjunction.",
-          "linkedTokenIds": ["ps5-t7"]
+          "linkedTokenIds": [
+            "ps5-t7"
+          ]
         },
         {
           "id": "ps5-t7",
@@ -1091,7 +1344,9 @@
           "roleLabel": "Subject (Clause 2)",
           "meaningInSentence": "Science fair exhibits.",
           "grammaticalRoleExplanation": "Subject of 'sat'.",
-          "linkedTokenIds": ["ps5-t8"]
+          "linkedTokenIds": [
+            "ps5-t8"
+          ]
         },
         {
           "id": "ps5-t8",
@@ -1101,7 +1356,9 @@
           "roleLabel": "Verb (Clause 2)",
           "meaningInSentence": "Resting position.",
           "grammaticalRoleExplanation": "Verb of second clause.",
-          "linkedTokenIds": ["ps5-t7"]
+          "linkedTokenIds": [
+            "ps5-t7"
+          ]
         },
         {
           "id": "ps5-t9",
@@ -1111,7 +1368,9 @@
           "roleLabel": "Enclosure (in)",
           "meaningInSentence": "Inside a 3D container.",
           "grammaticalRoleExplanation": "Use 'in' for boxes, rooms, cities, and countries.",
-          "linkedTokenIds": ["ps5-t11"]
+          "linkedTokenIds": [
+            "ps5-t11"
+          ]
         },
         {
           "id": "ps5-t10",
@@ -1121,7 +1380,9 @@
           "roleLabel": "Article",
           "meaningInSentence": "One box.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps5-t11"]
+          "linkedTokenIds": [
+            "ps5-t11"
+          ]
         },
         {
           "id": "ps5-t11",
@@ -1131,7 +1392,9 @@
           "roleLabel": "3D Container",
           "meaningInSentence": "Enclosed space.",
           "grammaticalRoleExplanation": "Object of 'in'.",
-          "linkedTokenIds": ["ps5-t9"]
+          "linkedTokenIds": [
+            "ps5-t9"
+          ]
         },
         {
           "id": "ps5-t12",
@@ -1141,7 +1404,9 @@
           "roleLabel": "Surface (on)",
           "meaningInSentence": "Resting on top of a flat surface.",
           "grammaticalRoleExplanation": "Use 'on' for tables, walls, shelves, and floors.",
-          "linkedTokenIds": ["ps5-t14"]
+          "linkedTokenIds": [
+            "ps5-t14"
+          ]
         },
         {
           "id": "ps5-t13",
@@ -1151,7 +1416,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the table.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps5-t14"]
+          "linkedTokenIds": [
+            "ps5-t14"
+          ]
         },
         {
           "id": "ps5-t14",
@@ -1162,7 +1429,9 @@
           "meaningInSentence": "Top surface supporting the box.",
           "grammaticalRoleExplanation": "Object of 'on'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps5-t12"]
+          "linkedTokenIds": [
+            "ps5-t12"
+          ]
         }
       ],
       "groups": [
@@ -1170,23 +1439,45 @@
           "id": "ps5-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps5-t1"],
+          "tokenIds": [
+            "ps5-t1"
+          ],
           "questionPrompt": "Who waited?",
           "plainExplanation": "'Arjun' is the main Subject.",
           "textbookRule": "Choose 'at, in, on' by how you picture the place: point, 3D interior, or surface.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-pseb9-ch3-prepositions"
+          ]
         },
         {
           "id": "ps5-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps5-t2", "ps5-t3", "ps5-t4", "ps5-t5", "ps5-t6", "ps5-t7", "ps5-t8", "ps5-t9", "ps5-t10", "ps5-t11", "ps5-t12", "ps5-t13", "ps5-t14"],
+          "tokenIds": [
+            "ps5-t2",
+            "ps5-t3",
+            "ps5-t4",
+            "ps5-t5",
+            "ps5-t6",
+            "ps5-t7",
+            "ps5-t8",
+            "ps5-t9",
+            "ps5-t10",
+            "ps5-t11",
+            "ps5-t12",
+            "ps5-t13",
+            "ps5-t14"
+          ],
           "questionPrompt": "How do 'at, in, on' picture space?",
           "plainExplanation": "'at the gate' (point), 'in a box' (inside), 'on the table' (on a surface).",
           "textbookRule": "Walls and charts take 'on' ('a notice on the wall', not 'in the wall').",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-pseb9-ch3-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-pseb9-ch3-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1213,7 +1504,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the sapling.",
           "grammaticalRoleExplanation": "Opens Subject.",
-          "linkedTokenIds": ["ps6-t2"]
+          "linkedTokenIds": [
+            "ps6-t2"
+          ]
         },
         {
           "id": "ps6-t2",
@@ -1224,7 +1517,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the young plant.",
           "grammaticalRoleExplanation": "Singular Subject.",
-          "linkedTokenIds": ["ps6-t3"]
+          "linkedTokenIds": [
+            "ps6-t3"
+          ]
         },
         {
           "id": "ps6-t3",
@@ -1235,7 +1530,9 @@
           "roleLabel": "Finite Verb",
           "meaningInSentence": "Shows static position.",
           "grammaticalRoleExplanation": "Finite verb.",
-          "linkedTokenIds": ["ps6-t2"]
+          "linkedTokenIds": [
+            "ps6-t2"
+          ]
         },
         {
           "id": "ps6-t4",
@@ -1245,7 +1542,9 @@
           "roleLabel": "Between (Two)",
           "meaningInSentence": "Places the sapling with one tree on each side.",
           "grammaticalRoleExplanation": "Used for two distinct items (or individually named items).",
-          "linkedTokenIds": ["ps6-t6"]
+          "linkedTokenIds": [
+            "ps6-t6"
+          ]
         },
         {
           "id": "ps6-t5",
@@ -1255,7 +1554,9 @@
           "roleLabel": "Numeral",
           "meaningInSentence": "Confirms two trees.",
           "grammaticalRoleExplanation": "Matches 'between'.",
-          "linkedTokenIds": ["ps6-t6"]
+          "linkedTokenIds": [
+            "ps6-t6"
+          ]
         },
         {
           "id": "ps6-t6",
@@ -1265,7 +1566,9 @@
           "roleLabel": "Object of between",
           "meaningInSentence": "Two distinct landmarks.",
           "grammaticalRoleExplanation": "Object of 'between'.",
-          "linkedTokenIds": ["ps6-t4"]
+          "linkedTokenIds": [
+            "ps6-t4"
+          ]
         },
         {
           "id": "ps6-t7",
@@ -1275,7 +1578,9 @@
           "roleLabel": "Among (Group)",
           "meaningInSentence": "Surrounded by many ferns.",
           "grammaticalRoleExplanation": "Used inside a group of three or more.",
-          "linkedTokenIds": ["ps6-t9"]
+          "linkedTokenIds": [
+            "ps6-t9"
+          ]
         },
         {
           "id": "ps6-t8",
@@ -1285,7 +1590,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the ferns.",
           "grammaticalRoleExplanation": "Modifies 'ferns'.",
-          "linkedTokenIds": ["ps6-t9"]
+          "linkedTokenIds": [
+            "ps6-t9"
+          ]
         },
         {
           "id": "ps6-t9",
@@ -1296,7 +1603,9 @@
           "meaningInSentence": "A surrounding group.",
           "grammaticalRoleExplanation": "Plural group after 'among'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps6-t7"]
+          "linkedTokenIds": [
+            "ps6-t7"
+          ]
         }
       ],
       "groups": [
@@ -1304,23 +1613,39 @@
           "id": "ps6-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps6-t1", "ps6-t2"],
+          "tokenIds": [
+            "ps6-t1",
+            "ps6-t2"
+          ],
           "questionPrompt": "What stands there?",
           "plainExplanation": "'The sapling' is the Subject.",
           "textbookRule": "Use 'between' for two items and 'among' inside a larger group.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-pseb9-ch3-prepositions"
+          ]
         },
         {
           "id": "ps6-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps6-t3", "ps6-t4", "ps6-t5", "ps6-t6", "ps6-t7", "ps6-t8", "ps6-t9"],
+          "tokenIds": [
+            "ps6-t3",
+            "ps6-t4",
+            "ps6-t5",
+            "ps6-t6",
+            "ps6-t7",
+            "ps6-t8",
+            "ps6-t9"
+          ],
           "questionPrompt": "Why 'between two trees' but 'among tall ferns'?",
           "plainExplanation": "'two trees' gives two landmarks ('between'); 'tall ferns' is a whole surrounding group ('among').",
           "textbookRule": "Also separate 'beside' (next to) from 'besides' (in addition to), and 'in front of' from 'opposite' (facing across).",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1348,7 +1673,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names who poured the milk.",
           "grammaticalRoleExplanation": "Subject.",
-          "linkedTokenIds": ["ps7-t2"]
+          "linkedTokenIds": [
+            "ps7-t2"
+          ]
         },
         {
           "id": "ps7-t2",
@@ -1359,7 +1686,9 @@
           "roleLabel": "Motion Verb",
           "meaningInSentence": "Moves liquid from jug to tumbler.",
           "grammaticalRoleExplanation": "Action of moving inside calls for 'into'.",
-          "linkedTokenIds": ["ps7-t5"]
+          "linkedTokenIds": [
+            "ps7-t5"
+          ]
         },
         {
           "id": "ps7-t3",
@@ -1369,7 +1698,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the milk.",
           "grammaticalRoleExplanation": "Modifies 'milk'.",
-          "linkedTokenIds": ["ps7-t4"]
+          "linkedTokenIds": [
+            "ps7-t4"
+          ]
         },
         {
           "id": "ps7-t4",
@@ -1379,7 +1710,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Names what was poured.",
           "grammaticalRoleExplanation": "Object of 'poured'.",
-          "linkedTokenIds": ["ps7-t2"]
+          "linkedTokenIds": [
+            "ps7-t2"
+          ]
         },
         {
           "id": "ps7-t5",
@@ -1389,7 +1722,9 @@
           "roleLabel": "Entry Motion (into)",
           "meaningInSentence": "Shows movement across the rim into the inside.",
           "grammaticalRoleExplanation": "Use 'into' (not 'in') for entry motion from outside to inside.",
-          "linkedTokenIds": ["ps7-t8"]
+          "linkedTokenIds": [
+            "ps7-t8"
+          ]
         },
         {
           "id": "ps7-t6",
@@ -1399,7 +1734,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the tumbler.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps7-t8"]
+          "linkedTokenIds": [
+            "ps7-t8"
+          ]
         },
         {
           "id": "ps7-t7",
@@ -1409,7 +1746,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Describes the tumbler.",
           "grammaticalRoleExplanation": "Modifies 'tumbler'.",
-          "linkedTokenIds": ["ps7-t8"]
+          "linkedTokenIds": [
+            "ps7-t8"
+          ]
         },
         {
           "id": "ps7-t8",
@@ -1420,7 +1759,9 @@
           "meaningInSentence": "Where the milk enters.",
           "grammaticalRoleExplanation": "Object of 'into'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps7-t5"]
+          "linkedTokenIds": [
+            "ps7-t5"
+          ]
         }
       ],
       "groups": [
@@ -1428,23 +1769,38 @@
           "id": "ps7-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps7-t1"],
+          "tokenIds": [
+            "ps7-t1"
+          ],
           "questionPrompt": "Who poured the milk?",
           "plainExplanation": "'Mira' is the Subject.",
           "textbookRule": "Pair entry motion verbs with 'into' and surface-landing motion with 'onto'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-pseb9-ch3-prepositions"
+          ]
         },
         {
           "id": "ps7-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps7-t2", "ps7-t3", "ps7-t4", "ps7-t5", "ps7-t6", "ps7-t7", "ps7-t8"],
+          "tokenIds": [
+            "ps7-t2",
+            "ps7-t3",
+            "ps7-t4",
+            "ps7-t5",
+            "ps7-t6",
+            "ps7-t7",
+            "ps7-t8"
+          ],
           "questionPrompt": "Why 'into' instead of 'in'?",
           "plainExplanation": "'poured' describes motion from outside to inside, so English marks that crossing with 'into'.",
           "textbookRule": "Separate destination reached ('to') from heading in a direction ('towards').",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1471,7 +1827,9 @@
           "roleLabel": "Time Adverb",
           "meaningInSentence": "After pouring.",
           "grammaticalRoleExplanation": "Sets present moment.",
-          "linkedTokenIds": ["ps7s-t5"]
+          "linkedTokenIds": [
+            "ps7s-t5"
+          ]
         },
         {
           "id": "ps7s-t2",
@@ -1481,7 +1839,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the milk.",
           "grammaticalRoleExplanation": "Opens Subject.",
-          "linkedTokenIds": ["ps7s-t4"]
+          "linkedTokenIds": [
+            "ps7s-t4"
+          ]
         },
         {
           "id": "ps7s-t3",
@@ -1491,7 +1851,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes the milk.",
           "grammaticalRoleExplanation": "Modifies 'milk'.",
-          "linkedTokenIds": ["ps7s-t4"]
+          "linkedTokenIds": [
+            "ps7s-t4"
+          ]
         },
         {
           "id": "ps7s-t4",
@@ -1502,7 +1864,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the liquid at rest.",
           "grammaticalRoleExplanation": "Singular uncountable Subject.",
-          "linkedTokenIds": ["ps7s-t5"]
+          "linkedTokenIds": [
+            "ps7s-t5"
+          ]
         },
         {
           "id": "ps7s-t5",
@@ -1513,7 +1877,10 @@
           "roleLabel": "Static Verb (be)",
           "meaningInSentence": "Shows resting position.",
           "grammaticalRoleExplanation": "No motion—pairs with static 'in'.",
-          "linkedTokenIds": ["ps7s-t4", "ps7s-t6"]
+          "linkedTokenIds": [
+            "ps7s-t4",
+            "ps7s-t6"
+          ]
         },
         {
           "id": "ps7s-t6",
@@ -1523,7 +1890,9 @@
           "roleLabel": "Static Inside (in)",
           "meaningInSentence": "Resting inside the container.",
           "grammaticalRoleExplanation": "Use 'in' for resting inside.",
-          "linkedTokenIds": ["ps7s-t9"]
+          "linkedTokenIds": [
+            "ps7s-t9"
+          ]
         },
         {
           "id": "ps7s-t7",
@@ -1533,7 +1902,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the tumbler.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps7s-t9"]
+          "linkedTokenIds": [
+            "ps7s-t9"
+          ]
         },
         {
           "id": "ps7s-t8",
@@ -1543,7 +1914,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Describes the tumbler.",
           "grammaticalRoleExplanation": "Modifies 'tumbler'.",
-          "linkedTokenIds": ["ps7s-t9"]
+          "linkedTokenIds": [
+            "ps7s-t9"
+          ]
         },
         {
           "id": "ps7s-t9",
@@ -1554,7 +1927,9 @@
           "meaningInSentence": "Inside location.",
           "grammaticalRoleExplanation": "Object of 'in'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps7s-t6"]
+          "linkedTokenIds": [
+            "ps7s-t6"
+          ]
         }
       ],
       "groups": [
@@ -1562,23 +1937,38 @@
           "id": "ps7s-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps7s-t2", "ps7s-t3", "ps7s-t4"],
+          "tokenIds": [
+            "ps7s-t2",
+            "ps7s-t3",
+            "ps7s-t4"
+          ],
           "questionPrompt": "What is inside?",
           "plainExplanation": "'the warm milk' is the Subject.",
           "textbookRule": "Use 'in' and 'on' for rest; 'into' and 'onto' for movement.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps7s-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps7s-t1", "ps7s-t5", "ps7s-t6", "ps7s-t7", "ps7s-t8", "ps7s-t9"],
+          "tokenIds": [
+            "ps7s-t1",
+            "ps7s-t5",
+            "ps7s-t6",
+            "ps7s-t7",
+            "ps7s-t8",
+            "ps7s-t9"
+          ],
           "questionPrompt": "Why 'in' here?",
           "plainExplanation": "'is' expresses a quiet state of rest inside, so 'in' (not 'into') fits.",
           "textbookRule": "Motion verbs take 'into'; resting states take 'in'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1605,7 +1995,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the cyclists.",
           "grammaticalRoleExplanation": "Opens Subject.",
-          "linkedTokenIds": ["ps8-t2"]
+          "linkedTokenIds": [
+            "ps8-t2"
+          ]
         },
         {
           "id": "ps8-t2",
@@ -1616,7 +2008,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the riders.",
           "grammaticalRoleExplanation": "Plural Subject.",
-          "linkedTokenIds": ["ps8-t3"]
+          "linkedTokenIds": [
+            "ps8-t3"
+          ]
         },
         {
           "id": "ps8-t3",
@@ -1627,7 +2021,9 @@
           "roleLabel": "Motion Verb",
           "meaningInSentence": "Past cycling movement.",
           "grammaticalRoleExplanation": "Verb describing travel along a route.",
-          "linkedTokenIds": ["ps8-t2"]
+          "linkedTokenIds": [
+            "ps8-t2"
+          ]
         },
         {
           "id": "ps8-t4",
@@ -1637,7 +2033,9 @@
           "roleLabel": "Surface Path (across)",
           "meaningInSentence": "From one side to the other over a surface.",
           "grammaticalRoleExplanation": "Use 'across' for bridges, roads, fields, and rivers.",
-          "linkedTokenIds": ["ps8-t6"]
+          "linkedTokenIds": [
+            "ps8-t6"
+          ]
         },
         {
           "id": "ps8-t5",
@@ -1647,7 +2045,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the bridge.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps8-t6"]
+          "linkedTokenIds": [
+            "ps8-t6"
+          ]
         },
         {
           "id": "ps8-t6",
@@ -1657,7 +2057,9 @@
           "roleLabel": "2D Surface",
           "meaningInSentence": "Spans the river.",
           "grammaticalRoleExplanation": "Object of 'across'.",
-          "linkedTokenIds": ["ps8-t4"]
+          "linkedTokenIds": [
+            "ps8-t4"
+          ]
         },
         {
           "id": "ps8-t7",
@@ -1667,7 +2069,10 @@
           "roleLabel": "Conjunction",
           "meaningInSentence": "Joins the two route legs.",
           "grammaticalRoleExplanation": "Coordinates two prepositional phrases.",
-          "linkedTokenIds": ["ps8-t4", "ps8-t8"]
+          "linkedTokenIds": [
+            "ps8-t4",
+            "ps8-t8"
+          ]
         },
         {
           "id": "ps8-t8",
@@ -1677,7 +2082,9 @@
           "roleLabel": "3D Path (through)",
           "meaningInSentence": "Enters, moves inside, and exits a 3D space.",
           "grammaticalRoleExplanation": "Use 'through' for tunnels, forests, crowds, and open windows.",
-          "linkedTokenIds": ["ps8-t10"]
+          "linkedTokenIds": [
+            "ps8-t10"
+          ]
         },
         {
           "id": "ps8-t9",
@@ -1687,7 +2094,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the forest.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps8-t10"]
+          "linkedTokenIds": [
+            "ps8-t10"
+          ]
         },
         {
           "id": "ps8-t10",
@@ -1698,7 +2107,9 @@
           "meaningInSentence": "Trees surrounding the path.",
           "grammaticalRoleExplanation": "Object of 'through'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps8-t8"]
+          "linkedTokenIds": [
+            "ps8-t8"
+          ]
         }
       ],
       "groups": [
@@ -1706,23 +2117,40 @@
           "id": "ps8-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps8-t1", "ps8-t2"],
+          "tokenIds": [
+            "ps8-t1",
+            "ps8-t2"
+          ],
           "questionPrompt": "Who rode?",
           "plainExplanation": "'The cyclists' is the Subject.",
           "textbookRule": "Match path prepositions to geometry: surface ('across'), 3D tunnel/trees ('through'), or line ('along').",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-pseb9-ch3-prepositions"
+          ]
         },
         {
           "id": "ps8-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps8-t3", "ps8-t4", "ps8-t5", "ps8-t6", "ps8-t7", "ps8-t8", "ps8-t9", "ps8-t10"],
+          "tokenIds": [
+            "ps8-t3",
+            "ps8-t4",
+            "ps8-t5",
+            "ps8-t6",
+            "ps8-t7",
+            "ps8-t8",
+            "ps8-t9",
+            "ps8-t10"
+          ],
           "questionPrompt": "How do 'across' and 'through' differ?",
           "plainExplanation": "'across the bridge' goes over an open surface; 'through the forest' goes inside surrounded by trees.",
           "textbookRule": "Use 'along' when following the length of a road, canal, or river bank.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1749,7 +2177,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Tells when they walk.",
           "grammaticalRoleExplanation": "Modifies 'walkers'.",
-          "linkedTokenIds": ["ps8a-t2"]
+          "linkedTokenIds": [
+            "ps8a-t2"
+          ]
         },
         {
           "id": "ps8a-t2",
@@ -1760,7 +2190,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the people strolling.",
           "grammaticalRoleExplanation": "Plural Subject.",
-          "linkedTokenIds": ["ps8a-t3"]
+          "linkedTokenIds": [
+            "ps8a-t3"
+          ]
         },
         {
           "id": "ps8a-t3",
@@ -1771,7 +2203,9 @@
           "roleLabel": "Motion Verb",
           "meaningInSentence": "Walked calmly.",
           "grammaticalRoleExplanation": "Finite past verb.",
-          "linkedTokenIds": ["ps8a-t2"]
+          "linkedTokenIds": [
+            "ps8a-t2"
+          ]
         },
         {
           "id": "ps8a-t4",
@@ -1781,7 +2215,9 @@
           "roleLabel": "Manner Adverb",
           "meaningInSentence": "How they walked.",
           "grammaticalRoleExplanation": "Modifies 'strolled'.",
-          "linkedTokenIds": ["ps8a-t3"]
+          "linkedTokenIds": [
+            "ps8a-t3"
+          ]
         },
         {
           "id": "ps8a-t5",
@@ -1791,7 +2227,9 @@
           "roleLabel": "Line Path (along)",
           "meaningInSentence": "Follows the edge lengthwise.",
           "grammaticalRoleExplanation": "Use 'along' for paths, corridors, canals, and river banks.",
-          "linkedTokenIds": ["ps8a-t8"]
+          "linkedTokenIds": [
+            "ps8a-t8"
+          ]
         },
         {
           "id": "ps8a-t6",
@@ -1801,7 +2239,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the bank.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps8a-t8"]
+          "linkedTokenIds": [
+            "ps8a-t8"
+          ]
         },
         {
           "id": "ps8a-t7",
@@ -1811,7 +2251,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Specifies the river bank.",
           "grammaticalRoleExplanation": "Modifies 'bank'.",
-          "linkedTokenIds": ["ps8a-t8"]
+          "linkedTokenIds": [
+            "ps8a-t8"
+          ]
         },
         {
           "id": "ps8a-t8",
@@ -1822,7 +2264,9 @@
           "meaningInSentence": "Edge beside the river.",
           "grammaticalRoleExplanation": "Object of 'along'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps8a-t5"]
+          "linkedTokenIds": [
+            "ps8a-t5"
+          ]
         }
       ],
       "groups": [
@@ -1830,23 +2274,37 @@
           "id": "ps8a-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps8a-t1", "ps8a-t2"],
+          "tokenIds": [
+            "ps8a-t1",
+            "ps8a-t2"
+          ],
           "questionPrompt": "Who strolled?",
           "plainExplanation": "'Evening walkers' is the Subject.",
           "textbookRule": "'along' follows a line; 'across' goes from one side to the other.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps8a-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps8a-t3", "ps8a-t4", "ps8a-t5", "ps8a-t6", "ps8a-t7", "ps8a-t8"],
+          "tokenIds": [
+            "ps8a-t3",
+            "ps8a-t4",
+            "ps8a-t5",
+            "ps8a-t6",
+            "ps8a-t7",
+            "ps8a-t8"
+          ],
           "questionPrompt": "Why 'along'?",
           "plainExplanation": "Walkers stay on the bank following its length ('along the river bank'), not crossing over water ('across').",
           "textbookRule": "Pair linear paths (corridors, roads, shores) with 'along'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -1874,7 +2332,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names who sliced and rode.",
           "grammaticalRoleExplanation": "Subject.",
-          "linkedTokenIds": ["ps9-t2"]
+          "linkedTokenIds": [
+            "ps9-t2"
+          ]
         },
         {
           "id": "ps9-t2",
@@ -1885,7 +2345,9 @@
           "roleLabel": "Finite Verb 1",
           "meaningInSentence": "Cutting action.",
           "grammaticalRoleExplanation": "Paired with tool phrase 'with a knife'.",
-          "linkedTokenIds": ["ps9-t4"]
+          "linkedTokenIds": [
+            "ps9-t4"
+          ]
         },
         {
           "id": "ps9-t3",
@@ -1895,7 +2357,9 @@
           "roleLabel": "Adjective",
           "meaningInSentence": "Describes papaya.",
           "grammaticalRoleExplanation": "Modifies 'papaya'.",
-          "linkedTokenIds": ["ps9-t4"]
+          "linkedTokenIds": [
+            "ps9-t4"
+          ]
         },
         {
           "id": "ps9-t4",
@@ -1905,7 +2369,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Healthy fruit.",
           "grammaticalRoleExplanation": "Object of 'sliced'.",
-          "linkedTokenIds": ["ps9-t2"]
+          "linkedTokenIds": [
+            "ps9-t2"
+          ]
         },
         {
           "id": "ps9-t5",
@@ -1915,7 +2381,9 @@
           "roleLabel": "Tool (with)",
           "meaningInSentence": "Marks the cutting instrument.",
           "grammaticalRoleExplanation": "Always 'with' (never 'by') before a tool like 'a knife'.",
-          "linkedTokenIds": ["ps9-t7"]
+          "linkedTokenIds": [
+            "ps9-t7"
+          ]
         },
         {
           "id": "ps9-t6",
@@ -1925,7 +2393,9 @@
           "roleLabel": "Article",
           "meaningInSentence": "One knife.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps9-t7"]
+          "linkedTokenIds": [
+            "ps9-t7"
+          ]
         },
         {
           "id": "ps9-t7",
@@ -1935,7 +2405,9 @@
           "roleLabel": "Instrument",
           "meaningInSentence": "Physical tool used.",
           "grammaticalRoleExplanation": "Object of 'with'.",
-          "linkedTokenIds": ["ps9-t5"]
+          "linkedTokenIds": [
+            "ps9-t5"
+          ]
         },
         {
           "id": "ps9-t8",
@@ -1945,7 +2417,10 @@
           "roleLabel": "Conjunction",
           "meaningInSentence": "Joins second action.",
           "grammaticalRoleExplanation": "Compound predicate linker.",
-          "linkedTokenIds": ["ps9-t2", "ps9-t9"]
+          "linkedTokenIds": [
+            "ps9-t2",
+            "ps9-t9"
+          ]
         },
         {
           "id": "ps9-t9",
@@ -1955,7 +2430,9 @@
           "roleLabel": "Finite Verb 2",
           "meaningInSentence": "Travelled.",
           "grammaticalRoleExplanation": "Second verb.",
-          "linkedTokenIds": ["ps9-t11"]
+          "linkedTokenIds": [
+            "ps9-t11"
+          ]
         },
         {
           "id": "ps9-t10",
@@ -1965,7 +2442,9 @@
           "roleLabel": "Place Adverb",
           "meaningInSentence": "Destination without 'to'.",
           "grammaticalRoleExplanation": "'home' works adverbially without 'to'.",
-          "linkedTokenIds": ["ps9-t9"]
+          "linkedTokenIds": [
+            "ps9-t9"
+          ]
         },
         {
           "id": "ps9-t11",
@@ -1975,7 +2454,9 @@
           "roleLabel": "Transport (by)",
           "meaningInSentence": "Shows mode of travel.",
           "grammaticalRoleExplanation": "Use 'by + vehicle' with NO article ('by bus, by train'), and 'on foot' for walking.",
-          "linkedTokenIds": ["ps9-t12"]
+          "linkedTokenIds": [
+            "ps9-t12"
+          ]
         },
         {
           "id": "ps9-t12",
@@ -1986,7 +2467,9 @@
           "meaningInSentence": "Vehicle category.",
           "grammaticalRoleExplanation": "Bare noun after 'by'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps9-t11"]
+          "linkedTokenIds": [
+            "ps9-t11"
+          ]
         }
       ],
       "groups": [
@@ -1994,23 +2477,42 @@
           "id": "ps9-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps9-t1"],
+          "tokenIds": [
+            "ps9-t1"
+          ],
           "questionPrompt": "Who sliced and rode?",
           "plainExplanation": "'Arjun' is the Subject.",
           "textbookRule": "Distinguish tool ('with'), transport ('by' vs 'on foot'), and material ('made of / from').",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-pseb9-ch3-prepositions"
+          ]
         },
         {
           "id": "ps9-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps9-t2", "ps9-t3", "ps9-t4", "ps9-t5", "ps9-t6", "ps9-t7", "ps9-t8", "ps9-t9", "ps9-t10", "ps9-t11", "ps9-t12"],
+          "tokenIds": [
+            "ps9-t2",
+            "ps9-t3",
+            "ps9-t4",
+            "ps9-t5",
+            "ps9-t6",
+            "ps9-t7",
+            "ps9-t8",
+            "ps9-t9",
+            "ps9-t10",
+            "ps9-t11",
+            "ps9-t12"
+          ],
           "questionPrompt": "Which prepositions show tool and travel?",
           "plainExplanation": "'with a knife' (tool) and 'by bus' (transport mode; walking is always 'on foot').",
           "textbookRule": "Use 'by' for vehicle mode without 'a/the' ('by train'), 'in a car', and 'on foot'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -2037,7 +2539,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Describes benches.",
           "grammaticalRoleExplanation": "Modifies 'benches'.",
-          "linkedTokenIds": ["ps9m-t2"]
+          "linkedTokenIds": [
+            "ps9m-t2"
+          ]
         },
         {
           "id": "ps9m-t2",
@@ -2048,7 +2552,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names the furniture.",
           "grammaticalRoleExplanation": "Plural Subject.",
-          "linkedTokenIds": ["ps9m-t4"]
+          "linkedTokenIds": [
+            "ps9m-t4"
+          ]
         },
         {
           "id": "ps9m-t3",
@@ -2058,7 +2564,9 @@
           "roleLabel": "Helper",
           "meaningInSentence": "Matches plural 'benches'.",
           "grammaticalRoleExplanation": "Present 'be'.",
-          "linkedTokenIds": ["ps9m-t4"]
+          "linkedTokenIds": [
+            "ps9m-t4"
+          ]
         },
         {
           "id": "ps9m-t4",
@@ -2069,7 +2577,9 @@
           "roleLabel": "Participle",
           "meaningInSentence": "Formed/built.",
           "grammaticalRoleExplanation": "Paired with 'of' (visible material).",
-          "linkedTokenIds": ["ps9m-t5"]
+          "linkedTokenIds": [
+            "ps9m-t5"
+          ]
         },
         {
           "id": "ps9m-t5",
@@ -2079,7 +2589,9 @@
           "roleLabel": "Visible Material (of)",
           "meaningInSentence": "Wood stays visible inside the bench.",
           "grammaticalRoleExplanation": "Use 'made of' when physical material stays recognisable.",
-          "linkedTokenIds": ["ps9m-t6"]
+          "linkedTokenIds": [
+            "ps9m-t6"
+          ]
         },
         {
           "id": "ps9m-t6",
@@ -2089,7 +2601,9 @@
           "roleLabel": "Material",
           "meaningInSentence": "Raw timber.",
           "grammaticalRoleExplanation": "Object of 'of'.",
-          "linkedTokenIds": ["ps9m-t5"]
+          "linkedTokenIds": [
+            "ps9m-t5"
+          ]
         },
         {
           "id": "ps9m-t7",
@@ -2099,7 +2613,9 @@
           "roleLabel": "Conjunction",
           "meaningInSentence": "Contrasts the two examples.",
           "grammaticalRoleExplanation": "Joins second clause.",
-          "linkedTokenIds": ["ps9m-t8"]
+          "linkedTokenIds": [
+            "ps9m-t8"
+          ]
         },
         {
           "id": "ps9m-t8",
@@ -2109,7 +2625,9 @@
           "roleLabel": "Subject (Clause 2)",
           "meaningInSentence": "Healthy dairy food.",
           "grammaticalRoleExplanation": "Singular Subject of clause 2.",
-          "linkedTokenIds": ["ps9m-t10"]
+          "linkedTokenIds": [
+            "ps9m-t10"
+          ]
         },
         {
           "id": "ps9m-t9",
@@ -2119,7 +2637,9 @@
           "roleLabel": "Helper",
           "meaningInSentence": "Matches singular 'curd'.",
           "grammaticalRoleExplanation": "Present 'be'.",
-          "linkedTokenIds": ["ps9m-t10"]
+          "linkedTokenIds": [
+            "ps9m-t10"
+          ]
         },
         {
           "id": "ps9m-t10",
@@ -2129,7 +2649,9 @@
           "roleLabel": "Participle",
           "meaningInSentence": "Transformed.",
           "grammaticalRoleExplanation": "Paired with 'from' (transformed origin).",
-          "linkedTokenIds": ["ps9m-t11"]
+          "linkedTokenIds": [
+            "ps9m-t11"
+          ]
         },
         {
           "id": "ps9m-t11",
@@ -2139,7 +2661,9 @@
           "roleLabel": "Transformed (from)",
           "meaningInSentence": "Milk changes form completely into curd.",
           "grammaticalRoleExplanation": "Use 'made from' when original substance changes form/nature.",
-          "linkedTokenIds": ["ps9m-t12"]
+          "linkedTokenIds": [
+            "ps9m-t12"
+          ]
         },
         {
           "id": "ps9m-t12",
@@ -2150,7 +2674,9 @@
           "meaningInSentence": "Starting ingredient.",
           "grammaticalRoleExplanation": "Object of 'from'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps9m-t11"]
+          "linkedTokenIds": [
+            "ps9m-t11"
+          ]
         }
       ],
       "groups": [
@@ -2158,23 +2684,41 @@
           "id": "ps9m-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps9m-t1", "ps9m-t2"],
+          "tokenIds": [
+            "ps9m-t1",
+            "ps9m-t2"
+          ],
           "questionPrompt": "What are made of wood?",
           "plainExplanation": "'School benches' is the Subject.",
           "textbookRule": "Use 'made of' for unchanged visible materials and 'made from' for transformed ingredients.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps9m-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps9m-t3", "ps9m-t4", "ps9m-t5", "ps9m-t6", "ps9m-t7", "ps9m-t8", "ps9m-t9", "ps9m-t10", "ps9m-t11", "ps9m-t12"],
+          "tokenIds": [
+            "ps9m-t3",
+            "ps9m-t4",
+            "ps9m-t5",
+            "ps9m-t6",
+            "ps9m-t7",
+            "ps9m-t8",
+            "ps9m-t9",
+            "ps9m-t10",
+            "ps9m-t11",
+            "ps9m-t12"
+          ],
           "questionPrompt": "Why 'of wood' vs 'from milk'?",
           "plainExplanation": "Wood still looks like wood in a bench ('made of'); milk ferments into curd ('made from').",
           "textbookRule": "Physical preservation -> 'of'; transformation -> 'from'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -2201,7 +2745,9 @@
           "roleLabel": "Time Deadline (By)",
           "meaningInSentence": "Means 'not later than noon'.",
           "grammaticalRoleExplanation": "Same word 'by', here expressing Time deadline.",
-          "linkedTokenIds": ["ps10-t2"]
+          "linkedTokenIds": [
+            "ps10-t2"
+          ]
         },
         {
           "id": "ps10-t2",
@@ -2211,7 +2757,9 @@
           "roleLabel": "Time Noun",
           "meaningInSentence": "12:00 p.m.",
           "grammaticalRoleExplanation": "Object of time 'By'.",
-          "linkedTokenIds": ["ps10-t1"]
+          "linkedTokenIds": [
+            "ps10-t1"
+          ]
         },
         {
           "id": "ps10-t3",
@@ -2222,7 +2770,9 @@
           "roleLabel": "Subject Pronoun",
           "meaningInSentence": "The group cycling.",
           "grammaticalRoleExplanation": "Subject.",
-          "linkedTokenIds": ["ps10-t4"]
+          "linkedTokenIds": [
+            "ps10-t4"
+          ]
         },
         {
           "id": "ps10-t4",
@@ -2233,7 +2783,9 @@
           "roleLabel": "Transitive Verb",
           "meaningInSentence": "Arrived at (without 'at/to'!).",
           "grammaticalRoleExplanation": "Takes 'the garden' directly.",
-          "linkedTokenIds": ["ps10-t6"]
+          "linkedTokenIds": [
+            "ps10-t6"
+          ]
         },
         {
           "id": "ps10-t5",
@@ -2243,7 +2795,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the garden.",
           "grammaticalRoleExplanation": "Opens Direct Object.",
-          "linkedTokenIds": ["ps10-t6"]
+          "linkedTokenIds": [
+            "ps10-t6"
+          ]
         },
         {
           "id": "ps10-t6",
@@ -2253,7 +2807,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Destination.",
           "grammaticalRoleExplanation": "Object of 'reached'.",
-          "linkedTokenIds": ["ps10-t4"]
+          "linkedTokenIds": [
+            "ps10-t4"
+          ]
         },
         {
           "id": "ps10-t7",
@@ -2263,7 +2819,9 @@
           "roleLabel": "Place (by = beside)",
           "meaningInSentence": "Means 'next to the river'.",
           "grammaticalRoleExplanation": "Second 'by' here means Place (beside).",
-          "linkedTokenIds": ["ps10-t9"]
+          "linkedTokenIds": [
+            "ps10-t9"
+          ]
         },
         {
           "id": "ps10-t8",
@@ -2273,7 +2831,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Points to the river.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps10-t9"]
+          "linkedTokenIds": [
+            "ps10-t9"
+          ]
         },
         {
           "id": "ps10-t9",
@@ -2283,7 +2843,9 @@
           "roleLabel": "Place Noun",
           "meaningInSentence": "Landmark beside the garden.",
           "grammaticalRoleExplanation": "Object of place 'by'.",
-          "linkedTokenIds": ["ps10-t7"]
+          "linkedTokenIds": [
+            "ps10-t7"
+          ]
         },
         {
           "id": "ps10-t10",
@@ -2293,7 +2855,9 @@
           "roleLabel": "Means (by = via)",
           "meaningInSentence": "Shows travel method.",
           "grammaticalRoleExplanation": "Third 'by' here means Means / Transport.",
-          "linkedTokenIds": ["ps10-t11"]
+          "linkedTokenIds": [
+            "ps10-t11"
+          ]
         },
         {
           "id": "ps10-t11",
@@ -2304,7 +2868,9 @@
           "meaningInSentence": "Mode of travel.",
           "grammaticalRoleExplanation": "Bare noun after means 'by'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps10-t10"]
+          "linkedTokenIds": [
+            "ps10-t10"
+          ]
         }
       ],
       "groups": [
@@ -2312,23 +2878,41 @@
           "id": "ps10-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps10-t3"],
+          "tokenIds": [
+            "ps10-t3"
+          ],
           "questionPrompt": "Who reached the garden?",
           "plainExplanation": "'we' is the Subject.",
           "textbookRule": "Prepositions do not have one rigid meaning—always read the surrounding context.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps10-pred",
           "role": "predicate",
           "label": "Predicate (3 Roles of 'by')",
-          "tokenIds": ["ps10-t1", "ps10-t2", "ps10-t4", "ps10-t5", "ps10-t6", "ps10-t7", "ps10-t8", "ps10-t9", "ps10-t10", "ps10-t11"],
+          "tokenIds": [
+            "ps10-t1",
+            "ps10-t2",
+            "ps10-t4",
+            "ps10-t5",
+            "ps10-t6",
+            "ps10-t7",
+            "ps10-t8",
+            "ps10-t9",
+            "ps10-t10",
+            "ps10-t11"
+          ],
           "questionPrompt": "How does 'by' change across the sentence?",
           "plainExplanation": "1) 'By noon' (Time deadline), 2) 'by the river' (Place beside), 3) 'by bicycle' (Transport means).",
           "textbookRule": "Context also determines whether 'in' means place ('in the box'), time ('in July'), medium ('in ink'), or state ('in a hurry').",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-prep-bridge"]
+          "sourceRefIds": [
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -2355,7 +2939,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Shows our team.",
           "grammaticalRoleExplanation": "Opens Subject.",
-          "linkedTokenIds": ["ps11-t2"]
+          "linkedTokenIds": [
+            "ps11-t2"
+          ]
         },
         {
           "id": "ps11-t2",
@@ -2366,7 +2952,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "The student group.",
           "grammaticalRoleExplanation": "Subject.",
-          "linkedTokenIds": ["ps11-t3"]
+          "linkedTokenIds": [
+            "ps11-t3"
+          ]
         },
         {
           "id": "ps11-t3",
@@ -2377,7 +2965,9 @@
           "roleLabel": "Zero-Prep Verb 1",
           "meaningInSentence": "Talked about (NO 'about' after!).",
           "grammaticalRoleExplanation": "Transitive verb taking 'the rainwater plan' directly.",
-          "linkedTokenIds": ["ps11-t6"]
+          "linkedTokenIds": [
+            "ps11-t6"
+          ]
         },
         {
           "id": "ps11-t4",
@@ -2387,7 +2977,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the plan.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps11-t6"]
+          "linkedTokenIds": [
+            "ps11-t6"
+          ]
         },
         {
           "id": "ps11-t5",
@@ -2397,7 +2989,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Project topic.",
           "grammaticalRoleExplanation": "Modifies 'plan'.",
-          "linkedTokenIds": ["ps11-t6"]
+          "linkedTokenIds": [
+            "ps11-t6"
+          ]
         },
         {
           "id": "ps11-t6",
@@ -2407,7 +3001,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "What we discussed.",
           "grammaticalRoleExplanation": "Direct Object with no preposition.",
-          "linkedTokenIds": ["ps11-t3"]
+          "linkedTokenIds": [
+            "ps11-t3"
+          ]
         },
         {
           "id": "ps11-t7",
@@ -2417,7 +3013,10 @@
           "roleLabel": "Conjunction",
           "meaningInSentence": "Joins second verb.",
           "grammaticalRoleExplanation": "Links predicates.",
-          "linkedTokenIds": ["ps11-t3", "ps11-t8"]
+          "linkedTokenIds": [
+            "ps11-t3",
+            "ps11-t8"
+          ]
         },
         {
           "id": "ps11-t8",
@@ -2427,7 +3026,9 @@
           "roleLabel": "Zero-Prep Verb 2",
           "meaningInSentence": "Arrived at (NO 'to/at' after!).",
           "grammaticalRoleExplanation": "Transitive verb taking 'the hall' directly.",
-          "linkedTokenIds": ["ps11-t10"]
+          "linkedTokenIds": [
+            "ps11-t10"
+          ]
         },
         {
           "id": "ps11-t9",
@@ -2437,7 +3038,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the hall.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps11-t10"]
+          "linkedTokenIds": [
+            "ps11-t10"
+          ]
         },
         {
           "id": "ps11-t10",
@@ -2447,7 +3050,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Destination.",
           "grammaticalRoleExplanation": "Direct Object with no preposition.",
-          "linkedTokenIds": ["ps11-t8"]
+          "linkedTokenIds": [
+            "ps11-t8"
+          ]
         },
         {
           "id": "ps11-t11",
@@ -2457,7 +3062,9 @@
           "roleLabel": "Upper Limit (within)",
           "meaningInSentence": "Before 10 minutes pass.",
           "grammaticalRoleExplanation": "Contrast: 'within' = anytime before the end; 'in' = at the end of.",
-          "linkedTokenIds": ["ps11-t13"]
+          "linkedTokenIds": [
+            "ps11-t13"
+          ]
         },
         {
           "id": "ps11-t12",
@@ -2467,7 +3074,9 @@
           "roleLabel": "Numeral",
           "meaningInSentence": "10.",
           "grammaticalRoleExplanation": "Counts minutes.",
-          "linkedTokenIds": ["ps11-t13"]
+          "linkedTokenIds": [
+            "ps11-t13"
+          ]
         },
         {
           "id": "ps11-t13",
@@ -2478,7 +3087,9 @@
           "meaningInSentence": "Time window.",
           "grammaticalRoleExplanation": "Object of 'within'.",
           "punctuationAfter": ".",
-          "linkedTokenIds": ["ps11-t11"]
+          "linkedTokenIds": [
+            "ps11-t11"
+          ]
         }
       ],
       "groups": [
@@ -2486,23 +3097,44 @@
           "id": "ps11-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps11-t1", "ps11-t2"],
+          "tokenIds": [
+            "ps11-t1",
+            "ps11-t2"
+          ],
           "questionPrompt": "Who discussed and reached?",
           "plainExplanation": "'Our team' is the Subject.",
           "textbookRule": "Transitive verbs like 'discuss, enter, reach, order, await, resemble' take Direct Objects without prepositions.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-assam-ch14-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-assam-ch14-prepositions",
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps11-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps11-t3", "ps11-t4", "ps11-t5", "ps11-t6", "ps11-t7", "ps11-t8", "ps11-t9", "ps11-t10", "ps11-t11", "ps11-t12", "ps11-t13"],
+          "tokenIds": [
+            "ps11-t3",
+            "ps11-t4",
+            "ps11-t5",
+            "ps11-t6",
+            "ps11-t7",
+            "ps11-t8",
+            "ps11-t9",
+            "ps11-t10",
+            "ps11-t11",
+            "ps11-t12",
+            "ps11-t13"
+          ],
           "questionPrompt": "Which verbs skip prepositions here?",
           "plainExplanation": "'discussed the rainwater plan' (no 'about') and 'reached the hall' (no 'to/at').",
           "textbookRule": "Use 'within' for 'before the end of a period' vs 'in' for 'at the end of'.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-od10-ch5-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-od10-ch5-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -2529,7 +3161,10 @@
           "roleLabel": "Wh-Determiner",
           "meaningInSentence": "Asks which shelf.",
           "grammaticalRoleExplanation": "Fronted Object of 'on'.",
-          "linkedTokenIds": ["ps11q-t3", "ps11q-t9"]
+          "linkedTokenIds": [
+            "ps11q-t3",
+            "ps11q-t9"
+          ]
         },
         {
           "id": "ps11q-t2",
@@ -2539,7 +3174,9 @@
           "roleLabel": "Modifier",
           "meaningInSentence": "Describes the shelf.",
           "grammaticalRoleExplanation": "Modifies 'shelf'.",
-          "linkedTokenIds": ["ps11q-t3"]
+          "linkedTokenIds": [
+            "ps11q-t3"
+          ]
         },
         {
           "id": "ps11q-t3",
@@ -2549,7 +3186,9 @@
           "roleLabel": "Fronted Object",
           "meaningInSentence": "The object belonging to 'on'.",
           "grammaticalRoleExplanation": "Moved to the front to form the Wh-question.",
-          "linkedTokenIds": ["ps11q-t9"]
+          "linkedTokenIds": [
+            "ps11q-t9"
+          ]
         },
         {
           "id": "ps11q-t4",
@@ -2559,7 +3198,10 @@
           "roleLabel": "Question Helper",
           "meaningInSentence": "Past question auxiliary.",
           "grammaticalRoleExplanation": "Inverts before Subject 'Mira'.",
-          "linkedTokenIds": ["ps11q-t5", "ps11q-t6"]
+          "linkedTokenIds": [
+            "ps11q-t5",
+            "ps11q-t6"
+          ]
         },
         {
           "id": "ps11q-t5",
@@ -2570,7 +3212,9 @@
           "roleLabel": "Subject Head-Noun",
           "meaningInSentence": "Names who left the microscope.",
           "grammaticalRoleExplanation": "Subject.",
-          "linkedTokenIds": ["ps11q-t6"]
+          "linkedTokenIds": [
+            "ps11q-t6"
+          ]
         },
         {
           "id": "ps11q-t6",
@@ -2581,7 +3225,9 @@
           "roleLabel": "Main Verb",
           "meaningInSentence": "Placed.",
           "grammaticalRoleExplanation": "Base verb after 'did'.",
-          "linkedTokenIds": ["ps11q-t8"]
+          "linkedTokenIds": [
+            "ps11q-t8"
+          ]
         },
         {
           "id": "ps11q-t7",
@@ -2591,7 +3237,9 @@
           "roleLabel": "Determiner",
           "meaningInSentence": "Specifies the microscope.",
           "grammaticalRoleExplanation": "Determiner.",
-          "linkedTokenIds": ["ps11q-t8"]
+          "linkedTokenIds": [
+            "ps11q-t8"
+          ]
         },
         {
           "id": "ps11q-t8",
@@ -2601,7 +3249,9 @@
           "roleLabel": "Direct Object",
           "meaningInSentence": "Science instrument.",
           "grammaticalRoleExplanation": "Object of 'leave'.",
-          "linkedTokenIds": ["ps11q-t6"]
+          "linkedTokenIds": [
+            "ps11q-t6"
+          ]
         },
         {
           "id": "ps11q-t9",
@@ -2612,7 +3262,9 @@
           "meaningInSentence": "Connects back to 'Which laboratory shelf'.",
           "grammaticalRoleExplanation": "Natural end-placed preposition in Wh-questions (never drop 'on'!).",
           "punctuationAfter": "?",
-          "linkedTokenIds": ["ps11q-t3"]
+          "linkedTokenIds": [
+            "ps11q-t3"
+          ]
         }
       ],
       "groups": [
@@ -2620,23 +3272,40 @@
           "id": "ps11q-subj",
           "role": "subject",
           "label": "Subject",
-          "tokenIds": ["ps11q-t5"],
+          "tokenIds": [
+            "ps11q-t5"
+          ],
           "questionPrompt": "Who left the microscope?",
           "plainExplanation": "'Mira' is the Subject.",
           "textbookRule": "Prepositions normally precede their objects, but move naturally to the end in Wh-questions and relative clauses.",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-assam-ch14-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-assam-ch14-prepositions",
+            "src-prep-bridge"
+          ]
         },
         {
           "id": "ps11q-pred",
           "role": "predicate",
           "label": "Predicate",
-          "tokenIds": ["ps11q-t1", "ps11q-t2", "ps11q-t3", "ps11q-t4", "ps11q-t6", "ps11q-t7", "ps11q-t8", "ps11q-t9"],
+          "tokenIds": [
+            "ps11q-t1",
+            "ps11q-t2",
+            "ps11q-t3",
+            "ps11q-t4",
+            "ps11q-t6",
+            "ps11q-t7",
+            "ps11q-t8",
+            "ps11q-t9"
+          ],
           "questionPrompt": "Why is 'on' at the end?",
           "plainExplanation": "Its object ('Which laboratory shelf') moved to the front of the question, leaving 'on?' cleanly at the end.",
           "textbookRule": "Do not omit the preposition at the end of a question like 'What are you writing with?'",
           "provenance": "supplementary-bridge",
-          "sourceRefIds": ["src-assam-ch14-prepositions", "src-prep-bridge"]
+          "sourceRefIds": [
+            "src-assam-ch14-prepositions",
+            "src-prep-bridge"
+          ]
         }
       ],
       "relationships": [],
@@ -2664,7 +3333,12 @@
       "sentenceId": "prep-s1-on",
       "comparisonSentenceId": "prep-s1-under",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-od9-wordclass-prep", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-od9-wordclass-prep",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 1 · Preposition + Meaning Control",
@@ -2753,7 +3427,11 @@
       "sentenceId": "prep-s2-phrase",
       "comparisonSentenceId": "prep-s2-pronoun",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "phrase-vs-clause",
         "categoryBadge": "Topic 1 · Complete Prepositional Phrases",
@@ -2850,7 +3528,12 @@
       "characterExpression": "explaining",
       "sentenceId": "prep-s3-time",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 2 · The Time Scale + Zero Trap",
@@ -2926,7 +3609,12 @@
       "sentenceId": "prep-s4-since-for",
       "comparisonSentenceId": "prep-s4-by-until",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 2 · Start, Duration & Limits",
@@ -3025,7 +3713,12 @@
       "characterExpression": "explaining",
       "sentenceId": "prep-s5-place",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 3 · Picturing Places at Rest",
@@ -3108,7 +3801,11 @@
       "characterExpression": "thinking",
       "sentenceId": "prep-s6-between",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 3 · High-Confusion Position Pairs",
@@ -3208,7 +3905,12 @@
       "sentenceId": "prep-s7-into",
       "comparisonSentenceId": "prep-s7-in",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 4 · Rest vs Boundary Crossing",
@@ -3293,7 +3995,11 @@
       "sentenceId": "prep-s8-paths",
       "comparisonSentenceId": "prep-s8-along",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 4 · Three Path Shapes",
@@ -3387,7 +4093,12 @@
       "sentenceId": "prep-s9-with-by",
       "comparisonSentenceId": "prep-s9-material",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-pseb9-ch3-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 5 · Means, Agency & Origin",
@@ -3486,7 +4197,11 @@
       "characterExpression": "curious",
       "sentenceId": "prep-s10-context",
       "provenance": "supplementary-bridge",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 5 · Context Determines Meaning",
@@ -3562,7 +4277,11 @@
       "sentenceId": "prep-s11-zero",
       "comparisonSentenceId": "prep-s11-end",
       "provenance": "textbook-derived",
-      "sourceRefIds": ["src-od10-ch5-prepositions", "src-assam-ch14-prepositions", "src-prep-bridge"],
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
       "clausePatternData": {
         "mode": "clause-elements",
         "categoryBadge": "Topic 6 · Avoiding Common Traps",
@@ -3653,5 +4372,2266 @@
       }
     }
   ],
-  "wordLabActivities": []
+  "wordLabActivities": [
+    {
+      "id": "prep-guided-a-time",
+      "kind": "categorise",
+      "tabLabel": "A. Time",
+      "title": "Sort Time Prepositions",
+      "instruction": "Sort each time phrase by whether it names a clock time, a day or date, or a longer period.",
+      "hint": "Use at for a point in time, on for a day or date, and in for a longer period.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
+      "promptText": "Which time pattern does each phrase use?",
+      "categories": [
+        {
+          "id": "at-time",
+          "label": "Clock point: at",
+          "helperText": "Exact clock time or point"
+        },
+        {
+          "id": "on-day",
+          "label": "Day or date: on",
+          "helperText": "A named day or date"
+        },
+        {
+          "id": "in-period",
+          "label": "Longer period: in",
+          "helperText": "Month, season or year"
+        }
+      ],
+      "items": [
+        {
+          "id": "prep-a1",
+          "text": "at eight",
+          "correctCategory": "at-time",
+          "explanation": "At is used for an exact clock time."
+        },
+        {
+          "id": "prep-a2",
+          "text": "at noon",
+          "correctCategory": "at-time",
+          "explanation": "At is used for a specific point in the day."
+        },
+        {
+          "id": "prep-a3",
+          "text": "on Mondays",
+          "correctCategory": "on-day",
+          "explanation": "On is used with days of the week."
+        },
+        {
+          "id": "prep-a4",
+          "text": "on 12 June",
+          "correctCategory": "on-day",
+          "explanation": "On is used with a specific date."
+        },
+        {
+          "id": "prep-a5",
+          "text": "in July",
+          "correctCategory": "in-period",
+          "explanation": "In is used with months."
+        },
+        {
+          "id": "prep-a6",
+          "text": "in winter",
+          "correctCategory": "in-period",
+          "explanation": "In is used with seasons."
+        }
+      ],
+      "completeFeedback": "Good sorting. You matched at, on and in to the right time expressions.",
+      "incorrectFeedback": "Check the size of the time expression: a point, a day or date, or a longer period."
+    },
+    {
+      "id": "prep-guided-b-relations",
+      "kind": "categorise",
+      "tabLabel": "B. Relations",
+      "title": "What Relation Does It Show?",
+      "instruction": "Sort each phrase by the relation its preposition shows.",
+      "hint": "Ask whether the phrase tells where something is, where it moves, or what tool is used.",
+      "provenance": "original-practice",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ],
+      "promptText": "Classify the relationship shown by each phrase.",
+      "categories": [
+        {
+          "id": "position",
+          "label": "Position",
+          "helperText": "Where something is"
+        },
+        {
+          "id": "movement",
+          "label": "Movement",
+          "helperText": "A route or destination"
+        },
+        {
+          "id": "instrument",
+          "label": "Tool or means",
+          "helperText": "How or with what an action happens"
+        }
+      ],
+      "items": [
+        {
+          "id": "prep-b1",
+          "text": "on the wooden bench",
+          "correctCategory": "position",
+          "explanation": "On tells where the bottle is resting."
+        },
+        {
+          "id": "prep-b2",
+          "text": "under the wooden bench",
+          "correctCategory": "position",
+          "explanation": "Under tells the bottle's position below the bench."
+        },
+        {
+          "id": "prep-b3",
+          "text": "into the steel tumbler",
+          "correctCategory": "movement",
+          "explanation": "Into shows movement to the inside of a container."
+        },
+        {
+          "id": "prep-b4",
+          "text": "across the bridge",
+          "correctCategory": "movement",
+          "explanation": "Across describes a route from one side to the other."
+        },
+        {
+          "id": "prep-b5",
+          "text": "through the forest",
+          "correctCategory": "movement",
+          "explanation": "Through describes a route inside and out of an area."
+        },
+        {
+          "id": "prep-b6",
+          "text": "with a knife",
+          "correctCategory": "instrument",
+          "explanation": "With identifies the tool used to slice the fruit."
+        }
+      ],
+      "completeFeedback": "Well done. You identified position, movement and instrument phrases.",
+      "incorrectFeedback": "Look at what the whole phrase tells us: location, a path or destination, or a tool."
+    },
+    {
+      "id": "prep-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build a Route Sentence",
+      "instruction": "Arrange the tiles to show the cyclists' route.",
+      "hint": "Start with who acted, then add the verb and the two route phrases.",
+      "provenance": "original-practice",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ],
+      "promptContext": "Describe the route taken by the cyclists.",
+      "tiles": [
+        {
+          "id": "prep-c1",
+          "text": "The",
+          "groupRole": "subject",
+          "category": "determiner"
+        },
+        {
+          "id": "prep-c2",
+          "text": "cyclists",
+          "groupRole": "subject",
+          "category": "noun"
+        },
+        {
+          "id": "prep-c3",
+          "text": "rode",
+          "groupRole": "predicate",
+          "category": "verb"
+        },
+        {
+          "id": "prep-c4",
+          "text": "across",
+          "groupRole": "predicate",
+          "category": "preposition"
+        },
+        {
+          "id": "prep-c5",
+          "text": "the",
+          "groupRole": "predicate",
+          "category": "determiner"
+        },
+        {
+          "id": "prep-c6",
+          "text": "bridge",
+          "groupRole": "predicate",
+          "category": "noun"
+        },
+        {
+          "id": "prep-c7",
+          "text": "and",
+          "groupRole": "predicate",
+          "category": "conjunction"
+        },
+        {
+          "id": "prep-c8",
+          "text": "through",
+          "groupRole": "predicate",
+          "category": "preposition"
+        },
+        {
+          "id": "prep-c9",
+          "text": "the",
+          "groupRole": "predicate",
+          "category": "determiner"
+        },
+        {
+          "id": "prep-c10",
+          "text": "forest",
+          "groupRole": "predicate",
+          "category": "noun"
+        }
+      ],
+      "correctOrderIds": [
+        "prep-c1",
+        "prep-c2",
+        "prep-c3",
+        "prep-c4",
+        "prep-c5",
+        "prep-c6",
+        "prep-c7",
+        "prep-c8",
+        "prep-c9",
+        "prep-c10"
+      ],
+      "subjectText": "The cyclists",
+      "predicateText": "rode across the bridge and through the forest",
+      "part1Label": "Subject",
+      "part2Label": "Predicate",
+      "correctFeedback": "Correct. Across and through introduce the two route phrases.",
+      "incorrectFeedback": "Keep the subject first, then the action, followed by the route across and through."
+    },
+    {
+      "id": "prep-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Change the Bottle's Position",
+      "instruction": "Choose a preposition to see how the bottle's position changes.",
+      "hint": "The noun phrase stays the same; the preposition changes the spatial relationship.",
+      "provenance": "original-practice",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions"
+      ],
+      "beforeText": "The brass bottle sits on the wooden bench.",
+      "afterText": "The brass bottle sits under the wooden bench.",
+      "originalWord": "on",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Position Preposition",
+      "options": [
+        {
+          "id": "prep-d1",
+          "word": "under",
+          "category": "preposition",
+          "meaningEffect": "Places the bottle below the bench.",
+          "roleImpactNote": "Still introduces a place phrase describing where the bottle sits.",
+          "isGrammatical": true
+        },
+        {
+          "id": "prep-d2",
+          "word": "beside",
+          "category": "preposition",
+          "meaningEffect": "Places the bottle next to the bench.",
+          "roleImpactNote": "Changes the position but keeps the same phrase role.",
+          "isGrammatical": true
+        },
+        {
+          "id": "prep-d3",
+          "word": "behind",
+          "category": "preposition",
+          "meaningEffect": "Places the bottle at the rear of the bench.",
+          "roleImpactNote": "Changes the position but keeps the same phrase role.",
+          "isGrammatical": true
+        },
+        {
+          "id": "prep-d4",
+          "word": "inside",
+          "category": "preposition",
+          "meaningEffect": "Places the bottle within the bench, which is not the intended relation.",
+          "roleImpactNote": "The form is grammatical, but the meaning does not fit the scene.",
+          "isGrammatical": true
+        }
+      ],
+      "takeaway": "A preposition can change the relationship between the same objects without changing the sentence pattern."
+    },
+    {
+      "id": "prep-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Fill",
+      "title": "Show Where the Milk Is",
+      "instruction": "Choose the preposition that completes the sentence about the milk's final position.",
+      "hint": "The pouring is finished; describe the milk's location inside the tumbler.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ],
+      "sentenceBeforeBlank": "Now the warm milk is",
+      "sentenceAfterBlank": "the steel tumbler.",
+      "missingRole": "predicate",
+      "correctTitle": "In the Tumbler",
+      "incorrectTitle": "Check the Final Position",
+      "options": [
+        {
+          "id": "prep-e1",
+          "text": "in",
+          "isCorrect": true,
+          "feedback": "Correct. In describes the milk's position inside the tumbler."
+        },
+        {
+          "id": "prep-e2",
+          "text": "into",
+          "isCorrect": false,
+          "feedback": "Into usually shows movement to the inside; this sentence describes a position."
+        },
+        {
+          "id": "prep-e3",
+          "text": "across",
+          "isCorrect": false,
+          "feedback": "Across describes a route from one side to another."
+        },
+        {
+          "id": "prep-e4",
+          "text": "until",
+          "isCorrect": false,
+          "feedback": "Until describes a time limit, not a place."
+        }
+      ]
+    },
+    {
+      "id": "prep-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Remove the Extra Prepositions",
+      "instruction": "Find the sentence that uses discuss and reach correctly.",
+      "hint": "These verbs connect directly to their objects in the meanings used here.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ],
+      "draftBadgeLabel": "Needs a Fix",
+      "repairedBadgeLabel": "Clear Sentence",
+      "brokenSentence": "Our team discussed about the rainwater plan and reached to the hall.",
+      "repairedSentence": "Our team discussed the rainwater plan and reached the hall.",
+      "question": "Which edit removes both unnecessary prepositions?",
+      "correctTitle": "Both Verbs Connect Directly",
+      "incorrectTitle": "Look at the Verbs",
+      "options": [
+        {
+          "id": "prep-f1",
+          "label": "Remove 'about' and 'to'",
+          "isCorrect": true,
+          "feedback": "Correct. Discuss and reach take direct objects in these meanings."
+        },
+        {
+          "id": "prep-f2",
+          "label": "Change 'about' to 'on' only",
+          "isCorrect": false,
+          "feedback": "Discuss the plan does not need a preposition here."
+        },
+        {
+          "id": "prep-f3",
+          "label": "Keep both prepositions",
+          "isCorrect": false,
+          "feedback": "The two prepositions are unnecessary in this sentence."
+        }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "prep-practice-1",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Position: on",
+      "instruction": "Choose the meaning of the highlighted preposition.",
+      "sentence": {
+        "id": "prep-s1-on",
+        "title": "Starter Sentence · Relation Bridge ('on')",
+        "rawText": "The brass bottle sits on the wooden bench.",
+        "contextTag": "School Courtyard",
+        "note": "The preposition 'on' links 'the wooden bench' to 'sits', showing the bottle touches the top surface.",
+        "tokens": [
+          {
+            "id": "ps1-t1",
+            "text": "The",
+            "category": "determiner",
+            "groupRole": "subject",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Points to one specific bottle.",
+            "grammaticalRoleExplanation": "Opens the Subject noun phrase.",
+            "linkedTokenIds": [
+              "ps1-t3"
+            ]
+          },
+          {
+            "id": "ps1-t2",
+            "text": "brass",
+            "category": "adjective",
+            "groupRole": "subject",
+            "roleLabel": "Modifier",
+            "meaningInSentence": "Tells what the bottle is made of.",
+            "grammaticalRoleExplanation": "Modifies 'bottle'.",
+            "linkedTokenIds": [
+              "ps1-t3"
+            ]
+          },
+          {
+            "id": "ps1-t3",
+            "text": "bottle",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "Names what the sentence is about.",
+            "grammaticalRoleExplanation": "Singular Subject taking 'sits'.",
+            "linkedTokenIds": [
+              "ps1-t4"
+            ]
+          },
+          {
+            "id": "ps1-t4",
+            "text": "sits",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Finite Verb",
+            "meaningInSentence": "Tells the bottle's resting action.",
+            "grammaticalRoleExplanation": "Verb linked to place by 'on'.",
+            "linkedTokenIds": [
+              "ps1-t3",
+              "ps1-t5"
+            ]
+          },
+          {
+            "id": "ps1-t5",
+            "text": "on",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Preposition Bridge",
+            "meaningInSentence": "Shows top-surface contact.",
+            "grammaticalRoleExplanation": "Connects 'the wooden bench' to 'sits'. Swapping 'on' for 'under' or 'beside' changes the scene!",
+            "linkedTokenIds": [
+              "ps1-t4",
+              "ps1-t8"
+            ]
+          },
+          {
+            "id": "ps1-t6",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies the bench.",
+            "grammaticalRoleExplanation": "Part of the Preposition's Object noun group.",
+            "linkedTokenIds": [
+              "ps1-t8"
+            ]
+          },
+          {
+            "id": "ps1-t7",
+            "text": "wooden",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Adjective",
+            "meaningInSentence": "Describes the bench.",
+            "grammaticalRoleExplanation": "Part of the Object noun group 'the wooden bench'.",
+            "linkedTokenIds": [
+              "ps1-t8"
+            ]
+          },
+          {
+            "id": "ps1-t8",
+            "text": "bench",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Object of Preposition",
+            "meaningInSentence": "Completes the relation after 'on'.",
+            "grammaticalRoleExplanation": "Head-noun of the Prepositional Phrase 'on the wooden bench'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps1-t5"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps1-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps1-t1",
+              "ps1-t2",
+              "ps1-t3"
+            ],
+            "questionPrompt": "What sits there?",
+            "plainExplanation": "'The brass bottle' is the Subject.",
+            "textbookRule": "Subjects name who or what the sentence is about.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-prep-bridge"
+            ]
+          },
+          {
+            "id": "ps1-pred",
+            "role": "predicate",
+            "label": "Predicate (Verb + Prepositional Phrase)",
+            "tokenIds": [
+              "ps1-t4",
+              "ps1-t5",
+              "ps1-t6",
+              "ps1-t7",
+              "ps1-t8"
+            ],
+            "questionPrompt": "Where does it sit?",
+            "plainExplanation": "'sits' + Prepositional Phrase 'on the wooden bench' (Preposition 'on' + Object 'the wooden bench').",
+            "textbookRule": "A preposition joins a noun or noun group to show a spatial, time, or logical relation.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "id": "ps1-rel-1",
+            "type": "preposition-relation",
+            "label": "Preposition bridge",
+            "fromTokenIds": [
+              "ps1-t5"
+            ],
+            "toTokenIds": [
+              "ps1-t8"
+            ],
+            "explanation": "'on' bridges 'sits' to 'the wooden bench'.",
+            "activeInLesson": true
+          }
+        ],
+        "structureSummary": {
+          "subjectText": "The brass bottle",
+          "subjectHeadWord": "bottle",
+          "predicateText": "sits on the wooden bench.",
+          "predicateHeadWord": "sits",
+          "patternNote": "Bridge: sits (Verb) <- on (Preposition) -> the wooden bench (Object)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps1-t1",
+        "ps1-t2",
+        "ps1-t3"
+      ],
+      "predicateTokenIds": [
+        "ps1-t4",
+        "ps1-t5",
+        "ps1-t6",
+        "ps1-t7",
+        "ps1-t8"
+      ],
+      "imperativeQuestion": "What does 'on the wooden bench' tell us?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "The bottle's position",
+          "isCorrect": true,
+          "feedback": "Correct. On shows where the bottle is resting."
+        },
+        {
+          "id": "b",
+          "label": "The time it sits there",
+          "isCorrect": false,
+          "feedback": "This phrase describes place, not time."
+        },
+        {
+          "id": "c",
+          "label": "The tool used to place it",
+          "isCorrect": false,
+          "feedback": "No tool is named in this phrase."
+        }
+      ],
+      "successFeedback": "On introduces a place phrase showing the bottle's position.",
+      "hint": "Ask where the bottle sits.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Time: at, on or in",
+      "instruction": "Use the time expression to identify the preposition pattern.",
+      "sentence": {
+        "id": "prep-s3-time",
+        "title": "Starter Sentence · Time Scale (at / on / in)",
+        "rawText": "Our assembly begins at eight on Mondays in July.",
+        "contextTag": "School Timetable",
+        "note": "One clean scale: 'at' = exact clock point, 'on' = specific day/date, 'in' = longer month/season/year span!",
+        "tokens": [
+          {
+            "id": "ps3-t1",
+            "text": "Our",
+            "category": "determiner",
+            "groupRole": "subject",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Shows our school's assembly.",
+            "grammaticalRoleExplanation": "Opens Subject.",
+            "linkedTokenIds": [
+              "ps3-t2"
+            ]
+          },
+          {
+            "id": "ps3-t2",
+            "text": "assembly",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "Names the school gathering.",
+            "grammaticalRoleExplanation": "Singular Subject.",
+            "linkedTokenIds": [
+              "ps3-t3"
+            ]
+          },
+          {
+            "id": "ps3-t3",
+            "text": "begins",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Finite Verb",
+            "meaningInSentence": "Tells when it starts.",
+            "grammaticalRoleExplanation": "Singular present verb.",
+            "linkedTokenIds": [
+              "ps3-t2"
+            ]
+          },
+          {
+            "id": "ps3-t4",
+            "text": "at",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Time Point (at)",
+            "meaningInSentence": "Pinpoints the clock hour.",
+            "grammaticalRoleExplanation": "Use 'at' for clock times, noon, midnight, and 'at night'.",
+            "linkedTokenIds": [
+              "ps3-t5"
+            ]
+          },
+          {
+            "id": "ps3-t5",
+            "text": "eight",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Clock Time",
+            "meaningInSentence": "8:00 a.m.",
+            "grammaticalRoleExplanation": "Object of 'at'.",
+            "linkedTokenIds": [
+              "ps3-t4"
+            ]
+          },
+          {
+            "id": "ps3-t6",
+            "text": "on",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Day / Date (on)",
+            "meaningInSentence": "Marks the specific weekday.",
+            "grammaticalRoleExplanation": "Use 'on' for weekdays and calendar dates (on Monday, on 15 August).",
+            "linkedTokenIds": [
+              "ps3-t7"
+            ]
+          },
+          {
+            "id": "ps3-t7",
+            "text": "Mondays",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Day of Week",
+            "meaningInSentence": "Every Monday.",
+            "grammaticalRoleExplanation": "Object of 'on'.",
+            "linkedTokenIds": [
+              "ps3-t6"
+            ]
+          },
+          {
+            "id": "ps3-t8",
+            "text": "in",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Longer Span (in)",
+            "meaningInSentence": "Places it inside a month.",
+            "grammaticalRoleExplanation": "Use 'in' for months, seasons, years, and 'in the morning/evening'.",
+            "linkedTokenIds": [
+              "ps3-t9"
+            ]
+          },
+          {
+            "id": "ps3-t9",
+            "text": "July",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Month",
+            "meaningInSentence": "Month span.",
+            "grammaticalRoleExplanation": "Object of 'in'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps3-t8"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps3-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps3-t1",
+              "ps3-t2"
+            ],
+            "questionPrompt": "What begins?",
+            "plainExplanation": "'Our assembly' is the Subject.",
+            "textbookRule": "Match 'at, on, in' to clock points, days/dates, and longer spans.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-pseb9-ch3-prepositions"
+            ]
+          },
+          {
+            "id": "ps3-pred",
+            "role": "predicate",
+            "label": "Predicate (at + on + in)",
+            "tokenIds": [
+              "ps3-t3",
+              "ps3-t4",
+              "ps3-t5",
+              "ps3-t6",
+              "ps3-t7",
+              "ps3-t8",
+              "ps3-t9"
+            ],
+            "questionPrompt": "Which three time prepositions appear?",
+            "plainExplanation": "'at eight' (clock), 'on Mondays' (day), and 'in July' (month).",
+            "textbookRule": "Do NOT add at/on/in before 'yesterday, today, tomorrow, last/next week, every day'.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-pseb9-ch3-prepositions",
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "Our assembly",
+          "subjectHeadWord": "assembly",
+          "predicateText": "begins at eight on Mondays in July.",
+          "predicateHeadWord": "begins",
+          "patternNote": "Time Scale: at (clock: eight) -> on (day: Mondays) -> in (month: July)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps3-t1",
+        "ps3-t2"
+      ],
+      "predicateTokenIds": [
+        "ps3-t3",
+        "ps3-t4",
+        "ps3-t5",
+        "ps3-t6",
+        "ps3-t7",
+        "ps3-t8",
+        "ps3-t9"
+      ],
+      "imperativeQuestion": "Which preposition goes before an exact clock time?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "at eight",
+          "isCorrect": true,
+          "feedback": "Yes. Use at with an exact clock time."
+        },
+        {
+          "id": "b",
+          "label": "on eight",
+          "isCorrect": false,
+          "feedback": "On is used with days and dates, such as on Mondays."
+        },
+        {
+          "id": "c",
+          "label": "in eight",
+          "isCorrect": false,
+          "feedback": "In is used with longer periods, such as in July."
+        }
+      ],
+      "successFeedback": "At is used for exact clock times.",
+      "hint": "Compare the clock time with the day and month expressions in the sentence.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Movement: into and in",
+      "instruction": "Notice whether the sentence shows motion or a final position.",
+      "sentence": {
+        "id": "prep-s7-into",
+        "title": "Starter Sentence · Entry Motion ('into')",
+        "rawText": "Mira poured warm milk into the steel tumbler.",
+        "contextTag": "Healthy Kitchen",
+        "note": "'poured ... into' shows movement from outside to inside! Once it finishes moving, it rests 'in' the tumbler.",
+        "tokens": [
+          {
+            "id": "ps7-t1",
+            "text": "Mira",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "Names who poured the milk.",
+            "grammaticalRoleExplanation": "Subject.",
+            "linkedTokenIds": [
+              "ps7-t2"
+            ]
+          },
+          {
+            "id": "ps7-t2",
+            "text": "poured",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Motion Verb",
+            "meaningInSentence": "Moves liquid from jug to tumbler.",
+            "grammaticalRoleExplanation": "Action of moving inside calls for 'into'.",
+            "linkedTokenIds": [
+              "ps7-t5"
+            ]
+          },
+          {
+            "id": "ps7-t3",
+            "text": "warm",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Adjective",
+            "meaningInSentence": "Describes the milk.",
+            "grammaticalRoleExplanation": "Modifies 'milk'.",
+            "linkedTokenIds": [
+              "ps7-t4"
+            ]
+          },
+          {
+            "id": "ps7-t4",
+            "text": "milk",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Direct Object",
+            "meaningInSentence": "Names what was poured.",
+            "grammaticalRoleExplanation": "Object of 'poured'.",
+            "linkedTokenIds": [
+              "ps7-t2"
+            ]
+          },
+          {
+            "id": "ps7-t5",
+            "text": "into",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Entry Motion (into)",
+            "meaningInSentence": "Shows movement across the rim into the inside.",
+            "grammaticalRoleExplanation": "Use 'into' (not 'in') for entry motion from outside to inside.",
+            "linkedTokenIds": [
+              "ps7-t8"
+            ]
+          },
+          {
+            "id": "ps7-t6",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies the tumbler.",
+            "grammaticalRoleExplanation": "Determiner.",
+            "linkedTokenIds": [
+              "ps7-t8"
+            ]
+          },
+          {
+            "id": "ps7-t7",
+            "text": "steel",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Modifier",
+            "meaningInSentence": "Describes the tumbler.",
+            "grammaticalRoleExplanation": "Modifies 'tumbler'.",
+            "linkedTokenIds": [
+              "ps7-t8"
+            ]
+          },
+          {
+            "id": "ps7-t8",
+            "text": "tumbler",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Destination Container",
+            "meaningInSentence": "Where the milk enters.",
+            "grammaticalRoleExplanation": "Object of 'into'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps7-t5"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps7-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps7-t1"
+            ],
+            "questionPrompt": "Who poured the milk?",
+            "plainExplanation": "'Mira' is the Subject.",
+            "textbookRule": "Pair entry motion verbs with 'into' and surface-landing motion with 'onto'.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-pseb9-ch3-prepositions"
+            ]
+          },
+          {
+            "id": "ps7-pred",
+            "role": "predicate",
+            "label": "Predicate",
+            "tokenIds": [
+              "ps7-t2",
+              "ps7-t3",
+              "ps7-t4",
+              "ps7-t5",
+              "ps7-t6",
+              "ps7-t7",
+              "ps7-t8"
+            ],
+            "questionPrompt": "Why 'into' instead of 'in'?",
+            "plainExplanation": "'poured' describes motion from outside to inside, so English marks that crossing with 'into'.",
+            "textbookRule": "Separate destination reached ('to') from heading in a direction ('towards').",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "Mira",
+          "subjectHeadWord": "Mira",
+          "predicateText": "poured warm milk into the steel tumbler.",
+          "predicateHeadWord": "poured",
+          "patternNote": "Motion Entry: poured (motion) + into the steel tumbler (outside -> inside)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps7-t1"
+      ],
+      "predicateTokenIds": [
+        "ps7-t2",
+        "ps7-t3",
+        "ps7-t4",
+        "ps7-t5",
+        "ps7-t6",
+        "ps7-t7",
+        "ps7-t8"
+      ],
+      "imperativeQuestion": "Which word shows the milk moving to the inside of the tumbler?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "into",
+          "isCorrect": true,
+          "feedback": "Correct. Into shows movement to the inside."
+        },
+        {
+          "id": "b",
+          "label": "in",
+          "isCorrect": false,
+          "feedback": "In describes the final position, as in 'The milk is in the tumbler'."
+        },
+        {
+          "id": "c",
+          "label": "beside",
+          "isCorrect": false,
+          "feedback": "Beside would place the milk next to the tumbler."
+        }
+      ],
+      "successFeedback": "Into shows movement; in describes position.",
+      "hint": "The verb poured describes movement toward a container.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Since and for",
+      "instruction": "Tell whether the phrase gives a starting point or a duration.",
+      "sentence": {
+        "id": "prep-s4-since-for",
+        "title": "Starter Sentence · Start Point ('since') vs Length ('for')",
+        "rawText": "Mira has practised music since June for one hour daily.",
+        "contextTag": "Daily Routine",
+        "note": "'since' marks the starting point ('since June'), while 'for' measures total duration ('for one hour')!",
+        "tokens": [
+          {
+            "id": "ps4-t1",
+            "text": "Mira",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "Names who practises.",
+            "grammaticalRoleExplanation": "Singular Subject.",
+            "linkedTokenIds": [
+              "ps4-t3"
+            ]
+          },
+          {
+            "id": "ps4-t2",
+            "text": "has",
+            "category": "verb",
+            "groupRole": "predicate",
+            "roleLabel": "Present Perfect Helper",
+            "meaningInSentence": "Links past start to now.",
+            "grammaticalRoleExplanation": "Common partner with 'since' and 'for'.",
+            "linkedTokenIds": [
+              "ps4-t3"
+            ]
+          },
+          {
+            "id": "ps4-t3",
+            "text": "practised",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Main Verb",
+            "meaningInSentence": "Names the action.",
+            "grammaticalRoleExplanation": "Past participle in Present Perfect.",
+            "linkedTokenIds": [
+              "ps4-t2"
+            ]
+          },
+          {
+            "id": "ps4-t4",
+            "text": "music",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Direct Object",
+            "meaningInSentence": "Names what Mira practises.",
+            "grammaticalRoleExplanation": "Object of 'practised'.",
+            "linkedTokenIds": [
+              "ps4-t3"
+            ]
+          },
+          {
+            "id": "ps4-t5",
+            "text": "since",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Start Point (since)",
+            "meaningInSentence": "Points to when it began.",
+            "grammaticalRoleExplanation": "Always followed by a point on the calendar/clock ('since June', 'since 2021').",
+            "linkedTokenIds": [
+              "ps4-t6"
+            ]
+          },
+          {
+            "id": "ps4-t6",
+            "text": "June",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Starting Point",
+            "meaningInSentence": "Month when practice started.",
+            "grammaticalRoleExplanation": "Point in time after 'since'.",
+            "linkedTokenIds": [
+              "ps4-t5"
+            ]
+          },
+          {
+            "id": "ps4-t7",
+            "text": "for",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Duration (for)",
+            "meaningInSentence": "Measures how long.",
+            "grammaticalRoleExplanation": "Always followed by a measured length of time ('for one hour', 'for three years').",
+            "linkedTokenIds": [
+              "ps4-t9"
+            ]
+          },
+          {
+            "id": "ps4-t8",
+            "text": "one",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Numeral",
+            "meaningInSentence": "Counts 1 hour.",
+            "grammaticalRoleExplanation": "Measures length.",
+            "linkedTokenIds": [
+              "ps4-t9"
+            ]
+          },
+          {
+            "id": "ps4-t9",
+            "text": "hour",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Duration Noun",
+            "meaningInSentence": "Length of daily practice.",
+            "grammaticalRoleExplanation": "Object of 'for'.",
+            "linkedTokenIds": [
+              "ps4-t7"
+            ]
+          },
+          {
+            "id": "ps4-t10",
+            "text": "daily",
+            "category": "adverb",
+            "groupRole": "predicate",
+            "roleLabel": "Frequency Adverb",
+            "meaningInSentence": "Every day.",
+            "grammaticalRoleExplanation": "No preposition before 'daily / every day'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps4-t3"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps4-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps4-t1"
+            ],
+            "questionPrompt": "Who has practised?",
+            "plainExplanation": "'Mira' is the Subject.",
+            "textbookRule": "Use 'since' + starting point, and 'for' + total length of time.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-prep-bridge"
+            ]
+          },
+          {
+            "id": "ps4-pred",
+            "role": "predicate",
+            "label": "Predicate",
+            "tokenIds": [
+              "ps4-t2",
+              "ps4-t3",
+              "ps4-t4",
+              "ps4-t5",
+              "ps4-t6",
+              "ps4-t7",
+              "ps4-t8",
+              "ps4-t9",
+              "ps4-t10"
+            ],
+            "questionPrompt": "How do 'since' and 'for' differ?",
+            "plainExplanation": "'since June' names when it began; 'for one hour' counts how long each session lasts.",
+            "textbookRule": "Use 'during' inside a named event ('during monsoon'), 'by' for a deadline, and 'until' for continuous duration up to a stop point.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-pseb9-ch3-prepositions",
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "Mira",
+          "subjectHeadWord": "Mira",
+          "predicateText": "has practised music since June for one hour daily.",
+          "predicateHeadWord": "practised",
+          "patternNote": "since (Start Point: June) vs for (Length: one hour)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps4-t1",
+        "ps4-t2"
+      ],
+      "predicateTokenIds": [
+        "ps4-t3",
+        "ps4-t4",
+        "ps4-t5",
+        "ps4-t6",
+        "ps4-t7",
+        "ps4-t8"
+      ],
+      "imperativeQuestion": "What does 'since June' tell us?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "When the practice began",
+          "isCorrect": true,
+          "feedback": "Correct. Since introduces a starting point."
+        },
+        {
+          "id": "b",
+          "label": "How long each practice lasts",
+          "isCorrect": false,
+          "feedback": "For one hour gives the duration."
+        },
+        {
+          "id": "c",
+          "label": "Where the practice happens",
+          "isCorrect": false,
+          "feedback": "These phrases express time, not place."
+        }
+      ],
+      "successFeedback": "Since marks the beginning point; for gives a length of time.",
+      "hint": "June is a point on the calendar; one hour is a duration.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-5",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "By and until",
+      "instruction": "Choose the phrase that gives the deadline.",
+      "sentence": {
+        "id": "prep-s4-by-until",
+        "title": "Compare Sentence · Deadline ('by') vs Endpoint ('until')",
+        "rawText": "Return the library books by Friday; we stay open until four.",
+        "contextTag": "Library Rules",
+        "note": "'by Friday' = on or before Friday (deadline); 'until four' = open continuously up to 4:00 p.m.!",
+        "tokens": [
+          {
+            "id": "ps4c-t1",
+            "text": "Return",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Imperative Verb",
+            "meaningInSentence": "Polite library rule.",
+            "grammaticalRoleExplanation": "Understood Subject is 'you'.",
+            "linkedTokenIds": [
+              "ps4c-t4"
+            ]
+          },
+          {
+            "id": "ps4c-t2",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Points to the books.",
+            "grammaticalRoleExplanation": "Determiner in Object.",
+            "linkedTokenIds": [
+              "ps4c-t4"
+            ]
+          },
+          {
+            "id": "ps4c-t3",
+            "text": "library",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Modifier",
+            "meaningInSentence": "Specifies library books.",
+            "grammaticalRoleExplanation": "Modifies 'books'.",
+            "linkedTokenIds": [
+              "ps4c-t4"
+            ]
+          },
+          {
+            "id": "ps4c-t4",
+            "text": "books",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Direct Object",
+            "meaningInSentence": "Names what to return.",
+            "grammaticalRoleExplanation": "Object of 'Return'.",
+            "linkedTokenIds": [
+              "ps4c-t1"
+            ]
+          },
+          {
+            "id": "ps4c-t5",
+            "text": "by",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Deadline (by)",
+            "meaningInSentence": "Means 'not later than Friday'.",
+            "grammaticalRoleExplanation": "Use 'by' for a single-action deadline (submit by, finish by).",
+            "linkedTokenIds": [
+              "ps4c-t6"
+            ]
+          },
+          {
+            "id": "ps4c-t6",
+            "text": "Friday;",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Deadline Day",
+            "meaningInSentence": "Final due day.",
+            "grammaticalRoleExplanation": "Object of 'by'.",
+            "linkedTokenIds": [
+              "ps4c-t5"
+            ]
+          },
+          {
+            "id": "ps4c-t7",
+            "text": "we",
+            "category": "pronoun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject (Clause 2)",
+            "meaningInSentence": "Refers to the library staff.",
+            "grammaticalRoleExplanation": "Subject of the second clause.",
+            "linkedTokenIds": [
+              "ps4c-t8"
+            ]
+          },
+          {
+            "id": "ps4c-t8",
+            "text": "stay",
+            "category": "verb",
+            "groupRole": "predicate",
+            "roleLabel": "Continuous Verb",
+            "meaningInSentence": "Continues open.",
+            "grammaticalRoleExplanation": "Continuous state pairing with 'until'.",
+            "linkedTokenIds": [
+              "ps4c-t7"
+            ]
+          },
+          {
+            "id": "ps4c-t9",
+            "text": "open",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Complement",
+            "meaningInSentence": "Describes the library state.",
+            "grammaticalRoleExplanation": "Complement of 'stay'.",
+            "linkedTokenIds": [
+              "ps4c-t8"
+            ]
+          },
+          {
+            "id": "ps4c-t10",
+            "text": "until",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Endpoint (until)",
+            "meaningInSentence": "Continues up to 4 p.m.",
+            "grammaticalRoleExplanation": "Use 'until/till' when an ongoing state stops at that time.",
+            "linkedTokenIds": [
+              "ps4c-t11"
+            ]
+          },
+          {
+            "id": "ps4c-t11",
+            "text": "four",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Stop Time",
+            "meaningInSentence": "Closing hour.",
+            "grammaticalRoleExplanation": "Object of 'until'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps4c-t10"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps4c-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps4c-t7"
+            ],
+            "questionPrompt": "Who stays open?",
+            "plainExplanation": "'we' is the Subject of the second clause (understood 'you' in the first).",
+            "textbookRule": "Separate one-time deadlines ('by') from continuous states ('until').",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-prep-bridge"
+            ]
+          },
+          {
+            "id": "ps4c-pred",
+            "role": "predicate",
+            "label": "Predicate",
+            "tokenIds": [
+              "ps4c-t1",
+              "ps4c-t2",
+              "ps4c-t3",
+              "ps4c-t4",
+              "ps4c-t5",
+              "ps4c-t6",
+              "ps4c-t8",
+              "ps4c-t9",
+              "ps4c-t10",
+              "ps4c-t11"
+            ],
+            "questionPrompt": "Why 'by Friday' vs 'until four'?",
+            "plainExplanation": "Returning a book is a single act ('by Friday'); staying open continues up to a stop point ('until four').",
+            "textbookRule": "'by' = not later than; 'until / till' = continuing up to.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "we (and understood you)",
+          "subjectHeadWord": "we",
+          "predicateText": "Return ... by Friday; stay open until four.",
+          "predicateHeadWord": "Return",
+          "patternNote": "by Friday (Deadline: on or before) vs until four (Continuous up to stop time)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps4c-t7"
+      ],
+      "predicateTokenIds": [
+        "ps4c-t1",
+        "ps4c-t2",
+        "ps4c-t3",
+        "ps4c-t4",
+        "ps4c-t5",
+        "ps4c-t6",
+        "ps4c-t8",
+        "ps4c-t9",
+        "ps4c-t10",
+        "ps4c-t11"
+      ],
+      "imperativeQuestion": "Which phrase sets the latest time for returning the books?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "by Friday",
+          "isCorrect": true,
+          "feedback": "Yes. By Friday means no later than Friday."
+        },
+        {
+          "id": "b",
+          "label": "until four",
+          "isCorrect": false,
+          "feedback": "Until four describes how long the library stays open."
+        },
+        {
+          "id": "c",
+          "label": "in a box",
+          "isCorrect": false,
+          "feedback": "In a box describes place, not a deadline."
+        }
+      ],
+      "successFeedback": "By sets a deadline; until marks the endpoint of an ongoing time period.",
+      "hint": "One phrase tells when a task must be done; the other tells how long opening continues.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-6",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "With and by",
+      "instruction": "Identify the tool used and the way of travelling.",
+      "sentence": {
+        "id": "prep-s9-with-by",
+        "title": "Starter Sentence · Tool ('with') & Means ('by')",
+        "rawText": "Arjun sliced fresh papaya with a knife and rode home by bus.",
+        "contextTag": "Everyday Means",
+        "note": "Use 'with' for physical tools ('with a knife'), 'by + vehicle' (no 'a/the') for travel—except 'on foot' and 'in a car'!",
+        "tokens": [
+          {
+            "id": "ps9-t1",
+            "text": "Arjun",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "Names who sliced and rode.",
+            "grammaticalRoleExplanation": "Subject.",
+            "linkedTokenIds": [
+              "ps9-t2"
+            ]
+          },
+          {
+            "id": "ps9-t2",
+            "text": "sliced",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Finite Verb 1",
+            "meaningInSentence": "Cutting action.",
+            "grammaticalRoleExplanation": "Paired with tool phrase 'with a knife'.",
+            "linkedTokenIds": [
+              "ps9-t4"
+            ]
+          },
+          {
+            "id": "ps9-t3",
+            "text": "fresh",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Adjective",
+            "meaningInSentence": "Describes papaya.",
+            "grammaticalRoleExplanation": "Modifies 'papaya'.",
+            "linkedTokenIds": [
+              "ps9-t4"
+            ]
+          },
+          {
+            "id": "ps9-t4",
+            "text": "papaya",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Direct Object",
+            "meaningInSentence": "Healthy fruit.",
+            "grammaticalRoleExplanation": "Object of 'sliced'.",
+            "linkedTokenIds": [
+              "ps9-t2"
+            ]
+          },
+          {
+            "id": "ps9-t5",
+            "text": "with",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Tool (with)",
+            "meaningInSentence": "Marks the cutting instrument.",
+            "grammaticalRoleExplanation": "Always 'with' (never 'by') before a tool like 'a knife'.",
+            "linkedTokenIds": [
+              "ps9-t7"
+            ]
+          },
+          {
+            "id": "ps9-t6",
+            "text": "a",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Article",
+            "meaningInSentence": "One knife.",
+            "grammaticalRoleExplanation": "Determiner.",
+            "linkedTokenIds": [
+              "ps9-t7"
+            ]
+          },
+          {
+            "id": "ps9-t7",
+            "text": "knife",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Instrument",
+            "meaningInSentence": "Physical tool used.",
+            "grammaticalRoleExplanation": "Object of 'with'.",
+            "linkedTokenIds": [
+              "ps9-t5"
+            ]
+          },
+          {
+            "id": "ps9-t8",
+            "text": "and",
+            "category": "conjunction",
+            "groupRole": "predicate",
+            "roleLabel": "Conjunction",
+            "meaningInSentence": "Joins second action.",
+            "grammaticalRoleExplanation": "Compound predicate linker.",
+            "linkedTokenIds": [
+              "ps9-t2",
+              "ps9-t9"
+            ]
+          },
+          {
+            "id": "ps9-t9",
+            "text": "rode",
+            "category": "verb",
+            "groupRole": "predicate",
+            "roleLabel": "Finite Verb 2",
+            "meaningInSentence": "Travelled.",
+            "grammaticalRoleExplanation": "Second verb.",
+            "linkedTokenIds": [
+              "ps9-t11"
+            ]
+          },
+          {
+            "id": "ps9-t10",
+            "text": "home",
+            "category": "adverb",
+            "groupRole": "predicate",
+            "roleLabel": "Place Adverb",
+            "meaningInSentence": "Destination without 'to'.",
+            "grammaticalRoleExplanation": "'home' works adverbially without 'to'.",
+            "linkedTokenIds": [
+              "ps9-t9"
+            ]
+          },
+          {
+            "id": "ps9-t11",
+            "text": "by",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Transport (by)",
+            "meaningInSentence": "Shows mode of travel.",
+            "grammaticalRoleExplanation": "Use 'by + vehicle' with NO article ('by bus, by train'), and 'on foot' for walking.",
+            "linkedTokenIds": [
+              "ps9-t12"
+            ]
+          },
+          {
+            "id": "ps9-t12",
+            "text": "bus",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Transport Mode",
+            "meaningInSentence": "Vehicle category.",
+            "grammaticalRoleExplanation": "Bare noun after 'by'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps9-t11"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps9-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps9-t1"
+            ],
+            "questionPrompt": "Who sliced and rode?",
+            "plainExplanation": "'Arjun' is the Subject.",
+            "textbookRule": "Distinguish tool ('with'), transport ('by' vs 'on foot'), and material ('made of / from').",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-pseb9-ch3-prepositions"
+            ]
+          },
+          {
+            "id": "ps9-pred",
+            "role": "predicate",
+            "label": "Predicate",
+            "tokenIds": [
+              "ps9-t2",
+              "ps9-t3",
+              "ps9-t4",
+              "ps9-t5",
+              "ps9-t6",
+              "ps9-t7",
+              "ps9-t8",
+              "ps9-t9",
+              "ps9-t10",
+              "ps9-t11",
+              "ps9-t12"
+            ],
+            "questionPrompt": "Which prepositions show tool and travel?",
+            "plainExplanation": "'with a knife' (tool) and 'by bus' (transport mode; walking is always 'on foot').",
+            "textbookRule": "Use 'by' for vehicle mode without 'a/the' ('by train'), 'in a car', and 'on foot'.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "Arjun",
+          "subjectHeadWord": "Arjun",
+          "predicateText": "sliced fresh papaya with a knife and rode home by bus.",
+          "predicateHeadWord": "sliced",
+          "patternNote": "with (Tool: a knife) · by (Transport: bus; walking = on foot)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps9-t1"
+      ],
+      "predicateTokenIds": [
+        "ps9-t2",
+        "ps9-t3",
+        "ps9-t4",
+        "ps9-t5",
+        "ps9-t6",
+        "ps9-t7",
+        "ps9-t8",
+        "ps9-t9",
+        "ps9-t10",
+        "ps9-t11",
+        "ps9-t12"
+      ],
+      "imperativeQuestion": "Which phrase names the tool used to slice the papaya?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "with a knife",
+          "isCorrect": true,
+          "feedback": "Correct. With introduces the instrument."
+        },
+        {
+          "id": "b",
+          "label": "by bus",
+          "isCorrect": false,
+          "feedback": "By bus tells the means of transport."
+        },
+        {
+          "id": "c",
+          "label": "rode home",
+          "isCorrect": false,
+          "feedback": "This is the action and destination, not the tool."
+        }
+      ],
+      "successFeedback": "With a knife names the instrument; by bus names the transport mode.",
+      "hint": "Ask what Arjun used to slice the fruit.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-pseb9-ch3-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-7",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Route: across and through",
+      "instruction": "Read the route described by the two prepositional phrases.",
+      "sentence": {
+        "id": "prep-s8-paths",
+        "title": "Starter Sentence · Path Shapes (across / through)",
+        "rawText": "The cyclists rode across the bridge and through the forest.",
+        "contextTag": "Morning Ride",
+        "note": "Picture the shape: 'across' crosses a flat surface from side to side; 'through' enters and passes inside a 3D space!",
+        "tokens": [
+          {
+            "id": "ps8-t1",
+            "text": "The",
+            "category": "determiner",
+            "groupRole": "subject",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies the cyclists.",
+            "grammaticalRoleExplanation": "Opens Subject.",
+            "linkedTokenIds": [
+              "ps8-t2"
+            ]
+          },
+          {
+            "id": "ps8-t2",
+            "text": "cyclists",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "Names the riders.",
+            "grammaticalRoleExplanation": "Plural Subject.",
+            "linkedTokenIds": [
+              "ps8-t3"
+            ]
+          },
+          {
+            "id": "ps8-t3",
+            "text": "rode",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Motion Verb",
+            "meaningInSentence": "Past cycling movement.",
+            "grammaticalRoleExplanation": "Verb describing travel along a route.",
+            "linkedTokenIds": [
+              "ps8-t2"
+            ]
+          },
+          {
+            "id": "ps8-t4",
+            "text": "across",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Surface Path (across)",
+            "meaningInSentence": "From one side to the other over a surface.",
+            "grammaticalRoleExplanation": "Use 'across' for bridges, roads, fields, and rivers.",
+            "linkedTokenIds": [
+              "ps8-t6"
+            ]
+          },
+          {
+            "id": "ps8-t5",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Points to the bridge.",
+            "grammaticalRoleExplanation": "Determiner.",
+            "linkedTokenIds": [
+              "ps8-t6"
+            ]
+          },
+          {
+            "id": "ps8-t6",
+            "text": "bridge",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "2D Surface",
+            "meaningInSentence": "Spans the river.",
+            "grammaticalRoleExplanation": "Object of 'across'.",
+            "linkedTokenIds": [
+              "ps8-t4"
+            ]
+          },
+          {
+            "id": "ps8-t7",
+            "text": "and",
+            "category": "conjunction",
+            "groupRole": "predicate",
+            "roleLabel": "Conjunction",
+            "meaningInSentence": "Joins the two route legs.",
+            "grammaticalRoleExplanation": "Coordinates two prepositional phrases.",
+            "linkedTokenIds": [
+              "ps8-t4",
+              "ps8-t8"
+            ]
+          },
+          {
+            "id": "ps8-t8",
+            "text": "through",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "3D Path (through)",
+            "meaningInSentence": "Enters, moves inside, and exits a 3D space.",
+            "grammaticalRoleExplanation": "Use 'through' for tunnels, forests, crowds, and open windows.",
+            "linkedTokenIds": [
+              "ps8-t10"
+            ]
+          },
+          {
+            "id": "ps8-t9",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Points to the forest.",
+            "grammaticalRoleExplanation": "Determiner.",
+            "linkedTokenIds": [
+              "ps8-t10"
+            ]
+          },
+          {
+            "id": "ps8-t10",
+            "text": "forest",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "3D Volume",
+            "meaningInSentence": "Trees surrounding the path.",
+            "grammaticalRoleExplanation": "Object of 'through'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps8-t8"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps8-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps8-t1",
+              "ps8-t2"
+            ],
+            "questionPrompt": "Who rode?",
+            "plainExplanation": "'The cyclists' is the Subject.",
+            "textbookRule": "Match path prepositions to geometry: surface ('across'), 3D tunnel/trees ('through'), or line ('along').",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-pseb9-ch3-prepositions"
+            ]
+          },
+          {
+            "id": "ps8-pred",
+            "role": "predicate",
+            "label": "Predicate",
+            "tokenIds": [
+              "ps8-t3",
+              "ps8-t4",
+              "ps8-t5",
+              "ps8-t6",
+              "ps8-t7",
+              "ps8-t8",
+              "ps8-t9",
+              "ps8-t10"
+            ],
+            "questionPrompt": "How do 'across' and 'through' differ?",
+            "plainExplanation": "'across the bridge' goes over an open surface; 'through the forest' goes inside surrounded by trees.",
+            "textbookRule": "Use 'along' when following the length of a road, canal, or river bank.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "The cyclists",
+          "subjectHeadWord": "cyclists",
+          "predicateText": "rode across the bridge and through the forest.",
+          "predicateHeadWord": "rode",
+          "patternNote": "Paths: across (2D surface: bridge) · through (3D volume: forest)."
+        }
+      },
+      "subjectTokenIds": [
+        "ps8-t1",
+        "ps8-t2"
+      ],
+      "predicateTokenIds": [
+        "ps8-t3",
+        "ps8-t4",
+        "ps8-t5",
+        "ps8-t6",
+        "ps8-t7",
+        "ps8-t8",
+        "ps8-t9",
+        "ps8-t10"
+      ],
+      "imperativeQuestion": "What does 'across the bridge' describe?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "A route from one side to the other",
+          "isCorrect": true,
+          "feedback": "Yes. Across describes crossing from one side to another."
+        },
+        {
+          "id": "b",
+          "label": "The cyclists' tool",
+          "isCorrect": false,
+          "feedback": "No instrument is named by across."
+        },
+        {
+          "id": "c",
+          "label": "The time the ride began",
+          "isCorrect": false,
+          "feedback": "Across expresses a path, not a time."
+        }
+      ],
+      "successFeedback": "Across the bridge describes a route from one side to the other.",
+      "hint": "Picture the movement from one side of the bridge to the other.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions"
+      ]
+    },
+    {
+      "id": "prep-practice-8",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Verbs with No Extra Preposition",
+      "instruction": "Check which sentence uses the two verbs directly with their objects.",
+      "sentence": {
+        "id": "prep-s11-zero",
+        "title": "Starter Sentence · Zero-Preposition Verbs & 'within'",
+        "rawText": "Our team discussed the rainwater plan and reached the hall within ten minutes.",
+        "contextTag": "Proofreading",
+        "note": "Do NOT write 'discussed about' or 'reached to/at'! And 'within ten minutes' means before 10 minutes pass.",
+        "tokens": [
+          {
+            "id": "ps11-t1",
+            "text": "Our",
+            "category": "determiner",
+            "groupRole": "subject",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Shows our team.",
+            "grammaticalRoleExplanation": "Opens Subject.",
+            "linkedTokenIds": [
+              "ps11-t2"
+            ]
+          },
+          {
+            "id": "ps11-t2",
+            "text": "team",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Subject Head-Noun",
+            "meaningInSentence": "The student group.",
+            "grammaticalRoleExplanation": "Subject.",
+            "linkedTokenIds": [
+              "ps11-t3"
+            ]
+          },
+          {
+            "id": "ps11-t3",
+            "text": "discussed",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Zero-Prep Verb 1",
+            "meaningInSentence": "Talked about (NO 'about' after!).",
+            "grammaticalRoleExplanation": "Transitive verb taking 'the rainwater plan' directly.",
+            "linkedTokenIds": [
+              "ps11-t6"
+            ]
+          },
+          {
+            "id": "ps11-t4",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies the plan.",
+            "grammaticalRoleExplanation": "Determiner.",
+            "linkedTokenIds": [
+              "ps11-t6"
+            ]
+          },
+          {
+            "id": "ps11-t5",
+            "text": "rainwater",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Modifier",
+            "meaningInSentence": "Project topic.",
+            "grammaticalRoleExplanation": "Modifies 'plan'.",
+            "linkedTokenIds": [
+              "ps11-t6"
+            ]
+          },
+          {
+            "id": "ps11-t6",
+            "text": "plan",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Direct Object",
+            "meaningInSentence": "What we discussed.",
+            "grammaticalRoleExplanation": "Direct Object with no preposition.",
+            "linkedTokenIds": [
+              "ps11-t3"
+            ]
+          },
+          {
+            "id": "ps11-t7",
+            "text": "and",
+            "category": "conjunction",
+            "groupRole": "predicate",
+            "roleLabel": "Conjunction",
+            "meaningInSentence": "Joins second verb.",
+            "grammaticalRoleExplanation": "Links predicates.",
+            "linkedTokenIds": [
+              "ps11-t3",
+              "ps11-t8"
+            ]
+          },
+          {
+            "id": "ps11-t8",
+            "text": "reached",
+            "category": "verb",
+            "groupRole": "predicate",
+            "roleLabel": "Zero-Prep Verb 2",
+            "meaningInSentence": "Arrived at (NO 'to/at' after!).",
+            "grammaticalRoleExplanation": "Transitive verb taking 'the hall' directly.",
+            "linkedTokenIds": [
+              "ps11-t10"
+            ]
+          },
+          {
+            "id": "ps11-t9",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies the hall.",
+            "grammaticalRoleExplanation": "Determiner.",
+            "linkedTokenIds": [
+              "ps11-t10"
+            ]
+          },
+          {
+            "id": "ps11-t10",
+            "text": "hall",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Direct Object",
+            "meaningInSentence": "Destination.",
+            "grammaticalRoleExplanation": "Direct Object with no preposition.",
+            "linkedTokenIds": [
+              "ps11-t8"
+            ]
+          },
+          {
+            "id": "ps11-t11",
+            "text": "within",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Upper Limit (within)",
+            "meaningInSentence": "Before 10 minutes pass.",
+            "grammaticalRoleExplanation": "Contrast: 'within' = anytime before the end; 'in' = at the end of.",
+            "linkedTokenIds": [
+              "ps11-t13"
+            ]
+          },
+          {
+            "id": "ps11-t12",
+            "text": "ten",
+            "category": "determiner",
+            "groupRole": "predicate",
+            "roleLabel": "Numeral",
+            "meaningInSentence": "10.",
+            "grammaticalRoleExplanation": "Counts minutes.",
+            "linkedTokenIds": [
+              "ps11-t13"
+            ]
+          },
+          {
+            "id": "ps11-t13",
+            "text": "minutes",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Time Limit",
+            "meaningInSentence": "Time window.",
+            "grammaticalRoleExplanation": "Object of 'within'.",
+            "punctuationAfter": ".",
+            "linkedTokenIds": [
+              "ps11-t11"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "ps11-subj",
+            "role": "subject",
+            "label": "Subject",
+            "tokenIds": [
+              "ps11-t1",
+              "ps11-t2"
+            ],
+            "questionPrompt": "Who discussed and reached?",
+            "plainExplanation": "'Our team' is the Subject.",
+            "textbookRule": "Transitive verbs like 'discuss, enter, reach, order, await, resemble' take Direct Objects without prepositions.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-assam-ch14-prepositions",
+              "src-prep-bridge"
+            ]
+          },
+          {
+            "id": "ps11-pred",
+            "role": "predicate",
+            "label": "Predicate",
+            "tokenIds": [
+              "ps11-t3",
+              "ps11-t4",
+              "ps11-t5",
+              "ps11-t6",
+              "ps11-t7",
+              "ps11-t8",
+              "ps11-t9",
+              "ps11-t10",
+              "ps11-t11",
+              "ps11-t12",
+              "ps11-t13"
+            ],
+            "questionPrompt": "Which verbs skip prepositions here?",
+            "plainExplanation": "'discussed the rainwater plan' (no 'about') and 'reached the hall' (no 'to/at').",
+            "textbookRule": "Use 'within' for 'before the end of a period' vs 'in' for 'at the end of'.",
+            "provenance": "supplementary-bridge",
+            "sourceRefIds": [
+              "src-od10-ch5-prepositions",
+              "src-prep-bridge"
+            ]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "Our team",
+          "subjectHeadWord": "team",
+          "predicateText": "discussed the rainwater plan and reached the hall within ten minutes.",
+          "predicateHeadWord": "discussed",
+          "patternNote": "Zero-Prep Verbs: discussed + plan | reached + hall (not 'about/to')."
+        }
+      },
+      "subjectTokenIds": [
+        "ps11-t1",
+        "ps11-t2"
+      ],
+      "predicateTokenIds": [
+        "ps11-t3",
+        "ps11-t4",
+        "ps11-t5",
+        "ps11-t6",
+        "ps11-t7",
+        "ps11-t8",
+        "ps11-t9",
+        "ps11-t10",
+        "ps11-t11",
+        "ps11-t12",
+        "ps11-t13"
+      ],
+      "imperativeQuestion": "Which sentence is correct in standard English?",
+      "imperativeOptions": [
+        {
+          "id": "a",
+          "label": "We discussed the plan and reached the hall.",
+          "isCorrect": true,
+          "feedback": "Correct. Discuss and reach take direct objects in these meanings."
+        },
+        {
+          "id": "b",
+          "label": "We discussed about the plan and reached to the hall.",
+          "isCorrect": false,
+          "feedback": "Remove about after discussed and to after reached."
+        },
+        {
+          "id": "c",
+          "label": "We discussed on the plan and reached at the hall.",
+          "isCorrect": false,
+          "feedback": "These prepositions are not used with discuss and reach in these meanings."
+        }
+      ],
+      "successFeedback": "Discuss and reach connect directly to their objects in these sentences.",
+      "hint": "Do not repeat a relationship already contained in the verb.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": [
+        "src-od10-ch5-prepositions",
+        "src-assam-ch14-prepositions",
+        "src-prep-bridge"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,173 @@
+{
+  "lessonId": "c9-lesson-pronouns",
+  "missionId": "c9-mission-11",
+  "classLevel": 9,
+  "moduleId": "cat-nouns-modifiers",
+  "moduleTitle": "Nouns, Pronouns & Modifiers",
+  "missionTitle": "Pronoun Pathfinders",
+  "topic": "Personal, Object, Reflexive and Relative Pronouns",
+  "estimatedMinutes": 8,
+  "situationBrief": {
+    "title": "Pronoun Pathfinders",
+    "description": "Follow the words that replace nouns and see how their role changes in a sentence.",
+    "characterId": "mira",
+    "characterExpression": "explaining"
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Recognize personal pronouns that replace a person or thing already named or understood.",
+      "Choose subject forms such as I, she and they for subjects, and object forms such as me, her and them after verbs or prepositions.",
+      "Recognize reflexive pronouns that refer back to the subject and relative pronouns that connect information to a noun."
+    ],
+    "knowledgeOutcome": "Track who is acting, who receives an action and which noun a pronoun refers to."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-assam-ch5-pronouns",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam",
+      "bookTitle": "A New Method English Grammar",
+      "chapter": "Chapter 5: Pronouns",
+      "bookPages": "64-73",
+      "pdfPages": "73-82",
+      "provenance": "textbook-derived",
+      "note": "Class IX–X reference for pronoun classes and their use; this lesson focuses on clear reference, role and case."
+    },
+    {
+      "id": "src-od9-ch1-pronoun-wordclass",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
+      "chapter": "Chapter 1: Parts of a Sentence, Section C: Word Classes",
+      "bookPages": "8-22",
+      "pdfPages": "14-28",
+      "provenance": "textbook-derived",
+      "note": "Introduces pronouns as words that stand for nouns and notes agreement with the nouns they refer to."
+    }
+  ],
+  "activeRelationshipTypes": ["pronoun-noun", "verb-subject"],
+  "sentences": [
+    {
+      "id": "pro-s1",
+      "title": "She Gave the Map to Me",
+      "rawText": "She gave the map to me, and I thanked her.",
+      "contextTag": "Classroom",
+      "note": "She and I are subject forms; me and her are object forms.",
+      "tokens": [
+        { "id": "pro1-t1", "text": "She", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Pronoun", "meaningInSentence": "Names the person who gave the map.", "grammaticalRoleExplanation": "She is a subject form because it performs the action 'gave'." },
+        { "id": "pro1-t2", "text": "gave", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what she did.", "grammaticalRoleExplanation": "The verb completes the predicate." },
+        { "id": "pro1-t3", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to a particular map.", "grammaticalRoleExplanation": "Introduces the noun 'map'." },
+        { "id": "pro1-t4", "text": "map", "category": "noun", "groupRole": "predicate", "roleLabel": "Object Noun", "meaningInSentence": "Names what she gave.", "grammaticalRoleExplanation": "The map receives the action 'gave'." },
+        { "id": "pro1-t5", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Introduces the receiver.", "grammaticalRoleExplanation": "A pronoun after a preposition uses its object form." },
+        { "id": "pro1-t6", "text": "me", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Object Pronoun", "meaningInSentence": "Names the receiver of the map.", "grammaticalRoleExplanation": "Me is the object form used after the preposition 'to'." },
+        { "id": "pro1-t7", "text": "and", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Conjunction", "meaningInSentence": "Joins the two related actions.", "grammaticalRoleExplanation": "Connects the clauses." },
+        { "id": "pro1-t8", "text": "I", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Pronoun", "meaningInSentence": "Names the person who thanked her.", "grammaticalRoleExplanation": "I is a subject form because it performs the action 'thanked'." },
+        { "id": "pro1-t9", "text": "thanked", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Verb", "meaningInSentence": "Tells what I did.", "grammaticalRoleExplanation": "Completes the second clause." },
+        { "id": "pro1-t10", "text": "her", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Object Pronoun", "meaningInSentence": "Names who received thanks.", "grammaticalRoleExplanation": "Her is the object form receiving the action 'thanked'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pro1-g1", "role": "subject", "label": "Subject", "tokenIds": ["pro1-t1", "pro1-t8"], "questionPrompt": "Who gave the map and who thanked her?", "plainExplanation": "She gave the map; I thanked her.", "textbookRule": "Subject pronouns do the action; object pronouns receive an action or follow a preposition.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch5-pronouns", "src-od9-ch1-pronoun-wordclass"] },
+        { "id": "pro1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["pro1-t2", "pro1-t3", "pro1-t4", "pro1-t5", "pro1-t6", "pro1-t7", "pro1-t9", "pro1-t10"], "questionPrompt": "What happened?", "plainExplanation": "The predicates tell what she and I did and who received the actions.", "textbookRule": "Use object forms such as me and her after a verb or a preposition when the pronoun is an object.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch5-pronouns", "src-od9-ch1-pronoun-wordclass"] }
+      ],
+      "relationships": [
+        { "id": "pro1-r1", "type": "verb-subject", "label": "Subject Pronoun → Verb", "fromTokenIds": ["pro1-t1"], "toTokenIds": ["pro1-t2"], "explanation": "She is the subject of 'gave'.", "activeInLesson": true },
+        { "id": "pro1-r2", "type": "pronoun-noun", "label": "Object Pronoun", "fromTokenIds": ["pro1-t6"], "toTokenIds": ["pro1-t4"], "explanation": "Me is the receiver of the map after 'to'.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "She … and I", "subjectHeadWord": "She and I", "predicateText": "gave the map to me … thanked her", "predicateHeadWord": "gave and thanked", "patternNote": "Subject Pronouns + Verbs + Object Pronouns" }
+    },
+    {
+      "id": "pro-s2",
+      "title": "The Student Who Won",
+      "rawText": "The student who won the quiz thanked us.",
+      "contextTag": "Class Quiz",
+      "note": "Who refers to student and introduces extra information about that student.",
+      "tokens": [
+        { "id": "pro2-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to a particular student.", "grammaticalRoleExplanation": "Introduces the noun 'student'." },
+        { "id": "pro2-t2", "text": "student", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Noun", "meaningInSentence": "Names the person who won.", "grammaticalRoleExplanation": "The relative pronoun 'who' refers back to this noun." },
+        { "id": "pro2-t3", "text": "who", "category": "pronoun", "groupRole": "subject", "roleLabel": "Relative Pronoun", "meaningInSentence": "Refers to the student.", "grammaticalRoleExplanation": "Who refers to a person and introduces the clause 'who won the quiz'." },
+        { "id": "pro2-t4", "text": "won", "category": "verb", "groupRole": "subject", "roleLabel": "Verb in Relative Clause", "meaningInSentence": "Tells what the student did.", "grammaticalRoleExplanation": "The relative clause gives information about the student." },
+        { "id": "pro2-t5", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to the quiz in this context.", "grammaticalRoleExplanation": "Introduces the noun 'quiz'." },
+        { "id": "pro2-t6", "text": "quiz", "category": "noun", "groupRole": "subject", "roleLabel": "Noun", "meaningInSentence": "Names what the student won.", "grammaticalRoleExplanation": "Completes the relative clause." },
+        { "id": "pro2-t7", "text": "thanked", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what the student did next.", "grammaticalRoleExplanation": "Begins the main predicate." },
+        { "id": "pro2-t8", "text": "us", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Object Pronoun", "meaningInSentence": "Names the people who received thanks.", "grammaticalRoleExplanation": "Us is the object form receiving the action 'thanked'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pro2-g1", "role": "subject", "label": "Subject", "tokenIds": ["pro2-t1", "pro2-t2", "pro2-t3", "pro2-t4", "pro2-t5", "pro2-t6"], "questionPrompt": "Who thanked us?", "plainExplanation": "'The student who won the quiz' is the subject noun phrase.", "textbookRule": "A relative pronoun such as who refers back to a noun and introduces more information about it.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch5-pronouns", "src-od9-ch1-pronoun-wordclass"] },
+        { "id": "pro2-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["pro2-t7", "pro2-t8"], "questionPrompt": "Who received thanks?", "plainExplanation": "'thanked us' tells what the student did.", "textbookRule": "Us is an object pronoun because it receives the action of the verb.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch5-pronouns", "src-od9-ch1-pronoun-wordclass"] }
+      ],
+      "relationships": [
+        { "id": "pro2-r1", "type": "pronoun-noun", "label": "Relative Pronoun → Antecedent", "fromTokenIds": ["pro2-t3"], "toTokenIds": ["pro2-t2"], "explanation": "Who refers to the noun 'student'.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "The student who won the quiz", "subjectHeadWord": "student", "predicateText": "thanked us", "predicateHeadWord": "thanked", "patternNote": "Noun + Relative Clause + Verb + Object Pronoun" }
+    },
+    {
+      "id": "pro-s3",
+      "title": "A Reflexive Pronoun",
+      "rawText": "Arjun prepared himself for the quiz.",
+      "contextTag": "Class Quiz",
+      "note": "Himself refers back to the subject Arjun.",
+      "tokens": [
+        { "id": "pro3-t1", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Proper Noun", "meaningInSentence": "Names the person who prepared.", "grammaticalRoleExplanation": "Arjun is the subject of 'prepared'." },
+        { "id": "pro3-t2", "text": "prepared", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what Arjun did.", "grammaticalRoleExplanation": "Completes the predicate." },
+        { "id": "pro3-t3", "text": "himself", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Reflexive Pronoun", "meaningInSentence": "Refers back to Arjun.", "grammaticalRoleExplanation": "A reflexive pronoun refers back to the subject of the sentence." },
+        { "id": "pro3-t4", "text": "for", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Shows what Arjun prepared for.", "grammaticalRoleExplanation": "Begins a phrase that tells the purpose." },
+        { "id": "pro3-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to the quiz.", "grammaticalRoleExplanation": "Introduces the noun 'quiz'." },
+        { "id": "pro3-t6", "text": "quiz", "category": "noun", "groupRole": "predicate", "roleLabel": "Common Noun", "meaningInSentence": "Names what Arjun prepared for.", "grammaticalRoleExplanation": "Completes the prepositional phrase.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pro3-g1", "role": "subject", "label": "Subject", "tokenIds": ["pro3-t1"], "questionPrompt": "Who prepared?", "plainExplanation": "Arjun is the person doing the action.", "textbookRule": "A reflexive pronoun must refer back to the sentence subject.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch5-pronouns", "src-od9-ch1-pronoun-wordclass"] },
+        { "id": "pro3-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["pro3-t2", "pro3-t3", "pro3-t4", "pro3-t5", "pro3-t6"], "questionPrompt": "What did Arjun do?", "plainExplanation": "'prepared himself for the quiz' tells what Arjun did.", "textbookRule": "Reflexive forms include myself, yourself, himself, herself, itself, ourselves, yourselves and themselves.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch5-pronouns", "src-od9-ch1-pronoun-wordclass"] }
+      ],
+      "relationships": [
+        { "id": "pro3-r1", "type": "pronoun-noun", "label": "Reflexive Pronoun → Subject", "fromTokenIds": ["pro3-t3"], "toTokenIds": ["pro3-t1"], "explanation": "Himself refers back to Arjun.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "Arjun", "subjectHeadWord": "Arjun", "predicateText": "prepared himself for the quiz", "predicateHeadWord": "prepared", "patternNote": "Subject + Verb + Reflexive Pronoun + Purpose" }
+    }
+  ],
+  "teachingSequence": [
+    { "stepNumber": 1, "title": "Subject and Object Forms", "subtitle": "Who acts, and who receives the action?", "teachingNotes": ["A pronoun can replace a noun or refer to a person already mentioned.", "Use subject forms (I, she, we, they) for the subject. Use object forms (me, her, us, them) after a verb or preposition."], "targetSentenceId": "pro-s1", "interactiveKind": "highlight", "instruction": "Tap the subject pronoun 'She'." },
+    { "stepNumber": 2, "title": "Pronouns Point Back", "subtitle": "Find the noun a pronoun refers to", "teachingNotes": ["A reflexive pronoun such as himself refers back to the subject.", "A relative pronoun such as who refers to a noun and introduces more information about it."], "targetSentenceId": "pro-s3", "interactiveKind": "highlight", "instruction": "Tap the reflexive pronoun 'himself'." },
+    { "stepNumber": 3, "title": "Relative Pronouns", "subtitle": "Connect a noun to more information", "teachingNotes": ["In 'the student who won the quiz', who refers to the student.", "Look for the noun before the relative pronoun to find its antecedent."], "targetSentenceId": "pro-s2", "interactiveKind": "highlight", "instruction": "Tap the relative pronoun 'who'." }
+  ],
+  "wordLabActivities": [
+    {
+      "activityId": "pro-lab-1",
+      "title": "Subject or Object Form?",
+      "instruction": "Sort each personal pronoun by its form in the pair.",
+      "activityKind": "categorisation",
+      "completeFeedback": "Great work. You separated subject forms from object forms.",
+      "incorrectFeedback": "Say the pronoun with a verb: choose the subject form for the actor and the object form for the receiver or preposition object.",
+      "items": [
+        { "id": "pro-i1", "text": "I", "correctCategory": "subject-form", "explanation": "I is used as a subject: 'I thanked her.'" },
+        { "id": "pro-i2", "text": "me", "correctCategory": "object-form", "explanation": "Me is an object form: 'She thanked me' or 'to me'." },
+        { "id": "pro-i3", "text": "she", "correctCategory": "subject-form", "explanation": "She is used as a subject: 'She gave the map.'" },
+        { "id": "pro-i4", "text": "her", "correctCategory": "object-form", "explanation": "Her is an object form: 'I thanked her.'" },
+        { "id": "pro-i5", "text": "we", "correctCategory": "subject-form", "explanation": "We is used as a subject: 'We read together.'" },
+        { "id": "pro-i6", "text": "us", "correctCategory": "object-form", "explanation": "Us is an object form: 'The guide helped us.'" },
+        { "id": "pro-i7", "text": "they", "correctCategory": "subject-form", "explanation": "They is used as a subject: 'They joined the group.'" },
+        { "id": "pro-i8", "text": "them", "correctCategory": "object-form", "explanation": "Them is an object form: 'We welcomed them.'" }
+      ]
+    }
+  ],
+  "independentPractice": {
+    "title": "Pronoun Check",
+    "instructions": "Choose the pronoun that fits its job in the sentence.",
+    "sentenceId": "pro-s1",
+    "questions": [
+      { "id": "pro-q1", "sentenceId": "pro-s1", "questionText": "Which pronoun is the subject of 'gave'?", "options": [{ "id": "a", "label": "She", "isCorrect": true, "feedback": "Correct. She performs the action 'gave'." }, { "id": "b", "label": "me", "isCorrect": false, "feedback": "Me is the receiver after the preposition 'to'." }, { "id": "c", "label": "her", "isCorrect": false, "feedback": "Her is the object of 'thanked'." }], "explanation": "A subject pronoun performs the verb's action." },
+      { "id": "pro-q2", "sentenceId": "pro-s1", "questionText": "Which form follows the preposition 'to'?", "options": [{ "id": "a", "label": "me", "isCorrect": true, "feedback": "Yes. Use the object form me after 'to'." }, { "id": "b", "label": "I", "isCorrect": false, "feedback": "I is a subject form." }, { "id": "c", "label": "myself", "isCorrect": false, "feedback": "Myself is reflexive and does not fit this meaning." }], "explanation": "Pronouns after prepositions use object forms: to me, for her, with us." },
+      { "id": "pro-q3", "sentenceId": "pro-s2", "questionText": "Which noun does 'who' refer to?", "options": [{ "id": "a", "label": "student", "isCorrect": true, "feedback": "Correct. Who refers back to the student." }, { "id": "b", "label": "quiz", "isCorrect": false, "feedback": "Quiz is inside the relative clause; who refers to the person." }, { "id": "c", "label": "us", "isCorrect": false, "feedback": "Us is an object pronoun in the main predicate." }], "explanation": "The noun a relative pronoun refers to is its antecedent." },
+      { "id": "pro-q4", "sentenceId": "pro-s3", "questionText": "What does 'himself' refer back to?", "options": [{ "id": "a", "label": "Arjun", "isCorrect": true, "feedback": "Correct. The reflexive pronoun refers back to the subject Arjun." }, { "id": "b", "label": "quiz", "isCorrect": false, "feedback": "Quiz is the object of the preposition 'for'." }, { "id": "c", "label": "prepared", "isCorrect": false, "feedback": "Prepared is the verb, not the pronoun's antecedent." }], "explanation": "A reflexive pronoun refers back to the sentence subject." },
+      { "id": "pro-q5", "sentenceId": "pro-s1", "questionText": "Which pronoun receives the action 'thanked'?", "options": [{ "id": "a", "label": "her", "isCorrect": true, "feedback": "Yes. Her receives the action of the verb thanked." }, { "id": "b", "label": "I", "isCorrect": false, "feedback": "I is the subject performing the action." }, { "id": "c", "label": "and", "isCorrect": false, "feedback": "And is a conjunction joining clauses." }], "explanation": "Object pronouns receive an action or follow a preposition." },
+      { "id": "pro-q6", "sentenceId": "pro-s3", "questionText": "Which word is the reflexive pronoun?", "options": [{ "id": "a", "label": "himself", "isCorrect": true, "feedback": "Correct. Himself refers back to the subject Arjun." }, { "id": "b", "label": "Arjun", "isCorrect": false, "feedback": "Arjun is the proper noun subject." }, { "id": "c", "label": "quiz", "isCorrect": false, "feedback": "Quiz is a noun, not a pronoun." }], "explanation": "Himself is a reflexive pronoun because it refers back to the subject." },
+      { "id": "pro-q7", "sentenceId": "pro-s1", "questionText": "Which pronoun is the subject of 'thanked'?", "options": [{ "id": "a", "label": "I", "isCorrect": true, "feedback": "Yes. I performs the action thanked." }, { "id": "b", "label": "her", "isCorrect": false, "feedback": "Her receives the action thanked." }, { "id": "c", "label": "me", "isCorrect": false, "feedback": "Me is the object form after to." }], "explanation": "Use the subject form I for the person performing the action." },
+      { "id": "pro-q8", "sentenceId": "pro-s2", "questionText": "Which word introduces the clause that describes the student?", "options": [{ "id": "a", "label": "who", "isCorrect": true, "feedback": "Correct. Who introduces the relative clause and refers to student." }, { "id": "b", "label": "us", "isCorrect": false, "feedback": "Us is an object pronoun in the main predicate." }, { "id": "c", "label": "the", "isCorrect": false, "feedback": "The is a determiner." }], "explanation": "A relative pronoun such as who introduces a clause that gives information about a noun." }
+    ]
+  },
+  "missionCompletion": {
+    "headline": "Pronoun Pathfinder!",
+    "celebrationMessage": "You can follow pronouns to their nouns and choose the form that fits each sentence role.",
+    "rewardLabel": "Pronoun Pathfinder Badge",
+    "sceneVariant": "noticeboard"
+  }
+}

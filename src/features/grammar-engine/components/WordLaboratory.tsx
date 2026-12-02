@@ -13,7 +13,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -28,6 +28,8 @@ import type {
   WordLabActivity,
 } from '../../../schemas/grammarEngine.schema';
 import {
+  AppShellFooter,
+  AppShellScrollStrip,
   AppShellSubHeader,
   ScrollMoreHint,
   useAppScroll,
@@ -44,7 +46,7 @@ import {
   WordReplacementView,
 } from './WordLabChallengeActivity';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
-import type { GuidedActivityDelegate } from './guidedTypes';
+import type { GuidedActivityDelegate, GuidedFeedbackData } from './guidedTypes';
 
 export interface WordLaboratoryProps {
   isActive?: boolean;
@@ -111,7 +113,6 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   onBackToLesson,
   onFinishMissionPractice,
 }) => {
-  const prefersReducedMotion = Boolean(useReducedMotion());
   const { scrollContainerRef, scrollToTop } = useAppScroll();
   const primaryButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -128,12 +129,21 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
     Record<string, boolean>
   >({});
   const [sheetCollapsedMap, setSheetCollapsedMap] = useState<Record<string, boolean>>({});
+  const [isFeedbackExiting, setIsFeedbackExiting] = useState(false);
+  const [exitingFeedback, setExitingFeedback] = useState<GuidedFeedbackData | null>(null);
+  const [isScrollHintVisible, setIsScrollHintVisible] = useState(false);
+  const handleScrollHintVisibilityChange = useCallback(
+    (isVisible: boolean) => setIsScrollHintVisible(isVisible),
+    [],
+  );
 
   // Categorisation activity specific reset/progress
   const [categoriseResetNonce, setCategoriseResetNonce] = useState(0);
   const [categoriseHasProgress, setCategoriseHasProgress] = useState(false);
 
   const currentActivity = activities[activeIndex] ?? activities[0];
+  const currentActivityId = currentActivity?.id;
+  const previousActivityIdRef = useRef(currentActivityId);
   const allSolved = activities.length > 0 && activities.every((a) => solvedIds.includes(a.id));
 
   useEffect(() => {
@@ -223,6 +233,35 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
   const isBubbleCollapsed = Boolean(speechBubbleCollapsedMap[currentId]);
   const isSheetCollapsed = Boolean(sheetCollapsedMap[currentId]);
+  const isScrollControlShown =
+    isScrollHintVisible && !currentFeedback && !isFeedbackExiting;
+
+  // Keep the feedback layer mounted while it slides away. The scroll control
+  // returns only after that transition has completed.
+  useEffect(() => {
+    if (currentFeedback) {
+      setExitingFeedback(currentFeedback);
+      setIsFeedbackExiting(false);
+      return;
+    }
+    if (!exitingFeedback) {
+      setIsFeedbackExiting(false);
+      return;
+    }
+    setIsFeedbackExiting(true);
+    const timer = window.setTimeout(() => {
+      setIsFeedbackExiting(false);
+      setExitingFeedback(null);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [currentFeedback, exitingFeedback]);
+
+  useEffect(() => {
+    if (previousActivityIdRef.current === currentActivityId) return;
+    previousActivityIdRef.current = currentActivityId;
+    setIsFeedbackExiting(false);
+    setExitingFeedback(null);
+  }, [currentActivityId]);
 
   // Focus primary button when feedback opens for accessibility
   useEffect(() => {
@@ -298,7 +337,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   }
 
   return (
-    <div className="relative min-h-[100dvh] pb-[220px] bg-[#FBF6EA]">
+    <div className="relative bg-[#FBF6EA]">
       {/* ----------------------------------------------------------------------
           TOP LAYER 1: STAGE SUB-HEADER (Compact Stepper Chips A–F)
           ---------------------------------------------------------------------- */}
@@ -353,7 +392,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       {/* ----------------------------------------------------------------------
           BOTTOM LAYER: SCROLLABLE QUESTION CONTENT
           ---------------------------------------------------------------------- */}
-      <main className="max-w-[920px] mx-auto px-3 sm:px-6 pt-4 space-y-4">
+      <main className="max-w-[920px] mx-auto px-3 sm:px-6 pt-4 pb-3 space-y-4">
         {/* Arjun / ShukaJi Collapsible Speech Bubble */}
         <div className="rounded-[18px] bg-[#FFFDF8] border border-[#E6DFCF] p-3.5 shadow-xs flex items-center gap-3">
           <SpeakerPortrait
@@ -482,17 +521,40 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       </main>
 
       {/* ----------------------------------------------------------------------
-          FLOATING SCROLL INDICATOR (Pinned above action bar, monitors AppShell container)
+          FLOATING SCROLL INDICATOR (Reserved AppShell strip, monitors its viewport)
           ---------------------------------------------------------------------- */}
-      <div className="fixed bottom-[140px] right-4 sm:right-6 z-40 pointer-events-auto">
-        <ScrollMoreHint
-          scrollTargetRef={scrollContainerRef ?? undefined}
-          ariaLabel="Scroll down to see more activities"
-          returnToTopAriaLabel="Scroll back to top"
-          minOverflowPx={16}
-          recheckKey={`${currentId}-${checkedState}-${isBubbleCollapsed}-${activeIndex}`}
-        />
-      </div>
+      <AppShellScrollStrip
+        isActive={isActive}
+        isVisible={isScrollHintVisible && !currentFeedback && !isFeedbackExiting}
+      >
+        <div
+          aria-hidden={!isScrollControlShown}
+          inert={!isScrollControlShown}
+          className={[
+            'h-14 w-full flex items-center justify-end pr-4 transition-opacity duration-150',
+            isScrollControlShown
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 pointer-events-none',
+          ].join(' ')}
+          style={{
+            visibility: isScrollControlShown ? 'visible' : 'hidden',
+            transition: isScrollControlShown
+              ? 'opacity 150ms ease, visibility 0s linear 0s'
+              : 'opacity 150ms ease, visibility 0s linear 150ms',
+          }}
+        >
+          <ScrollMoreHint
+            onVisibleChange={handleScrollHintVisibilityChange}
+            ariaLabel="Scroll down to see more activities"
+            returnToTopAriaLabel="Scroll back to top"
+            minOverflowPx={0}
+            reservedSpacePx={56}
+            overflowHysteresisPx={2}
+            recheckKey={`${currentId}-${checkedState}-${isBubbleCollapsed}-${activeIndex}`}
+            scrollTargetRef={scrollContainerRef ?? undefined}
+          />
+        </div>
+      </AppShellScrollStrip>
 
       {/* Optional Light Scrim when feedback sheet is expanded */}
       {currentFeedback && !isSheetCollapsed ? (
@@ -505,22 +567,23 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       {/* ----------------------------------------------------------------------
           MIDDLE LAYER: FEEDBACK SHEET (Slides up from behind action bar, 60% max-h)
           ---------------------------------------------------------------------- */}
-      {currentFeedback ? (
+      {currentFeedback || exitingFeedback ? (
         <aside
           role="status"
           aria-live="polite"
           aria-label="Activity feedback"
           className={[
             'fixed left-0 right-0 z-35 transition-all duration-300 ease-[cubic-bezier(.2,.8,.2,1)]',
-            currentFeedback.status === 'correct'
+            (currentFeedback ?? exitingFeedback)!.status === 'correct'
               ? 'bg-[#E1F7EE] border-t-2 border-[#7CCBA6] text-[#173A2D]'
               : 'bg-[#FDECEC] border-t-2 border-[#E9A3A3] text-[#5E1A1A]',
             'rounded-t-[24px] shadow-[0_-8px_24px_rgba(27,34,80,0.14)]',
-            isSheetCollapsed
+            !currentFeedback || isSheetCollapsed
               ? 'bottom-[126px] max-h-[56px] overflow-hidden'
               : 'bottom-[126px] max-h-[60dvh]',
+            isFeedbackExiting ? 'translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100',
           ].join(' ')}
-          style={{ visibility: currentFeedback ? 'visible' : 'hidden' }}
+          style={{ visibility: currentFeedback || exitingFeedback ? 'visible' : 'hidden' }}
         >
           {/* Grab Handle (tap/swipe to collapse or expand) */}
           <div
@@ -536,7 +599,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           <div className="px-5 pb-5 pt-1 space-y-2 overflow-y-auto max-h-[calc(60dvh-36px)]">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                {currentFeedback.status === 'correct' ? (
+                {(currentFeedback ?? exitingFeedback)!.status === 'correct' ? (
                   <div className="w-7 h-7 rounded-full bg-[#7CCBA6] text-white flex items-center justify-center shrink-0 font-bold text-sm">
                     ✓
                   </div>
@@ -546,10 +609,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 <h4
                   className={[
                     'font-heading text-base sm:text-lg font-extrabold',
-                    currentFeedback.status === 'correct' ? 'text-[#0F4A33]' : 'text-[#8F1D1D]',
+                    (currentFeedback ?? exitingFeedback)!.status === 'correct' ? 'text-[#0F4A33]' : 'text-[#8F1D1D]',
                   ].join(' ')}
                 >
-                  {currentFeedback.title}
+                  {(currentFeedback ?? exitingFeedback)!.title}
                 </h4>
               </div>
 
@@ -571,7 +634,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
             {!isSheetCollapsed ? (
               <p className="text-xs sm:text-sm font-semibold leading-relaxed">
-                {currentFeedback.message}
+                {(currentFeedback ?? exitingFeedback)!.message}
               </p>
             ) : null}
           </div>
@@ -579,9 +642,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       ) : null}
 
       {/* ----------------------------------------------------------------------
-          TOP LAYER: FIXED ACTION BAR (Fixed to bottom, constant height)
+          TOP LAYER: FIXED ACTION BAR (Reserved at the bottom, constant height)
           ---------------------------------------------------------------------- */}
-      <footer className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E6DFCF] px-4 py-3 shadow-[0_-4px_16px_rgba(27,34,80,0.08)] pb-[max(12px,env(safe-area-inset-bottom,0px))]">
+      <AppShellFooter isActive={isActive}>
+      <footer className="relative z-40 w-full bg-white border-t border-[#E6DFCF] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(27,34,80,0.08)]">
         <div className="max-w-[920px] mx-auto space-y-2.5">
           <div className="flex items-center gap-3">
             {/* Left: 56x56 icon button (reset/clear) */}
@@ -678,6 +742,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           </div>
         </div>
       </footer>
+      </AppShellFooter>
     </div>
   );
 };

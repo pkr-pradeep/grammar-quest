@@ -308,7 +308,12 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
       header={lessonHeader}
       utilityMaxWidthClassName="max-w-[920px]"
       scrollContainerRef={lessonScrollRef}
-      showScrollHint={!(phase === 'learn' && isLearnModalOpen)}
+      footerPortalClassName={
+        phase === 'guided'
+          ? '!z-40 !border-0 !bg-transparent !p-0'
+          : undefined
+      }
+      showScrollHint={phase !== 'guided' && !(phase === 'learn' && isLearnModalOpen)}
       scrollHintAriaLabel="Scroll down to see more content"
       scrollHintReturnToTopAriaLabel="Scroll back to top"
       scrollHintMinOverflowPx={16}

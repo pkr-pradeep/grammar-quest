@@ -209,6 +209,22 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
     defaultExpanded: false,
     topics: [
       {
+        id: 'topic-noun-types',
+        title: 'Types of Nouns',
+        categoryId: 'cat-nouns-modifiers',
+        classLevels: [9, 10],
+        sourceSummary: 'Assam IX–X Ch. 4 · Odisha IX Ch. 1 Sec. C',
+        conceptSummary: 'Common, proper, collective, material, and abstract nouns',
+        status: 'ready',
+        missionIdByClass: {
+          9: 'c9-mission-09',
+          10: 'c10-mission-09',
+        },
+        missionTitle: 'The Noun Name Detectives',
+        estimatedMinutes: 8,
+        iconKind: 'magnifier',
+      },
+      {
         id: 'topic-countables',
         title: 'Countables, Uncountables & Noun Numbers',
         categoryId: 'cat-nouns-modifiers',
@@ -247,7 +263,13 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
         classLevels: [9],
         sourceSummary: 'Odisha IX Ch. 8 · PSEB IX Ch. 1 · Assam Ch. 6',
         conceptSummary: 'Articles (a, an, the) and words that specify nouns',
-        status: 'upcoming',
+        status: 'ready',
+        missionIdByClass: {
+          9: 'c9-mission-10',
+        },
+        missionTitle: 'Choose the Right Determiner',
+        estimatedMinutes: 8,
+        iconKind: 'magnifier',
       },
       {
         id: 'topic-pronouns',
@@ -256,7 +278,14 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
         classLevels: [9, 10],
         sourceSummary: 'Assam Ch. 5 · Odisha IX Ch. 1 Sec. C',
         conceptSummary: 'Personal, reflexive, and relative pronouns in subject and object roles',
-        status: 'upcoming',
+        status: 'ready',
+        missionIdByClass: {
+          9: 'c9-mission-11',
+          10: 'c10-mission-11',
+        },
+        missionTitle: 'Pronoun Pathfinders',
+        estimatedMinutes: 8,
+        iconKind: 'magnifier',
       },
       {
         id: 'topic-adjectives',

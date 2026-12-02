@@ -20,6 +20,10 @@ import class9ActivePassiveVoice from '../class9/activePassiveVoiceLesson.json';
 import class9Prepositions from '../class9/prepositionsLesson.json';
 import class9Countables from '../class9/countablesLesson.json';
 import class9NounPhrases from '../class9/nounPhrasesLesson.json';
+import class9NounTypes from '../class9/nounTypesLesson.json';
+import class9Determiners from '../class9/determinersLesson.json';
+import class9Pronouns from '../class9/pronounsLesson.json';
+import { adaptLegacyNounLesson } from './legacyNounLessonAdapter';
 
 const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
   'c9-mission-01': class9SentenceBasics as GrammarLessonDefinition,
@@ -34,10 +38,16 @@ const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
   'c10-mission-05': class9ActivePassiveVoice as GrammarLessonDefinition,
   'c9-mission-06': class9Prepositions as GrammarLessonDefinition,
   'c10-mission-06': class9Prepositions as GrammarLessonDefinition,
-  'c9-mission-07': class9Countables as unknown as GrammarLessonDefinition,
-  'c10-mission-07': class9Countables as unknown as GrammarLessonDefinition,
-  'c9-mission-08': class9NounPhrases as unknown as GrammarLessonDefinition,
-  'c10-mission-08': class9NounPhrases as unknown as GrammarLessonDefinition,
+  'c9-mission-07': adaptLegacyNounLesson(class9Countables, 'c9-mission-07'),
+  'c10-mission-07': adaptLegacyNounLesson(class9Countables, 'c10-mission-07'),
+  'c9-mission-08': adaptLegacyNounLesson(class9NounPhrases, 'c9-mission-08'),
+  'c10-mission-08': adaptLegacyNounLesson(class9NounPhrases, 'c10-mission-08'),
+  'c9-mission-09': adaptLegacyNounLesson(class9NounTypes, 'c9-mission-09'),
+  'c10-mission-09': adaptLegacyNounLesson(class9NounTypes, 'c10-mission-09'),
+  'c9-mission-10': adaptLegacyNounLesson(class9Determiners, 'c9-mission-10'),
+  'c10-mission-10': adaptLegacyNounLesson(class9Determiners, 'c10-mission-10'),
+  'c9-mission-11': adaptLegacyNounLesson(class9Pronouns, 'c9-mission-11'),
+  'c10-mission-11': adaptLegacyNounLesson(class9Pronouns, 'c10-mission-11'),
 };
 
 export function getLessonForMission(missionId: string): GrammarLessonDefinition | null {

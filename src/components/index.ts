@@ -11,12 +11,14 @@ export {
 export {
   AppShell,
   AppShellSubHeader,
+  AppShellScrollStrip,
   AppShellUtilityBar,
   AppShellFloatingOverlay,
   AppShellFooter,
   useAppScroll,
   type AppShellProps,
   type AppShellSlotProps,
+  type AppShellScrollStripProps,
 } from './AppShell/AppShell';
 export { ScrollMoreHint, type ScrollMoreHintProps } from './ScrollMoreHint/ScrollMoreHint';
 export {

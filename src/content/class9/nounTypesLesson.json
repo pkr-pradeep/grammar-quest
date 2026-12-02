@@ -1,0 +1,163 @@
+{
+  "lessonId": "c9-lesson-noun-types",
+  "missionId": "c9-mission-09",
+  "classLevel": 9,
+  "moduleId": "cat-nouns-modifiers",
+  "moduleTitle": "Nouns, Pronouns & Modifiers",
+  "missionTitle": "The Noun Name Detectives",
+  "topic": "Common, Proper, Collective, Material and Abstract Nouns",
+  "estimatedMinutes": 8,
+  "situationBrief": {
+    "title": "The Noun Name Detectives",
+    "description": "Explore how nouns name particular people, general things, groups, materials and ideas.",
+    "characterId": "mira",
+    "characterExpression": "explaining"
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Distinguish a proper noun naming a particular person or place from a common noun naming a general kind.",
+      "Recognize collective nouns for groups, material nouns for substances, and abstract nouns for qualities or ideas.",
+      "Use the meaning and context of a noun to identify its kind."
+    ],
+    "knowledgeOutcome": "Classify names found in a school and community scene without confusing a group, substance or idea with an individual object."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-assam-ch4-nouns",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam",
+      "bookTitle": "A New Method English Grammar",
+      "chapter": "Chapter 4: Nouns",
+      "bookPages": "40-63",
+      "pdfPages": "49-72",
+      "provenance": "textbook-derived",
+      "note": "Class IX–X reference for noun kinds, number, gender and case; the lesson uses original examples and focuses on noun kinds."
+    },
+    {
+      "id": "src-od9-ch1-noun-wordclass",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
+      "chapter": "Chapter 1: Parts of a Sentence, Section C: Word Classes",
+      "bookPages": "8-22",
+      "pdfPages": "14-28",
+      "provenance": "textbook-derived",
+      "note": "Introduces nouns as naming words and illustrates names of people, objects, groups, materials, qualities and feelings."
+    }
+  ],
+  "activeRelationshipTypes": ["conjunction-elements", "verb-subject"],
+  "sentences": [
+    {
+      "id": "nt-s1",
+      "title": "Mira and Arjun Join the Team",
+      "rawText": "Mira and Arjun joined the team.",
+      "contextTag": "School Sports Day",
+      "note": "Mira and Arjun are particular names; team names a group acting together.",
+      "tokens": [
+        { "id": "nt1-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Proper Noun", "meaningInSentence": "Names a particular student.", "grammaticalRoleExplanation": "A proper noun names a particular person and begins with a capital letter." },
+        { "id": "nt1-t2", "text": "and", "category": "conjunction", "groupRole": "subject", "roleLabel": "Conjunction", "meaningInSentence": "Joins the two names.", "grammaticalRoleExplanation": "Connects the compound subject." },
+        { "id": "nt1-t3", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Proper Noun", "meaningInSentence": "Names a particular student.", "grammaticalRoleExplanation": "A proper noun names a particular person and begins with a capital letter." },
+        { "id": "nt1-t4", "text": "joined", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what Mira and Arjun did.", "grammaticalRoleExplanation": "The verb completes the predicate." },
+        { "id": "nt1-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to a particular team.", "grammaticalRoleExplanation": "Introduces the noun 'team'." },
+        { "id": "nt1-t6", "text": "team", "category": "noun", "groupRole": "predicate", "roleLabel": "Collective Noun", "meaningInSentence": "Names the group they joined.", "grammaticalRoleExplanation": "A collective noun names a group considered as one unit.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nt1-g1", "role": "subject", "label": "Subject", "tokenIds": ["nt1-t1", "nt1-t2", "nt1-t3"], "questionPrompt": "Who joined the team?", "plainExplanation": "'Mira and Arjun' are the people who joined.", "textbookRule": "Proper nouns name particular people or places; collective nouns name groups.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch4-nouns", "src-od9-ch1-noun-wordclass"] },
+        { "id": "nt1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["nt1-t4", "nt1-t5", "nt1-t6"], "questionPrompt": "What did they do?", "plainExplanation": "'joined the team' tells what they did.", "textbookRule": "A collective noun names a group, such as a team or a family.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch4-nouns", "src-od9-ch1-noun-wordclass"] }
+      ],
+      "relationships": [
+        { "id": "nt1-r1", "type": "conjunction-elements", "label": "Conjunction joins names", "fromTokenIds": ["nt1-t2"], "toTokenIds": ["nt1-t1", "nt1-t3"], "explanation": "'and' joins the two proper nouns in the subject.", "activeInLesson": true },
+        { "id": "nt1-r2", "type": "verb-subject", "label": "Subject → Verb", "fromTokenIds": ["nt1-t1", "nt1-t3"], "toTokenIds": ["nt1-t4"], "explanation": "The plural subject 'Mira and Arjun' takes 'joined'.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "Mira and Arjun", "subjectHeadWord": "Mira and Arjun", "predicateText": "joined the team", "predicateHeadWord": "joined", "patternNote": "Proper Nouns + Verb + Collective Noun" }
+    },
+    {
+      "id": "nt-s2",
+      "title": "The Brass Bell",
+      "rawText": "The guide placed a brass bell beside the map.",
+      "contextTag": "Classroom",
+      "note": "Guide, bell and map are common nouns; brass names the material of the bell.",
+      "tokens": [
+        { "id": "nt2-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to the guide in this scene.", "grammaticalRoleExplanation": "Introduces the subject noun." },
+        { "id": "nt2-t2", "text": "guide", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Common Noun", "meaningInSentence": "Names a general kind of person.", "grammaticalRoleExplanation": "A common noun names a general person, place or thing." },
+        { "id": "nt2-t3", "text": "placed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what the guide did.", "grammaticalRoleExplanation": "The verb begins the predicate." },
+        { "id": "nt2-t4", "text": "a", "category": "determiner", "groupRole": "predicate", "roleLabel": "Article", "meaningInSentence": "Introduces one bell.", "grammaticalRoleExplanation": "Introduces the countable noun 'bell'." },
+        { "id": "nt2-t5", "text": "brass", "category": "noun", "groupRole": "predicate", "roleLabel": "Material Noun", "meaningInSentence": "Names the material the bell is made from.", "grammaticalRoleExplanation": "A material noun names a substance; here it modifies 'bell'." },
+        { "id": "nt2-t6", "text": "bell", "category": "noun", "groupRole": "predicate", "roleLabel": "Common Noun", "meaningInSentence": "Names a kind of object.", "grammaticalRoleExplanation": "A common noun names a general kind of thing." },
+        { "id": "nt2-t7", "text": "beside", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Shows the bell's position.", "grammaticalRoleExplanation": "Begins a phrase that tells where the bell was placed." },
+        { "id": "nt2-t8", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to the map in this scene.", "grammaticalRoleExplanation": "Introduces the noun 'map'." },
+        { "id": "nt2-t9", "text": "map", "category": "noun", "groupRole": "predicate", "roleLabel": "Common Noun", "meaningInSentence": "Names a kind of object.", "grammaticalRoleExplanation": "A common noun names a general kind of thing.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nt2-g1", "role": "subject", "label": "Subject", "tokenIds": ["nt2-t1", "nt2-t2"], "questionPrompt": "Who placed the bell?", "plainExplanation": "'The guide' is the subject; guide is a common noun.", "textbookRule": "A common noun names a general kind, while a material noun names a substance.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch4-nouns", "src-od9-ch1-noun-wordclass"] },
+        { "id": "nt2-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["nt2-t3", "nt2-t4", "nt2-t5", "nt2-t6", "nt2-t7", "nt2-t8", "nt2-t9"], "questionPrompt": "What did the guide place?", "plainExplanation": "The predicate tells what the guide did and where the bell was placed.", "textbookRule": "A material noun names the substance from which something is made.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch4-nouns", "src-od9-ch1-noun-wordclass"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "The guide", "subjectHeadWord": "guide", "predicateText": "placed a brass bell beside the map", "predicateHeadWord": "placed", "patternNote": "Common Noun + Verb + Material and Common Nouns" }
+    },
+    {
+      "id": "nt-s3",
+      "title": "Courage Helps the Team",
+      "rawText": "Courage helped the team finish the relay.",
+      "contextTag": "School Sports Day",
+      "note": "Courage names a quality; team names a group.",
+      "tokens": [
+        { "id": "nt3-t1", "text": "Courage", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Abstract Noun", "meaningInSentence": "Names a quality that helped the team.", "grammaticalRoleExplanation": "An abstract noun names a quality, feeling or idea that cannot be touched." },
+        { "id": "nt3-t2", "text": "helped", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Tells what courage did in the sentence.", "grammaticalRoleExplanation": "The verb completes the predicate." },
+        { "id": "nt3-t3", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to a particular team.", "grammaticalRoleExplanation": "Introduces the collective noun 'team'." },
+        { "id": "nt3-t4", "text": "team", "category": "noun", "groupRole": "predicate", "roleLabel": "Collective Noun", "meaningInSentence": "Names the group that courage helped.", "grammaticalRoleExplanation": "A collective noun names a group considered together." },
+        { "id": "nt3-t5", "text": "finish", "category": "verb", "groupRole": "predicate", "roleLabel": "Verb", "meaningInSentence": "Names what the team did.", "grammaticalRoleExplanation": "Complements 'helped' in this sentence." },
+        { "id": "nt3-t6", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to the relay event.", "grammaticalRoleExplanation": "Introduces the noun 'relay'." },
+        { "id": "nt3-t7", "text": "relay", "category": "noun", "groupRole": "predicate", "roleLabel": "Common Noun", "meaningInSentence": "Names a kind of race.", "grammaticalRoleExplanation": "A common noun names a general kind of event.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nt3-g1", "role": "subject", "label": "Subject", "tokenIds": ["nt3-t1"], "questionPrompt": "What helped the team?", "plainExplanation": "'Courage' is the abstract noun subject.", "textbookRule": "Abstract nouns name qualities, feelings or ideas.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch4-nouns", "src-od9-ch1-noun-wordclass"] },
+        { "id": "nt3-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["nt3-t2", "nt3-t3", "nt3-t4", "nt3-t5", "nt3-t6", "nt3-t7"], "questionPrompt": "What did courage help the team do?", "plainExplanation": "'helped the team finish the relay' completes the sentence.", "textbookRule": "A collective noun names a group; an abstract noun names an idea or quality.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch4-nouns", "src-od9-ch1-noun-wordclass"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Courage", "subjectHeadWord": "Courage", "predicateText": "helped the team finish the relay", "predicateHeadWord": "helped", "patternNote": "Abstract Noun + Verb + Collective Noun" }
+    }
+  ],
+  "teachingSequence": [
+    { "stepNumber": 1, "title": "Nouns Name Different Things", "subtitle": "People, places, groups, materials and ideas", "teachingNotes": ["Nouns name people, places, things, materials, qualities and feelings.", "A common noun names a general kind; a proper noun names one particular person or place and starts with a capital letter."], "targetSentenceId": "nt-s1", "interactiveKind": "highlight", "instruction": "Tap the proper noun 'Mira'." },
+    { "stepNumber": 2, "title": "Groups, Materials and Ideas", "subtitle": "Look at what each noun names", "teachingNotes": ["A collective noun names a group, such as 'team'. A material noun names a substance, such as 'brass'.", "An abstract noun names a quality, feeling or idea, such as 'courage'. These categories describe meaning, so use the sentence context."], "targetSentenceId": "nt-s3", "interactiveKind": "highlight", "instruction": "Tap the abstract noun 'Courage'." }
+  ],
+  "wordLabActivities": [
+    {
+      "activityId": "nt-lab-1",
+      "title": "Name That Noun Type",
+      "instruction": "Sort each noun by the kind of name it gives.",
+      "activityKind": "categorisation",
+      "completeFeedback": "Great sorting. You matched each noun to the kind of thing it names.",
+      "incorrectFeedback": "Ask what the word names: a particular name, a general kind, a group, a material or an idea.",
+      "items": [
+        { "id": "nt-i1", "text": "Mira", "correctCategory": "proper-noun", "explanation": "Mira names one particular person, so it is a proper noun." },
+        { "id": "nt-i2", "text": "river", "correctCategory": "common-noun", "explanation": "River names a general kind of place or natural feature, so it is a common noun." },
+        { "id": "nt-i3", "text": "team", "correctCategory": "collective-noun", "explanation": "Team names a group considered together." },
+        { "id": "nt-i4", "text": "brass", "correctCategory": "material-noun", "explanation": "Brass names a material." },
+        { "id": "nt-i5", "text": "courage", "correctCategory": "abstract-noun", "explanation": "Courage names a quality, so it is abstract." }
+      ]
+    }
+  ],
+  "independentPractice": {
+    "title": "Noun Types Check",
+    "instructions": "Choose the noun type that matches the word in each example.",
+    "sentenceId": "nt-s1",
+    "questions": [
+      { "id": "nt-q1", "sentenceId": "nt-s1", "questionText": "What kind of noun is 'team'?", "options": [{ "id": "a", "label": "Collective", "isCorrect": true, "feedback": "Correct. 'Team' names a group acting together." }, { "id": "b", "label": "Proper", "isCorrect": false, "feedback": "A proper noun names a particular person or place." }, { "id": "c", "label": "Abstract", "isCorrect": false, "feedback": "An abstract noun names an idea or quality." }], "explanation": "A collective noun names a group." },
+      { "id": "nt-q2", "sentenceId": "nt-s2", "questionText": "What kind of noun is 'brass'?", "options": [{ "id": "a", "label": "Material", "isCorrect": true, "feedback": "Yes. 'Brass' names the material the bell is made from." }, { "id": "b", "label": "Common", "isCorrect": false, "feedback": "The object 'bell' is a common noun; 'brass' names its material." }, { "id": "c", "label": "Proper", "isCorrect": false, "feedback": "A proper noun is a particular name." }], "explanation": "Material nouns name substances." },
+      { "id": "nt-q3", "sentenceId": "nt-s3", "questionText": "What kind of noun is 'courage'?", "options": [{ "id": "a", "label": "Abstract", "isCorrect": true, "feedback": "Correct. Courage is a quality that cannot be touched." }, { "id": "b", "label": "Material", "isCorrect": false, "feedback": "A material noun names a substance." }, { "id": "c", "label": "Common", "isCorrect": false, "feedback": "A common noun names a general kind of person, place or thing." }], "explanation": "Abstract nouns name qualities, feelings or ideas." },
+      { "id": "nt-q4", "sentenceId": "nt-s2", "questionText": "What kind of noun is 'guide'?", "options": [{ "id": "a", "label": "Common", "isCorrect": true, "feedback": "Yes. Guide names a general kind of person." }, { "id": "b", "label": "Proper", "isCorrect": false, "feedback": "A proper noun gives a particular name, such as Mira." }, { "id": "c", "label": "Abstract", "isCorrect": false, "feedback": "Guide names a person, not an idea or quality." }], "explanation": "Common nouns name general kinds of people, places or things." },
+      { "id": "nt-q5", "sentenceId": "nt-s1", "questionText": "Why is 'Mira' a proper noun?", "options": [{ "id": "a", "label": "It names a particular person", "isCorrect": true, "feedback": "Correct. Mira is the name of a particular student." }, { "id": "b", "label": "It names a group", "isCorrect": false, "feedback": "Team names a group." }, { "id": "c", "label": "It names a material", "isCorrect": false, "feedback": "Brass is the material noun in the other example." }], "explanation": "Proper nouns name particular people or places and begin with a capital letter." },
+      { "id": "nt-q6", "sentenceId": "nt-s2", "questionText": "Which noun names an object rather than the material it is made from?", "options": [{ "id": "a", "label": "bell", "isCorrect": true, "feedback": "Yes. Bell is a common noun naming an object; brass names its material." }, { "id": "b", "label": "brass", "isCorrect": false, "feedback": "Brass names the material." }, { "id": "c", "label": "placed", "isCorrect": false, "feedback": "Placed is a verb." }], "explanation": "A common noun names the object; a material noun names the substance." },
+      { "id": "nt-q7", "sentenceId": "nt-s3", "questionText": "Which noun names a group in the sentence?", "options": [{ "id": "a", "label": "team", "isCorrect": true, "feedback": "Correct. Team is a collective noun." }, { "id": "b", "label": "courage", "isCorrect": false, "feedback": "Courage is an abstract noun naming a quality." }, { "id": "c", "label": "relay", "isCorrect": false, "feedback": "Relay is a common noun naming an event." }], "explanation": "Collective nouns name groups." },
+      { "id": "nt-q8", "sentenceId": "nt-s1", "questionText": "Which word is a proper noun naming a particular student?", "options": [{ "id": "a", "label": "Mira", "isCorrect": true, "feedback": "Correct. Mira is a proper noun naming a particular student." }, { "id": "b", "label": "team", "isCorrect": false, "feedback": "Team is a collective noun." }, { "id": "c", "label": "joined", "isCorrect": false, "feedback": "Joined is a verb." }], "explanation": "Proper nouns name particular people and begin with capital letters." }
+    ]
+  },
+  "missionCompletion": {
+    "headline": "Noun Name Detective!",
+    "celebrationMessage": "You can tell whether a noun names a particular person, a general kind, a group, a material or an idea.",
+    "rewardLabel": "Noun Detective Badge",
+    "sceneVariant": "noticeboard"
+  }
+}

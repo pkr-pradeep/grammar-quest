@@ -28,8 +28,8 @@
       "board": "Board of Secondary Education, Odisha",
       "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
       "chapter": "Chapter 5 & 6: The Noun Phrase & Modifiers",
-      "bookPages": "45-60",
-      "pdfPages": "51-66",
+      "bookPages": "74-81",
+      "pdfPages": "80-87",
       "provenance": "textbook-derived",
       "note": "Covers head nouns, pre-modifiers, and post-modifier prepositional phrases."
     }
@@ -185,6 +185,40 @@
         "predicateHeadWord": "won",
         "patternNote": "Noun Phrase (Determiner + Pre-modifier + Head Noun + Post-modifier) + Verb + Object"
       }
+    },
+    {
+      "id": "np-practice-s1",
+      "title": "A Basket of Fresh Mangoes",
+      "rawText": "A basket of fresh mangoes is on the table.",
+      "contextTag": "School Garden",
+      "note": "The head noun is 'basket'; 'of fresh mangoes' is a post-modifier.",
+      "tokens": [
+        { "id": "npp-t1", "text": "A", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Introduces one basket.", "grammaticalRoleExplanation": "Precedes the head noun." },
+        { "id": "npp-t2", "text": "basket", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Head Noun", "meaningInSentence": "The central thing being described.", "grammaticalRoleExplanation": "Head noun of the subject noun phrase." },
+        { "id": "npp-t3", "text": "of", "category": "preposition", "groupRole": "subject", "roleLabel": "Post-Modifier Prep", "meaningInSentence": "Begins a phrase that describes the basket.", "grammaticalRoleExplanation": "Introduces the post-modifier." },
+        { "id": "npp-t4", "text": "fresh", "category": "adjective", "groupRole": "subject", "roleLabel": "Pre-Modifier", "meaningInSentence": "Describes the mangoes.", "grammaticalRoleExplanation": "Pre-modifies the noun 'mangoes'." },
+        { "id": "npp-t5", "text": "mangoes", "category": "noun", "groupRole": "subject", "roleLabel": "Object of Preposition", "meaningInSentence": "Tells what the basket contains.", "grammaticalRoleExplanation": "Object inside the post-modifier phrase." },
+        { "id": "npp-t6", "text": "is", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "States where the basket is.", "grammaticalRoleExplanation": "Finite verb of the sentence." },
+        { "id": "npp-t7", "text": "on", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Shows the basket's location.", "grammaticalRoleExplanation": "Begins a location phrase." },
+        { "id": "npp-t8", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies the table.", "grammaticalRoleExplanation": "Opens the noun phrase 'the table'." },
+        { "id": "npp-t9", "text": "table", "category": "noun", "groupRole": "predicate", "roleLabel": "Object of Preposition", "meaningInSentence": "Names the surface below the basket.", "grammaticalRoleExplanation": "Object of 'on'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "npp-g1", "role": "subject", "label": "Subject Noun Phrase", "tokenIds": ["npp-t1", "npp-t2", "npp-t3", "npp-t4", "npp-t5"], "questionPrompt": "What is on the table?", "plainExplanation": "'A basket of fresh mangoes' is the subject noun phrase, headed by 'basket'.", "textbookRule": "The head noun carries the main meaning; modifiers before and after it add detail.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch5-nounphrases"] },
+        { "id": "npp-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["npp-t6", "npp-t7", "npp-t8", "npp-t9"], "questionPrompt": "Where is the basket?", "plainExplanation": "'is on the table' tells where the basket is.", "textbookRule": "The predicate contains the finite verb and can include a location phrase.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch5-nounphrases"] }
+      ],
+      "relationships": [
+        { "id": "npp-r1", "type": "determiner-noun", "label": "Determiner → Head Noun", "fromTokenIds": ["npp-t1"], "toTokenIds": ["npp-t2"], "explanation": "'A' introduces the head noun 'basket'.", "activeInLesson": true },
+        { "id": "npp-r2", "type": "preposition-relation", "label": "Post-Modifier → Head Noun", "fromTokenIds": ["npp-t3"], "toTokenIds": ["npp-t2"], "explanation": "'of fresh mangoes' tells which basket.", "activeInLesson": true },
+        { "id": "npp-r3", "type": "adjective-noun", "label": "Adjective → Noun", "fromTokenIds": ["npp-t4"], "toTokenIds": ["npp-t5"], "explanation": "'fresh' describes 'mangoes'.", "activeInLesson": true }
+      ],
+      "structureSummary": {
+        "subjectText": "A basket of fresh mangoes",
+        "subjectHeadWord": "basket",
+        "predicateText": "is on the table",
+        "predicateHeadWord": "is",
+        "patternNote": "Determiner + Head Noun + Post-Modifier + Verb + Location"
+      }
     }
   ],
   "teachingSequence": [
@@ -216,9 +250,11 @@
   "independentPractice": {
     "title": "Noun Phrase Quiz",
     "instructions": "Test your understanding of noun phrases and modifiers.",
+    "sentenceId": "np-practice-s1",
     "questions": [
       {
         "id": "np-q1",
+        "sentenceId": "np-practice-s1",
         "questionText": "In the noun phrase 'A basket of fresh mangoes', what is the head noun?",
         "options": [
           { "id": "opt-a", "label": "basket", "isCorrect": true, "feedback": "Correct! 'basket' is the head noun being modified by 'of fresh mangoes'." },
@@ -226,6 +262,83 @@
           { "id": "opt-c", "label": "fresh", "isCorrect": false, "feedback": "'fresh' is an adjective." }
         ],
         "explanation": "The head noun is 'basket'."
+      },
+      {
+        "id": "np-q2",
+        "sentenceId": "np-s1",
+        "questionText": "What is the head noun in 'The tall girl in the front row'?",
+        "options": [
+          { "id": "opt-a", "label": "girl", "isCorrect": true, "feedback": "Correct. Girl is the central noun in the phrase." },
+          { "id": "opt-b", "label": "tall", "isCorrect": false, "feedback": "Tall is an adjective modifying girl." },
+          { "id": "opt-c", "label": "row", "isCorrect": false, "feedback": "Row is inside the post-modifier 'in the front row'." }
+        ],
+        "explanation": "The head noun carries the main meaning of the noun phrase."
+      },
+      {
+        "id": "np-q3",
+        "sentenceId": "np-s1",
+        "questionText": "Which word is a pre-modifier of 'girl'?",
+        "options": [
+          { "id": "opt-a", "label": "tall", "isCorrect": true, "feedback": "Yes. Tall comes before and describes the head noun girl." },
+          { "id": "opt-b", "label": "in", "isCorrect": false, "feedback": "In begins the post-modifier after girl." },
+          { "id": "opt-c", "label": "won", "isCorrect": false, "feedback": "Won is the verb in the predicate." }
+        ],
+        "explanation": "Pre-modifiers come before the head noun."
+      },
+      {
+        "id": "np-q4",
+        "sentenceId": "np-s1",
+        "questionText": "Which words form the post-modifier of 'girl'?",
+        "options": [
+          { "id": "opt-a", "label": "in the front row", "isCorrect": true, "feedback": "Correct. This prepositional phrase follows and describes girl." },
+          { "id": "opt-b", "label": "the tall", "isCorrect": false, "feedback": "These words come before the head noun." },
+          { "id": "opt-c", "label": "won the prize", "isCorrect": false, "feedback": "This is the predicate, not a modifier of girl." }
+        ],
+        "explanation": "A post-modifier follows the head noun and adds information about it."
+      },
+      {
+        "id": "np-q5",
+        "sentenceId": "np-practice-s1",
+        "questionText": "In 'A basket of fresh mangoes', what does 'of fresh mangoes' tell us about?",
+        "options": [
+          { "id": "opt-a", "label": "the basket", "isCorrect": true, "feedback": "Yes. The phrase modifies basket and tells which basket." },
+          { "id": "opt-b", "label": "the table", "isCorrect": false, "feedback": "The table appears in a different location phrase." },
+          { "id": "opt-c", "label": "the verb is", "isCorrect": false, "feedback": "The phrase adds detail to the noun basket." }
+        ],
+        "explanation": "The head noun basket is expanded by the post-modifier 'of fresh mangoes'."
+      },
+      {
+        "id": "np-q6",
+        "sentenceId": "np-practice-s1",
+        "questionText": "Which word is the head noun of the subject phrase?",
+        "options": [
+          { "id": "opt-a", "label": "basket", "isCorrect": true, "feedback": "Correct. Basket is the central noun of the subject phrase." },
+          { "id": "opt-b", "label": "mangoes", "isCorrect": false, "feedback": "Mangoes is inside the phrase that modifies basket." },
+          { "id": "opt-c", "label": "table", "isCorrect": false, "feedback": "Table is in the predicate's location phrase." }
+        ],
+        "explanation": "Find the noun that the other words in the phrase describe: basket."
+      },
+      {
+        "id": "np-q7",
+        "sentenceId": "np-s1",
+        "questionText": "Which noun phrase is the subject of the sentence?",
+        "options": [
+          { "id": "opt-a", "label": "The tall girl in the front row", "isCorrect": true, "feedback": "Correct. This complete phrase names who won the prize." },
+          { "id": "opt-b", "label": "the prize", "isCorrect": false, "feedback": "The prize is the object of the verb won." },
+          { "id": "opt-c", "label": "in the front row", "isCorrect": false, "feedback": "This is only the post-modifier inside the subject phrase." }
+        ],
+        "explanation": "A noun phrase can include the head noun and its modifiers."
+      },
+      {
+        "id": "np-q8",
+        "sentenceId": "np-practice-s1",
+        "questionText": "Which word is the determiner in 'A basket of fresh mangoes'?",
+        "options": [
+          { "id": "opt-a", "label": "A", "isCorrect": true, "feedback": "Yes. A introduces the singular count noun basket." },
+          { "id": "opt-b", "label": "fresh", "isCorrect": false, "feedback": "Fresh is an adjective describing mangoes." },
+          { "id": "opt-c", "label": "of", "isCorrect": false, "feedback": "Of is a preposition beginning the post-modifier." }
+        ],
+        "explanation": "The determiner comes before and specifies the head noun basket."
       }
     ]
   },

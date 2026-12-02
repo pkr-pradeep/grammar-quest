@@ -25,7 +25,7 @@ Grammar Quest is a mobile-first educational React/TypeScript single-page applica
 - **Accessible Modal Foundation (`ModalDialog`)**: Center dialogs and bottom sheets share one portal component (`src/components/Modal/ModalDialog.tsx`) with `#root` inertness, keyboard focus trapping, `Escape` dismissal, backdrop blur, and focus restoration.
 - **Single-Owner Android Top Safe Area**: `MainActivity` applies the Android status-bar/cutout inset natively; `AppShell` suppresses its CSS top inset on Android while retaining CSS safe-area handling on web and iOS, preventing the top bar from receiving the same inset twice.
 - **Readable Noticeboard Close-Up**: The Story and Finish noticeboard scenes offer a tap-to-zoom close-up in `ModalDialog`; the modal magnifies the active scene artwork and returns to the frame with **Okay** (or Escape).
-- **Data-Driven Lesson & Assessment Engines**: Six active lessons (out of 22 catalog topics across 5 curriculum groups) and three formal assessments are cleanly decoupled into versioned JSON definitions (`src/content/class9/`, `src/content/class10/`), indexed via `lessonRegistry.ts`, `assessmentRegistry.ts`, and `curriculumCatalog.ts`, with local IndexedDB persistence (`progressRepository.ts`, `assessmentRepository.ts`).
+- **Data-Driven Lesson & Assessment Engines**: Eleven active lessons (out of 23 catalog topics across 5 curriculum groups) and three formal assessments are cleanly decoupled into versioned JSON definitions (`src/content/class9/`, `src/content/class10/`), indexed via `lessonRegistry.ts`, `assessmentRegistry.ts`, and `curriculumCatalog.ts`, with local IndexedDB persistence (`progressRepository.ts`, `assessmentRepository.ts`). The expanded Noun topics use the existing lesson engine through the legacy-content adapter.
 - **Pedagogically Purposeful Variety**: Rather than forcing every concept into a single quiz template, the app intentionally pairs grammar topics with domain-appropriate interactions (visual timelines for Tenses, agreement locks for Subject–Verb Agreement, clause-structure visualisers for Sentence Types/Voice/Prepositions, token selection, sentence construction, error spotting, and sequential MCQ sorting).
 
 ### Core UX & System Inconsistencies Uncovered
@@ -36,7 +36,7 @@ Grammar Quest is a mobile-first educational React/TypeScript single-page applica
 5. **Orphaned / Superseded Components**: `ExplanationPanel.tsx` and `GrammarHighlight.tsx` are exported but unused in the UI, and `ClausePatternCard.tsx` is unreachable for all current lessons because `TeachingSequence` routes every step containing `clausePatternData` directly to `SentenceTypesStepView`.
 
 ### Strategic Goal of This Document
-Establish a **feature- and object-driven Common Design Pattern System** so future refinements and upcoming lessons (the remaining 16 catalog topics) reuse a concise set of cohesive, mobile-safe patterns—preserving Grammar Quest's warm, approachable identity and pedagogical diversity without visual fragmentation.
+Establish a **feature- and object-driven Common Design Pattern System** so future refinements and upcoming lessons (the remaining 12 catalog topics) reuse a concise set of cohesive, mobile-safe patterns—preserving Grammar Quest's warm, approachable identity and pedagogical diversity without visual fragmentation.
 
 ---
 
@@ -103,7 +103,7 @@ On Android, `MainActivity` applies the top and horizontal system insets natively
 
 ### 2.3 Curriculum & Stage Availability Across Active Lessons
 
-Inspection of `src/content/curriculumCatalog.ts`, `src/content/lessons/lessonRegistry.ts`, `src/content/assessments/assessmentRegistry.ts`, and all six `src/content/class9/*.json` files reveals three distinct lesson maturity tiers:
+Inspection of `src/content/curriculumCatalog.ts`, `src/content/lessons/lessonRegistry.ts`, `src/content/assessments/assessmentRegistry.ts`, and the active lesson definitions reveals three distinct lesson maturity tiers:
 
 | Mission ID | Lesson Title & Topic | Learn Renderer | Story | Learn Steps | Guided (A–F) | Guided Sort UI | Practice Items | Finish Stage | Formal Test |
 |---|---|---|---|---|---|---|---|---|---|
@@ -112,8 +112,13 @@ Inspection of `src/content/curriculumCatalog.ts`, `src/content/lessons/lessonReg
 | `c9-mission-03` | The Grammar Detective (Subject–Verb Agreement) | `SentenceVisualizer` (7 `agreementData`) | Yes | 8 | 6 (`identify-group`, `categorise`, `sentence-construction`, `word-replacement`, `missing-words`, `error-identification`) | `CategorisationActivity` | 3 (`token-and-choice`, `choice-diagnose`) | Yes | Yes |
 | `c9-mission-04` | Sentence Types & Clause Patterns | `SentenceTypesStepView` (12 `clausePatternData`, 6 checkpoints) | No | 12 | 6 (`categorise`, `identify-group`, `word-replacement`, `sentence-construction`, `error-identification`, `missing-words`) | `SortSentencesMcqActivity` | 6 (`choice-diagnose`, `token-and-choice`, `dual-identify`) | Yes | No |
 | `c9-mission-05` | Active and Passive Voice | `SentenceTypesStepView` (11 `clausePatternData`, 7 checkpoints) | No | 11 | 0 (omitted) | N/A | 0 (omitted) | No | No |
-| `c9-mission-06` | Prepositions | `SentenceTypesStepView` (11 `clausePatternData`, 6 checkpoints) | No | 11 | 0 (omitted) | N/A | 0 (omitted) | No | No |
-| *16 topics* | Upcoming Curriculum Topics | N/A (`Upcoming` badge in `TopicExplorer`) | — | — | — | — | — | — | — |
+| `c9-mission-06` | Prepositions | `SentenceTypesStepView` (11 `clausePatternData`, 6 checkpoints) | No | 11 | 6 (`categorise`, `sentence-construction`, `word-replacement`, `missing-words`, `error-identification`) | `CategorisationActivity` | 8 (`choice-diagnose`) | No | No |
+| `c9-mission-07` | Countables, Uncountables & Noun Numbers | `SentenceVisualizer` (adapted legacy lesson) | No | 2 | 1 (`categorise`) | `CategorisationActivity` | 1 (`choice-diagnose`) | Yes | No |
+| `c9-mission-08` | Noun Phrases & Pre/Post-Modifiers | `SentenceVisualizer` (adapted legacy lesson) | No | 1 | 1 (`categorise`) | `CategorisationActivity` | 1 (`choice-diagnose`) | Yes | No |
+| `c9-mission-09` | Types of Nouns | `SentenceVisualizer` (adapted legacy lesson) | No | 2 | 1 (`categorise`) | `CategorisationActivity` | 3 (`choice-diagnose`) | Yes | No |
+| `c9-mission-10` | Determiners & Articles | `SentenceVisualizer` (adapted legacy lesson) | No | 3 | 1 (`categorise`) | `CategorisationActivity` | 3 (`choice-diagnose`) | Yes | No |
+| `c9-mission-11` | Pronouns & Case | `SentenceVisualizer` (adapted legacy lesson) | No | 3 | 1 (`categorise`) | `CategorisationActivity` | 4 (`choice-diagnose`) | Yes | No |
+| *12 topics* | Upcoming Curriculum Topics | N/A (`Upcoming` badge in `TopicExplorer`) | — | — | — | — | — | — | — |
 
 ### 2.4 Learn-Step Pagination and Related Design Changes
 
@@ -243,7 +248,7 @@ Complete inventory of shared primitives, shell infrastructure, and feature compo
 |---|---|---|---|
 | **Home** | `WelcomePage` | `src/features/home/WelcomePage.tsx` | Active onboarding splash |
 | **Home** | `Dashboard` | `src/features/home/Dashboard.tsx` | Active Home screen |
-| **Missions** | `TopicExplorer` | `src/features/missions/TopicExplorer.tsx` | Active 22-topic Lessons explorer + filter bottom sheet |
+| **Missions** | `TopicExplorer` | `src/features/missions/TopicExplorer.tsx` | Active 23-topic Lessons explorer + filter bottom sheet |
 | **Sections** | `FoundationSectionView` | `src/features/placeholders/FoundationSectionView.tsx` | Hosts Lessons, Grammar Guide, My Progress, and Upcoming Preview |
 | **Grammar Engine (Shell)** | `GrammarTeachingEngine` | `src/features/grammar-engine/components/GrammarTeachingEngine.tsx` | Focused lesson header, stage tabs, and stage routing |
 | **Grammar Engine (Story)** | `StoryIntroStage` | `src/features/grammar-engine/components/StoryIntroStage.tsx` | Narrative intro for Missions 1–3 |
@@ -551,7 +556,7 @@ Each pattern below defines a reusable architectural standard derived directly fr
 
 #### Pattern F1: Search, Filter & Grouped Catalog Explorer (`CatalogExplorer`)
 1. **Pattern name & code**: `F1 — Search, Filter & Grouped Catalog Explorer`
-2. **Purpose**: Enable fast discovery across a growing 22-topic curriculum without overwhelming mobile screens with a flat 22-card scroll.
+2. **Purpose**: Enable fast discovery across a growing 23-topic curriculum without overwhelming mobile screens with a flat 23-card scroll.
 3. **When to use**: Lessons tab (`TopicExplorer.tsx`), and future multi-topic Grammar Guide if it expands beyond a single concise list.
 4. **When NOT to use**: Home Dashboard (which intentionally curates only `Up next` + up to 3 `Also ready` items).
 5. **Core structure**: Top search pill + circular `44px` filter button (opening `ModalDialog` bottom sheet `A3`) → 4-column status segmented bar (`All | Ready | Completed | Coming soon`) → optional dismissible active filter chip (`min-h-[44px]`) → `Expand all / Collapse all` utility row → grouped collapsible accordions (`B3`) containing lesson rows (`F2`).
@@ -738,7 +743,7 @@ Every issue listed below is **directly confirmed in inspected source files**.
 | `UX-09` | **Medium** | **Redundant in-body Back navigation buttons** duplicating persistent Shell navigation | `AssessmentHeader.tsx` (`"Back to Lesson Stages"` inside body despite `GrammarTeachingEngine` header Back + stage tabs); `FoundationSectionView.tsx` (`"Back to Home"` on Lessons/Guide/Progress despite `MobileBottomNav` + `TopAppBar`) | Wastes valuable top-of-viewport vertical space on mobile phones. |
 | `UX-10` | **Medium** | **Star rating UI and scoring semantics diverge across stages** | `SortSentencesMcqActivity.tsx` renders inline stars (`#F2B63A`, `computeSortStars`); `CategorisationActivity` uses `CelebrationStars` (`#F6B93B`, `computeSortStars`); `IndependentPracticeStage.tsx` hardcodes `stars={3}` regardless of errors; `AssessmentResults.tsx` uses `%` thresholds | Learners always get 3 stars in Independent Practice even after repeated mistakes, weakening the meaning of the 3-star signal. |
 | `UX-11` | **Medium** | **Button primitive bypassed across 7+ screens** + inconsistent `touch-manipulation` | Inline CTA markup in `Dashboard`, `TopicExplorer` (`rounded-full`), `GuideNotePopup` (`rounded-full`), `LessonNavigation`, `SortSentencesMcqActivity`; `touch-manipulation` absent from `Button.tsx`, `AnswerOption.tsx`, `Header.tsx`, `Dashboard`, `TopicExplorer`, `SentenceTypesStepView`, `IndependentPracticeStage` | Button shape (`rounded-full` vs `12–14px`) varies unpredictably; risk of 300ms double-tap delay on older mobile browsers. |
-| `UX-12` | **Low-Medium** | **Orphaned / unreachable components remain in the codebase** | `ExplanationPanel.tsx` and `GrammarHighlight.tsx` (exported in `index.ts`, rendered nowhere); `ClausePatternCard.tsx` (unreachable for all 6 active lessons); `SentenceTypesStep1View.tsx` (9-line alias) | Confuses future contributors about which components are canonical. |
+| `UX-12` | **Low-Medium** | **Orphaned / unreachable components remain in the codebase** | `ExplanationPanel.tsx` and `GrammarHighlight.tsx` (exported in `index.ts`, rendered nowhere); `ClausePatternCard.tsx` (unreachable for all 11 active lessons); `SentenceTypesStep1View.tsx` (9-line alias) | Confuses future contributors about which components are canonical. |
 
 ---
 
@@ -751,7 +756,7 @@ These items are **plausible risks observed in code** that require verification o
 3. **`IndependentPracticeStage` `Try 1..N` Overflow on 6-Item Lessons**: Mission 4 (`Sentence Types`) has 6 practice items (`Try 1` through `Try 6`). On a `360px` viewport, 6 pill buttons in `AppShellSubHeader` may either wrap to 2 rows (consuming header height) or require horizontal scroll. *Test Mission 4 Practice at 360px.*
 4. **Short-Word `WordToken` Tap Accuracy**: In `IdentifyGroupActivity`, `IdentifyBothActivity`, and `IndependentPracticeStage`, short 1–2 letter words (`a`, `is`, `of`, `in`, `to`) inside wrapped sentences may be narrow horizontally even if vertically tall. *Test rapid thumb tapping on 360px.*
 5. **`MissionCompletionStage` 3-Button Footer Wrapping**: At `360px`, `Back to Home` + `Review Lesson` + `Take Lesson Test` in a `flex-wrap` footer will likely wrap to two rows (~96px+ tall). *Verify on Mission 1–3 Finish screens at 360px.*
-6. **Lesson Completeness Expectations for Missions 5 & 6**: `Active & Passive Voice` and `Prepositions` currently contain only the `Learn` stage (0 Guided, 0 Practice, 0 Finish, 0 Test). Verify how learners perceive finishing Step 11 when no `Guided` or `Finish` stage follows.
+6. **Lesson Completeness Expectations for Missions 5 & 6**: `Active & Passive Voice` currently contains only the `Learn` stage (0 Guided, 0 Practice, 0 Finish, 0 Test). Prepositions now includes six Guided activities and eight Practice items, but still has no Finish or Test stage.
 7. **Contrast Verification on Warm Secondary Surfaces**: Verify exact WCAG AA contrast ratios of `#5D574B` on `#EDE5CF` (`TopicExplorer` `"Soon"` pill) and `#4B5C8A` on `#FBF6EA` under bright outdoor mobile glare.
 
 ---
@@ -822,7 +827,7 @@ Rather than redesigning arbitrary screens one by one, phases are organised aroun
   3. Extend `<Progress>` (`learning`, `mastery`, `segmented`) and replace all 5 inline progress bars.
 - **Screens Improved Simultaneously**: `S02`, `S05`, `S07`–`S14`.
 
-### Phase 3 — Discovery, Cards & Activity Parity *(Scalability for 22-Topic Curriculum)*
+### Phase 3 — Discovery, Cards & Activity Parity *(Scalability for 23-Topic Curriculum)*
 - **Patterns Targeted**: `B3` (`InfoAccordion`), `C1`/`C4` (Sort Parity), `D2` (`MasterySummaryCard`), `F2` (`LessonLaunchCard`).
 - **Work Items**:
   1. Extract `<LessonLaunchCard>` and unify lesson cards across `Dashboard`, `TopicExplorer`, and `FoundationSectionView` (My Progress), removing redundant `"Back to Home"` / `"Back to Lesson Stages"` body buttons (pending PO approval).
@@ -837,7 +842,7 @@ Rather than redesigning arbitrary screens one by one, phases are organised aroun
   1. *(Pending PO approval)*: Align Missions 1–3 `SentenceVisualizer` word-tap inspection with Missions 4–6 inline caption behaviour (retaining domain-specific timelines and agreement locks intact).
   2. *(Pending PO approval)*: Replace hardcoded `stars={3}` in `IndependentPracticeStage` with performance-aware star feedback matching `CelebrationStars` semantics.
   3. Archive or remove confirmed unused/unreachable legacy components (`ExplanationPanel`, `GrammarHighlight`, `ClausePatternCard`, `SentenceTypesStep1View`).
-  4. Run full mobile viewport QA (`360px`, `390px`, `412px`, Desktop) across all 6 lessons and 3 assessments.
+  4. Run full mobile viewport QA (`360px`, `390px`, `412px`, Desktop) across all 11 active lessons and 3 assessments.
 
 ---
 
@@ -874,7 +879,7 @@ All Guided activity screens (Activities A–F across all lessons) and future int
    - Contains header, compact activity stepper (A–F chips, 40px height), instruction card, collapsible character speech bubble, and activity content chips/tokens/options.
    - **Zero Inline Button Clutter**: Question cards must **never** carry duplicate inline "Check Answer", "Confirm Subject", "Check Sentence", "Reset", or "Clear" buttons. The fixed action bar is the sole interactive button controller.
    - **Zero Inline Feedback Cards**: Validation feedback must **never** appear inline inside the question card or reflow/push the content. All feedback is displayed in the middle-layer sliding sheet. (Only persistent completion reveals, such as full Subject/Predicate card groups or repaired noticeboard drafts, are allowed to show in the content after successful validation).
-   - Vertically scrollable with bottom padding (`pb-[220px]`) so all tapped words and cards can always be scrolled completely above the action bar and feedback sheet.
+   - The activity workspace uses AppShell's single primary scroll viewport, between the activity stepper and a dedicated 56px scroll-control strip. The strip is a sibling below the viewport and above the action bar. The viewport has only 12px bottom padding; no extra clearance spacer, workspace min-height, or padding reserves space for the feedback sheet. The sheet overlaps the viewport.
    - Feedback and validation states must **never** resize, reflow, push, or re-order this content layer.
 
 2. **Middle Layer (Feedback Sheet Overlay)**:
@@ -921,13 +926,17 @@ All Guided activity screens (Activities A–F across all lessons) and future int
      * Right: `Next` (or `Finish` on last task). Stays disabled (`text-[#C9CDDC] cursor-not-allowed`) until the current activity is solved, then becomes enabled (`text-[#1B2250] hover:underline cursor-pointer`).
 
 ### 17.2 Floating Scroll Indicator Standard (`ScrollMoreHint`)
-- **Placement**: Pinned directly above the fixed action bar (`fixed bottom-[140px] right-4 sm:right-6 z-40 pointer-events-auto`).
+- **Placement**: In Guided practice, the existing 44px control sits in a transparent 56px strip directly below the scroll viewport and above the action bar. It is right-aligned with 16px of right clearance; the strip has 6px above and below the button. It is never positioned over scrolling content.
+- **Visibility**: The strip is 56px high only when the content overflows and no feedback sheet is present. Otherwise it collapses to zero height. Control opacity changes over 150ms; strip height changes immediately. A 12px page-colour-to-transparent fade overlays the viewport's bottom edge without affecting layout.
+- **Overflow measurement**: Guided practice measures the question content against the available viewport with the 56px strip reserved, regardless of the strip's current height. Apply 2px hysteresis at the overflow boundary. Scroll position only chooses the chevron; it never hides the control. Re-measure on viewport/content changes and font loading.
+- **Feedback lifecycle**: Fade out over 150ms as the sheet opens, then set `visibility: hidden` and disable pointer and keyboard interaction. Keep it hidden while the sheet is expanded or collapsed. After dismissal, let the sheet finish its 300ms slide down before fading the control back in.
 - **Target Container**: Must always be passed `scrollTargetRef={scrollContainerRef}` from `useAppScroll()` to track AppShell's primary scroll container.
 - **Behavior**:
   * Displays a 44px circular navy button (`#1B2559`, shadow `0 6px 16px rgba(27,37,89,0.28)`) with `ChevronDown` whenever scrollable content exceeds viewport height.
   * Tapping smoothly scrolls down by ~72% of client height.
   * Near the bottom of the page, automatically switches to `ChevronUp` to return to top.
   * Stays visible continuously while scrolling (never hides on arbitrary timers).
+  * In Guided practice, hide it completely when question content fits without scrolling.
 
 ### 17.3 Answer Marking & Token State Preservation
 - **Selected**: Mint background (`#DDF6EC`), 2px navy border (`#1B2250`), dark-navy text (`#1B2250`).

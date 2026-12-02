@@ -28,8 +28,8 @@
       "board": "Board of Secondary Education, Odisha",
       "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
       "chapter": "Chapter 7: Countable and Uncountable Nouns",
-      "bookPages": "71-82",
-      "pdfPages": "77-88",
+      "bookPages": "82-91",
+      "pdfPages": "88-97",
       "provenance": "textbook-derived",
       "note": "Class IX text covering count vs mass nouns, plurals, and quantifier usage."
     }
@@ -148,6 +148,33 @@
         "predicateHeadWord": "carry",
         "patternNote": "Countable Subject + Verb + Object"
       }
+    },
+    {
+      "id": "cnt-s2",
+      "title": "Uncountable Noun Sentence",
+      "rawText": "The information is useful.",
+      "contextTag": "Classroom Research",
+      "note": "Information is an uncountable noun; use a measure phrase such as 'a piece of information' to count it.",
+      "tokens": [
+        { "id": "cnt2-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to specific information.", "grammaticalRoleExplanation": "Opens the noun phrase." },
+        { "id": "cnt2-t2", "text": "information", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Uncountable Noun", "meaningInSentence": "Facts or knowledge.", "grammaticalRoleExplanation": "Uncountable: say 'a piece of information', not 'informations'." },
+        { "id": "cnt2-t3", "text": "is", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Links the subject to its description.", "grammaticalRoleExplanation": "Uncountable nouns take a singular verb." },
+        { "id": "cnt2-t4", "text": "useful", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Describes the information.", "grammaticalRoleExplanation": "Completes the predicate.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cnt2-g1", "role": "subject", "label": "Subject Noun Phrase", "tokenIds": ["cnt2-t1", "cnt2-t2"], "questionPrompt": "What is useful?", "plainExplanation": "'The information' is the subject; 'information' is uncountable.", "textbookRule": "Uncountable nouns do not take a plural -s and usually take a singular verb.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch7-countables"] },
+        { "id": "cnt2-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["cnt2-t3", "cnt2-t4"], "questionPrompt": "What is true about it?", "plainExplanation": "'is useful' completes the sentence.", "textbookRule": "An uncountable noun such as 'information' takes the singular verb 'is'.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch7-countables"] }
+      ],
+      "relationships": [
+        { "id": "cnt2-r1", "type": "verb-subject", "label": "Uncountable Noun → Singular Verb", "fromTokenIds": ["cnt2-t2"], "toTokenIds": ["cnt2-t3"], "explanation": "The uncountable subject 'information' takes the singular verb 'is'.", "activeInLesson": true }
+      ],
+      "structureSummary": {
+        "subjectText": "The information",
+        "subjectHeadWord": "information",
+        "predicateText": "is useful",
+        "predicateHeadWord": "is",
+        "patternNote": "Uncountable Noun + Singular Verb + Description"
+      }
     }
   ],
   "teachingSequence": [
@@ -171,7 +198,7 @@
         "Uncountable nouns take singular verbs ('The water is clean', not 'are clean').",
         "To count uncountables, use measure words ('a glass of water', 'two pieces of furniture')."
       ],
-      "targetSentenceId": "cnt-s1",
+      "targetSentenceId": "cnt-s2",
       "interactiveKind": "categorise",
       "instruction": "Categorize nouns into Countable and Uncountable groups."
     }
@@ -193,9 +220,11 @@
   "independentPractice": {
     "title": "Countable & Uncountable Quiz",
     "instructions": "Answer these questions on noun numbers and countability.",
+    "sentenceId": "cnt-s2",
     "questions": [
       {
         "id": "cnt-q1",
+        "sentenceId": "cnt-s2",
         "questionText": "Which of these nouns is uncountable in standard English grammar?",
         "options": [
           { "id": "opt-a", "label": "Information", "isCorrect": true, "feedback": "Spot on! 'Information' is uncountable (we say 'a piece of information')." },
@@ -203,6 +232,83 @@
           { "id": "opt-c", "label": "Question", "isCorrect": false, "feedback": "'Question' is countable." }
         ],
         "explanation": "'Information', 'advice', and 'furniture' are uncountable nouns."
+      },
+      {
+        "id": "cnt-q2",
+        "sentenceId": "cnt-s1",
+        "questionText": "Which noun is the plural count noun in the subject?",
+        "options": [
+          { "id": "opt-a", "label": "students", "isCorrect": true, "feedback": "Correct. You can count students: one student, two students." },
+          { "id": "opt-b", "label": "carry", "isCorrect": false, "feedback": "Carry is the verb, not a noun." },
+          { "id": "opt-c", "label": "heavy", "isCorrect": false, "feedback": "Heavy is an adjective describing the books." }
+        ],
+        "explanation": "Count nouns can be counted individually and have singular and plural forms."
+      },
+      {
+        "id": "cnt-q3",
+        "sentenceId": "cnt-s1",
+        "questionText": "Which word can describe how many books the students carry?",
+        "options": [
+          { "id": "opt-a", "label": "many", "isCorrect": true, "feedback": "Yes. Many is used with plural count nouns such as books." },
+          { "id": "opt-b", "label": "much", "isCorrect": false, "feedback": "Much is used with uncountable nouns." },
+          { "id": "opt-c", "label": "a little", "isCorrect": false, "feedback": "A little is used with uncountable nouns." }
+        ],
+        "explanation": "Use many or a few with plural count nouns."
+      },
+      {
+        "id": "cnt-q4",
+        "sentenceId": "cnt-s2",
+        "questionText": "Which question correctly asks about the amount of information?",
+        "options": [
+          { "id": "opt-a", "label": "How much information is useful?", "isCorrect": true, "feedback": "Correct. Much is used with uncountable information." },
+          { "id": "opt-b", "label": "How many information is useful?", "isCorrect": false, "feedback": "Many is used with plural count nouns." },
+          { "id": "opt-c", "label": "How a few information is useful?", "isCorrect": false, "feedback": "A few is used with plural count nouns, and this question form is not grammatical." }
+        ],
+        "explanation": "Information is uncountable, so use much to ask about its amount."
+      },
+      {
+        "id": "cnt-q5",
+        "sentenceId": "cnt-s2",
+        "questionText": "How can we count one unit of information?",
+        "options": [
+          { "id": "opt-a", "label": "a piece of information", "isCorrect": true, "feedback": "Exactly. A measure phrase lets us count the unit." },
+          { "id": "opt-b", "label": "an information", "isCorrect": false, "feedback": "Information is not normally used with a or an directly." },
+          { "id": "opt-c", "label": "one informations", "isCorrect": false, "feedback": "Information does not normally take a plural -s." }
+        ],
+        "explanation": "Use a measure word or phrase, such as a piece of information."
+      },
+      {
+        "id": "cnt-q6",
+        "sentenceId": "cnt-s1",
+        "questionText": "Which ending makes the plural noun shown in the sentence from 'book'?",
+        "options": [
+          { "id": "opt-a", "label": "-s", "isCorrect": true, "feedback": "Correct. Add -s to book to make books." },
+          { "id": "opt-b", "label": "-es", "isCorrect": false, "feedback": "Book takes -s to form books." },
+          { "id": "opt-c", "label": "-ies", "isCorrect": false, "feedback": "Book does not end in consonant + y, so it does not take -ies." }
+        ],
+        "explanation": "Most count nouns form the plural by adding -s: book becomes books."
+      },
+      {
+        "id": "cnt-q7",
+        "sentenceId": "cnt-s2",
+        "questionText": "Why does the sentence use 'is' with 'information'?",
+        "options": [
+          { "id": "opt-a", "label": "Information is uncountable and takes a singular verb", "isCorrect": true, "feedback": "Yes. Uncountable nouns usually take singular verbs." },
+          { "id": "opt-b", "label": "Information is a plural count noun", "isCorrect": false, "feedback": "Information is uncountable, not plural." },
+          { "id": "opt-c", "label": "Useful is the subject", "isCorrect": false, "feedback": "The information is the subject; useful describes it." }
+        ],
+        "explanation": "Uncountable nouns such as information usually take singular verbs."
+      },
+      {
+        "id": "cnt-q8",
+        "sentenceId": "cnt-s1",
+        "questionText": "Which noun in the sentence is a countable object?",
+        "options": [
+          { "id": "opt-a", "label": "books", "isCorrect": true, "feedback": "Correct. Books can be counted one by one." },
+          { "id": "opt-b", "label": "carry", "isCorrect": false, "feedback": "Carry is a verb." },
+          { "id": "opt-c", "label": "heavy", "isCorrect": false, "feedback": "Heavy is an adjective." }
+        ],
+        "explanation": "Books is a plural count noun and the object of carry."
       }
     ]
   },
