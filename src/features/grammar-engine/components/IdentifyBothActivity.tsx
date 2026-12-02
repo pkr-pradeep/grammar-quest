@@ -6,7 +6,7 @@
  *  1. Select the Subject tokens and verify,
  *  2. Select the Predicate tokens and verify,
  *  3. View the complete Subject + Predicate structure with feedback.
- * Used across Stage 8 Guided Practice (and reusable in other modules).
+ * Supports the 3-Layer Deck Guided architecture via GuidedActivityDelegate.
  * ============================================================================
  */
 
@@ -18,10 +18,13 @@ import { WordToken } from './WordToken';
 import { WordGroup } from './WordGroup';
 import { PracticeFeedback } from './PracticeFeedback';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
+import type { GuidedActivityDelegate, GuidedFeedbackData } from './guidedTypes';
 
 export interface IdentifyBothActivityProps {
   activity: IdentifyBothActivityData;
   onSolved?: () => void;
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
 }
 
 function sameTokenSet(a: string[], b: string[]): boolean {
@@ -33,24 +36,35 @@ function sameTokenSet(a: string[], b: string[]): boolean {
 export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
   activity,
   onSolved,
+  isEmbedded = false,
+  onDelegateChange,
 }) => {
   const [phase, setPhase] = useState<'subject' | 'predicate' | 'done'>('subject');
   const [subjectSelection, setSubjectSelection] = useState<string[]>([]);
   const [predicateSelection, setPredicateSelection] = useState<string[]>([]);
+  const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
 
   const feedbackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (errorMsg || phase === 'done') {
+    if (!isEmbedded && (errorMsg || phase === 'done')) {
       feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-  }, [errorMsg, phase]);
+  }, [errorMsg, phase, isEmbedded]);
+
+  const activeSelection = phase === 'subject' ? subjectSelection : predicateSelection;
+  const hasSelection = activeSelection.length > 0;
+  const canReset = subjectSelection.length > 0 || predicateSelection.length > 0;
 
   const toggleToken = (tokenId: string) => {
     if (phase === 'done') return;
     setErrorMsg(null);
+    setCheckedState('idle');
+    setFeedback(null);
+
     if (phase === 'subject') {
       setSubjectSelection((prev) =>
         prev.includes(tokenId) ? prev.filter((id) => id !== tokenId) : [...prev, tokenId],
@@ -68,10 +82,18 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
       if (sameTokenSet(subjectSelection, activity.subjectTokenIds)) {
         playLearningFeedback('correct');
         setErrorMsg(null);
+        setCheckedState('idle');
+        setFeedback(null);
         setPhase('predicate');
       } else {
         playLearningFeedback('incorrect');
         setErrorMsg(activity.incorrectSubjectFeedback);
+        setCheckedState('incorrect');
+        setFeedback({
+          status: 'try-again',
+          title: 'Check the boundary',
+          message: activity.incorrectSubjectFeedback,
+        });
       }
       return;
     }
@@ -80,11 +102,23 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
       if (sameTokenSet(predicateSelection, activity.predicateTokenIds)) {
         playLearningFeedback('correct');
         setErrorMsg(null);
+        setCheckedState('correct');
+        setFeedback({
+          status: 'correct',
+          title: 'Both parts identified!',
+          message: activity.correctFeedback,
+        });
         setPhase('done');
         onSolved?.();
       } else {
         playLearningFeedback('incorrect');
         setErrorMsg(activity.incorrectPredicateFeedback);
+        setCheckedState('incorrect');
+        setFeedback({
+          status: 'try-again',
+          title: 'Check the boundary',
+          message: activity.incorrectPredicateFeedback,
+        });
       }
     }
   };
@@ -93,13 +127,51 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
     setPhase('subject');
     setSubjectSelection([]);
     setPredicateSelection([]);
+    setCheckedState('idle');
+    setFeedback(null);
     setErrorMsg(null);
   };
 
+  const handleTryAgain = () => {
+    setCheckedState('idle');
+    setFeedback(null);
+    setErrorMsg(null);
+  };
+
+  // Sync state up to GuidedActivityDelegate when embedded
+  useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    const primaryLabel =
+      phase === 'subject'
+        ? 'Confirm Subject'
+        : phase === 'predicate'
+          ? 'Confirm Predicate'
+          : 'Done';
+
+    onDelegateChange({
+      hasSelection,
+      canReset,
+      checkedState,
+      primaryLabel,
+      feedback,
+      onCheck: handleCheck,
+      onReset: handleReset,
+      onTryAgain: handleTryAgain,
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    hasSelection,
+    canReset,
+    checkedState,
+    phase,
+    feedback,
+    subjectSelection,
+    predicateSelection,
+  ]);
+
   const subjectTokens = activity.sentence.tokens.filter((t) => t.groupRole === 'subject');
   const predicateTokens = activity.sentence.tokens.filter((t) => t.groupRole === 'predicate');
-
-  const activeSelection = phase === 'subject' ? subjectSelection : predicateSelection;
 
   return (
     <div className="space-y-4">
@@ -113,7 +185,7 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
       {/* Phase Banner */}
       <div
         className={[
-          'rounded-[12px] border px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold',
+          'rounded-[12px] border px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold transition-colors',
           phase === 'subject'
             ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
             : phase === 'predicate'
@@ -149,12 +221,30 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
               (phase === 'subject' && subjectSelection.includes(token.id)) ||
               (phase === 'predicate' && predicateSelection.includes(token.id));
 
+            // Answer marking
+            let markingState: 'selected' | 'correct' | 'wrong' | 'normal' = 'normal';
+            if (isConfirmedSubject || isConfirmedPredicate) {
+              markingState = 'correct';
+            } else if (checkedState === 'incorrect') {
+              if (phase === 'subject' && subjectSelection.includes(token.id)) {
+                markingState = activity.subjectTokenIds.includes(token.id) ? 'selected' : 'wrong';
+              } else if (phase === 'predicate' && predicateSelection.includes(token.id)) {
+                markingState = activity.predicateTokenIds.includes(token.id) ? 'selected' : 'wrong';
+              }
+            } else if (isSelectedNow) {
+              markingState = 'selected';
+            }
+
+            const isDimmed = phase === 'done' && !isConfirmedSubject && !isConfirmedPredicate;
+
             return (
               <WordToken
                 key={token.id}
                 token={token}
                 index={idx}
                 isSelected={isSelectedNow}
+                markingState={markingState}
+                isDimmed={isDimmed}
                 highlightedGroupRole={
                   isConfirmedSubject
                     ? 'subject'
@@ -201,8 +291,8 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
         ) : null}
       </div>
 
-      {/* Controls */}
-      {phase !== 'done' ? (
+      {/* Standalone controls (hidden when embedded in WordLaboratory) */}
+      {!isEmbedded && phase !== 'done' ? (
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             variant="primary"
@@ -224,8 +314,8 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
         </div>
       ) : null}
 
-      {/* Immediate Feedback */}
-      {errorMsg ? (
+      {/* Standalone feedback (hidden when embedded in WordLaboratory) */}
+      {!isEmbedded && errorMsg ? (
         <div ref={feedbackRef}>
           <PracticeFeedback
             status="try-again"
@@ -235,13 +325,16 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
         </div>
       ) : null}
 
+      {/* Structural Card Reveal on Completion */}
       {phase === 'done' ? (
         <div ref={feedbackRef} className="space-y-3">
-          <PracticeFeedback
-            status="correct"
-            title="Both parts identified!"
-            message={activity.correctFeedback}
-          />
+          {!isEmbedded ? (
+            <PracticeFeedback
+              status="correct"
+              title="Both parts identified!"
+              message={activity.correctFeedback}
+            />
+          ) : null}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <WordGroup
               role="subject"

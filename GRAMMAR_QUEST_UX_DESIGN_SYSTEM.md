@@ -869,35 +869,94 @@ Before implementing any phase from Section 15, the following architectural and p
 
 All Guided activity screens (Activities A–F across all lessons) and future interactive lesson screens must strictly adhere to the following **Three-Layer Deck Architecture** and global design preservation rules:
 
-### 17.1 Core Three-Layer Stacked Architecture
+### 17.1 Core Three-Layer Stacked Architecture (Deck of Cards Pattern)
 1. **Bottom Layer (Question Content)**:
-   - Contains header, compact activity stepper (A–F), instruction card, collapsible character speech bubble, and activity content chips/tokens.
-   - Vertically scrollable with bottom padding (`pb-[190px]`) so content can always be scrolled above the fixed action bar and feedback sheet.
-   - Includes the two-direction `ScrollMoreHint` indicator (`ScrollMoreHint`) positioned above the action bar when content overflows.
-   - Feedback and validation states must **never** resize, reflow, push, or re-order this layer.
-2. **Middle Layer (Feedback Sheet)**:
-   - Absolutely positioned overlay sitting above the content layer and behind the action bar (`bottom-[118px]`).
-   - Features rounded top corners (`24px`), 2px top border (`#7CCBA6` for correct, `#E9A3A3` for wrong), and upward soft shadow.
-   - Capped at 60% viewport height with internal vertical scrolling for long explanatory messages, keeping the title row fixed.
-   - Includes a top grab handle allowing students to tap or swipe down to collapse the sheet into a title-only strip or swipe up to expand.
-   - Follows accessibility standards (`role="status"`, `aria-live="polite"`).
-3. **Top Layer (Fixed Action Bar)**:
-   - Pinned to the bottom of the screen (`fixed bottom-0 left-0 right-0 z-40`), maintaining a constant, unshifting height across all states.
-   - **Left**: 56x56 icon button (`w-[56px] h-[56px] rounded-[16px]`) for reset/clear.
-   - **Right**: One full-width 56px primary button (`flex-1 h-[56px] rounded-[16px]`) with dynamic states:
-     * *Nothing selected*: "Check Answer" / "Confirm", disabled (`#C9CDDC`).
-     * *Something selected*: Enabled amber (`#F6B73C`, shadow `#C98D14`).
-     * *Wrong / Try again*: "Try again" (amber).
-     * *Correct*: "Next activity →" (navy `#1B2250`) or "Finish" on the final task.
-   - **Bottom Slim Row**: Previous | Progress dots + count (`0/6`) | Next.
+   - Contains header, compact activity stepper (A–F chips, 40px height), instruction card, collapsible character speech bubble, and activity content chips/tokens/options.
+   - **Zero Inline Button Clutter**: Question cards must **never** carry duplicate inline "Check Answer", "Confirm Subject", "Check Sentence", "Reset", or "Clear" buttons. The fixed action bar is the sole interactive button controller.
+   - **Zero Inline Feedback Cards**: Validation feedback must **never** appear inline inside the question card or reflow/push the content. All feedback is displayed in the middle-layer sliding sheet. (Only persistent completion reveals, such as full Subject/Predicate card groups or repaired noticeboard drafts, are allowed to show in the content after successful validation).
+   - Vertically scrollable with bottom padding (`pb-[220px]`) so all tapped words and cards can always be scrolled completely above the action bar and feedback sheet.
+   - Feedback and validation states must **never** resize, reflow, push, or re-order this content layer.
 
-### 17.2 Global Preservation & Design Rules Across All Screens
-- **Typography**: Strictly preserve existing font families (`Plus Jakarta Sans`, `Baloo 2`, `Nunito Sans`, `Fredoka`) and text styles. No font additions, font swaps, or weight modifications.
-- **Answer Marking & Validation**:
-  * *Selected*: Mint background (`#DDF6EC`), 2px navy border (`#1B2250`).
-  * *Wrong Word(s)*: Red background (`#FDECEC`), red border (`#E9A3A3`), dark-red text (`#8F1D1D`), with a mandatory leading `✕` icon.
-  * *Correct Word*: Green background (`#E1F7EE`), green border (`#7CCBA6`), dark-green text (`#0F4A33`), with a mandatory leading `✓` icon. Other unselected/unmatched chips are dimmed to 60% opacity (`0.60`) and disabled.
-  * *Accessibility*: Never rely on colour alone; always display explicit icons (`✓` / `✕`).
-- **Character Speech Bubbles**: Show the full explanatory bubble prior to checking. After the first check/confirm, automatically collapse the bubble to a single line with an ellipsis using a fixed-height swap so layout and action bar positions remain completely stable.
-- **Scroll Indicators**: Always retain the repository's standard floating two-direction `ScrollMoreHint` indicator when scrollable content exceeds viewport height.
-- **Design Tokens**: Canonical page canvas `#FBF6EA`, card background `#FFFDF8` with border `#E6DFCF`, deep navy `#1B2250`, warm amber `#F6B73C`, chip `#FBF7EE`, mint `#DDF6EC`, grey text `#5B6178`. Radii: chips `14px`, cards `18px`, primary buttons `16px`, feedback sheets `24px`.
+2. **Middle Layer (Feedback Sheet Overlay)**:
+   - Absolutely positioned overlay sitting above the content layer and behind the action bar (`fixed left-0 right-0 z-35 bottom-[126px]`).
+   - Slides up from behind the action bar when the student presses Check/Confirm:
+     * **Duration & Easing**: 300ms, ease-out (`cubic-bezier(.2,.8,.2,1)`).
+     * **Dismissal**: Slides back down when student taps "Try again" (or adjusts selection).
+     * **Reduced Motion**: Respects `prefers-reduced-motion` with a simple fade transition.
+   - **Styling**:
+     * Rounded top corners: `rounded-t-[24px]` (24px radius).
+     * Top border: 2px solid (`border-t-2`).
+     * Soft upward shadow: `shadow-[0_-8px_24px_rgba(27,34,80,0.14)]`.
+     * **Wrong Answer**: Light red background `#FDECEC`, border `#E9A3A3`, title text `#8F1D1D`, body text `#5E1A1A`, with an `AlertCircle` icon.
+     * **Correct Answer**: Light green background `#E1F7EE`, border `#7CCBA6`, title text `#0F4A33`, body text `#173A2D`, with a `Check` icon.
+   - **Peek Grab Handle**:
+     * Small grab handle on top: `w-10 h-1.5 rounded-full bg-black/20 mx-auto my-2`.
+     * Tapping or swiping down collapses the sheet into a title-only strip; tapping or swiping up expands it again. Default state: expanded.
+   - **Long Feedback & Scrolling**:
+     * Capped at 60% viewport height (`max-h-[60dvh]`).
+     * The title row remains fixed at the top, while the explanation message area scrolls vertically (`overflow-y-auto max-h-[calc(60dvh-36px)]`).
+     * The sheet covers question content without shrinking or reflowing the content behind it.
+   - **Accessibility**:
+     * Sheet has `role="status"` and `aria-live="polite"`.
+     * When the sheet opens, focus shifts automatically to the primary action button.
+     * When hidden, the sheet is non-focusable (`visibility: hidden`).
+   - **Scrim**:
+     * A light scrim (8% navy, `bg-[#1B2250]/8`) overlays the question layer when the feedback sheet is expanded.
+
+3. **Top Layer (Fixed Action Bar)**:
+   - Fixed to the bottom of the screen (`fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E6DFCF] px-4 py-3 shadow-[0_-4px_16px_rgba(27,34,80,0.08)]`), maintaining a constant, unshifting height across all states.
+   - Safe-area bottom padding (`pb-[max(12px,env(safe-area-inset-bottom,0px))]`).
+   - All tap targets are at least 44px (`min-h-[44px]`).
+   - **Left Control**: 56x56 icon button (`w-[56px] h-[56px] min-w-[56px] min-h-[56px] rounded-[16px]`) for reset/clear.
+     * Tapping clears current selections, resets activity progress, and expands the speech bubble.
+     * Disabled grey when nothing to reset.
+   - **Right Control**: One full-width 56px primary button (`flex-1 h-[56px] min-h-[56px] rounded-[16px] text-base font-extrabold`):
+     * *Nothing selected*: "Check Answer" (or "Confirm Subject"), disabled grey (`bg-[#C9CDDC] text-[#5B6178] cursor-not-allowed shadow-none`).
+     * *Something selected*: Enabled amber (`bg-[#F6B73C] text-[#1B2250] shadow-[0_4px_0_#C98D14] hover:brightness-105 active:translate-y-0.5 cursor-pointer`).
+     * *Wrong*: "Try again" (amber). Tapping dismisses the feedback sheet so the student can edit.
+     * *Correct*: "Next activity →" (navy `#1B2250` text-white `shadow-[0_4px_0_#111738] hover:bg-[#262F66]`). On the last activity: "Finish". Tapping advances to the next task or completes Guided practice.
+   - **Bottom Slim Row**:
+     * Left: `Previous` (or `Back to Lesson` on Task 1), min 44px tap target.
+     * Center: Activity progress dots (`w-1.5 h-1.5`, current `w-3.5 bg-[#1B2250]`, solved `bg-[#7CCBA6]`, pending `bg-[#C9CDDC]`) + count `"X/N"` (e.g. `0/6`).
+     * Right: `Next` (or `Finish` on last task). Stays disabled (`text-[#C9CDDC] cursor-not-allowed`) until the current activity is solved, then becomes enabled (`text-[#1B2250] hover:underline cursor-pointer`).
+
+### 17.2 Floating Scroll Indicator Standard (`ScrollMoreHint`)
+- **Placement**: Pinned directly above the fixed action bar (`fixed bottom-[140px] right-4 sm:right-6 z-40 pointer-events-auto`).
+- **Target Container**: Must always be passed `scrollTargetRef={scrollContainerRef}` from `useAppScroll()` to track AppShell's primary scroll container.
+- **Behavior**:
+  * Displays a 44px circular navy button (`#1B2559`, shadow `0 6px 16px rgba(27,37,89,0.28)`) with `ChevronDown` whenever scrollable content exceeds viewport height.
+  * Tapping smoothly scrolls down by ~72% of client height.
+  * Near the bottom of the page, automatically switches to `ChevronUp` to return to top.
+  * Stays visible continuously while scrolling (never hides on arbitrary timers).
+
+### 17.3 Answer Marking & Token State Preservation
+- **Selected**: Mint background (`#DDF6EC`), 2px navy border (`#1B2250`), dark-navy text (`#1B2250`).
+- **Wrong Word(s)**: Light red background (`#FDECEC`), red border (`#E9A3A3`), dark-red text (`#8F1D1D`), and a mandatory leading `✕` icon.
+- **Correct Word(s)**: Light green background (`#E1F7EE`), green border (`#7CCBA6`), dark-green text (`#0F4A33`), and a mandatory leading `✓` icon.
+- **Dimming**: After a correct answer, non-matching and unselected chips are dimmed to 60% opacity (`0.60`) and disabled.
+- **Accessibility Rule**: Never rely on color alone—always pair validation states with explicit visual icons (`✓` / `✕`).
+
+### 17.4 Character Speech Bubble Collapse Standard
+- **Initial State**: Renders full speech bubble with character portrait (Arjun/ShukaJi) and complete instruction text.
+- **After Check State**: Automatically collapses to a single line with an ellipsis (`truncate`) using a fixed-height swap.
+- **Stability Rule**: Bubble collapse must never alter the position of the fixed action bar or cause horizontal layout shifts.
+
+### 17.5 Typography & Color Token Preservation
+- **Typography Families**: Strictly preserve existing font families:
+  * Headers: `Plus Jakarta Sans`, `Baloo 2` (`font-heading font-extrabold`).
+  * Body: `Nunito Sans`, `Fredoka` (`font-sans font-semibold`).
+  * No external font replacements, no font swaps.
+- **Color Palette**:
+  * Canvas: Warm ivory `#FBF6EA`.
+  * Cards: `#FFFDF8` with border `#E6DFCF`.
+  * Deep Navy: `#1B2250` / `#1B2559`.
+  * Warm Amber: `#F6B73C` (shadow `#C98D14`).
+  * Correct Green: Background `#E1F7EE`, border `#7CCBA6`, title `#0F4A33`, text `#173A2D`.
+  * Error Red: Background `#FDECEC`, border `#E9A3A3`, title `#8F1D1D`, text `#5E1A1A`.
+  * Muted Grey: Text `#5B6178`, borders `#E6DFCF` / `#E5E2D9`, disabled `#C9CDDC`.
+- **Corner Radii**:
+  * Chips / Word Tokens: `14px` (`rounded-[14px]`).
+  * Action Buttons: `16px` (`rounded-[16px]`).
+  * Cards / Containers: `18px` (`rounded-[18px]`).
+  * Feedback Sheet: `24px` (`rounded-t-[24px]`).
+

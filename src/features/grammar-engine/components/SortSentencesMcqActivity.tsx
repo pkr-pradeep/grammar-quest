@@ -33,6 +33,8 @@ import { AppShellFooter, useAppScroll } from '../../../components';
 import { computeSortStars } from './CategorisationActivity';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
 
+import type { GuidedActivityDelegate } from './guidedTypes';
+
 type CategoriseCategory = CategoriseActivity['categories'][number];
 
 export interface SortSentencesMcqActivityProps {
@@ -42,6 +44,8 @@ export interface SortSentencesMcqActivityProps {
   onRetryReset?: () => void;
   onBackToLesson: () => void;
   onNextActivity?: () => void;
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
 }
 
 interface CategoryDisplayMeta {
@@ -119,6 +123,8 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
   onRetryReset,
   onBackToLesson,
   onNextActivity,
+  isEmbedded = false,
+  onDelegateChange,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const { scrollToTop } = useAppScroll();
@@ -227,6 +233,37 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
   const isPrimaryDisabled = showCompletion
     ? !onNextActivity
     : !isAnsweredCorrectly;
+
+  React.useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    onDelegateChange({
+      hasSelection: isAnsweredCorrectly || showCompletion,
+      canReset: currentIndex > 0 || mistakes > 0 || isAnsweredCorrectly,
+      checkedState: showCompletion
+        ? 'correct'
+        : isAnsweredCorrectly
+          ? 'correct'
+          : lastWrongCategoryId
+            ? 'incorrect'
+            : 'idle',
+      primaryLabel: primaryButtonLabel,
+      feedback: null,
+      onCheck: handlePrimaryNext,
+      onReset: handleRetry,
+      onTryAgain: () => {
+        setLastWrongCategoryId(null);
+      },
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    isAnsweredCorrectly,
+    showCompletion,
+    currentIndex,
+    mistakes,
+    lastWrongCategoryId,
+    primaryButtonLabel,
+  ]);
 
   if (!currentItem) return null;
 
@@ -478,36 +515,38 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
         </div>
       )}
 
-      {/* Region E: Clean, Predictable Bottom Action Bar */}
-      <AppShellFooter isActive={isActive}>
-        <div className="max-w-[920px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={onBackToLesson}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[12px] border border-[#E4DCC8] bg-white hover:bg-[#F5EFE0] text-[#1B1B1F] text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors touch-manipulation"
-          >
-            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Back to Lesson</span>
-          </button>
+      {/* Region E: Clean, Predictable Bottom Action Bar (hidden when embedded in WordLaboratory) */}
+      {!isEmbedded ? (
+        <AppShellFooter isActive={isActive}>
+          <div className="max-w-[920px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={onBackToLesson}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[12px] border border-[#E4DCC8] bg-white hover:bg-[#F5EFE0] text-[#1B1B1F] text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors touch-manipulation"
+            >
+              <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Back to Lesson</span>
+            </button>
 
-          <button
-            type="button"
-            disabled={isPrimaryDisabled}
-            onClick={handlePrimaryNext}
-            className={[
-              'inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 rounded-[12px] text-[13px] font-bold whitespace-nowrap transition-colors touch-manipulation',
-              isPrimaryDisabled
-                ? 'bg-[#D6DAE6] text-[#4A5170] cursor-not-allowed'
-                : 'bg-[#1B2559] text-white hover:bg-[#263A70] cursor-pointer',
-            ].join(' ')}
-          >
-            <span>{primaryButtonLabel}</span>
-            {!isPrimaryDisabled ? (
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            ) : null}
-          </button>
-        </div>
-      </AppShellFooter>
+            <button
+              type="button"
+              disabled={isPrimaryDisabled}
+              onClick={handlePrimaryNext}
+              className={[
+                'inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 rounded-[12px] text-[13px] font-bold whitespace-nowrap transition-colors touch-manipulation',
+                isPrimaryDisabled
+                  ? 'bg-[#D6DAE6] text-[#4A5170] cursor-not-allowed'
+                  : 'bg-[#1B2559] text-white hover:bg-[#263A70] cursor-pointer',
+              ].join(' ')}
+            >
+              <span>{primaryButtonLabel}</span>
+              {!isPrimaryDisabled ? (
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              ) : null}
+            </button>
+          </div>
+        </AppShellFooter>
+      ) : null}
     </div>
   );
 };

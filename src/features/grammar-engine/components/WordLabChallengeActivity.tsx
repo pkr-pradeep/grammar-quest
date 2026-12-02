@@ -6,11 +6,13 @@
  * D. Word replacement (live preview + meaning/grammatical impact)
  * E. Missing words (complete torn sentence with immediate feedback)
  * F. Error identification (diagnose incomplete or broken sentence structure)
+ * Supports the 3-Layer Deck Guided architecture via GuidedActivityDelegate.
  * ============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Check, X } from 'lucide-react';
 import type {
   ErrorIdentificationActivity,
   MissingWordsActivity,
@@ -21,6 +23,7 @@ import { WordTile } from './WordTile';
 import { PracticeFeedback } from './PracticeFeedback';
 import { ActivityCharacterNote, ActivityHintBox } from './ActivityCharacterNote';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
+import type { GuidedActivityDelegate, GuidedFeedbackData } from './guidedTypes';
 
 /* --------------------------------------------------------------------------
    D. Word Replacement Activity
@@ -29,10 +32,14 @@ export const WordReplacementView: React.FC<{
   activity: WordReplacementActivity;
   isActive?: boolean;
   onSolved?: () => void;
-}> = ({ activity, isActive = true, onSolved }) => {
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
+}> = ({ activity, isActive = true, onSolved, isEmbedded = false, onDelegateChange }) => {
   const prefersReducedMotion = useReducedMotion();
   const [selectedOptId, setSelectedOptId] = useState<string>(activity.options[0]?.id ?? '');
   const [exploredIds, setExploredIds] = useState<string[]>([]);
+  const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
 
   const selectedOption =
@@ -44,14 +51,72 @@ export const WordReplacementView: React.FC<{
     const nextExplored = exploredIds.includes(optId)
       ? exploredIds
       : [...exploredIds, optId];
-    if (selectedOptId !== optId && nextExplored.length >= 2) {
-      playLearningFeedback('correct');
-    }
     setExploredIds(nextExplored);
+
     if (nextExplored.length >= 2) {
+      setCheckedState('correct');
+      setFeedback({
+        status: 'correct',
+        title: `Using "${selectedOption?.word ?? ''}"`,
+        message: `${selectedOption?.meaningEffect ?? ''} ${selectedOption?.roleImpactNote ?? ''} — ${activity.takeaway}`,
+      });
+      playLearningFeedback('correct');
       onSolved?.();
     }
   };
+
+  const handleCheck = () => {
+    if (exploredIds.length >= 2) {
+      setCheckedState('correct');
+      setFeedback({
+        status: 'correct',
+        title: `Using "${selectedOption.word}"`,
+        message: `${selectedOption.meaningEffect} ${selectedOption.roleImpactNote} — ${activity.takeaway}`,
+      });
+      onSolved?.();
+    } else {
+      setCheckedState('incorrect');
+      setFeedback({
+        status: 'try-again',
+        title: 'Compare options',
+        message: 'Tap at least two word choices to see how the meaning shifts before checking!',
+      });
+    }
+  };
+
+  const handleReset = () => {
+    setSelectedOptId(activity.options[0]?.id ?? '');
+    setExploredIds([]);
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  const handleTryAgain = () => {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  // Sync state up to GuidedActivityDelegate when embedded
+  useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    onDelegateChange({
+      hasSelection: Boolean(selectedOptId),
+      canReset: exploredIds.length > 0,
+      checkedState,
+      primaryLabel: exploredIds.length >= 2 ? 'Check Answer' : 'Compare Options',
+      feedback,
+      onCheck: handleCheck,
+      onReset: handleReset,
+      onTryAgain: handleTryAgain,
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    selectedOptId,
+    exploredIds,
+    checkedState,
+    feedback,
+  ]);
 
   return (
     <div className="space-y-4">
@@ -83,7 +148,7 @@ export const WordReplacementView: React.FC<{
             initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.16 }}
-            className={`inline-flex items-center px-3 py-1 rounded-[10px] border-2 ${slotMeta.bgClass} ${slotMeta.borderClass} text-[#263A70]`}
+            className={`inline-flex items-center px-3 py-1 rounded-[10px] border-2 ${slotMeta.bgClass} ${slotMeta.borderClass} text-[#263A70] font-bold`}
           >
             {selectedOption.word}
           </motion.span>
@@ -116,11 +181,13 @@ export const WordReplacementView: React.FC<{
         ) : null}
       </div>
 
-      <PracticeFeedback
-        status={exploredIds.length >= 2 ? 'correct' : 'info'}
-        title={`Using "${selectedOption.word}"`}
-        message={`${selectedOption.meaningEffect} ${selectedOption.roleImpactNote} — ${activity.takeaway}`}
-      />
+      {!isEmbedded ? (
+        <PracticeFeedback
+          status={exploredIds.length >= 2 ? 'correct' : 'info'}
+          title={`Using "${selectedOption.word}"`}
+          message={`${selectedOption.meaningEffect} ${selectedOption.roleImpactNote} — ${activity.takeaway}`}
+        />
+      ) : null}
     </div>
   );
 };
@@ -132,20 +199,80 @@ export const MissingWordsView: React.FC<{
   activity: MissingWordsActivity;
   isActive?: boolean;
   onSolved?: () => void;
-}> = ({ activity, isActive = true, onSolved }) => {
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
+}> = ({ activity, isActive = true, onSolved, isEmbedded = false, onDelegateChange }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
-  const selectedOption = activity.options.find((o) => o.id === selectedId) ?? null;
-  const isSolved = Boolean(selectedOption?.isCorrect);
 
-  const handlePick = (optId: string, isCorrect: boolean) => {
-    if (isSolved) return;
-    playLearningFeedback(isCorrect ? 'correct' : 'incorrect');
+  const selectedOption = activity.options.find((o) => o.id === selectedId) ?? null;
+  const hasSelection = Boolean(selectedId);
+  const canReset = Boolean(selectedId) || checkedState !== 'idle';
+
+  const handlePickOption = (optId: string) => {
+    if (checkedState === 'correct') return;
     setSelectedId(optId);
-    if (isCorrect) {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  const handleCheck = () => {
+    if (!selectedOption) return;
+    if (selectedOption.isCorrect) {
+      playLearningFeedback('correct');
+      setCheckedState('correct');
+      setFeedback({
+        status: 'correct',
+        title: activity.correctTitle ?? 'Complete sentence restored!',
+        message: selectedOption.feedback,
+      });
       onSolved?.();
+    } else {
+      playLearningFeedback('incorrect');
+      setCheckedState('incorrect');
+      setFeedback({
+        status: 'try-again',
+        title: activity.incorrectTitle ?? 'Check the missing link',
+        message: selectedOption.feedback,
+      });
     }
   };
+
+  const handleReset = () => {
+    setSelectedId(null);
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  const handleTryAgain = () => {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  // Sync state up to GuidedActivityDelegate when embedded
+  useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    onDelegateChange({
+      hasSelection,
+      canReset,
+      checkedState,
+      primaryLabel: 'Check Answer',
+      feedback,
+      onCheck: handleCheck,
+      onReset: handleReset,
+      onTryAgain: handleTryAgain,
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    hasSelection,
+    canReset,
+    checkedState,
+    feedback,
+    selectedId,
+  ]);
 
   return (
     <div className="space-y-4">
@@ -165,43 +292,67 @@ export const MissingWordsView: React.FC<{
       ) : null}
 
       <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
-        <p className="text-base sm:text-lg font-semibold text-[#263A70] leading-relaxed">
-          <span>{activity.sentenceBeforeBlank} </span>
-          <span className="inline-block px-3 py-0.5 rounded-[8px] border-2 border-dashed border-[#F59B19] bg-[#FFF4D6] text-[#263A70]">
-            {selectedOption ? selectedOption.text : '________'}
-          </span>
-          <span>{activity.sentenceAfterBlank}</span>
+        {/* Sentence Blank Frame */}
+        <div className="rounded-[12px] bg-[#FFF4D6] border border-[#F59B19] px-3.5 py-2.5">
+          <p className="text-xs font-semibold text-[#8A4B08]">
+            Complete the Sentence
+          </p>
+          <p className="text-base sm:text-lg font-semibold text-[#263A70] mt-0.5 flex flex-wrap items-center gap-1.5">
+            <span>{activity.sentenceBeforeBlank}</span>
+            <span className="inline-block px-2.5 py-0.5 rounded-[8px] bg-white border border-[#F59B19] text-[#263A70] font-bold min-w-[60px] text-center">
+              {selectedOption ? selectedOption.text : '____'}
+            </span>
+            <span>{activity.sentenceAfterBlank}</span>
+          </p>
+        </div>
+
+        <p className="text-xs font-medium text-[#4B5C8A]">
+          Choose the missing word to complete the sentence accurately:
         </p>
 
-        <div className="space-y-2 pt-1">
+        {/* Options */}
+        <div className="space-y-2">
           {activity.options.map((opt) => {
             const isSelected = selectedId === opt.id;
+
+            let optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#1B2250]';
+            let iconElement: React.ReactNode = null;
+
+            if (checkedState === 'correct') {
+              if (isSelected) {
+                optionStyle = 'bg-[#E1F7EE] border-[#7CCBA6] text-[#0F4A33] font-bold';
+                iconElement = <Check className="w-4 h-4 text-[#0F4A33] stroke-[3] shrink-0" />;
+              } else {
+                optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#5B6178] opacity-60';
+              }
+            } else if (checkedState === 'incorrect' && isSelected) {
+              optionStyle = 'bg-[#FDECEC] border-[#E9A3A3] text-[#8F1D1D] font-bold';
+              iconElement = <X className="w-4 h-4 text-[#8F1D1D] stroke-[3] shrink-0" />;
+            } else if (isSelected) {
+              optionStyle = 'bg-[#DDF6EC] border-[#1B2250] text-[#1B2250] font-bold shadow-xs';
+            }
+
             return (
               <button
                 key={opt.id}
                 type="button"
-                disabled={isSolved}
-                onClick={() => handlePick(opt.id, opt.isCorrect)}
+                disabled={checkedState === 'correct'}
+                onClick={() => handlePickOption(opt.id)}
                 aria-pressed={isSelected}
                 className={[
-                  'w-full text-left rounded-[12px] border-2 px-3.5 py-3 min-h-[44px] text-sm sm:text-base font-medium transition-colors touch-manipulation',
-                  isSolved ? 'cursor-default' : 'cursor-pointer',
-                  isSelected
-                    ? opt.isCorrect
-                      ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]'
-                      : 'bg-[#FEE8E7] border-[#F36F68] text-[#263A70]'
-                    : isSolved
-                      ? 'bg-[#FDFCF9] border-[#E5E2D9] text-[#4B5C8A] opacity-70'
-                      : 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#263A70]',
+                  'w-full text-left rounded-[14px] border-2 px-3.5 py-3 min-h-[48px] text-sm transition-all touch-manipulation flex items-center justify-between gap-2',
+                  checkedState === 'correct' ? 'cursor-default' : 'cursor-pointer',
+                  optionStyle,
                 ].join(' ')}
               >
-                {opt.text}
+                <span>{opt.text}</span>
+                {iconElement}
               </button>
             );
           })}
         </div>
 
-        {activity.hint && !isSolved ? (
+        {activity.hint && checkedState !== 'correct' ? (
           <ActivityHintBox
             hint={activity.hint}
             isOpen={showHint}
@@ -210,16 +361,13 @@ export const MissingWordsView: React.FC<{
         ) : null}
       </div>
 
-      {selectedOption ? (
+      {!isEmbedded && selectedOption ? (
         <PracticeFeedback
           status={selectedOption.isCorrect ? 'correct' : 'try-again'}
           title={
             selectedOption.isCorrect
-              ? (activity.correctTitle ?? 'Message repaired')
-              : (activity.incorrectTitle ??
-                (activity.missingRole === 'predicate'
-                  ? 'Still missing a finite verb'
-                  : 'Check your choice'))
+              ? (activity.correctTitle ?? 'Accurate choice')
+              : (activity.incorrectTitle ?? 'Try another word')
           }
           message={selectedOption.feedback}
         />
@@ -235,20 +383,80 @@ export const ErrorIdentificationView: React.FC<{
   activity: ErrorIdentificationActivity;
   isActive?: boolean;
   onSolved?: () => void;
-}> = ({ activity, isActive = true, onSolved }) => {
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
+}> = ({ activity, isActive = true, onSolved, isEmbedded = false, onDelegateChange }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
-  const selectedOption = activity.options.find((o) => o.id === selectedId) ?? null;
-  const isSolved = Boolean(selectedOption?.isCorrect);
 
-  const handlePick = (optId: string, isCorrect: boolean) => {
-    if (isSolved) return;
-    playLearningFeedback(isCorrect ? 'correct' : 'incorrect');
+  const selectedOption = activity.options.find((o) => o.id === selectedId) ?? null;
+  const hasSelection = Boolean(selectedId);
+  const canReset = Boolean(selectedId) || checkedState !== 'idle';
+
+  const handlePickOption = (optId: string) => {
+    if (checkedState === 'correct') return;
     setSelectedId(optId);
-    if (isCorrect) {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  const handleCheck = () => {
+    if (!selectedOption) return;
+    if (selectedOption.isCorrect) {
+      playLearningFeedback('correct');
+      setCheckedState('correct');
+      setFeedback({
+        status: 'correct',
+        title: activity.correctTitle ?? 'Accurate diagnosis!',
+        message: selectedOption.feedback,
+      });
       onSolved?.();
+    } else {
+      playLearningFeedback('incorrect');
+      setCheckedState('incorrect');
+      setFeedback({
+        status: 'try-again',
+        title: activity.incorrectTitle ?? 'Check again',
+        message: selectedOption.feedback,
+      });
     }
   };
+
+  const handleReset = () => {
+    setSelectedId(null);
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  const handleTryAgain = () => {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  // Sync state up to GuidedActivityDelegate when embedded
+  useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    onDelegateChange({
+      hasSelection,
+      canReset,
+      checkedState,
+      primaryLabel: 'Check Answer',
+      feedback,
+      onCheck: handleCheck,
+      onReset: handleReset,
+      onTryAgain: handleTryAgain,
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    hasSelection,
+    canReset,
+    checkedState,
+    feedback,
+    selectedId,
+  ]);
 
   return (
     <div className="space-y-4">
@@ -268,6 +476,7 @@ export const ErrorIdentificationView: React.FC<{
       ) : null}
 
       <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
+        {/* Broken Noticeboard Draft */}
         <div className="rounded-[12px] bg-[#FEE8E7] border border-[#F7C2BF] px-3.5 py-2.5">
           <p className="text-xs font-semibold text-[#9E2A25]">
             {activity.draftBadgeLabel ?? 'Broken Noticeboard Draft'}
@@ -279,35 +488,49 @@ export const ErrorIdentificationView: React.FC<{
 
         <p className="text-sm font-semibold text-[#263A70]">{activity.question}</p>
 
+        {/* Diagnostic Options */}
         <div className="space-y-2">
           {activity.options.map((opt) => {
             const isSelected = selectedId === opt.id;
+
+            let optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#1B2250]';
+            let iconElement: React.ReactNode = null;
+
+            if (checkedState === 'correct') {
+              if (isSelected) {
+                optionStyle = 'bg-[#E1F7EE] border-[#7CCBA6] text-[#0F4A33] font-bold';
+                iconElement = <Check className="w-4 h-4 text-[#0F4A33] stroke-[3] shrink-0" />;
+              } else {
+                optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#5B6178] opacity-60';
+              }
+            } else if (checkedState === 'incorrect' && isSelected) {
+              optionStyle = 'bg-[#FDECEC] border-[#E9A3A3] text-[#8F1D1D] font-bold';
+              iconElement = <X className="w-4 h-4 text-[#8F1D1D] stroke-[3] shrink-0" />;
+            } else if (isSelected) {
+              optionStyle = 'bg-[#DDF6EC] border-[#1B2250] text-[#1B2250] font-bold shadow-xs';
+            }
+
             return (
               <button
                 key={opt.id}
                 type="button"
-                disabled={isSolved}
-                onClick={() => handlePick(opt.id, opt.isCorrect)}
+                disabled={checkedState === 'correct'}
+                onClick={() => handlePickOption(opt.id)}
                 aria-pressed={isSelected}
                 className={[
-                  'w-full text-left rounded-[12px] border-2 px-3.5 py-3 min-h-[44px] text-sm font-medium transition-colors touch-manipulation',
-                  isSolved ? 'cursor-default' : 'cursor-pointer',
-                  isSelected
-                    ? opt.isCorrect
-                      ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]'
-                      : 'bg-[#FEE8E7] border-[#F36F68] text-[#263A70]'
-                    : isSolved
-                      ? 'bg-[#FDFCF9] border-[#E5E2D9] text-[#4B5C8A] opacity-70'
-                      : 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#263A70]',
+                  'w-full text-left rounded-[14px] border-2 px-3.5 py-3 min-h-[48px] text-sm transition-all touch-manipulation flex items-center justify-between gap-2',
+                  checkedState === 'correct' ? 'cursor-default' : 'cursor-pointer',
+                  optionStyle,
                 ].join(' ')}
               >
-                {opt.label}
+                <span>{opt.label}</span>
+                {iconElement}
               </button>
             );
           })}
         </div>
 
-        {activity.hint && !isSolved ? (
+        {activity.hint && checkedState !== 'correct' ? (
           <ActivityHintBox
             hint={activity.hint}
             isOpen={showHint}
@@ -316,28 +539,28 @@ export const ErrorIdentificationView: React.FC<{
         ) : null}
       </div>
 
-      {selectedOption ? (
-        <div className="space-y-2.5">
-          <PracticeFeedback
-            status={selectedOption.isCorrect ? 'correct' : 'try-again'}
-            title={
-              selectedOption.isCorrect
-                ? (activity.correctTitle ?? 'Accurate diagnosis')
-                : (activity.incorrectTitle ?? 'Check again')
-            }
-            message={selectedOption.feedback}
-          />
-          {selectedOption.isCorrect ? (
-            <div className="rounded-[12px] bg-[#FFF1D5] border border-[#F2DFB6] px-3.5 py-2.5">
-              <p className="text-xs font-semibold text-[#A15C00]">
-                {activity.repairedBadgeLabel ?? 'Complete Repaired Sentence'}
-              </p>
-              <p className="text-sm sm:text-base font-semibold text-[#263A70] mt-0.5">
-                {activity.repairedSentence}
-              </p>
-            </div>
-          ) : null}
+      {/* Repaired Sentence Display on Success */}
+      {checkedState === 'correct' ? (
+        <div className="rounded-[14px] bg-[#FFF1D5] border border-[#F2DFB6] px-4 py-3">
+          <p className="text-xs font-semibold text-[#A15C00]">
+            {activity.repairedBadgeLabel ?? 'Complete Repaired Sentence'}
+          </p>
+          <p className="text-sm sm:text-base font-semibold text-[#263A70] mt-0.5">
+            {activity.repairedSentence}
+          </p>
         </div>
+      ) : null}
+
+      {!isEmbedded && selectedOption ? (
+        <PracticeFeedback
+          status={selectedOption.isCorrect ? 'correct' : 'try-again'}
+          title={
+            selectedOption.isCorrect
+              ? (activity.correctTitle ?? 'Accurate diagnosis')
+              : (activity.incorrectTitle ?? 'Check again')
+          }
+          message={selectedOption.feedback}
+        />
       ) : null}
     </div>
   );

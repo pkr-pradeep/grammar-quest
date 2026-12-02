@@ -3,8 +3,9 @@
  * GRAMMAR QUEST — IDENTIFY GROUP ACTIVITY (LAB A)
  * ============================================================================
  * Reusable activity where students tap individual words belonging to the
- * target grammatical group (Subject or Predicate), check their selection, and
- * receive immediate explanatory feedback.
+ * target grammatical group (Subject, Predicate, Finite Verb, etc.), check
+ * their selection, and receive immediate explanatory feedback.
+ * Supports the 3-Layer Deck Guided architecture via GuidedActivityDelegate.
  * ============================================================================
  */
 
@@ -17,32 +18,43 @@ import { WordGroup } from './WordGroup';
 import { PracticeFeedback } from './PracticeFeedback';
 import { ActivityCharacterNote } from './ActivityCharacterNote';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
+import type { GuidedActivityDelegate, GuidedFeedbackData } from './guidedTypes';
 
 export interface IdentifyGroupActivityProps {
   activity: IdentifyGroupActivityData;
   isActive?: boolean;
   onSolved?: () => void;
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
 }
 
 export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
   activity,
   isActive = true,
   onSolved,
+  isEmbedded = false,
+  onDelegateChange,
 }) => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
 
   const feedbackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (checkedState !== 'idle') {
+    if (!isEmbedded && checkedState !== 'idle') {
       feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-  }, [checkedState]);
+  }, [checkedState, isEmbedded]);
+
+  const hasSelection = selectedIds.length > 0;
+  const canReset = selectedIds.length > 0 || checkedState !== 'idle';
 
   const toggleToken = (tokenId: string) => {
+    if (checkedState === 'correct') return;
     setCheckedState('idle');
+    setFeedback(null);
     setSelectedIds((prev) =>
       prev.includes(tokenId) ? prev.filter((id) => id !== tokenId) : [...prev, tokenId],
     );
@@ -58,17 +70,56 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
     if (isExactMatch) {
       playLearningFeedback('correct');
       setCheckedState('correct');
+      setFeedback({
+        status: 'correct',
+        title: activity.correctTitle ?? 'Correct group selected',
+        message: activity.correctFeedback,
+      });
       onSolved?.();
     } else {
       playLearningFeedback('incorrect');
       setCheckedState('incorrect');
+      setFeedback({
+        status: 'try-again',
+        title: activity.incorrectTitle ?? 'Check the boundary',
+        message: activity.incorrectFeedback,
+      });
     }
   };
 
   const handleReset = () => {
     setSelectedIds([]);
     setCheckedState('idle');
+    setFeedback(null);
   };
+
+  const handleTryAgain = () => {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  // Sync state up to GuidedActivityDelegate when embedded
+  useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    onDelegateChange({
+      hasSelection,
+      canReset,
+      checkedState,
+      primaryLabel: 'Check Answer',
+      feedback,
+      onCheck: handleCheck,
+      onReset: handleReset,
+      onTryAgain: handleTryAgain,
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    hasSelection,
+    canReset,
+    checkedState,
+    feedback,
+    selectedIds,
+  ]);
 
   const subjectTokens = activity.sentence.tokens.filter((t) => t.groupRole === 'subject');
   const predicateTokens = activity.sentence.tokens.filter((t) => t.groupRole === 'predicate');
@@ -93,18 +144,41 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
       {/* Tap-to-select sentence tokens */}
       <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          {activity.sentence.tokens.map((token, idx) => (
-            <WordToken
-              key={token.id}
-              token={token}
-              index={idx}
-              isSelected={selectedIds.includes(token.id)}
-              showCategoryBadge={checkedState === 'correct'}
-              showHeadWordMarker={checkedState === 'correct'}
-              animateEntrance={false}
-              onSelect={(t) => toggleToken(t.id)}
-            />
-          ))}
+          {activity.sentence.tokens.map((token, idx) => {
+            const isSelected = selectedIds.includes(token.id);
+            const isCorrectRole = activity.correctTokenIds.includes(token.id);
+
+            let markingState: 'selected' | 'correct' | 'wrong' | 'normal' = 'normal';
+            if (checkedState === 'correct') {
+              markingState = isCorrectRole ? 'correct' : 'normal';
+            } else if (checkedState === 'incorrect') {
+              markingState =
+                isSelected && !isCorrectRole
+                  ? 'wrong'
+                  : isSelected
+                    ? 'selected'
+                    : 'normal';
+            } else if (isSelected) {
+              markingState = 'selected';
+            }
+
+            const isDimmed = checkedState === 'correct' && !isCorrectRole;
+
+            return (
+              <WordToken
+                key={token.id}
+                token={token}
+                index={idx}
+                isSelected={isSelected}
+                markingState={markingState}
+                isDimmed={isDimmed}
+                showCategoryBadge={checkedState === 'correct'}
+                showHeadWordMarker={checkedState === 'correct'}
+                animateEntrance={false}
+                onSelect={(t) => toggleToken(t.id)}
+              />
+            );
+          })}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#4B5C8A]">
@@ -131,57 +205,57 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
         ) : null}
       </div>
 
-      {/* Actions */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={handleCheck}
-          disabled={selectedIds.length === 0}
-        >
-          Check Answer
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleReset}
-          disabled={selectedIds.length === 0 && checkedState === 'idle'}
-          leftIcon={<RotateCcw className="w-4 h-4" />}
-        >
-          Clear
-        </Button>
-      </div>
+      {/* Standalone controls (hidden when embedded in WordLaboratory) */}
+      {!isEmbedded ? (
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={handleCheck}
+            disabled={selectedIds.length === 0}
+          >
+            Check Answer
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleReset}
+            disabled={selectedIds.length === 0 && checkedState === 'idle'}
+            leftIcon={<RotateCcw className="w-4 h-4" />}
+          >
+            Clear
+          </Button>
+        </div>
+      ) : null}
 
-      {/* Immediate Feedback */}
-      {checkedState === 'correct' ? (
+      {/* Standalone feedback (hidden when embedded in WordLaboratory) */}
+      {!isEmbedded && checkedState === 'correct' ? (
         <div ref={feedbackRef} className="space-y-3">
           <PracticeFeedback
             status="correct"
             title={activity.correctTitle ?? 'Correct group selected'}
             message={activity.correctFeedback}
           />
-          {!activity.hideRoleGroupsOnSuccess ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <WordGroup
-                role="subject"
-                tokens={subjectTokens}
-                headWord={activity.sentence.structureSummary.subjectHeadWord}
-              />
-              <WordGroup
-                role="predicate"
-                tokens={predicateTokens}
-                headWord={activity.sentence.structureSummary.predicateHeadWord}
-              />
-            </div>
-          ) : null}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <WordGroup
+              role="subject"
+              tokens={subjectTokens}
+              headWord={activity.sentence.structureSummary.subjectHeadWord}
+            />
+            <WordGroup
+              role="predicate"
+              tokens={predicateTokens}
+              headWord={activity.sentence.structureSummary.predicateHeadWord}
+            />
+          </div>
         </div>
       ) : null}
 
-      {checkedState === 'incorrect' ? (
+      {!isEmbedded && checkedState === 'incorrect' ? (
         <div ref={feedbackRef}>
           <PracticeFeedback
             status="try-again"
-            title={activity.incorrectTitle ?? 'Look closely at the boundary'}
+            title={activity.incorrectTitle ?? 'Check the boundary'}
             message={activity.incorrectFeedback}
           />
         </div>

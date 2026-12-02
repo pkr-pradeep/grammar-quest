@@ -4,10 +4,11 @@
  * ============================================================================
  * Students tap scrambled word tiles to assemble a sentence in order, see the
  * Subject and Predicate structure reveal on check, and receive immediate feedback.
+ * Supports the 3-Layer Deck Guided architecture via GuidedActivityDelegate.
  * ============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { SentenceConstructionActivity } from '../../../schemas/grammarEngine.schema';
 import { Button } from '../../../components';
@@ -15,32 +16,45 @@ import { WordTile } from './WordTile';
 import { PracticeFeedback } from './PracticeFeedback';
 import { ActivityCharacterNote, ActivityHintBox } from './ActivityCharacterNote';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
+import type { GuidedActivityDelegate, GuidedFeedbackData } from './guidedTypes';
 
 export interface SentenceBuilderProps {
   activity: SentenceConstructionActivity;
   isActive?: boolean;
   onSolved?: () => void;
+  isEmbedded?: boolean;
+  onDelegateChange?: (delegate: GuidedActivityDelegate) => void;
 }
 
 export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
   activity,
   isActive = true,
   onSolved,
+  isEmbedded = false,
+  onDelegateChange,
 }) => {
   const [placedIds, setPlacedIds] = useState<string[]>([]);
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
+  const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
 
   const tileMap = new Map(activity.tiles.map((t) => [t.id, t]));
   const remainingTiles = activity.tiles.filter((t) => !placedIds.includes(t.id));
+  const hasSelection = placedIds.length > 0;
+  const canReset = placedIds.length > 0 || checkedState !== 'idle';
+  const allPlaced = placedIds.length === activity.tiles.length;
 
   const handleAddTile = (id: string) => {
+    if (checkedState === 'correct') return;
     setCheckedState('idle');
+    setFeedback(null);
     setPlacedIds((prev) => [...prev, id]);
   };
 
   const handleRemoveTile = (id: string) => {
+    if (checkedState === 'correct') return;
     setCheckedState('idle');
+    setFeedback(null);
     setPlacedIds((prev) => prev.filter((item) => item !== id));
   };
 
@@ -52,19 +66,56 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
     if (isExact) {
       playLearningFeedback('correct');
       setCheckedState('correct');
+      setFeedback({
+        status: 'correct',
+        title: activity.correctTitle ?? 'Clear sentence constructed',
+        message: activity.correctFeedback,
+      });
       onSolved?.();
     } else {
       playLearningFeedback('incorrect');
       setCheckedState('incorrect');
+      setFeedback({
+        status: 'try-again',
+        title: activity.incorrectTitle ?? 'Check the word order',
+        message: activity.incorrectFeedback,
+      });
     }
   };
 
   const handleReset = () => {
     setPlacedIds([]);
     setCheckedState('idle');
+    setFeedback(null);
   };
 
-  const allPlaced = placedIds.length === activity.tiles.length;
+  const handleTryAgain = () => {
+    setCheckedState('idle');
+    setFeedback(null);
+  };
+
+  // Sync state up to GuidedActivityDelegate when embedded
+  useEffect(() => {
+    if (!isEmbedded || !onDelegateChange) return;
+    onDelegateChange({
+      hasSelection,
+      canReset,
+      checkedState,
+      primaryLabel: 'Check Sentence',
+      feedback,
+      onCheck: handleCheck,
+      onReset: handleReset,
+      onTryAgain: handleTryAgain,
+    });
+  }, [
+    isEmbedded,
+    onDelegateChange,
+    hasSelection,
+    canReset,
+    checkedState,
+    feedback,
+    placedIds,
+  ]);
 
   return (
     <div className="space-y-4">
@@ -132,51 +183,55 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
         />
       ) : null}
 
-      {/* Controls */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <Button variant="primary" size="sm" onClick={handleCheck} disabled={!allPlaced}>
-          Check Sentence
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleReset}
-          disabled={placedIds.length === 0}
-          leftIcon={<RotateCcw className="w-4 h-4" />}
-        >
-          Clear
-        </Button>
-      </div>
+      {/* Standalone controls (hidden when embedded in WordLaboratory) */}
+      {!isEmbedded ? (
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button variant="primary" size="sm" onClick={handleCheck} disabled={!allPlaced}>
+            Check Sentence
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleReset}
+            disabled={placedIds.length === 0}
+            leftIcon={<RotateCcw className="w-4 h-4" />}
+          >
+            Clear
+          </Button>
+        </div>
+      ) : null}
 
       {/* Feedback & Subject/Predicate Split Reveal */}
       {checkedState === 'correct' ? (
         <div className="space-y-3">
-          <PracticeFeedback
-            status="correct"
-            title={activity.correctTitle ?? 'Clear sentence constructed'}
-            message={activity.correctFeedback}
-          />
+          {!isEmbedded ? (
+            <PracticeFeedback
+              status="correct"
+              title={activity.correctTitle ?? 'Clear sentence constructed'}
+              message={activity.correctFeedback}
+            />
+          ) : null}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div className="rounded-[12px] bg-[#FFF4D6] border border-[#F59B19] p-3">
-              <p className="text-xs font-semibold text-[#A15C00]">
-                {activity.part1Label ?? 'Subject'}
-              </p>
-              <p className="font-semibold text-[#263A70]">{activity.subjectText}</p>
+              <span className="text-xs font-semibold text-[#8A4B08]">
+                {activity.part1Label ?? 'Subject'}:
+              </span>
+              <p className="font-semibold text-[#263A70] mt-0.5">{activity.subjectText}</p>
             </div>
-            <div className="rounded-[12px] bg-[#D9FAF5] border border-[#1FA89A] p-3">
-              <p className="text-xs font-semibold text-[#0F766E]">
-                {activity.part2Label ?? 'Predicate'}
-              </p>
-              <p className="font-semibold text-[#263A70]">{activity.predicateText}</p>
+            <div className="rounded-[12px] bg-[#D7F5EE] border border-[#1FA89B] p-3">
+              <span className="text-xs font-semibold text-[#0A5C55]">
+                {activity.part2Label ?? 'Predicate'}:
+              </span>
+              <p className="font-semibold text-[#263A70] mt-0.5">{activity.predicateText}</p>
             </div>
           </div>
         </div>
       ) : null}
 
-      {checkedState === 'incorrect' ? (
+      {!isEmbedded && checkedState === 'incorrect' ? (
         <PracticeFeedback
           status="try-again"
-          title={activity.incorrectTitle ?? 'Check your word order'}
+          title={activity.incorrectTitle ?? 'Check the word order'}
           message={activity.incorrectFeedback}
         />
       ) : null}

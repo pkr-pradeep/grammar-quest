@@ -3,38 +3,36 @@
  * GRAMMAR QUEST — INTERACTIVE WORD LABORATORY (THREE-LAYER GUIDED SHELL)
  * ============================================================================
  * Implements the 3-layer architecture for all Guided activities (A–F):
- * 1. Bottom layer: scrollable question content (compact top, speech bubble, activity view).
- * 2. Middle layer: absolutely positioned feedback sheet with grab handle & 60% max height scroll.
- * 3. Top layer: fixed action bar with 56x56 reset button, 56px primary button, and slim nav row.
+ * 1. Bottom layer, question content: header, mode tabs, activity stepper,
+ *    instruction card, collapsible speech bubble, word chips/options card.
+ * 2. Middle layer, feedback sheet: absolutely positioned above question content
+ *    and behind action bar, sliding 300ms ease-out, grab handle peek, 60% max-h.
+ * 3. Top layer, action bar: fixed to the bottom of the screen, constant height,
+ *    56x56 reset button, 56px primary button with dynamic state, slim nav row.
  * ============================================================================
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
-  Award,
   Check,
   ChevronDown,
   ChevronUp,
-  HelpCircle,
   RotateCcw,
-  Star,
 } from 'lucide-react';
 import type {
   CategoriseActivity,
   WordLabActivity,
 } from '../../../schemas/grammarEngine.schema';
 import {
-  AppShellFooter,
   AppShellSubHeader,
-  Button,
   ScrollMoreHint,
   useAppScroll,
 } from '../../../components';
-import { SPEAKER_THEMES, SpeakerPortrait } from '../speakerTheme';
+import { SpeakerPortrait } from '../speakerTheme';
 import { IdentifyGroupActivity } from './IdentifyGroupActivity';
 import { IdentifyBothActivity } from './IdentifyBothActivity';
 import { CategorisationActivity } from './CategorisationActivity';
@@ -46,6 +44,7 @@ import {
   WordReplacementView,
 } from './WordLabChallengeActivity';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
+import type { GuidedActivityDelegate } from './guidedTypes';
 
 export interface WordLaboratoryProps {
   isActive?: boolean;
@@ -113,22 +112,26 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   onFinishMissionPractice,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const { scrollToTop } = useAppScroll();
+  const { scrollContainerRef, scrollToTop } = useAppScroll();
+  const primaryButtonRef = useRef<HTMLButtonElement | null>(null);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [solvedIds, setSolvedIds] = useState<string[]>(() => initialSolvedIds ?? []);
-  const solvedIdsRef = React.useRef<string[]>(solvedIds);
+  const solvedIdsRef = useRef<string[]>(solvedIds);
   solvedIdsRef.current = solvedIds;
 
+  // Active delegate state per activity
+  const [activityDelegates, setActivityDelegates] = useState<
+    Record<string, GuidedActivityDelegate>
+  >({});
+  const [speechBubbleCollapsedMap, setSpeechBubbleCollapsedMap] = useState<
+    Record<string, boolean>
+  >({});
+  const [sheetCollapsedMap, setSheetCollapsedMap] = useState<Record<string, boolean>>({});
+
+  // Categorisation activity specific reset/progress
   const [categoriseResetNonce, setCategoriseResetNonce] = useState(0);
   const [categoriseHasProgress, setCategoriseHasProgress] = useState(false);
-  const shukaTheme = SPEAKER_THEMES.shuka;
-
-  // Activity check / feedback state tracking per activity ID
-  const [checkedStateMap, setCheckedStateMap] = useState<Record<string, 'idle' | 'correct' | 'incorrect'>>({});
-  const [feedbackMap, setFeedbackMap] = useState<Record<string, { title: string; message: string; status: 'correct' | 'try-again' }>>({});
-  const [hasSelectionMap, setHasSelectionMap] = useState<Record<string, boolean>>({});
-  const [speechBubbleCollapsedMap, setSpeechBubbleCollapsedMap] = useState<Record<string, boolean>>({});
-  const [sheetCollapsedMap, setSheetCollapsedMap] = useState<Record<string, boolean>>({});
 
   const currentActivity = activities[activeIndex] ?? activities[0];
   const allSolved = activities.length > 0 && activities.every((a) => solvedIds.includes(a.id));
@@ -150,98 +153,157 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
     }
   }, [currentActivity, onActiveActivityChange, isActive, scrollToTop]);
 
-  const markSolved = (id: string) => {
-    const prev = solvedIdsRef.current;
-    if (prev.includes(id)) return;
-    const next = [...prev, id];
-    solvedIdsRef.current = next;
-    setSolvedIds(next);
-    onSolvedIdsChange?.(next);
-    setCheckedStateMap((m) => ({ ...m, [id]: 'correct' }));
-    if (activities.length > 0 && activities.every((a) => next.includes(a.id))) {
-      playLearningFeedback(
-        'complete',
-        `guided:${activities.map((activity) => activity.id).join(',')}:complete`,
-      );
-      onAllSolved?.();
-    }
-  };
-
-  const unmarkSolved = (id: string) => {
-    const prev = solvedIdsRef.current;
-    const next = prev.filter((item) => item !== id);
-    if (next.length !== prev.length) {
+  const markSolved = useCallback(
+    (id: string) => {
+      const prev = solvedIdsRef.current;
+      if (prev.includes(id)) return;
+      const next = [...prev, id];
       solvedIdsRef.current = next;
       setSolvedIds(next);
       onSolvedIdsChange?.(next);
-    }
-    setCheckedStateMap((m) => ({ ...m, [id]: 'idle' }));
-    setFeedbackMap((m) => {
-      const copy = { ...m };
-      delete copy[id];
-      return copy;
-    });
-  };
+
+      if (activities.length > 0 && activities.every((a) => next.includes(a.id))) {
+        playLearningFeedback(
+          'complete',
+          `guided:${activities.map((activity) => activity.id).join(',')}:complete`,
+        );
+        onAllSolved?.();
+      }
+    },
+    [activities, onAllSolved, onSolvedIdsChange],
+  );
+
+  const unmarkSolved = useCallback(
+    (id: string) => {
+      const prev = solvedIdsRef.current;
+      const next = prev.filter((item) => item !== id);
+      if (next.length !== prev.length) {
+        solvedIdsRef.current = next;
+        setSolvedIds(next);
+        onSolvedIdsChange?.(next);
+      }
+    },
+    [onSolvedIdsChange],
+  );
+
+  const handleRegisterDelegate = useCallback(
+    (id: string, delegate: GuidedActivityDelegate) => {
+      setActivityDelegates((prev) => {
+        const current = prev[id];
+        if (
+          current &&
+          current.hasSelection === delegate.hasSelection &&
+          current.canReset === delegate.canReset &&
+          current.checkedState === delegate.checkedState &&
+          current.primaryLabel === delegate.primaryLabel &&
+          current.feedback === delegate.feedback
+        ) {
+          return prev;
+        }
+        return { ...prev, [id]: delegate };
+      });
+    },
+    [],
+  );
 
   if (!currentActivity) return null;
 
   const currentId = currentActivity.id;
-  const currentCheckedState = checkedStateMap[currentId] ?? 'idle';
-  const currentFeedback = feedbackMap[currentId] ?? null;
-  const currentHasSelection = hasSelectionMap[currentId] ?? false;
+  const isCurrentSolved = solvedIds.includes(currentId);
+  const activeDelegate = activityDelegates[currentId];
+
+  // Derive checked state & feedback
+  const checkedState =
+    activeDelegate?.checkedState ?? (isCurrentSolved ? 'correct' : 'idle');
+  const currentFeedback = activeDelegate?.feedback ?? null;
+  const hasSelection =
+    activeDelegate?.hasSelection ??
+    (currentActivity.kind === 'categorise' ? categoriseHasProgress : false);
+  const canReset = activeDelegate?.canReset ?? hasSelection;
+
   const isBubbleCollapsed = Boolean(speechBubbleCollapsedMap[currentId]);
   const isSheetCollapsed = Boolean(sheetCollapsedMap[currentId]);
 
-  const isSequentialMcqActive = isSentencePurposeSort(currentActivity);
-  const isLegacySortActivity = currentActivity.kind === 'categorise' && !isSequentialMcqActive;
-  const isCurrentSolved = solvedIds.includes(currentId);
+  // Focus primary button when feedback opens for accessibility
+  useEffect(() => {
+    if (currentFeedback && primaryButtonRef.current) {
+      primaryButtonRef.current.focus();
+    }
+  }, [currentFeedback]);
 
   const handleResetCurrent = () => {
+    if (activeDelegate?.onReset) {
+      activeDelegate.onReset();
+    }
     setCategoriseResetNonce((n) => n + 1);
     setCategoriseHasProgress(false);
     unmarkSolved(currentId);
-    setHasSelectionMap((m) => ({ ...m, [currentId]: false }));
     setSpeechBubbleCollapsedMap((m) => ({ ...m, [currentId]: false }));
+    setSheetCollapsedMap((m) => ({ ...m, [currentId]: false }));
   };
 
   const handlePrimaryAction = () => {
-    if (currentCheckedState === 'incorrect') {
-      // Try again: dismiss feedback sheet, allow retry
-      setCheckedStateMap((m) => ({ ...m, [currentId]: 'idle' }));
-      setFeedbackMap((m) => {
-        const copy = { ...m };
-        delete copy[currentId];
-        return copy;
-      });
+    if (checkedState === 'incorrect') {
+      // "Try again": dismiss feedback sheet, resume editing
+      if (activeDelegate?.onTryAgain) {
+        activeDelegate.onTryAgain();
+      }
       return;
     }
 
-    if (currentCheckedState === 'correct') {
-      // Next activity or finish
+    if (checkedState === 'correct') {
+      // Advance to next activity or finish
       if (activeIndex < activities.length - 1) {
         setActiveIndex((i) => i + 1);
+        scrollToTop('auto');
       } else {
         onFinishMissionPractice(allSolved);
       }
       return;
     }
 
-    // Check Answer action
+    // "Check Answer" / "Confirm": collapse speech bubble & execute activity verification
     setSpeechBubbleCollapsedMap((m) => ({ ...m, [currentId]: true }));
-    // Trigger activity check depending on kind
-    if (currentActivity.kind === 'identify-group') {
-      // Dispatched via activity component
+    if (activeDelegate?.onCheck) {
+      activeDelegate.onCheck();
     }
   };
 
-  const { letter: currLetter, shortName: currShortName } = getActivityTabParts(currentActivity, activeIndex);
+  const { letter: currLetter, shortName: currShortName } = getActivityTabParts(
+    currentActivity,
+    activeIndex,
+  );
+
+  // Dynamic primary button label and style
+  let primaryLabel = activeDelegate?.primaryLabel || 'Check Answer';
+  let primaryBtnStyle =
+    'bg-[#C9CDDC] text-[#5B6178] cursor-not-allowed shadow-none';
+  let isPrimaryDisabled = true;
+
+  if (checkedState === 'incorrect') {
+    primaryLabel = 'Try again';
+    primaryBtnStyle =
+      'bg-[#F6B73C] text-[#1B2250] shadow-[0_4px_0_#C98D14] hover:brightness-105 active:translate-y-0.5 cursor-pointer';
+    isPrimaryDisabled = false;
+  } else if (checkedState === 'correct') {
+    primaryLabel =
+      activeIndex < activities.length - 1 ? 'Next activity →' : 'Finish';
+    primaryBtnStyle =
+      'bg-[#1B2250] text-white shadow-[0_4px_0_#111738] hover:bg-[#262F66] active:translate-y-0.5 cursor-pointer';
+    isPrimaryDisabled = false;
+  } else if (hasSelection) {
+    primaryBtnStyle =
+      'bg-[#F6B73C] text-[#1B2250] shadow-[0_4px_0_#C98D14] hover:brightness-105 active:translate-y-0.5 cursor-pointer';
+    isPrimaryDisabled = false;
+  }
 
   return (
-    <div className="relative min-h-[100dvh] pb-[190px] bg-[#FBF6EA]">
-      {/* Top Layer 1: Compact Top Area (Header, Mode Tabs, Activity Stepper) */}
+    <div className="relative min-h-[100dvh] pb-[220px] bg-[#FBF6EA]">
+      {/* ----------------------------------------------------------------------
+          TOP LAYER 1: STAGE SUB-HEADER (Compact Stepper Chips A–F)
+          ---------------------------------------------------------------------- */}
       <AppShellSubHeader isActive={isActive}>
-        <div className="sticky top-0 z-30 bg-[#FBF6EA]/95 backdrop-blur-md border-b border-[#E6DFCF] px-3 sm:px-6 py-2.5 space-y-2">
-          {/* Activity Stepper: A–F chips (40px tall, current chip wider with label, others compact) */}
+        <div className="sticky top-0 z-30 bg-[#FBF6EA]/95 backdrop-blur-md border-b border-[#E6DFCF] px-3 sm:px-6 py-2.5">
           <div
             className="max-w-[920px] mx-auto flex items-center gap-1.5 w-full overflow-x-auto no-scrollbar"
             role="tablist"
@@ -259,7 +321,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                   role="tab"
                   aria-selected={isCurrent}
                   aria-label={`${letter}. ${shortName}${isDone ? ' — completed' : ''}`}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    scrollToTop('auto');
+                  }}
                   className={[
                     'h-[40px] min-h-[40px] rounded-[14px] border flex items-center justify-center transition-all cursor-pointer touch-manipulation px-2.5',
                     isCurrent
@@ -285,22 +350,32 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
         </div>
       </AppShellSubHeader>
 
-      {/* Bottom Layer: Scrollable Question Content */}
+      {/* ----------------------------------------------------------------------
+          BOTTOM LAYER: SCROLLABLE QUESTION CONTENT
+          ---------------------------------------------------------------------- */}
       <main className="max-w-[920px] mx-auto px-3 sm:px-6 pt-4 space-y-4">
-        {/* Arjun / ShukaJi Speech Bubble */}
+        {/* Arjun / ShukaJi Collapsible Speech Bubble */}
         <div className="rounded-[18px] bg-[#FFFDF8] border border-[#E6DFCF] p-3.5 shadow-xs flex items-center gap-3">
           <SpeakerPortrait
             characterId="shuka"
-            expression={currentCheckedState === 'incorrect' ? 'encouraging' : currentCheckedState === 'correct' ? 'celebrating' : 'explaining'}
+            expression={
+              checkedState === 'incorrect'
+                ? 'encouraging'
+                : checkedState === 'correct'
+                  ? 'celebrating'
+                  : 'explaining'
+            }
             sizePx={42}
             ringWidthPx={2.5}
             animatePop={false}
           />
           <div className="min-w-0 flex-1">
-            <p className={[
-              'text-xs sm:text-sm font-semibold text-[#1B2250] leading-snug',
-              isBubbleCollapsed ? 'truncate' : '',
-            ].join(' ')}>
+            <p
+              className={[
+                'text-xs sm:text-sm font-semibold text-[#1B2250] leading-snug',
+                isBubbleCollapsed ? 'truncate' : '',
+              ].join(' ')}
+            >
               {isBubbleCollapsed
                 ? `Task ${currLetter}: ${currentActivity.title}`
                 : currentActivity.instruction}
@@ -315,6 +390,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
               <SortSentencesMcqActivity
                 activity={currentActivity}
                 isActive={isActive}
+                isEmbedded={true}
+                onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                 onSolved={(stars) => {
                   markSolved(currentId);
                   onRecordActivityStars?.(currentId, stars);
@@ -322,7 +399,9 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 onRetryReset={() => unmarkSolved(currentId)}
                 onBackToLesson={onBackToLesson}
                 onNextActivity={
-                  activeIndex < activities.length - 1 ? () => setActiveIndex(activeIndex + 1) : undefined
+                  activeIndex < activities.length - 1
+                    ? () => setActiveIndex(activeIndex + 1)
+                    : undefined
                 }
               />
             ) : (
@@ -343,6 +422,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 <IdentifyGroupActivity
                   activity={currentActivity}
                   isActive={isActive}
+                  isEmbedded={true}
+                  onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                   onSolved={() => markSolved(currentId)}
                 />
               ) : null}
@@ -350,6 +431,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
               {currentActivity.kind === 'identify-both' ? (
                 <IdentifyBothActivity
                   activity={currentActivity}
+                  isEmbedded={true}
+                  onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                   onSolved={() => markSolved(currentId)}
                 />
               ) : null}
@@ -358,6 +441,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 <SentenceBuilder
                   activity={currentActivity}
                   isActive={isActive}
+                  isEmbedded={true}
+                  onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                   onSolved={() => markSolved(currentId)}
                 />
               ) : null}
@@ -366,6 +451,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 <WordReplacementView
                   activity={currentActivity}
                   isActive={isActive}
+                  isEmbedded={true}
+                  onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                   onSolved={() => markSolved(currentId)}
                 />
               ) : null}
@@ -374,6 +461,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 <MissingWordsView
                   activity={currentActivity}
                   isActive={isActive}
+                  isEmbedded={true}
+                  onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                   onSolved={() => markSolved(currentId)}
                 />
               ) : null}
@@ -382,6 +471,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                 <ErrorIdentificationView
                   activity={currentActivity}
                   isActive={isActive}
+                  isEmbedded={true}
+                  onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
                   onSolved={() => markSolved(currentId)}
                 />
               ) : null}
@@ -390,56 +481,91 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
         </div>
       </main>
 
-      {/* Scroll indicator for overflow */}
-      <div className="absolute bottom-[130px] right-4 z-40 pointer-events-auto">
+      {/* ----------------------------------------------------------------------
+          FLOATING SCROLL INDICATOR (Pinned above action bar, monitors AppShell container)
+          ---------------------------------------------------------------------- */}
+      <div className="fixed bottom-[140px] right-4 sm:right-6 z-40 pointer-events-auto">
         <ScrollMoreHint
+          scrollTargetRef={scrollContainerRef ?? undefined}
           ariaLabel="Scroll down to see more activities"
           returnToTopAriaLabel="Scroll back to top"
-          minOverflowPx={24}
+          minOverflowPx={16}
+          recheckKey={`${currentId}-${checkedState}-${isBubbleCollapsed}-${activeIndex}`}
         />
       </div>
 
-      {/* Middle Layer: Feedback Sheet (absolutely positioned above action bar, max 60% height with internal scroll) */}
+      {/* Optional Light Scrim when feedback sheet is expanded */}
+      {currentFeedback && !isSheetCollapsed ? (
+        <div
+          className="fixed inset-0 z-30 bg-[#1B2250]/8 transition-opacity pointer-events-none"
+          aria-hidden="true"
+        />
+      ) : null}
+
+      {/* ----------------------------------------------------------------------
+          MIDDLE LAYER: FEEDBACK SHEET (Slides up from behind action bar, 60% max-h)
+          ---------------------------------------------------------------------- */}
       {currentFeedback ? (
         <aside
           role="status"
           aria-live="polite"
           aria-label="Activity feedback"
           className={[
-            'fixed left-0 right-0 z-50 transition-all duration-300 ease-[cubic-bezier(.2,.8,.2,1)]',
-            currentCheckedState === 'correct'
+            'fixed left-0 right-0 z-35 transition-all duration-300 ease-[cubic-bezier(.2,.8,.2,1)]',
+            currentFeedback.status === 'correct'
               ? 'bg-[#E1F7EE] border-t-2 border-[#7CCBA6] text-[#173A2D]'
               : 'bg-[#FDECEC] border-t-2 border-[#E9A3A3] text-[#5E1A1A]',
             'rounded-t-[24px] shadow-[0_-8px_24px_rgba(27,34,80,0.14)]',
-            isSheetCollapsed ? 'bottom-[118px] max-h-[54px] overflow-hidden' : 'bottom-[118px] max-h-[60dvh]',
+            isSheetCollapsed
+              ? 'bottom-[126px] max-h-[56px] overflow-hidden'
+              : 'bottom-[126px] max-h-[60dvh]',
           ].join(' ')}
           style={{ visibility: currentFeedback ? 'visible' : 'hidden' }}
         >
-          {/* Grab Handle */}
-          <div className="flex items-center justify-center pt-2 pb-1 cursor-pointer" onClick={() => setSheetCollapsedMap((m) => ({ ...m, [currentId]: !isSheetCollapsed }))}>
+          {/* Grab Handle (tap/swipe to collapse or expand) */}
+          <div
+            className="flex items-center justify-center pt-2 pb-1 cursor-pointer touch-manipulation"
+            onClick={() =>
+              setSheetCollapsedMap((m) => ({ ...m, [currentId]: !isSheetCollapsed }))
+            }
+            aria-label={isSheetCollapsed ? 'Expand feedback sheet' : 'Collapse feedback sheet'}
+          >
             <div className="w-10 h-1 rounded-full bg-black/20" />
           </div>
 
-          <div className="px-5 pb-5 pt-1 space-y-2 overflow-y-auto max-h-[calc(60dvh-32px)]">
+          <div className="px-5 pb-5 pt-1 space-y-2 overflow-y-auto max-h-[calc(60dvh-36px)]">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                {currentCheckedState === 'correct' ? (
-                  <div className="w-7 h-7 rounded-full bg-[#7CCBA6] text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+                {currentFeedback.status === 'correct' ? (
+                  <div className="w-7 h-7 rounded-full bg-[#7CCBA6] text-white flex items-center justify-center shrink-0 font-bold text-sm">
+                    ✓
+                  </div>
                 ) : (
                   <AlertCircle className="w-6 h-6 text-[#8F1D1D] shrink-0" aria-hidden="true" />
                 )}
-                <h4 className="font-heading text-base font-extrabold">
+                <h4
+                  className={[
+                    'font-heading text-base sm:text-lg font-extrabold',
+                    currentFeedback.status === 'correct' ? 'text-[#0F4A33]' : 'text-[#8F1D1D]',
+                  ].join(' ')}
+                >
                   {currentFeedback.title}
                 </h4>
               </div>
 
               <button
                 type="button"
-                onClick={() => setSheetCollapsedMap((m) => ({ ...m, [currentId]: !isSheetCollapsed }))}
+                onClick={() =>
+                  setSheetCollapsedMap((m) => ({ ...m, [currentId]: !isSheetCollapsed }))
+                }
                 aria-label={isSheetCollapsed ? 'Expand feedback' : 'Collapse feedback'}
-                className="p-1.5 rounded-full hover:bg-black/5"
+                className="p-1.5 rounded-full hover:bg-black/5 cursor-pointer touch-manipulation"
               >
-                {isSheetCollapsed ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                {isSheetCollapsed ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
               </button>
             </div>
 
@@ -452,8 +578,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
         </aside>
       ) : null}
 
-      {/* Top Layer 3: Action Bar (fixed to bottom of screen, constant height) */}
-      <footer className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E6DFCF] px-4 py-3 shadow-[0_-4px_16px_rgba(27,34,80,0.08)]">
+      {/* ----------------------------------------------------------------------
+          TOP LAYER: FIXED ACTION BAR (Fixed to bottom, constant height)
+          ---------------------------------------------------------------------- */}
+      <footer className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E6DFCF] px-4 py-3 shadow-[0_-4px_16px_rgba(27,34,80,0.08)] pb-[max(12px,env(safe-area-inset-bottom,0px))]">
         <div className="max-w-[920px] mx-auto space-y-2.5">
           <div className="flex items-center gap-3">
             {/* Left: 56x56 icon button (reset/clear) */}
@@ -461,32 +589,29 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
               type="button"
               onClick={handleResetCurrent}
               aria-label="Reset activity"
-              className="w-[56px] h-[56px] min-w-[56px] min-h-[56px] rounded-[16px] bg-[#FDFCF9] border border-[#E6DFCF] text-[#1B2250] flex items-center justify-center hover:bg-[#F5EFE0] cursor-pointer transition-colors touch-manipulation shadow-xs shrink-0"
+              disabled={!canReset && checkedState === 'idle'}
+              className={[
+                'w-[56px] h-[56px] min-w-[56px] min-h-[56px] rounded-[16px] border flex items-center justify-center transition-colors touch-manipulation shadow-xs shrink-0',
+                canReset || checkedState !== 'idle'
+                  ? 'bg-[#FDFCF9] border-[#E6DFCF] text-[#1B2250] hover:bg-[#F5EFE0] cursor-pointer'
+                  : 'bg-[#F5F4EE] border-[#E6DFCF] text-[#9A9EA7] cursor-not-allowed',
+              ].join(' ')}
             >
               <RotateCcw className="w-5 h-5" aria-hidden="true" />
             </button>
 
             {/* Right: one full-width 56px primary button */}
             <button
+              ref={primaryButtonRef}
               type="button"
               onClick={handlePrimaryAction}
-              disabled={currentCheckedState === 'idle' && !currentHasSelection}
+              disabled={isPrimaryDisabled}
               className={[
-                'flex-1 h-[56px] min-h-[56px] rounded-[16px] text-base font-extrabold transition-all shadow-sm flex items-center justify-center gap-2 touch-manipulation cursor-pointer',
-                currentCheckedState === 'incorrect'
-                  ? 'bg-[#F6B73C] text-[#1B2250] shadow-[0_4px_0_#C98D14] hover:brightness-105 active:translate-y-0.5'
-                  : currentCheckedState === 'correct'
-                    ? 'bg-[#1B2250] text-white shadow-[0_4px_0_#111738] hover:bg-[#262F66] active:translate-y-0.5'
-                    : currentHasSelection
-                      ? 'bg-[#F6B73C] text-[#1B2250] shadow-[0_4px_0_#C98D14] hover:brightness-105 active:translate-y-0.5'
-                      : 'bg-[#C9CDDC] text-[#5B6178] cursor-not-allowed shadow-none',
+                'flex-1 h-[56px] min-h-[56px] rounded-[16px] text-base font-extrabold transition-all shadow-sm flex items-center justify-center gap-2 touch-manipulation',
+                primaryBtnStyle,
               ].join(' ')}
             >
-              {currentCheckedState === 'incorrect'
-                ? 'Try again'
-                : currentCheckedState === 'correct'
-                  ? (activeIndex < activities.length - 1 ? 'Next activity →' : 'Finish')
-                  : 'Check Answer'}
+              <span>{primaryLabel}</span>
             </button>
           </div>
 
@@ -495,8 +620,12 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
             <button
               type="button"
               onClick={() => {
-                if (activeIndex > 0) setActiveIndex((i) => i - 1);
-                else onBackToLesson();
+                if (activeIndex > 0) {
+                  setActiveIndex((i) => i - 1);
+                  scrollToTop('auto');
+                } else {
+                  onBackToLesson();
+                }
               }}
               className="min-h-[44px] px-2 flex items-center gap-1 hover:text-[#1B2250] cursor-pointer touch-manipulation"
             >
@@ -510,12 +639,12 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                   <span
                     key={a.id}
                     className={[
-                      'w-1.5 h-1.5 rounded-full transition-colors',
+                      'h-1.5 rounded-full transition-all',
                       i === activeIndex
-                        ? 'bg-[#1B2250] w-3'
+                        ? 'bg-[#1B2250] w-3.5'
                         : solvedIds.includes(a.id)
-                          ? 'bg-[#7CCBA6]'
-                          : 'bg-[#C9CDDC]',
+                          ? 'bg-[#7CCBA6] w-1.5'
+                          : 'bg-[#C9CDDC] w-1.5',
                     ].join(' ')}
                   />
                 ))}
@@ -529,8 +658,12 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
               type="button"
               disabled={!isCurrentSolved && activeIndex < activities.length - 1}
               onClick={() => {
-                if (activeIndex < activities.length - 1) setActiveIndex((i) => i + 1);
-                else onFinishMissionPractice(allSolved);
+                if (activeIndex < activities.length - 1) {
+                  setActiveIndex((i) => i + 1);
+                  scrollToTop('auto');
+                } else {
+                  onFinishMissionPractice(allSolved);
+                }
               }}
               className={[
                 'min-h-[44px] px-2 flex items-center gap-1 touch-manipulation',
