@@ -17,6 +17,7 @@ import {
   BarChart3,
   ClipboardCheck,
   Clock,
+  MessageSquareText,
   PlayCircle,
   ShieldCheck,
 } from 'lucide-react';
@@ -33,9 +34,17 @@ import {
 } from '../../content/curriculumCatalog';
 import { getLessonForMission } from '../../content/lessons/lessonRegistry';
 import { getMissionProgressDetail } from '../../storage/progressRepository';
-import { Badge, Button, Card, Character, MissionIllustration, Progress } from '../../components';
+import {
+  Badge,
+  Button,
+  Card,
+  Character,
+  MissionIllustration,
+  Progress,
+} from '../../components';
 import { TopicExplorer } from '../missions/TopicExplorer';
 import { FeedbackPreferences } from '../preferences/FeedbackPreferences';
+import { FeedbackFormModal } from './FeedbackFormModal';
 
 const GUIDE_CONCEPT_NOTES: Record<string, string> = {
   'c9-mission-01':
@@ -83,6 +92,7 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
   onBackHome,
   onStartTour,
 }) => {
+  const [isFeedbackOpen, setIsFeedbackOpen] = React.useState(false);
   const availableLessons = getAvailableLessons();
   const completedCount = availableLessons.filter(
     (lesson) => resolveUnifiedLessonStatus(progress, lesson.id) === 'completed',
@@ -200,6 +210,28 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
               Explore clear explanations and interactive sentences step by step.
             </p>
           </Card>
+
+          <Card surface="cream" padding="md" className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#263A70] shrink-0">
+                <MessageSquareText className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h2 className="font-heading text-base font-bold text-[#263A70]">Share feedback</h2>
+                <p className="text-xs sm:text-sm text-[#4B5C8A]">
+                  Help us improve Grammar Quest.
+                </p>
+              </div>
+            </div>
+            <Button variant="primary" size="sm" onClick={() => setIsFeedbackOpen(true)}>
+              Send feedback
+            </Button>
+          </Card>
+
+          <FeedbackFormModal
+            isOpen={isFeedbackOpen}
+            onClose={() => setIsFeedbackOpen(false)}
+          />
 
           {/* App Tour Revisit Card */}
           <Card surface="cream" padding="md" className="space-y-3" data-tour="replay-tour-section">
