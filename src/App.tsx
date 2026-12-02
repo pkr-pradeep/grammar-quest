@@ -77,8 +77,17 @@ const VALID_ENGINE_PHASES = new Set<EnginePhase>([
   'assess',
 ]);
 
+const WALKTHROUGH_COMPLETED_STORAGE_KEY = 'grammar_quest_walkthrough_completed';
+
 function normalizeCanonicalMissionId(missionId: string): string {
   return missionId.replace(/^c(?:9|10)-/, 'c9-');
+}
+
+function hasCompletedAppTour(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    localStorage.getItem(WALKTHROUGH_COMPLETED_STORAGE_KEY) === 'true'
+  );
 }
 
 function parseMissionHash(): ActiveLessonState | null {
@@ -124,6 +133,8 @@ function writeMissionHash(
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<AppSection>('home');
+  const [hasCompletedWalkthrough, setHasCompletedWalkthrough] =
+    useState<boolean>(hasCompletedAppTour);
   const [progress, setProgress] = useState<StudentProgressRecord>(() =>
     createDefaultProgress(9),
   );
@@ -145,15 +156,25 @@ export default function App() {
   const [isWalkthroughOpen, setIsWalkthroughOpen] = useState<boolean>(false);
   const [isInitialIntro, setIsInitialIntro] = useState<boolean>(true);
 
+  const handleStartLearning = () => {
+    setHasStartedLearning(true);
+    if (!hasCompletedWalkthrough) {
+      setIsInitialIntro(true);
+      setIsWalkthroughOpen(true);
+    }
+  };
+
   const handleStartTour = () => {
+    setHasStartedLearning(true);
     setIsInitialIntro(true);
     setIsWalkthroughOpen(true);
   };
 
   const handleCompleteTour = () => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('grammar_quest_walkthrough_completed', 'true');
+      localStorage.setItem(WALKTHROUGH_COMPLETED_STORAGE_KEY, 'true');
     }
+    setHasCompletedWalkthrough(true);
     setIsWalkthroughOpen(false);
     setIsInitialIntro(false);
     handleExitLesson();
@@ -360,12 +381,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {!hasStartedLearning && !resolvedLesson ? (
         <WelcomePage
-          onStartLearning={() => setHasStartedLearning(true)}
-          onStartTour={() => {
-            setHasStartedLearning(true);
-            setIsInitialIntro(true);
-            setIsWalkthroughOpen(true);
-          }}
+          onStartLearning={handleStartLearning}
+          onStartTour={hasCompletedWalkthrough ? handleStartTour : undefined}
         />
       ) : resolvedLesson ? (
         <GrammarTeachingEngine
