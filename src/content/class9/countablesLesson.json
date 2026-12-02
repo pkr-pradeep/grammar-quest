@@ -1,0 +1,215 @@
+{
+  "lessonId": "c9-lesson-countables",
+  "missionId": "c9-mission-07",
+  "classLevel": 9,
+  "moduleId": "cat-nouns-modifiers",
+  "moduleTitle": "Nouns, Pronouns & Modifiers",
+  "missionTitle": "Countables & Noun Numbers",
+  "topic": "Countable vs Uncountable Nouns, Plurals & Quantifiers",
+  "estimatedMinutes": 8,
+  "situationBrief": {
+    "title": "Countables & Noun Numbers",
+    "description": "Explore how English nouns split into countable items (books, chairs) and uncountable masses (water, rice, furniture), and master singular/plural number agreement.",
+    "characterId": "mira",
+    "characterExpression": "explaining"
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Distinguish countable nouns (which take numbers, a/an, and plural -s/-es) from uncountable nouns (which represent masses and take singular verbs without plural forms).",
+      "Apply quantity determiners accurately (many, few with countables; much, little with uncountables).",
+      "Recognize irregular plurals and abstract nouns that behave as uncountables."
+    ],
+    "knowledgeOutcome": "Sort classroom stationery, kitchen pantry items, and science laboratory materials into countable and uncountable bins."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od9-ch7-countables",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
+      "chapter": "Chapter 7: Countable and Uncountable Nouns",
+      "bookPages": "71-82",
+      "pdfPages": "77-88",
+      "provenance": "textbook-derived",
+      "note": "Class IX text covering count vs mass nouns, plurals, and quantifier usage."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "determiner-noun",
+    "adjective-noun",
+    "verb-subject"
+  ],
+  "sentences": [
+    {
+      "id": "cnt-s1",
+      "title": "Countable Noun Sentence",
+      "rawText": "Three students carry heavy science books.",
+      "contextTag": "School Laboratory",
+      "note": "'Students' and 'books' are countable plural nouns that take numbers and plural forms.",
+      "tokens": [
+        {
+          "id": "cnt-t1",
+          "text": "Three",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Number Determiner",
+          "meaningInSentence": "Shows exact count.",
+          "grammaticalRoleExplanation": "Modifies countable plural noun."
+        },
+        {
+          "id": "cnt-t2",
+          "text": "students",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Countable Subject Noun",
+          "meaningInSentence": "Plural countable noun.",
+          "grammaticalRoleExplanation": "Takes plural verb 'carry'."
+        },
+        {
+          "id": "cnt-t3",
+          "text": "carry",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Action of carrying.",
+          "grammaticalRoleExplanation": "Plural finite verb."
+        },
+        {
+          "id": "cnt-t4",
+          "text": "heavy",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Describes books.",
+          "grammaticalRoleExplanation": "Modifies object noun."
+        },
+        {
+          "id": "cnt-t5",
+          "text": "science",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Noun Modifier",
+          "meaningInSentence": "Type of books.",
+          "grammaticalRoleExplanation": "Noun adjunct."
+        },
+        {
+          "id": "cnt-t6",
+          "text": "books",
+          "category": "noun",
+          "groupRole": "predicate",
+          "isHeadWord": false,
+          "roleLabel": "Countable Object Noun",
+          "meaningInSentence": "Plural objects.",
+          "grammaticalRoleExplanation": "Countable direct object.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cnt-g1",
+          "role": "subject",
+          "label": "Subject",
+          "tokenIds": ["cnt-t1", "cnt-t2"],
+          "questionPrompt": "Who carries the books?",
+          "plainExplanation": "'Three students' is the countable subject.",
+          "textbookRule": "Countable nouns can be counted individually and take plural forms (Odisha Class IX, Ch. 7).",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od9-ch7-countables"]
+        },
+        {
+          "id": "cnt-g2",
+          "role": "predicate",
+          "label": "Predicate",
+          "tokenIds": ["cnt-t3", "cnt-t4", "cnt-t5", "cnt-t6"],
+          "questionPrompt": "What do they do?",
+          "plainExplanation": "'carry heavy science books' completes the statement.",
+          "textbookRule": "Verbs agree with countable plural subjects.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od9-ch7-countables"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "cnt-r1",
+          "type": "determiner-noun",
+          "label": "Determiner → Noun",
+          "fromTokenIds": ["cnt-t1"],
+          "toTokenIds": ["cnt-t2"],
+          "explanation": "'Three' specifies count for 'students'.",
+          "activeInLesson": true
+        }
+      ],
+      "structureSummary": {
+        "subjectText": "Three students",
+        "subjectHeadWord": "students",
+        "predicateText": "carry heavy science books",
+        "predicateHeadWord": "carry",
+        "patternNote": "Countable Subject + Verb + Object"
+      }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "stepNumber": 1,
+      "title": "Countable vs Uncountable Basics",
+      "subtitle": "Can you count it with numbers?",
+      "teachingNotes": [
+        "Countable nouns have singular and plural forms ('book' / 'books', 'student' / 'students').",
+        "Uncountable nouns represent substances or abstract ideas ('water', 'furniture', 'advice') and do not take plural -s."
+      ],
+      "targetSentenceId": "cnt-s1",
+      "interactiveKind": "highlight",
+      "instruction": "Tap the countable plural noun 'students' in the subject."
+    },
+    {
+      "stepNumber": 2,
+      "title": "Sorting Mass Nouns",
+      "subtitle": "Uncountable quantities",
+      "teachingNotes": [
+        "Uncountable nouns take singular verbs ('The water is clean', not 'are clean').",
+        "To count uncountables, use measure words ('a glass of water', 'two pieces of furniture')."
+      ],
+      "targetSentenceId": "cnt-s1",
+      "interactiveKind": "categorise",
+      "instruction": "Categorize nouns into Countable and Uncountable groups."
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "activityId": "cnt-lab-1",
+      "title": "Countable or Uncountable Sorting Lab",
+      "instruction": "Sort each noun into Countable or Uncountable.",
+      "activityKind": "categorisation",
+      "items": [
+        { "id": "ci1", "text": "pencil", "correctCategory": "countable", "explanation": "Pencils can be counted (one pencil, two pencils)." },
+        { "id": "ci2", "text": "water", "correctCategory": "uncountable", "explanation": "Water is a liquid mass and cannot be counted directly with numbers." },
+        { "id": "ci3", "text": "chair", "correctCategory": "countable", "explanation": "Chairs are countable objects." },
+        { "id": "ci4", "text": "furniture", "correctCategory": "uncountable", "explanation": "Furniture is an uncountable category noun." }
+      ]
+    }
+  ],
+  "independentPractice": {
+    "title": "Countable & Uncountable Quiz",
+    "instructions": "Answer these questions on noun numbers and countability.",
+    "questions": [
+      {
+        "id": "cnt-q1",
+        "questionText": "Which of these nouns is uncountable in standard English grammar?",
+        "options": [
+          { "id": "opt-a", "label": "Information", "isCorrect": true, "feedback": "Spot on! 'Information' is uncountable (we say 'a piece of information')." },
+          { "id": "opt-b", "label": "Idea", "isCorrect": false, "feedback": "'Idea' is countable (an idea, two ideas)." },
+          { "id": "opt-c", "label": "Question", "isCorrect": false, "feedback": "'Question' is countable." }
+        ],
+        "explanation": "'Information', 'advice', and 'furniture' are uncountable nouns."
+      }
+    ]
+  },
+  "missionCompletion": {
+    "headline": "Countables & Noun Numbers Mastered!",
+    "celebrationMessage": "You successfully sorted countable and uncountable nouns, mastered plural rules, and earned your Countable Expert Star!",
+    "rewardLabel": "Countable Expert Star & Library Card",
+    "sceneVariant": "noticeboard"
+  }
+}

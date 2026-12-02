@@ -861,4 +861,43 @@ Before implementing any phase from Section 15, the following architectural and p
 7. **Independent Practice Star Scoring Semantics**:
    - Currently `IndependentPracticeStage` always displays `stars={3}` on completion regardless of mistakes/hints. Confirm whether to preserve unconditional 3-star encouragement or compute 1–3 stars transparently based on accuracy/hints (aligned with `computeSortStars` and `AssessmentResults`).
 8. **Removal of Confirmed Unused Components**:
-   - Approve removing unused/unreachable legacy files (`ExplanationPanel.tsx`, `GrammarHighlight.tsx`, `ClausePatternCard.tsx`, `SentenceTypesStep1View.tsx`) in Phase 4, or keep them archived if external scripts/tests depend on them.
+    - Approve removing unused/unreachable legacy files (`ExplanationPanel.tsx`, `GrammarHighlight.tsx`, `ClausePatternCard.tsx`, `SentenceTypesStep1View.tsx`) in Phase 4, or keep them archived if external scripts/tests depend on them.
+
+---
+
+## 17. Guided Screen Architectural Standard & Global Preservation Rules (Three-Layer Deck Pattern)
+
+All Guided activity screens (Activities A–F across all lessons) and future interactive lesson screens must strictly adhere to the following **Three-Layer Deck Architecture** and global design preservation rules:
+
+### 17.1 Core Three-Layer Stacked Architecture
+1. **Bottom Layer (Question Content)**:
+   - Contains header, compact activity stepper (A–F), instruction card, collapsible character speech bubble, and activity content chips/tokens.
+   - Vertically scrollable with bottom padding (`pb-[190px]`) so content can always be scrolled above the fixed action bar and feedback sheet.
+   - Includes the two-direction `ScrollMoreHint` indicator (`ScrollMoreHint`) positioned above the action bar when content overflows.
+   - Feedback and validation states must **never** resize, reflow, push, or re-order this layer.
+2. **Middle Layer (Feedback Sheet)**:
+   - Absolutely positioned overlay sitting above the content layer and behind the action bar (`bottom-[118px]`).
+   - Features rounded top corners (`24px`), 2px top border (`#7CCBA6` for correct, `#E9A3A3` for wrong), and upward soft shadow.
+   - Capped at 60% viewport height with internal vertical scrolling for long explanatory messages, keeping the title row fixed.
+   - Includes a top grab handle allowing students to tap or swipe down to collapse the sheet into a title-only strip or swipe up to expand.
+   - Follows accessibility standards (`role="status"`, `aria-live="polite"`).
+3. **Top Layer (Fixed Action Bar)**:
+   - Pinned to the bottom of the screen (`fixed bottom-0 left-0 right-0 z-40`), maintaining a constant, unshifting height across all states.
+   - **Left**: 56x56 icon button (`w-[56px] h-[56px] rounded-[16px]`) for reset/clear.
+   - **Right**: One full-width 56px primary button (`flex-1 h-[56px] rounded-[16px]`) with dynamic states:
+     * *Nothing selected*: "Check Answer" / "Confirm", disabled (`#C9CDDC`).
+     * *Something selected*: Enabled amber (`#F6B73C`, shadow `#C98D14`).
+     * *Wrong / Try again*: "Try again" (amber).
+     * *Correct*: "Next activity →" (navy `#1B2250`) or "Finish" on the final task.
+   - **Bottom Slim Row**: Previous | Progress dots + count (`0/6`) | Next.
+
+### 17.2 Global Preservation & Design Rules Across All Screens
+- **Typography**: Strictly preserve existing font families (`Plus Jakarta Sans`, `Baloo 2`, `Nunito Sans`, `Fredoka`) and text styles. No font additions, font swaps, or weight modifications.
+- **Answer Marking & Validation**:
+  * *Selected*: Mint background (`#DDF6EC`), 2px navy border (`#1B2250`).
+  * *Wrong Word(s)*: Red background (`#FDECEC`), red border (`#E9A3A3`), dark-red text (`#8F1D1D`), with a mandatory leading `✕` icon.
+  * *Correct Word*: Green background (`#E1F7EE`), green border (`#7CCBA6`), dark-green text (`#0F4A33`), with a mandatory leading `✓` icon. Other unselected/unmatched chips are dimmed to 60% opacity (`0.60`) and disabled.
+  * *Accessibility*: Never rely on colour alone; always display explicit icons (`✓` / `✕`).
+- **Character Speech Bubbles**: Show the full explanatory bubble prior to checking. After the first check/confirm, automatically collapse the bubble to a single line with an ellipsis using a fixed-height swap so layout and action bar positions remain completely stable.
+- **Scroll Indicators**: Always retain the repository's standard floating two-direction `ScrollMoreHint` indicator when scrollable content exceeds viewport height.
+- **Design Tokens**: Canonical page canvas `#FBF6EA`, card background `#FFFDF8` with border `#E6DFCF`, deep navy `#1B2250`, warm amber `#F6B73C`, chip `#FBF7EE`, mint `#DDF6EC`, grey text `#5B6178`. Radii: chips `14px`, cards `18px`, primary buttons `16px`, feedback sheets `24px`.

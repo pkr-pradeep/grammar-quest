@@ -10,7 +10,7 @@
  * ============================================================================
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Layers, MessageSquare, RotateCcw } from 'lucide-react';
 import type { IndependentPracticeItem } from '../../../schemas/grammarEngine.schema';
@@ -114,6 +114,14 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
   const feedback = feedbackById[currentItem.id] ?? null;
   const allSolved = items.length > 0 && items.every((item) => solvedIds.includes(item.id));
   const isCurrentSolved = solvedIds.includes(currentItem.id);
+
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (feedback) {
+      feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [feedback]);
 
   const markSolved = (id: string) => {
     const prev = solvedIdsRef.current;
@@ -611,7 +619,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
 
         {/* Immediate Feedback After Attempt */}
         {feedback ? (
-          <div className="space-y-3">
+          <div ref={feedbackRef} className="space-y-3">
             <PracticeFeedback
               status={feedback.status}
               title={feedback.title}

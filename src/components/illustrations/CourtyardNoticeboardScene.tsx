@@ -1272,7 +1272,6 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
             onClose={() => setIsBoardZoomOpen(false)}
             ariaLabel="Noticeboard close-up"
             placement="center"
-            closeOnBackdropClick={false}
             initialFocusRef={zoomOkayRef}
             returnFocusRef={zoomTriggerRef}
             dialogClassName="flex w-full max-w-[720px] max-h-[90dvh] flex-col overflow-hidden rounded-[24px] bg-white shadow-xl"
