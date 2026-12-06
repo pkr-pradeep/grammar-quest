@@ -114,9 +114,50 @@ Version 1.0.3 updates the Learn screen layout so long lesson steps are split int
 
 ---
 
+# Version 1.0.4
+
+**Android version code:** 5
+
+## Short description
+
+Redesigned the welcome screen, improved the app tour and information-icon explanations, and added motion and accessibility refinements.
+
+## Long description
+
+Version 1.0.4 refreshed the first impression and improved the guided introduction to Grammar Quest.
+
+- Redesigned the Welcome screen with a clean navy background and grammar-first layout.
+- Preserved Śukaji and added a rotating, colour-coded parts-of-speech ring.
+- Updated the greeting bubble, title and tagline.
+- Simplified Start Learning and added Take a Quick Tour.
+- Added a responsive layout, subtle animations and reduced-motion support.
+- Improved the walkthrough with dynamic popups, target highlighting and a pointing hand.
+- Shortened information-icon explanations to friendly, action-oriented text.
+
+---
+
+# Version 1.0.5
+
+**Android version code:** 7
+
+## Short description
+
+Added Countables and Noun Phrases missions for Classes 9 and 10, improved walkthrough and guided feedback, updated the Noticeboard, expanded Prepositions stages, and added a Google feedback form link.
+
+## Long description
+
+Version 1.0.5 expands the available grammar learning content and improves several application flows.
+
+- Registered Countables and Noun Phrases missions for Classes 9 and 10.
+- Enabled automatic walkthrough triggering for new users.
+- Improved scrolling behaviour in Guided feedback.
+- Updated the Noticeboard modal configuration.
+- Added Guided and Practice stages to Prepositions.
+- Added a link to a Google feedback form.
+
+---
+
 ## Release documentation notes
 
-- The released versions documented here are 1.0, 1.0.2, and 1.0.3.
-- Android version code information is included only where it has been provided.
-- No version code is stated here because those values have not been confirmed in this release record.
+- Version code 6 was removed; version code 5 corresponds to release 1.0.4 and version code 7 corresponds to release 1.0.5.
 - The descriptions document the changes listed for each release; they do not claim additional features or implementation details beyond those records.
