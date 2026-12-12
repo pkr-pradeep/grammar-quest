@@ -27,6 +27,7 @@ import type {
   CategoriseItem,
 } from '../../../schemas/grammarEngine.schema';
 import { SpeakerPortrait } from '../speakerTheme';
+import { useAppScroll } from '../../../components';
 import {
   playCharacterDialogue,
   playLearningFeedback,
@@ -242,6 +243,10 @@ export const CategorisationActivity: React.FC<CategorisationActivityProps> = ({
   const [wrongTagGroupId, setWrongTagGroupId] = useState<string | null>(null);
   const [shakeNonce, setShakeNonce] = useState(0);
 
+  const { scrollContainerRef } = useAppScroll();
+  const shukaBubbleRef = useRef<HTMLDivElement | null>(null);
+  const [isHintHighlighted, setIsHintHighlighted] = useState(false);
+
   const [showConfetti, setShowConfetti] = useState(false);
 
   // Pointer drag state (optional alongside tap-to-place)
@@ -292,6 +297,7 @@ export const CategorisationActivity: React.FC<CategorisationActivityProps> = ({
     setWrongGroupId(null);
     setWrongTagGroupId(null);
     setShowConfetti(false);
+    setIsHintHighlighted(false);
     setDragState(null);
     onProgressChange?.(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -472,7 +478,26 @@ export const CategorisationActivity: React.FC<CategorisationActivityProps> = ({
     setBadgeStatus('none');
     setBubbleMood('neutral');
     setBubbleText(`Hint: ${buildFallbackHint(targetItem, activity)}`);
+    setIsHintHighlighted(true);
+    registerTimer(() => setIsHintHighlighted(false), 2400);
     triggerShukaJiHop();
+
+    requestAnimationFrame(() => {
+      const el = shukaBubbleRef.current;
+      if (!el) return;
+      const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+      const container = scrollContainerRef?.current;
+      if (container) {
+        const containerRect = container.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const elTopInContainer =
+          elRect.top - containerRect.top + container.scrollTop;
+        const desiredTop = Math.max(0, elTopInContainer - 20);
+        container.scrollTo({ top: desiredTop, behavior });
+      } else {
+        el.scrollIntoView({ behavior, block: 'center' });
+      }
+    });
   };
 
   // Optional pointer drag-and-drop without interfering with tap-to-place or mobile vertical touch scroll
@@ -760,9 +785,12 @@ export const CategorisationActivity: React.FC<CategorisationActivityProps> = ({
         </div>
 
         <div
+          ref={shukaBubbleRef}
           className={[
-            'relative flex-1 min-w-0 rounded-[16px] border-[1.5px] px-3 py-1.5 min-h-[54px] flex items-center justify-between gap-2 transition-colors duration-250',
-            bubbleColors,
+            'relative flex-1 min-w-0 rounded-[16px] px-3 py-1.5 min-h-[54px] flex items-center justify-between gap-2 transition-all duration-250',
+            isHintHighlighted
+              ? 'bg-[#FFF4D6] border-2 border-[#D97706] text-[#1B2559] ring-4 ring-[#F6B73C]/45 shadow-[0_6px_18px_rgba(217,119,6,0.2)]'
+              : `border-[1.5px] ${bubbleColors}`,
           ].join(' ')}
         >
           {/* Speech bubble pointer toward ShukaJi */}
@@ -770,8 +798,8 @@ export const CategorisationActivity: React.FC<CategorisationActivityProps> = ({
             aria-hidden="true"
             className="absolute -left-[7px] top-1/2 -translate-y-1/2 w-3 h-3 rotate-45 border-l-[1.5px] border-b-[1.5px] transition-colors duration-250"
             style={{
-              backgroundColor: bubbleArrowFill,
-              borderColor: bubbleArrowBorder,
+              backgroundColor: isHintHighlighted ? '#FFF4D6' : bubbleArrowFill,
+              borderColor: isHintHighlighted ? '#D97706' : bubbleArrowBorder,
             }}
           />
 

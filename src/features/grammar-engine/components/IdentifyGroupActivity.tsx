@@ -10,13 +10,13 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
-import { HelpCircle, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import type { IdentifyGroupActivity as IdentifyGroupActivityData } from '../../../schemas/grammarEngine.schema';
 import { Button } from '../../../components';
 import { WordToken } from './WordToken';
 import { WordGroup } from './WordGroup';
 import { PracticeFeedback } from './PracticeFeedback';
-import { ActivityCharacterNote } from './ActivityCharacterNote';
+import { ActivityCharacterNote, ActivityHintBox } from './ActivityCharacterNote';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
 import type { GuidedActivityDelegate, GuidedFeedbackData } from './guidedTypes';
 
@@ -39,6 +39,7 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [hintResetNonce, setHintResetNonce] = useState(0);
 
   const feedbackRef = useRef<HTMLDivElement | null>(null);
 
@@ -91,6 +92,20 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
     setSelectedIds([]);
     setCheckedState('idle');
     setFeedback(null);
+    setShowHint(false);
+    setHintResetNonce((n) => n + 1);
+  };
+
+  const handleRevealAnswer = () => {
+    setSelectedIds(activity.correctTokenIds);
+    setCheckedState('correct');
+    setShowHint(false);
+    setFeedback({
+      status: 'correct',
+      title: 'Answer revealed',
+      message: activity.correctFeedback,
+    });
+    onSolved?.();
   };
 
   const handleTryAgain = () => {
@@ -181,28 +196,26 @@ export const IdentifyGroupActivity: React.FC<IdentifyGroupActivityProps> = ({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#4B5C8A]">
-          <span className="tabular-nums">
-            Selected words: <strong className="text-[#263A70]">{selectedIds.length}</strong>
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              if (!showHint) playLearningFeedback('hint');
-              setShowHint((h) => !h);
-            }}
-            className="inline-flex items-center gap-1 font-medium text-[#263A70] hover:underline min-h-[44px] px-1.5 cursor-pointer touch-manipulation"
-          >
-            <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{showHint ? 'Hide hint' : 'Need a hint?'}</span>
-          </button>
-        </div>
-
-        {showHint ? (
-          <p className="text-xs sm:text-sm rounded-[10px] bg-[#FFF1D5] border border-[#F2DFB6] px-3 py-2 text-[#333333]">
-            {activity.hint}
-          </p>
-        ) : null}
+        {checkedState !== 'correct' && activity.hint ? (
+          <ActivityHintBox
+            hint={activity.hint}
+            isOpen={showHint}
+            onToggle={() => setShowHint((h) => !h)}
+            onRevealAnswer={handleRevealAnswer}
+            resetKey={`${activity.id}-${hintResetNonce}`}
+            leftContent={
+              <span className="tabular-nums">
+                Selected words: <strong className="text-[#263A70]">{selectedIds.length}</strong>
+              </span>
+            }
+          />
+        ) : (
+          <div className="pt-1 text-xs text-[#4B5C8A]">
+            <span className="tabular-nums">
+              Selected words: <strong className="text-[#263A70]">{selectedIds.length}</strong>
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Standalone controls (hidden when embedded in WordLaboratory) */}

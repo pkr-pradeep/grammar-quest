@@ -29,9 +29,7 @@ import type {
 } from '../../../schemas/grammarEngine.schema';
 import {
   AppShellFooter,
-  AppShellScrollStrip,
   AppShellSubHeader,
-  ScrollMoreHint,
   useAppScroll,
 } from '../../../components';
 import { SpeakerPortrait } from '../speakerTheme';
@@ -54,6 +52,7 @@ export interface WordLaboratoryProps {
   initialSolvedIds?: string[];
   hasIndependentPractice?: boolean;
   onActiveActivityChange?: (activity: WordLabActivity) => void;
+  onFeedbackVisibilityChange?: (isVisible: boolean) => void;
   onSolvedIdsChange?: (solvedIds: string[]) => void;
   onAllSolved?: () => void;
   onRecordActivityStars?: (activityId: string, stars: 1 | 2 | 3) => void;
@@ -107,6 +106,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   initialSolvedIds,
   hasIndependentPractice = false,
   onActiveActivityChange,
+  onFeedbackVisibilityChange,
   onSolvedIdsChange,
   onAllSolved,
   onRecordActivityStars,
@@ -131,11 +131,6 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   const [sheetCollapsedMap, setSheetCollapsedMap] = useState<Record<string, boolean>>({});
   const [isFeedbackExiting, setIsFeedbackExiting] = useState(false);
   const [exitingFeedback, setExitingFeedback] = useState<GuidedFeedbackData | null>(null);
-  const [isScrollHintVisible, setIsScrollHintVisible] = useState(false);
-  const handleScrollHintVisibilityChange = useCallback(
-    (isVisible: boolean) => setIsScrollHintVisible(isVisible),
-    [],
-  );
 
   // Categorisation activity specific reset/progress
   const [categoriseResetNonce, setCategoriseResetNonce] = useState(0);
@@ -144,6 +139,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   const currentActivity = activities[activeIndex] ?? activities[0];
   const currentActivityId = currentActivity?.id;
   const previousActivityIdRef = useRef(currentActivityId);
+  const prevScrollActivityIdRef = useRef(currentActivityId);
+  const prevIsActiveRef = useRef(isActive);
+  const onActiveActivityChangeRef = useRef(onActiveActivityChange);
+  onActiveActivityChangeRef.current = onActiveActivityChange;
   const allSolved = activities.length > 0 && activities.every((a) => solvedIds.includes(a.id));
 
   useEffect(() => {
@@ -156,12 +155,19 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
   useEffect(() => {
     if (currentActivity) {
-      onActiveActivityChange?.(currentActivity);
+      onActiveActivityChangeRef.current?.(currentActivity);
     }
-    if (isActive) {
+  }, [currentActivity]);
+
+  useEffect(() => {
+    const becameActive = isActive && !prevIsActiveRef.current;
+    const activityChanged = currentActivityId !== prevScrollActivityIdRef.current;
+    prevIsActiveRef.current = isActive;
+    if (isActive && (becameActive || activityChanged)) {
+      prevScrollActivityIdRef.current = currentActivityId;
       scrollToTop('auto');
     }
-  }, [currentActivity, onActiveActivityChange, isActive, scrollToTop]);
+  }, [isActive, currentActivityId, scrollToTop]);
 
   const markSolved = useCallback(
     (id: string) => {
@@ -196,8 +202,14 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
     [onSolvedIdsChange],
   );
 
+  const delegateRefMap = useRef<Record<string, GuidedActivityDelegate>>({});
+
   const handleRegisterDelegate = useCallback(
     (id: string, delegate: GuidedActivityDelegate) => {
+      // Always keep the freshest closures (onCheck, onReset, onTryAgain) so multi-select
+      // or changed selections never validate against a stale closure.
+      delegateRefMap.current[id] = delegate;
+
       setActivityDelegates((prev) => {
         const current = prev[id];
         if (
@@ -233,8 +245,17 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
   const isBubbleCollapsed = Boolean(speechBubbleCollapsedMap[currentId]);
   const isSheetCollapsed = Boolean(sheetCollapsedMap[currentId]);
-  const isScrollControlShown =
-    isScrollHintVisible && !currentFeedback && !isFeedbackExiting;
+  const isFeedbackOverlayVisible = Boolean(currentFeedback || isFeedbackExiting);
+
+  useEffect(() => {
+    onFeedbackVisibilityChange?.(isActive && isFeedbackOverlayVisible);
+  }, [isActive, isFeedbackOverlayVisible, onFeedbackVisibilityChange]);
+
+  useEffect(() => {
+    return () => {
+      onFeedbackVisibilityChange?.(false);
+    };
+  }, [onFeedbackVisibilityChange]);
 
   // Keep the feedback layer mounted while it slides away. The scroll control
   // returns only after that transition has completed.
@@ -271,8 +292,9 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   }, [currentFeedback]);
 
   const handleResetCurrent = () => {
-    if (activeDelegate?.onReset) {
-      activeDelegate.onReset();
+    const latestDelegate = delegateRefMap.current[currentId] ?? activeDelegate;
+    if (latestDelegate?.onReset) {
+      latestDelegate.onReset();
     }
     setCategoriseResetNonce((n) => n + 1);
     setCategoriseHasProgress(false);
@@ -282,10 +304,12 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   };
 
   const handlePrimaryAction = () => {
+    const latestDelegate = delegateRefMap.current[currentId] ?? activeDelegate;
+
     if (checkedState === 'incorrect') {
       // "Try again": dismiss feedback sheet, resume editing
-      if (activeDelegate?.onTryAgain) {
-        activeDelegate.onTryAgain();
+      if (latestDelegate?.onTryAgain) {
+        latestDelegate.onTryAgain();
       }
       return;
     }
@@ -303,8 +327,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
     // "Check Answer" / "Confirm": collapse speech bubble & execute activity verification
     setSpeechBubbleCollapsedMap((m) => ({ ...m, [currentId]: true }));
-    if (activeDelegate?.onCheck) {
-      activeDelegate.onCheck();
+    if (latestDelegate?.onCheck) {
+      latestDelegate.onCheck();
     }
   };
 
@@ -344,6 +368,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       <AppShellSubHeader isActive={isActive}>
         <div className="sticky top-0 z-30 bg-[#FBF6EA]/95 backdrop-blur-md border-b border-[#E6DFCF] px-3 sm:px-6 py-2.5">
           <div
+            data-tour="guided-stepper"
             className="max-w-[920px] mx-auto flex items-center gap-1.5 w-full overflow-x-auto no-scrollbar"
             role="tablist"
             aria-label="Guided practice activities"
@@ -459,6 +484,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
             <div className="space-y-3">
               {currentActivity.kind === 'identify-group' ? (
                 <IdentifyGroupActivity
+                  key={currentActivity.id}
                   activity={currentActivity}
                   isActive={isActive}
                   isEmbedded={true}
@@ -469,6 +495,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
               {currentActivity.kind === 'identify-both' ? (
                 <IdentifyBothActivity
+                  key={currentActivity.id}
                   activity={currentActivity}
                   isEmbedded={true}
                   onDelegateChange={(del) => handleRegisterDelegate(currentId, del)}
@@ -478,6 +505,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
               {currentActivity.kind === 'sentence-construction' ? (
                 <SentenceBuilder
+                  key={currentActivity.id}
                   activity={currentActivity}
                   isActive={isActive}
                   isEmbedded={true}
@@ -488,6 +516,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
               {currentActivity.kind === 'word-replacement' ? (
                 <WordReplacementView
+                  key={currentActivity.id}
                   activity={currentActivity}
                   isActive={isActive}
                   isEmbedded={true}
@@ -498,6 +527,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
               {currentActivity.kind === 'missing-words' ? (
                 <MissingWordsView
+                  key={currentActivity.id}
                   activity={currentActivity}
                   isActive={isActive}
                   isEmbedded={true}
@@ -508,6 +538,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
 
               {currentActivity.kind === 'error-identification' ? (
                 <ErrorIdentificationView
+                  key={currentActivity.id}
                   activity={currentActivity}
                   isActive={isActive}
                   isEmbedded={true}
@@ -519,42 +550,6 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           )}
         </div>
       </main>
-
-      {/* ----------------------------------------------------------------------
-          FLOATING SCROLL INDICATOR (Reserved AppShell strip, monitors its viewport)
-          ---------------------------------------------------------------------- */}
-      <AppShellScrollStrip
-        isActive={isActive}
-        isVisible={isScrollHintVisible && !currentFeedback && !isFeedbackExiting}
-      >
-        <div
-          aria-hidden={!isScrollControlShown}
-          inert={!isScrollControlShown}
-          className={[
-            'h-14 w-full flex items-center justify-end pr-4 transition-opacity duration-150',
-            isScrollControlShown
-              ? 'opacity-100 pointer-events-auto'
-              : 'opacity-0 pointer-events-none',
-          ].join(' ')}
-          style={{
-            visibility: isScrollControlShown ? 'visible' : 'hidden',
-            transition: isScrollControlShown
-              ? 'opacity 150ms ease, visibility 0s linear 0s'
-              : 'opacity 150ms ease, visibility 0s linear 150ms',
-          }}
-        >
-          <ScrollMoreHint
-            onVisibleChange={handleScrollHintVisibilityChange}
-            ariaLabel="Scroll down to see more activities"
-            returnToTopAriaLabel="Scroll back to top"
-            minOverflowPx={0}
-            reservedSpacePx={56}
-            overflowHysteresisPx={2}
-            recheckKey={`${currentId}-${checkedState}-${isBubbleCollapsed}-${activeIndex}`}
-            scrollTargetRef={scrollContainerRef ?? undefined}
-          />
-        </div>
-      </AppShellScrollStrip>
 
       {/* Optional Light Scrim when feedback sheet is expanded */}
       {currentFeedback && !isSheetCollapsed ? (
@@ -645,7 +640,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           TOP LAYER: FIXED ACTION BAR (Reserved at the bottom, constant height)
           ---------------------------------------------------------------------- */}
       <AppShellFooter isActive={isActive}>
-      <footer className="relative z-40 w-full bg-white border-t border-[#E6DFCF] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(27,34,80,0.08)]">
+      <footer
+        data-tour="guided-action-bar"
+        className="relative z-40 w-full bg-white border-t border-[#E6DFCF] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(27,34,80,0.08)]"
+      >
         <div className="max-w-[920px] mx-auto space-y-2.5">
           <div className="flex items-center gap-3">
             {/* Left: 56x56 icon button (reset/clear) */}

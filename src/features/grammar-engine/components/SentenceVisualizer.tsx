@@ -402,6 +402,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
       {/* Zone C: Interactive Starter Sentence Workspace */}
       <section
         aria-label="Interactive sentence workspace"
+        data-tour="learn-sentence-workspace"
         data-paginate-block
         data-paginate-name={sentence.title}
         className="rounded-[18px] bg-white border border-[#E5E2D9] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"

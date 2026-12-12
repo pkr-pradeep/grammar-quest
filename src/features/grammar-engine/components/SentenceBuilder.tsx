@@ -37,6 +37,7 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [hintResetNonce, setHintResetNonce] = useState(0);
 
   const tileMap = new Map(activity.tiles.map((t) => [t.id, t]));
   const remainingTiles = activity.tiles.filter((t) => !placedIds.includes(t.id));
@@ -87,6 +88,20 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
     setPlacedIds([]);
     setCheckedState('idle');
     setFeedback(null);
+    setShowHint(false);
+    setHintResetNonce((n) => n + 1);
+  };
+
+  const handleRevealAnswer = () => {
+    setPlacedIds(activity.correctOrderIds);
+    setCheckedState('correct');
+    setShowHint(false);
+    setFeedback({
+      status: 'correct',
+      title: 'Answer revealed',
+      message: activity.correctFeedback,
+    });
+    onSolved?.();
   };
 
   const handleTryAgain = () => {
@@ -175,11 +190,13 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
         </div>
       ) : null}
 
-      {activity.hint ? (
+      {activity.hint && checkedState !== 'correct' ? (
         <ActivityHintBox
           hint={activity.hint}
           isOpen={showHint}
           onToggle={() => setShowHint((h) => !h)}
+          onRevealAnswer={handleRevealAnswer}
+          resetKey={`${activity.id}-${hintResetNonce}`}
         />
       ) : null}
 

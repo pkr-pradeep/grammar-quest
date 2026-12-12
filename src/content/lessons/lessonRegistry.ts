@@ -23,6 +23,7 @@ import class9NounPhrases from '../class9/nounPhrasesLesson.json';
 import class9NounTypes from '../class9/nounTypesLesson.json';
 import class9Determiners from '../class9/determinersLesson.json';
 import class9Pronouns from '../class9/pronounsLesson.json';
+import class9Conjunctions from '../class9/conjunctionsLesson.json';
 import { adaptLegacyNounLesson } from './legacyNounLessonAdapter';
 
 const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
@@ -48,6 +49,8 @@ const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
   'c10-mission-10': adaptLegacyNounLesson(class9Determiners, 'c10-mission-10'),
   'c9-mission-11': adaptLegacyNounLesson(class9Pronouns, 'c9-mission-11'),
   'c10-mission-11': adaptLegacyNounLesson(class9Pronouns, 'c10-mission-11'),
+  'c9-mission-12': class9Conjunctions as GrammarLessonDefinition,
+  'c10-mission-12': class9Conjunctions as GrammarLessonDefinition,
 };
 
 export function getLessonForMission(missionId: string): GrammarLessonDefinition | null {

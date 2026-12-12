@@ -155,6 +155,12 @@ const WHY_WORKS_SUBTITLES: Record<string, string> = {
   'prep-step-09': 'Telling tools, travel modes, and materials apart.',
   'prep-step-10': 'Why surrounding nouns decide the meaning.',
   'prep-step-11': 'Why direct transitive verbs drop extra bridges.',
+  'conj-step-01': 'Counting finite verbs to spot a conjunction.',
+  'conj-step-02': 'How FANBOYS link grammatically equal partners.',
+  'conj-step-03': 'Matching twin connectors and parallel forms.',
+  'conj-step-04': 'How subordinators turn a clause into a helper.',
+  'conj-step-05': 'Choosing conditions, contrasts, and comparisons cleanly.',
+  'conj-step-06': 'Why two clauses only ever take one bridge.',
 };
 
 const BOARD_NOTE_SUBTITLES: Record<string, string> = {
@@ -166,6 +172,8 @@ const BOARD_NOTE_SUBTITLES: Record<string, string> = {
   'apv-step-06': 'Two continuous forms without passives.',
   'prep-step-02': 'What can sit in the Object slot.',
   'prep-step-11': 'Formal fronting vs everyday questions.',
+  'conj-step-01': 'Spotting prepositions vs conjunctions.',
+  'conj-step-06': 'Catching double-bridge mistakes.',
 };
 
 function extractStarterBadge(sentenceTitle: string): string {

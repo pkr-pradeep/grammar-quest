@@ -59,6 +59,8 @@ const GUIDE_CONCEPT_NOTES: Record<string, string> = {
     'Active Voice puts the doer in Subject position; Passive Voice promotes the receiver using matching be + Past Participle (V-en / V3).',
   'c9-mission-06':
     'Prepositions bridge nouns and pronouns to show time, place, direction, and means—with context shaping every choice.',
+  'c9-mission-12':
+    'Conjunctions join words, phrases, or clauses—using coordinating links for equal parts and subordinators for cause, time, condition, or contrast.',
 };
 
 function getPrimaryActionText(status: UnifiedLessonStatus): string {

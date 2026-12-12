@@ -2,12 +2,13 @@
  * ============================================================================
  * GRAMMAR QUEST — TARGET-AWARE INTERACTIVE ONBOARDING WALKTHROUGH WITH ŚUKAJI
  * ============================================================================
- * Provides first-time welcome introduction and a 6-step target-aware guided
- * tour across Home, Lessons, Guide, Progress, live lesson stages, and the
- * yellow (i) guide badge. Dynamically measures target elements, calculates
- * available viewport space, positions popups cleanly without covering targets,
- * renders a spotlight cutout, and places the supplied pointing-hand PNG asset
- * oriented directly toward each highlighted UI element.
+ * Provides first-time welcome introduction and a 10-step target-aware guided
+ * tour across Home, Lessons, Guide, Progress, live lesson stages, interactive
+ * Tap-a-Word exploration, yellow (i) guide badges, Guided A–F labs, Need a hint
+ * + 3-try Reveal answer, and the sliding feedback/action bar. Dynamically measures
+ * target elements, calculates available viewport space, positions popups cleanly
+ * without covering targets, renders a spotlight cutout, and places the supplied
+ * pointing-hand PNG asset oriented directly toward each highlighted UI element.
  * ============================================================================
  */
 
@@ -54,7 +55,7 @@ const TOUR_STEPS: TourStep[] = [
     section: 'home',
     title: '1. Home Dashboard',
     message:
-      'Welcome to your learning home! This is where you can see what to learn next and pick up where you left off.',
+      'Welcome to your learning home! See what to learn next and pick up right where you left off — all progress saves safely on your device.',
     targetSelectors: ['[data-tour="home-up-next"]', '[data-tour="home-dashboard"]'],
     expression: 'happy',
     spotlightPadding: 6,
@@ -64,7 +65,7 @@ const TOUR_STEPS: TourStep[] = [
     section: 'missions',
     title: '2. Lessons Roadmap',
     message:
-      'Ready to learn something new? Explore your lessons here and choose where your grammar adventure begins!',
+      'Ready to learn something new? Browse topics grouped by grammar theme — from Sentence Basics and Tenses to Prepositions and Conjunctions.',
     targetSelectors: ['[data-tour="nav-missions"]'],
     expression: 'explaining',
     spotlightPadding: 6,
@@ -72,9 +73,9 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'guide',
     section: 'guide',
-    title: '3. Grammar Guide',
+    title: '3. Grammar Guide & Audio',
     message:
-      'Need a little help with grammar? Visit the Guide whenever you want to explore or understand a grammar concept.',
+      'Visit the Guide anytime for quick concept notes, to toggle character voices and sound effects, or to replay this tour whenever you need a refresher.',
     targetSelectors: ['[data-tour="nav-guide"]'],
     expression: 'curious',
     spotlightPadding: 6,
@@ -82,9 +83,9 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'progress',
     section: 'progress',
-    title: '4. Learning Progress',
+    title: '4. Learning Progress & Tests',
     message:
-      "Look how far you've come! Visit Progress to see your learning achievements and completed lessons.",
+      "Look how far you've come! Track your stars, completed lessons, and unlock end-of-lesson tests once you finish practicing.",
     targetSelectors: ['[data-tour="nav-progress"]'],
     expression: 'celebrating',
     spotlightPadding: 6,
@@ -92,9 +93,9 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'lesson-flow',
     section: 'home',
-    title: '5. Inside a Live Lesson',
+    title: '5. Five-Stage Lesson Adventure',
     message:
-      "We've opened an actual lesson! Every lesson guides you through an adventure: Story, Learn, Guided practice, Independent Practice, and Test.",
+      "We've opened a live lesson! Every topic moves step by step through Story, Learn, Guided practice, Independent Practice, and Test.",
     targetSelectors: ['[data-tour="lesson-stage-tabs"]'],
     expression: 'explaining',
     lessonId: 'c9-mission-01',
@@ -102,17 +103,65 @@ const TOUR_STEPS: TourStep[] = [
     spotlightPadding: 6,
   },
   {
+    id: 'word-explorer',
+    section: 'home',
+    title: '6. Interactive Tap-a-Word Lab',
+    message:
+      'In Learn, tap any word chip in a sentence to inspect its part of speech, role, and how it builds the Subject or Predicate.',
+    targetSelectors: ['[data-tour="learn-sentence-workspace"]'],
+    expression: 'curious',
+    lessonId: 'c9-mission-01',
+    lessonPhase: 'learn',
+    spotlightPadding: 6,
+  },
+  {
     id: 'tools',
     section: 'home',
-    title: '6. Helpful Learning Tools',
+    title: '7. Helpful Learning Tools',
     message:
-      'Find the little yellow ⓘ badges beside the character icons? Tap one to discover helpful tips and explanations from Śukaji!',
-    targetSelectors: ['[data-tour="lesson-info-badge"]', '[data-tour="lesson-guide-button"]'],
+      'See the character guide button with the yellow ⓘ notification badge in the corner? Tap it anytime to open helpful tips and explanations!',
+    targetSelectors: ['[data-tour="lesson-guide-button"]', '[data-tour="lesson-info-badge"]'],
     expression: 'encouraging',
     lessonId: 'c9-mission-01',
     lessonPhase: 'learn',
-    spotlightPadding: 7,
+    spotlightPadding: 12,
     isCircularTarget: true,
+  },
+  {
+    id: 'guided-labs',
+    section: 'home',
+    title: '8. Six Guided Activity Labs (A–F)',
+    message:
+      'In Guided practice, master each rule through 6 hands-on labs: Identify words, Sort cards, Build sentences, Swap words, Complete blanks, and Fix errors.',
+    targetSelectors: ['[data-tour="guided-stepper"]'],
+    expression: 'explaining',
+    lessonId: 'c9-mission-01',
+    lessonPhase: 'guided',
+    spotlightPadding: 6,
+  },
+  {
+    id: 'guided-hint',
+    section: 'home',
+    title: '9. Smart Hints & Reveal Answer',
+    message:
+      'Stuck on a Guided question? Tap "Need a hint?" to auto-scroll directly to the highlighted clue box. After 3 hint tries, a "Reveal answer" link unlocks right here in its place!',
+    targetSelectors: ['[data-tour="guided-hint-trigger"]'],
+    expression: 'encouraging',
+    lessonId: 'c9-mission-01',
+    lessonPhase: 'guided',
+    spotlightPadding: 6,
+  },
+  {
+    id: 'guided-action-bar',
+    section: 'home',
+    title: '10. Check, Feedback Sheet & Reset',
+    message:
+      'Tap Check Answer for a sliding explanation sheet (pull the top handle anytime to peek at the question), or tap Reset to clear and try fresh!',
+    targetSelectors: ['[data-tour="guided-action-bar"]'],
+    expression: 'happy',
+    lessonId: 'c9-mission-01',
+    lessonPhase: 'guided',
+    spotlightPadding: 4,
   },
 ];
 
@@ -178,7 +227,11 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
   const [showWelcomeModal, setShowWelcomeModal] = useState(isInitialIntro);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [showCompletionScreen, setShowCompletionScreen] = useState(false);
-  const [targetSnapshot, setTargetSnapshot] = useState<TargetSnapshot | null>(null);
+  const [targetMeasurement, setTargetMeasurement] = useState<{
+    stepId: string;
+    snapshot: TargetSnapshot;
+  } | null>(null);
+  const [fallbackReadyStepId, setFallbackReadyStepId] = useState<string | null>(null);
   const [popupHeight, setPopupHeight] = useState<number>(210);
   const [viewport, setViewport] = useState<{ w: number; h: number }>(() =>
     typeof window !== 'undefined'
@@ -187,6 +240,8 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
   );
 
   const currentStep = TOUR_STEPS[currentStepIndex];
+  const targetSnapshot =
+    targetMeasurement?.stepId === currentStep.id ? targetMeasurement.snapshot : null;
   const onNavigateSectionRef = useRef(onNavigateSection);
   const onOpenLessonRef = useRef(onOpenLesson);
   const targetElementRef = useRef<HTMLElement | null>(null);
@@ -201,11 +256,10 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
   }, [onNavigateSection, onOpenLesson]);
 
   useEffect(() => {
+    if (!isOpen) return;
     setShowWelcomeModal(isInitialIntro);
-    if (isInitialIntro) {
-      setCurrentStepIndex(0);
-      setShowCompletionScreen(false);
-    }
+    setCurrentStepIndex(0);
+    setShowCompletionScreen(false);
   }, [isInitialIntro, isOpen]);
 
   const measureCurrentTarget = useCallback(
@@ -217,23 +271,34 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
       if (!el) {
         if (targetSnapshotRef.current !== null) {
           targetSnapshotRef.current = null;
-          setTargetSnapshot(null);
+          setTargetMeasurement(null);
         }
         return;
       }
 
-      if (allowScrollIntoView && scrolledForStepRef.current !== currentStep.id) {
-        scrolledForStepRef.current = currentStep.id;
+      if (allowScrollIntoView) {
         const scrollContainer = el.closest('[data-gq-scroll-container="true"]') as HTMLElement | null;
         if (scrollContainer) {
           const containerRect = scrollContainer.getBoundingClientRect();
           const elRect = el.getBoundingClientRect();
           const safeMargin = 32;
-          if (
+          const isOutside =
             elRect.top < containerRect.top + safeMargin ||
-            elRect.bottom > containerRect.bottom - safeMargin
-          ) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+            elRect.bottom > containerRect.bottom - safeMargin;
+          if (isOutside && (scrolledForStepRef.current !== currentStep.id || elRect.bottom > containerRect.bottom - 8 || elRect.top < containerRect.top + 8)) {
+            scrolledForStepRef.current = currentStep.id;
+            const maxScrollTop = Math.max(
+              0,
+              scrollContainer.scrollHeight - scrollContainer.clientHeight,
+            );
+            const elTopInContainer =
+              elRect.top - containerRect.top + scrollContainer.scrollTop;
+            const centeredTop =
+              elTopInContainer - Math.max(0, (containerRect.height - elRect.height) / 2);
+            const targetScrollTop = Math.max(0, Math.min(maxScrollTop, Math.round(centeredTop)));
+            scrollContainer.scrollTo({ top: targetScrollTop, behavior: 'auto' });
+          } else {
+            scrolledForStepRef.current = currentStep.id;
           }
         }
       }
@@ -241,7 +306,7 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
       const nextSnapshot = readTargetSnapshot(el, currentStep);
       if (!snapshotsMatch(targetSnapshotRef.current, nextSnapshot)) {
         targetSnapshotRef.current = nextSnapshot;
-        setTargetSnapshot(nextSnapshot);
+        setTargetMeasurement({ stepId: currentStep.id, snapshot: nextSnapshot });
       }
     },
     [isOpen, showWelcomeModal, showCompletionScreen, currentStep],
@@ -254,7 +319,8 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
     scrolledForStepRef.current = null;
     targetElementRef.current = null;
     targetSnapshotRef.current = null;
-    setTargetSnapshot(null);
+    setTargetMeasurement(null);
+    setFallbackReadyStepId(null);
 
     if (currentStep.lessonId) {
       onOpenLessonRef.current?.(currentStep.lessonId, currentStep.lessonPhase);
@@ -266,12 +332,17 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
     const rafId = window.requestAnimationFrame(() => measureCurrentTarget(true));
     const t1 = window.setTimeout(() => measureCurrentTarget(true), 80);
     const t2 = window.setTimeout(() => measureCurrentTarget(true), 220);
+    const fallbackTimer = window.setTimeout(
+      () => setFallbackReadyStepId(currentStep.id),
+      260,
+    );
     const t3 = window.setTimeout(() => measureCurrentTarget(false), 480);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
+      window.clearTimeout(fallbackTimer);
       window.clearTimeout(t3);
     };
   }, [
@@ -339,7 +410,15 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
     };
   }, [isOpen, showWelcomeModal, showCompletionScreen, targetSnapshot, measureCurrentTarget]);
 
-  // Measure actual popup height so placement stays exact for short or long text
+  const isContextualStep = !showWelcomeModal && !showCompletionScreen;
+  const computedLayout =
+    isContextualStep && targetSnapshot
+      ? computeAdaptiveLayout(targetSnapshot, currentStep, popupHeight, viewport.w, viewport.h)
+      : null;
+  const isFallbackVisible = !computedLayout && fallbackReadyStepId === currentStep.id;
+  const isPopupVisibleNow = Boolean(computedLayout) || isFallbackVisible;
+
+  // Measure actual popup height synchronously so placement stays exact across steps & widths
   useLayoutEffect(() => {
     if (!isOpen || showWelcomeModal || showCompletionScreen || !popupRef.current) return;
     const el = popupRef.current;
@@ -360,7 +439,16 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
         : null;
     ro?.observe(el);
     return () => ro?.disconnect();
-  }, [isOpen, showWelcomeModal, showCompletionScreen, currentStepIndex, viewport.w]);
+  }, [
+    isOpen,
+    showWelcomeModal,
+    showCompletionScreen,
+    currentStepIndex,
+    viewport.w,
+    viewport.h,
+    computedLayout?.popupWidth,
+    computedLayout?.popupMaxHeight,
+  ]);
 
   const handleStartTour = () => {
     setShowWelcomeModal(false);
@@ -399,12 +487,6 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
   }, [isOpen, handleSkipTour]);
 
   if (!isOpen) return null;
-
-  const isContextualStep = !showWelcomeModal && !showCompletionScreen;
-  const computedLayout =
-    isContextualStep && targetSnapshot
-      ? computeAdaptiveLayout(targetSnapshot, currentStep, popupHeight, viewport.w, viewport.h)
-      : null;
 
   const handTapAnimationClass =
     computedLayout?.handDirection === 'down'
@@ -576,8 +658,11 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
               ref={popupRef}
               className={
                 computedLayout
-                  ? 'fixed z-[55] pointer-events-auto flex flex-col rounded-[20px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-3.5 sm:p-4 shadow-2xl transition-[top,left,width] duration-200 ease-out'
-                  : 'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[55] pointer-events-auto w-[min(360px,calc(100vw-24px))] flex flex-col rounded-[20px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-3.5 sm:p-4 shadow-2xl'
+                  ? 'fixed z-[55] pointer-events-auto flex flex-col rounded-[20px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-3.5 sm:p-4 shadow-2xl transition-opacity duration-150 ease-out'
+                  : [
+                      'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[55] w-[min(360px,calc(100vw-24px))] flex flex-col rounded-[20px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-3.5 sm:p-4 shadow-2xl transition-opacity duration-150 ease-out',
+                      isPopupVisibleNow ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none',
+                    ].join(' ')
               }
               style={
                 computedLayout

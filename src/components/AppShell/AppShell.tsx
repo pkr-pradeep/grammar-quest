@@ -203,6 +203,8 @@ export interface AppShellProps {
   footerPortalClassName?: string;
   /** Whether to enable the two-direction floating scroll indicator. Defaults to true. */
   showScrollHint?: boolean;
+  /** Temporarily hides/fades out the floating scroll indicator (e.g. while a sheet overlays content). */
+  scrollHintSuppressed?: boolean;
   /** Accessible label for the downward scroll indicator button. */
   scrollHintAriaLabel?: string;
   /** Accessible label for the upward return-to-top button. */
@@ -228,6 +230,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   scrollContainerRef: externalScrollRef,
   footerPortalClassName = '',
   showScrollHint = true,
+  scrollHintSuppressed = false,
   scrollHintAriaLabel = 'Scroll down to see more content',
   scrollHintReturnToTopAriaLabel = 'Scroll back to top',
   scrollHintMinOverflowPx = 16,
@@ -397,23 +400,40 @@ export const AppShell: React.FC<AppShellProps> = ({
           >
             <div
               className={[
-                'mx-auto w-full px-3 sm:px-6 flex items-center justify-end gap-2.5',
+                'mx-auto w-full px-4 sm:px-6 flex items-center justify-end gap-2.5',
                 utilityMaxWidthClassName,
               ]
                 .filter(Boolean)
                 .join(' ')}
             >
               {showScrollHint ? (
-                <ScrollMoreHint
-                  ariaLabel={scrollHintAriaLabel}
-                  returnToTopAriaLabel={scrollHintReturnToTopAriaLabel}
-                  minOverflowPx={scrollHintMinOverflowPx}
-                  scrollContainerEl={scrollContainerEl}
-                  scrollTargetRef={activeScrollRef}
-                  clearanceSpacerRef={clearanceSpacerRef}
-                  recheckKey={`${scrollRecheckKey ?? ''}-${layoutRevision}`}
-                  onVisibleChange={setIsScrollIndicatorVisible}
-                />
+                <div
+                  aria-hidden={scrollHintSuppressed}
+                  inert={scrollHintSuppressed}
+                  className={[
+                    'transition-opacity duration-150',
+                    scrollHintSuppressed
+                      ? 'opacity-0 pointer-events-none'
+                      : 'opacity-100',
+                  ].join(' ')}
+                  style={{
+                    visibility: scrollHintSuppressed ? 'hidden' : 'visible',
+                    transition: scrollHintSuppressed
+                      ? 'opacity 150ms ease, visibility 0s linear 150ms'
+                      : 'opacity 150ms ease, visibility 0s linear 0s',
+                  }}
+                >
+                  <ScrollMoreHint
+                    ariaLabel={scrollHintAriaLabel}
+                    returnToTopAriaLabel={scrollHintReturnToTopAriaLabel}
+                    minOverflowPx={scrollHintMinOverflowPx}
+                    scrollContainerEl={scrollContainerEl}
+                    scrollTargetRef={activeScrollRef}
+                    clearanceSpacerRef={clearanceSpacerRef}
+                    recheckKey={`${scrollRecheckKey ?? ''}-${layoutRevision}`}
+                    onVisibleChange={setIsScrollIndicatorVisible}
+                  />
+                </div>
               ) : null}
 
               <div

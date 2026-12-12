@@ -156,10 +156,13 @@ export function computeAdaptiveLayout(
       : defaultPopupWidth,
   );
 
-  const maxVerticalHeight = Math.max(132, vh - edgePad * 2);
+  const maxVerticalHeight = Math.max(120, vh - edgePad * 2);
   const popupMaxHeight =
     placement === 'top' || placement === 'bottom'
-      ? Math.max(132, Math.min(maxVerticalHeight, chosen.available - HAND_CLEARANCE))
+      ? Math.max(
+          110,
+          Math.min(maxVerticalHeight, Math.floor(chosen.available - HAND_CLEARANCE)),
+        )
       : maxVerticalHeight;
 
   const effectiveHeight = Math.min(estimatedHeight, popupMaxHeight);

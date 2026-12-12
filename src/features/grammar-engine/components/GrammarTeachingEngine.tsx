@@ -150,6 +150,10 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
   const [activeWordLabKind, setActiveWordLabKind] = useState<WordLabActivity['kind'] | undefined>(
     () => lesson.wordLabActivities[0]?.kind,
   );
+  const [activeGuidedActivityId, setActiveGuidedActivityId] = useState<string>(
+    () => lesson.wordLabActivities[0]?.id ?? '',
+  );
+  const [isGuidedFeedbackVisible, setIsGuidedFeedbackVisible] = useState(false);
   const lessonScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -313,11 +317,12 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
           ? '!z-40 !border-0 !bg-transparent !p-0'
           : undefined
       }
-      showScrollHint={phase !== 'guided' && !(phase === 'learn' && isLearnModalOpen)}
+      showScrollHint={!(phase === 'learn' && isLearnModalOpen)}
+      scrollHintSuppressed={phase === 'guided' && isGuidedFeedbackVisible}
       scrollHintAriaLabel="Scroll down to see more content"
       scrollHintReturnToTopAriaLabel="Scroll back to top"
-      scrollHintMinOverflowPx={16}
-      scrollRecheckKey={`${lesson.missionId}-${phase}-${activeWordLabKind ?? ''}-${learnStepNumber}-${isLearnModalOpen}`}
+      scrollHintMinOverflowPx={phase === 'guided' ? 4 : 16}
+      scrollRecheckKey={`${lesson.missionId}-${phase}-${activeWordLabKind ?? ''}-${activeGuidedActivityId}-${learnStepNumber}-${isLearnModalOpen}`}
     >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0 }}
@@ -373,8 +378,8 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
             className={[
               'w-full max-w-[920px] mx-auto px-3 sm:px-6',
               activeWordLabKind === 'categorise'
-                ? 'pt-2.5 pb-6'
-                : 'py-3 sm:py-4 pb-6',
+                ? 'pt-2.5 pb-2'
+                : 'py-3 sm:py-4',
               phase === 'guided' ? '' : 'hidden',
             ].join(' ')}
           >
@@ -383,7 +388,11 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
               activities={lesson.wordLabActivities}
               initialSolvedIds={missionProgress?.wordLabSolvedIds}
               hasIndependentPractice={hasIndependent}
-              onActiveActivityChange={(act) => setActiveWordLabKind(act.kind)}
+              onActiveActivityChange={(act) => {
+                setActiveWordLabKind(act.kind);
+                setActiveGuidedActivityId(act.id);
+              }}
+              onFeedbackVisibilityChange={setIsGuidedFeedbackVisible}
               onSolvedIdsChange={(ids) => onRecordWordLabSolvedIds?.(lesson, ids)}
               onAllSolved={() => onRecordPracticeCompleted?.(lesson, 'guided')}
               onRecordActivityStars={(activityId, stars) =>

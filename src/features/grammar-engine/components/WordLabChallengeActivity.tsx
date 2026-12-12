@@ -41,12 +41,15 @@ export const WordReplacementView: React.FC<{
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [hintResetNonce, setHintResetNonce] = useState(0);
 
   const selectedOption =
     activity.options.find((o) => o.id === selectedOptId) ?? activity.options[0];
   const slotMeta = GROUP_ROLE_META[activity.slotGroupRole];
 
   const handleSelectWord = (optId: string) => {
+    const pickedOption =
+      activity.options.find((o) => o.id === optId) ?? selectedOption;
     setSelectedOptId(optId);
     const nextExplored = exploredIds.includes(optId)
       ? exploredIds
@@ -57,8 +60,8 @@ export const WordReplacementView: React.FC<{
       setCheckedState('correct');
       setFeedback({
         status: 'correct',
-        title: `Using "${selectedOption?.word ?? ''}"`,
-        message: `${selectedOption?.meaningEffect ?? ''} ${selectedOption?.roleImpactNote ?? ''} — ${activity.takeaway}`,
+        title: `Using "${pickedOption?.word ?? ''}"`,
+        message: `${pickedOption?.meaningEffect ?? ''} ${pickedOption?.roleImpactNote ?? ''} — ${activity.takeaway}`,
       });
       playLearningFeedback('correct');
       onSolved?.();
@@ -89,6 +92,24 @@ export const WordReplacementView: React.FC<{
     setExploredIds([]);
     setCheckedState('idle');
     setFeedback(null);
+    setShowHint(false);
+    setHintResetNonce((n) => n + 1);
+  };
+
+  const handleRevealAnswer = () => {
+    const explored = activity.options.slice(0, 2);
+    const target = explored[1] ?? explored[0];
+    if (!target) return;
+    setSelectedOptId(target.id);
+    setExploredIds(explored.map((o) => o.id));
+    setCheckedState('correct');
+    setShowHint(false);
+    setFeedback({
+      status: 'correct',
+      title: `Answer revealed: "${target.word}"`,
+      message: `${target.meaningEffect} ${target.roleImpactNote} — ${activity.takeaway}`,
+    });
+    onSolved?.();
   };
 
   const handleTryAgain = () => {
@@ -172,11 +193,13 @@ export const WordReplacementView: React.FC<{
           </div>
         </div>
 
-        {activity.hint ? (
+        {activity.hint && checkedState !== 'correct' ? (
           <ActivityHintBox
             hint={activity.hint}
             isOpen={showHint}
             onToggle={() => setShowHint((h) => !h)}
+            onRevealAnswer={handleRevealAnswer}
+            resetKey={`${activity.id}-${hintResetNonce}`}
           />
         ) : null}
       </div>
@@ -206,6 +229,7 @@ export const MissingWordsView: React.FC<{
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [hintResetNonce, setHintResetNonce] = useState(0);
 
   const selectedOption = activity.options.find((o) => o.id === selectedId) ?? null;
   const hasSelection = Boolean(selectedId);
@@ -244,6 +268,22 @@ export const MissingWordsView: React.FC<{
     setSelectedId(null);
     setCheckedState('idle');
     setFeedback(null);
+    setShowHint(false);
+    setHintResetNonce((n) => n + 1);
+  };
+
+  const handleRevealAnswer = () => {
+    const correctOpt = activity.options.find((o) => o.isCorrect);
+    if (!correctOpt) return;
+    setSelectedId(correctOpt.id);
+    setCheckedState('correct');
+    setShowHint(false);
+    setFeedback({
+      status: 'correct',
+      title: 'Answer revealed',
+      message: correctOpt.feedback,
+    });
+    onSolved?.();
   };
 
   const handleTryAgain = () => {
@@ -357,6 +397,8 @@ export const MissingWordsView: React.FC<{
             hint={activity.hint}
             isOpen={showHint}
             onToggle={() => setShowHint((h) => !h)}
+            onRevealAnswer={handleRevealAnswer}
+            resetKey={`${activity.id}-${hintResetNonce}`}
           />
         ) : null}
       </div>
@@ -390,6 +432,7 @@ export const ErrorIdentificationView: React.FC<{
   const [checkedState, setCheckedState] = useState<'idle' | 'correct' | 'incorrect'>('idle');
   const [feedback, setFeedback] = useState<GuidedFeedbackData | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [hintResetNonce, setHintResetNonce] = useState(0);
 
   const selectedOption = activity.options.find((o) => o.id === selectedId) ?? null;
   const hasSelection = Boolean(selectedId);
@@ -428,6 +471,22 @@ export const ErrorIdentificationView: React.FC<{
     setSelectedId(null);
     setCheckedState('idle');
     setFeedback(null);
+    setShowHint(false);
+    setHintResetNonce((n) => n + 1);
+  };
+
+  const handleRevealAnswer = () => {
+    const correctOpt = activity.options.find((o) => o.isCorrect);
+    if (!correctOpt) return;
+    setSelectedId(correctOpt.id);
+    setCheckedState('correct');
+    setShowHint(false);
+    setFeedback({
+      status: 'correct',
+      title: 'Answer revealed',
+      message: correctOpt.feedback,
+    });
+    onSolved?.();
   };
 
   const handleTryAgain = () => {
@@ -535,6 +594,8 @@ export const ErrorIdentificationView: React.FC<{
             hint={activity.hint}
             isOpen={showHint}
             onToggle={() => setShowHint((h) => !h)}
+            onRevealAnswer={handleRevealAnswer}
+            resetKey={`${activity.id}-${hintResetNonce}`}
           />
         ) : null}
       </div>

@@ -1,0 +1,2152 @@
+{
+  "lessonId": "c9-lesson-conjunctions",
+  "missionId": "c9-mission-12",
+  "classLevel": 9,
+  "moduleId": "cat-connectors",
+  "moduleTitle": "Connectors & Prepositions",
+  "missionTitle": "Conjunctions",
+  "topic": "Coordinating, Correlative & Subordinating Conjunctions, Boundary Tests & Punctuation",
+  "estimatedMinutes": 9,
+  "situationBrief": {
+    "title": "Connecting Broken Strips in the School Garden",
+    "description": "Learn how conjunctions join words, phrases, and clauses logically—using coordinating links, paired correlatives, and subordinating clause connectors.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Joining Two Halves in the School Garden",
+    "settingLabel": "School Courtyard & Garden",
+    "previewSectionTitle": "Disconnected Garden Notes",
+    "cardPreviewLabel": "Need a logical bridge word",
+    "scatteredFragments": [
+      "The morning bell rang ...",
+      "... the students entered the lab.",
+      "Fresh lemons are tangy ...",
+      "... they boost our immunity."
+    ],
+    "beats": [
+      {
+        "id": "conj-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Reads the separate notice strips",
+        "dialogue": "Look at these garden and lab notices, Arjun! Each sentence is clear on its own, but they sound choppy when pinned separately."
+      },
+      {
+        "id": "conj-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Compares different connecting words",
+        "dialogue": "If we join them with 'and', 'but', or 'because', the meaning changes! How do we know which connecting word fits best?",
+        "cardPreviewText": "The soil was dry ___ the monsoon arrived."
+      },
+      {
+        "id": "conj-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Explains Conjunction bridges",
+        "dialogue": "That is the magic of Conjunctions! They act as logical bridges between words, phrases, and clauses—showing addition, contrast, choice, cause, or condition."
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Distinguish words like before, after, and since acting as Prepositions (+ noun phrase) vs Conjunctions (+ clause with a finite verb).",
+      "Choose accurate Coordinating (and, but, or, so, yet, for, nor), Correlative (either...or, neither...nor, not only...but also), and Subordinating conjunctions (because, when, although, if, unless).",
+      "Punctuate compound and complex sentences cleanly and eliminate double-conjunction errors like 'Although..., but...'."
+    ],
+    "knowledgeOutcome": "Explore Indian school science labs, monsoon gardens, courtyard activities, and healthy food choices through logical clause bridges."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-pseb9-ch4-conjunctions",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board (PSEB)",
+      "bookTitle": "A Practice Book of ENGLISH GRAMMAR & COMPOSITION (GRAMMAR IN USE) for Class IX",
+      "chapter": "Chapter 4: Conjunctions",
+      "bookPages": "41-52",
+      "pdfPages": "47-58",
+      "provenance": "textbook-derived",
+      "note": "Covers co-ordinating, subordinating, and correlative conjunctions plus If conditionals table (p. 43)."
+    },
+    {
+      "id": "src-assam-ch12-conjunctives",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Chapter 12: Conjunctives and Relatives",
+      "bookPages": "194-204",
+      "pdfPages": "203-213",
+      "provenance": "textbook-derived",
+      "note": "Covers coordinating links, correlative pairs, relative connectors, and concord edge cases."
+    },
+    {
+      "id": "src-od10-clauses-conjunctions",
+      "sourceTextbookId": "odisha-learn-practise-10",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - X",
+      "chapter": "Ch. 2 Types of Sentences (pp. 13-22) & Ch. 8 Adverb Clauses (pp. 82-95)",
+      "bookPages": "13-22, 82-95",
+      "pdfPages": "19-28, 88-95",
+      "provenance": "textbook-derived",
+      "note": "Covers compound coordination, subordinate adverb clauses, and conditional conjunctions."
+    },
+    {
+      "id": "src-conj-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Conjunctions Visual Bridge & Boundary Lab (Supplementary)",
+      "chapter": "Conjunctions Blueprint",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Provides visual Preposition vs Conjunction boundary tests, parallel correlative frames, comma-placement rules, and original Indian school/nutrition examples."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "conjunction-elements",
+    "verb-subject",
+    "preposition-relation",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "conj-s1-clause",
+      "title": "Starter Sentence · Conjunction Bridge ('After' + Clause)",
+      "rawText": "After morning assembly ended, the choir practiced.",
+      "contextTag": "School Morning",
+      "note": "'After' introduces a full clause ('morning assembly ended') with the finite verb 'ended', so 'After' is a Conjunction.",
+      "tokens": [
+        {
+          "id": "cs1-t1",
+          "text": "After",
+          "category": "conjunction",
+          "groupRole": "predicate",
+          "roleLabel": "Subordinating Conjunction",
+          "meaningInSentence": "Shows the time order between two events.",
+          "grammaticalRoleExplanation": "Followed by Subject 'morning assembly' + finite verb 'ended', making it a Conjunction.",
+          "linkedTokenIds": ["cs1-t4"]
+        },
+        {
+          "id": "cs1-t2",
+          "text": "morning",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Modifier",
+          "meaningInSentence": "Tells which assembly.",
+          "grammaticalRoleExplanation": "Modifies 'assembly'."
+        },
+        {
+          "id": "cs1-t3",
+          "text": "assembly",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Clause Subject",
+          "meaningInSentence": "Names the school gathering.",
+          "grammaticalRoleExplanation": "Subject of the subordinate time clause."
+        },
+        {
+          "id": "cs1-t4",
+          "text": "ended",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Shows the assembly finished.",
+          "grammaticalRoleExplanation": "Finite verb inside the time clause—proves 'After' is acting as a Conjunction.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "cs1-t5",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to the school choir.",
+          "grammaticalRoleExplanation": "Opens the main clause Subject."
+        },
+        {
+          "id": "cs1-t6",
+          "text": "choir",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Main Subject Head-Noun",
+          "meaningInSentence": "Names the singing group.",
+          "grammaticalRoleExplanation": "Main Subject of the sentence."
+        },
+        {
+          "id": "cs1-t7",
+          "text": "practiced",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Main Finite Verb",
+          "meaningInSentence": "Tells what the choir did.",
+          "grammaticalRoleExplanation": "Main Predicate verb.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs1-subj",
+          "role": "subject",
+          "label": "Main Subject",
+          "tokenIds": ["cs1-t5", "cs1-t6"],
+          "questionPrompt": "Who practiced?",
+          "plainExplanation": "'the choir' is the Main Subject.",
+          "textbookRule": "A conjunction introduces a clause that contains its own Subject and finite verb.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-conj-bridge"]
+        },
+        {
+          "id": "cs1-pred",
+          "role": "predicate",
+          "label": "Predicate & Time Clause",
+          "tokenIds": ["cs1-t1", "cs1-t2", "cs1-t3", "cs1-t4", "cs1-t7"],
+          "questionPrompt": "When did they practice?",
+          "plainExplanation": "'practiced' is modified by the time clause 'After morning assembly ended'.",
+          "textbookRule": "Words like before, after, and since act as conjunctions when followed by a clause.",
+          "provenance": "supplementary-bridge",
+          "sourceRefIds": ["src-conj-bridge"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "cs1-r1",
+          "type": "conjunction-elements",
+          "label": "Conjunction introduces clause",
+          "fromTokenIds": ["cs1-t1"],
+          "toTokenIds": ["cs1-t3", "cs1-t4"],
+          "explanation": "'After' connects the time clause 'morning assembly ended' to the main clause.",
+          "activeInLesson": true
+        }
+      ],
+      "structureSummary": {
+        "subjectText": "the choir",
+        "subjectHeadWord": "choir",
+        "predicateText": "practiced after morning assembly ended",
+        "predicateHeadWord": "practiced",
+        "patternNote": "Conjunction 'After' + Clause (with finite verb 'ended') + Comma + Main Clause."
+      }
+    },
+    {
+      "id": "conj-s1-prep",
+      "title": "Compare Sentence · Preposition Bridge ('After' + Noun Phrase)",
+      "rawText": "After morning assembly, the choir practiced.",
+      "contextTag": "School Morning",
+      "note": "Here 'morning assembly' has NO finite verb, so 'After' is a Preposition forming a Prepositional Phrase.",
+      "tokens": [
+        {
+          "id": "cs1p-t1",
+          "text": "After",
+          "category": "preposition",
+          "groupRole": "predicate",
+          "roleLabel": "Preposition",
+          "meaningInSentence": "Shows time order before a noun phrase.",
+          "grammaticalRoleExplanation": "Followed only by noun phrase 'morning assembly' (no verb) -> Preposition!"
+        },
+        {
+          "id": "cs1p-t2",
+          "text": "morning",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Modifier",
+          "meaningInSentence": "Describes assembly.",
+          "grammaticalRoleExplanation": "Part of the prepositional object."
+        },
+        {
+          "id": "cs1p-t3",
+          "text": "assembly",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Object Noun",
+          "meaningInSentence": "Completes the prepositional phrase.",
+          "grammaticalRoleExplanation": "No finite verb follows, confirming 'After' is a Preposition here.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "cs1p-t4",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies the choir.",
+          "grammaticalRoleExplanation": "Opens the Subject."
+        },
+        {
+          "id": "cs1p-t5",
+          "text": "choir",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Subject Head-Noun",
+          "meaningInSentence": "Names who practiced.",
+          "grammaticalRoleExplanation": "Subject of the sentence."
+        },
+        {
+          "id": "cs1p-t6",
+          "text": "practiced",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Tells what the choir did.",
+          "grammaticalRoleExplanation": "Only finite verb in the sentence.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs1p-subj",
+          "role": "subject",
+          "label": "Subject",
+          "tokenIds": ["cs1p-t4", "cs1p-t5"],
+          "questionPrompt": "Who practiced?",
+          "plainExplanation": "'the choir' is the Subject.",
+          "textbookRule": "Prepositional phrases have no finite verb.",
+          "provenance": "supplementary-bridge",
+          "sourceRefIds": ["src-conj-bridge"]
+        },
+        {
+          "id": "cs1p-pred",
+          "role": "predicate",
+          "label": "Predicate",
+          "tokenIds": ["cs1p-t1", "cs1p-t2", "cs1p-t3", "cs1p-t6"],
+          "questionPrompt": "When did they practice?",
+          "plainExplanation": "'After morning assembly' is a Prepositional Phrase.",
+          "textbookRule": "Preposition + Noun Phrase = Phrase.",
+          "provenance": "supplementary-bridge",
+          "sourceRefIds": ["src-conj-bridge"]
+        }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "the choir",
+        "subjectHeadWord": "choir",
+        "predicateText": "practiced after morning assembly",
+        "predicateHeadWord": "practiced",
+        "patternNote": "Preposition 'After' + Noun Phrase 'morning assembly' (no verb)."
+      }
+    },
+    {
+      "id": "conj-s2-coord",
+      "title": "Starter Sentence · Coordinating Link ('yet')",
+      "rawText": "The test was challenging, yet Mira solved every sum.",
+      "contextTag": "Classroom",
+      "note": "'yet' links two complete, equal Independent Clauses to show surprising contrast.",
+      "tokens": [
+        {
+          "id": "cs2-t1",
+          "text": "The",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to the test.",
+          "grammaticalRoleExplanation": "Opens Clause 1."
+        },
+        {
+          "id": "cs2-t2",
+          "text": "test",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Clause 1 Subject",
+          "meaningInSentence": "Names the exam.",
+          "grammaticalRoleExplanation": "Subject of the first independent clause."
+        },
+        {
+          "id": "cs2-t3",
+          "text": "was",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Finite Verb 1",
+          "meaningInSentence": "Links test to challenging.",
+          "grammaticalRoleExplanation": "Finite verb of Clause 1."
+        },
+        {
+          "id": "cs2-t4",
+          "text": "challenging",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Complement",
+          "meaningInSentence": "Describes the difficulty.",
+          "grammaticalRoleExplanation": "Completes Clause 1.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "cs2-t5",
+          "text": "yet",
+          "category": "conjunction",
+          "groupRole": "predicate",
+          "roleLabel": "Coordinating Conjunction",
+          "meaningInSentence": "Shows surprising contrast (similar to 'but').",
+          "grammaticalRoleExplanation": "Links two equal independent clauses."
+        },
+        {
+          "id": "cs2-t6",
+          "text": "Mira",
+          "category": "noun",
+          "groupRole": "subject",
+          "roleLabel": "Clause 2 Subject",
+          "meaningInSentence": "Names who solved the sums.",
+          "grammaticalRoleExplanation": "Subject of Clause 2."
+        },
+        {
+          "id": "cs2-t7",
+          "text": "solved",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Finite Verb 2",
+          "meaningInSentence": "Action of solving.",
+          "grammaticalRoleExplanation": "Finite verb of Clause 2."
+        },
+        {
+          "id": "cs2-t8",
+          "text": "every",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Means all without exception.",
+          "grammaticalRoleExplanation": "Modifies 'sum'."
+        },
+        {
+          "id": "cs2-t9",
+          "text": "sum",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Object",
+          "meaningInSentence": "Names what Mira solved.",
+          "grammaticalRoleExplanation": "Direct object of 'solved'.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs2-subj",
+          "role": "subject",
+          "label": "Clause Subjects",
+          "tokenIds": ["cs2-t1", "cs2-t2", "cs2-t6"],
+          "questionPrompt": "Which two subjects carry finite verbs?",
+          "plainExplanation": "Clause 1 has 'The test' + 'was'; Clause 2 has 'Mira' + 'solved'.",
+          "textbookRule": "Coordinating conjunctions join independent clauses of equal grammatical rank.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"]
+        },
+        {
+          "id": "cs2-pred",
+          "role": "predicate",
+          "label": "Predicates & Coordinator",
+          "tokenIds": ["cs2-t3", "cs2-t4", "cs2-t5", "cs2-t7", "cs2-t8", "cs2-t9"],
+          "questionPrompt": "How does 'yet' join them?",
+          "plainExplanation": "', yet' joins the contrasting result smoothly after a comma.",
+          "textbookRule": "Put a comma before a coordinating conjunction when joining two complete clauses.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-pseb9-ch4-conjunctions"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "cs2-r1",
+          "type": "conjunction-elements",
+          "label": "Coordinating contrast",
+          "fromTokenIds": ["cs2-t5"],
+          "toTokenIds": ["cs2-t2", "cs2-t6"],
+          "explanation": "'yet' joins two equal independent clauses to show contrast.",
+          "activeInLesson": true
+        }
+      ],
+      "structureSummary": {
+        "subjectText": "The test ... | Mira ...",
+        "subjectHeadWord": "test",
+        "predicateText": "was challenging, yet Mira solved every sum.",
+        "predicateHeadWord": "solved",
+        "patternNote": "Independent Clause + , yet + Independent Clause (Compound Sentence)."
+      }
+    },
+    {
+      "id": "conj-s3-corr",
+      "title": "Starter Sentence · Correlative Pair ('Either ... or')",
+      "rawText": "Either fresh fruit or warm milk is served at break.",
+      "contextTag": "Healthy Food",
+      "note": "'Either ... or' links balanced choices; the verb 'is' agrees with the nearest subject ('warm milk').",
+      "tokens": [
+        {
+          "id": "cs3-t1",
+          "text": "Either",
+          "category": "conjunction",
+          "groupRole": "subject",
+          "roleLabel": "Correlative (Part 1)",
+          "meaningInSentence": "Opens a choice between two items.",
+          "grammaticalRoleExplanation": "First half of the correlative pair 'either ... or'."
+        },
+        {
+          "id": "cs3-t2",
+          "text": "fresh",
+          "category": "adjective",
+          "groupRole": "subject",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Describes fruit.",
+          "grammaticalRoleExplanation": "Modifier in Option A."
+        },
+        {
+          "id": "cs3-t3",
+          "text": "fruit",
+          "category": "noun",
+          "groupRole": "subject",
+          "roleLabel": "Noun (Option A)",
+          "meaningInSentence": "First healthy option.",
+          "grammaticalRoleExplanation": "Paired with 'warm milk'."
+        },
+        {
+          "id": "cs3-t4",
+          "text": "or",
+          "category": "conjunction",
+          "groupRole": "subject",
+          "roleLabel": "Correlative (Part 2)",
+          "meaningInSentence": "Presents the second choice.",
+          "grammaticalRoleExplanation": "Completes the 'either ... or' pair."
+        },
+        {
+          "id": "cs3-t5",
+          "text": "warm",
+          "category": "adjective",
+          "groupRole": "subject",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Describes milk.",
+          "grammaticalRoleExplanation": "Modifier in Option B."
+        },
+        {
+          "id": "cs3-t6",
+          "text": "milk",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Nearest Subject Noun",
+          "meaningInSentence": "Second healthy option.",
+          "grammaticalRoleExplanation": "Singular uncountable noun closest to the verb."
+        },
+        {
+          "id": "cs3-t7",
+          "text": "is",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Auxiliary Verb",
+          "meaningInSentence": "Agrees with singular 'milk'.",
+          "grammaticalRoleExplanation": "Takes singular verb matching nearest subject."
+        },
+        {
+          "id": "cs3-t8",
+          "text": "served",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Past Participle",
+          "meaningInSentence": "Action of serving.",
+          "grammaticalRoleExplanation": "Completes passive verb group 'is served'."
+        },
+        {
+          "id": "cs3-t9",
+          "text": "at",
+          "category": "preposition",
+          "groupRole": "predicate",
+          "roleLabel": "Preposition",
+          "meaningInSentence": "Shows time.",
+          "grammaticalRoleExplanation": "Begins time phrase."
+        },
+        {
+          "id": "cs3-t10",
+          "text": "break",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Noun",
+          "meaningInSentence": "Recess time.",
+          "grammaticalRoleExplanation": "Object of 'at'.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs3-subj",
+          "role": "subject",
+          "label": "Correlative Compound Subject",
+          "tokenIds": ["cs3-t1", "cs3-t2", "cs3-t3", "cs3-t4", "cs3-t5", "cs3-t6"],
+          "questionPrompt": "What two options are paired?",
+          "plainExplanation": "'Either fresh fruit or warm milk' matches two Noun Phrases cleanly.",
+          "textbookRule": "Correlative conjunctions must connect grammatically equal structures (noun phrase + noun phrase).",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"]
+        },
+        {
+          "id": "cs3-pred",
+          "role": "predicate",
+          "label": "Predicate",
+          "tokenIds": ["cs3-t7", "cs3-t8", "cs3-t9", "cs3-t10"],
+          "questionPrompt": "Why 'is served' instead of 'are served'?",
+          "plainExplanation": "With 'either...or', the verb agrees with the closer subject ('warm milk' -> 'is').",
+          "textbookRule": "In either...or / neither...nor, match the verb to the nearest subject.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-pseb9-ch4-conjunctions"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "cs3-r1",
+          "type": "conjunction-elements",
+          "label": "Correlative pair links options",
+          "fromTokenIds": ["cs3-t1", "cs3-t4"],
+          "toTokenIds": ["cs3-t3", "cs3-t6"],
+          "explanation": "'Either ... or' links two balanced noun phrases.",
+          "activeInLesson": true
+        }
+      ],
+      "structureSummary": {
+        "subjectText": "Either fresh fruit or warm milk",
+        "subjectHeadWord": "milk",
+        "predicateText": "is served at break",
+        "predicateHeadWord": "is",
+        "patternNote": "Correlative 'Either + Noun Phrase + or + Noun Phrase' (nearest-subject verb agreement)."
+      }
+    },
+    {
+      "id": "conj-s4-sub",
+      "title": "Starter Sentence · Subordinating Reason ('Because')",
+      "rawText": "Because healthy food nourishes the body, we eat green vegetables daily.",
+      "contextTag": "Healthy Lifestyle",
+      "note": "'Because' introduces a dependent reason clause; placed first, it ends with a comma.",
+      "tokens": [
+        {
+          "id": "cs4-t1",
+          "text": "Because",
+          "category": "conjunction",
+          "groupRole": "predicate",
+          "roleLabel": "Subordinating Conjunction",
+          "meaningInSentence": "Explains the reason or cause.",
+          "grammaticalRoleExplanation": "Turns 'healthy food nourishes the body' into a dependent reason clause."
+        },
+        {
+          "id": "cs4-t2",
+          "text": "healthy",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Describes food.",
+          "grammaticalRoleExplanation": "Modifies 'food'."
+        },
+        {
+          "id": "cs4-t3",
+          "text": "food",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Clause Subject",
+          "meaningInSentence": "Subject of the reason clause.",
+          "grammaticalRoleExplanation": "Paired with 'nourishes'."
+        },
+        {
+          "id": "cs4-t4",
+          "text": "nourishes",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Strengthens and feeds.",
+          "grammaticalRoleExplanation": "Verb of dependent clause."
+        },
+        {
+          "id": "cs4-t5",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies body.",
+          "grammaticalRoleExplanation": "Determiner."
+        },
+        {
+          "id": "cs4-t6",
+          "text": "body",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Object",
+          "meaningInSentence": "What healthy food nourishes.",
+          "grammaticalRoleExplanation": "Object of 'nourishes'.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "cs4-t7",
+          "text": "we",
+          "category": "pronoun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Main Subject",
+          "meaningInSentence": "Refers to us.",
+          "grammaticalRoleExplanation": "Subject of main clause."
+        },
+        {
+          "id": "cs4-t8",
+          "text": "eat",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Main Finite Verb",
+          "meaningInSentence": "Tells what we do.",
+          "grammaticalRoleExplanation": "Main clause verb."
+        },
+        {
+          "id": "cs4-t9",
+          "text": "green",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Describes vegetables.",
+          "grammaticalRoleExplanation": "Modifies 'vegetables'."
+        },
+        {
+          "id": "cs4-t10",
+          "text": "vegetables",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Object",
+          "meaningInSentence": "What we eat.",
+          "grammaticalRoleExplanation": "Object of 'eat'."
+        },
+        {
+          "id": "cs4-t11",
+          "text": "daily",
+          "category": "adverb",
+          "groupRole": "predicate",
+          "roleLabel": "Adverb",
+          "meaningInSentence": "Every day.",
+          "grammaticalRoleExplanation": "Time frequency adverb.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs4-subj",
+          "role": "subject",
+          "label": "Main Subject",
+          "tokenIds": ["cs4-t7"],
+          "questionPrompt": "Who eats green vegetables daily?",
+          "plainExplanation": "'we' is the Subject of the main clause.",
+          "textbookRule": "A complex sentence contains one main clause and at least one dependent clause.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od10-clauses-conjunctions", "src-pseb9-ch4-conjunctions"]
+        },
+        {
+          "id": "cs4-pred",
+          "role": "predicate",
+          "label": "Reason Clause & Main Predicate",
+          "tokenIds": ["cs4-t1", "cs4-t2", "cs4-t3", "cs4-t4", "cs4-t5", "cs4-t6", "cs4-t8", "cs4-t9", "cs4-t10", "cs4-t11"],
+          "questionPrompt": "Why do we eat green vegetables?",
+          "plainExplanation": "'Because healthy food nourishes the body,' explains the reason.",
+          "textbookRule": "Use a comma after a front-placed dependent clause.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od10-clauses-conjunctions"]
+        }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "we",
+        "subjectHeadWord": "we",
+        "predicateText": "eat green vegetables daily because healthy food nourishes the body",
+        "predicateHeadWord": "eat",
+        "patternNote": "Front Dependent Reason Clause + , + Main Independent Clause."
+      }
+    },
+    {
+      "id": "conj-s5-cond",
+      "title": "Starter Sentence · Condition ('Unless')",
+      "rawText": "Unless you water the saplings, the roots will dry out.",
+      "contextTag": "School Garden",
+      "note": "'Unless' means 'if ... not' and introduces a negative condition without adding 'not' inside its own clause.",
+      "tokens": [
+        {
+          "id": "cs5-t1",
+          "text": "Unless",
+          "category": "conjunction",
+          "groupRole": "predicate",
+          "roleLabel": "Conditional Conjunction",
+          "meaningInSentence": "Means 'if you do not'.",
+          "grammaticalRoleExplanation": "Introduces a negative condition clause—never pair 'unless' with 'not' in the same clause."
+        },
+        {
+          "id": "cs5-t2",
+          "text": "you",
+          "category": "pronoun",
+          "groupRole": "predicate",
+          "roleLabel": "Clause Subject",
+          "meaningInSentence": "The gardener.",
+          "grammaticalRoleExplanation": "Subject of the condition clause."
+        },
+        {
+          "id": "cs5-t3",
+          "text": "water",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Action of watering.",
+          "grammaticalRoleExplanation": "Positive verb inside the 'Unless' clause."
+        },
+        {
+          "id": "cs5-t4",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies saplings.",
+          "grammaticalRoleExplanation": "Determiner."
+        },
+        {
+          "id": "cs5-t5",
+          "text": "saplings",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Object",
+          "meaningInSentence": "Young plants.",
+          "grammaticalRoleExplanation": "Object of 'water'.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "cs5-t6",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies roots.",
+          "grammaticalRoleExplanation": "Opens Main Subject."
+        },
+        {
+          "id": "cs5-t7",
+          "text": "roots",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Main Subject",
+          "meaningInSentence": "Parts of the plant.",
+          "grammaticalRoleExplanation": "Main clause Subject."
+        },
+        {
+          "id": "cs5-t8",
+          "text": "will",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Modal Auxiliary",
+          "meaningInSentence": "Future result.",
+          "grammaticalRoleExplanation": "Modal helper."
+        },
+        {
+          "id": "cs5-t9",
+          "text": "dry",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Main Verb",
+          "meaningInSentence": "Lose moisture.",
+          "grammaticalRoleExplanation": "Main verb."
+        },
+        {
+          "id": "cs5-t10",
+          "text": "out",
+          "category": "adverb",
+          "groupRole": "predicate",
+          "roleLabel": "Verb Particle",
+          "meaningInSentence": "Completes 'dry out'.",
+          "grammaticalRoleExplanation": "Adverb particle.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs5-subj",
+          "role": "subject",
+          "label": "Main Subject",
+          "tokenIds": ["cs5-t6", "cs5-t7"],
+          "questionPrompt": "What will dry out?",
+          "plainExplanation": "'the roots' is the Main Subject.",
+          "textbookRule": "Unless = if ... not.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od10-clauses-conjunctions", "src-pseb9-ch4-conjunctions"]
+        },
+        {
+          "id": "cs5-pred",
+          "role": "predicate",
+          "label": "Condition & Result",
+          "tokenIds": ["cs5-t1", "cs5-t2", "cs5-t3", "cs5-t4", "cs5-t5", "cs5-t8", "cs5-t9", "cs5-t10"],
+          "questionPrompt": "Under what condition will they dry out?",
+          "plainExplanation": "'Unless you water the saplings' = If you do not water them.",
+          "textbookRule": "Avoid putting 'not' inside a clause beginning with 'unless'.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od10-clauses-conjunctions"]
+        }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "the roots",
+        "subjectHeadWord": "roots",
+        "predicateText": "will dry out unless you water the saplings",
+        "predicateHeadWord": "dry",
+        "patternNote": "Unless + Positive Verb (= If ... do not) + , + Result Clause."
+      }
+    },
+    {
+      "id": "conj-s6-concess",
+      "title": "Starter Sentence · Concession ('Although' without 'but')",
+      "rawText": "Although the hill was steep, the hikers reached the summit.",
+      "contextTag": "Nature Trail",
+      "note": "'Although' already expresses contrast, so never add 'but' before the main clause.",
+      "tokens": [
+        {
+          "id": "cs6-t1",
+          "text": "Although",
+          "category": "conjunction",
+          "groupRole": "predicate",
+          "roleLabel": "Concessive Conjunction",
+          "meaningInSentence": "Shows unexpected contrast.",
+          "grammaticalRoleExplanation": "Introduces the contrasting dependent clause; do not pair with 'but'."
+        },
+        {
+          "id": "cs6-t2",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies hill.",
+          "grammaticalRoleExplanation": "Determiner."
+        },
+        {
+          "id": "cs6-t3",
+          "text": "hill",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Clause Subject",
+          "meaningInSentence": "The slope.",
+          "grammaticalRoleExplanation": "Subject of concession clause."
+        },
+        {
+          "id": "cs6-t4",
+          "text": "was",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Past linking verb.",
+          "grammaticalRoleExplanation": "Links hill to steep."
+        },
+        {
+          "id": "cs6-t5",
+          "text": "steep",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Complement",
+          "meaningInSentence": "Sharp incline.",
+          "grammaticalRoleExplanation": "Describes the hill.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "cs6-t6",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "subject",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies hikers.",
+          "grammaticalRoleExplanation": "Opens main subject."
+        },
+        {
+          "id": "cs6-t7",
+          "text": "hikers",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Main Subject",
+          "meaningInSentence": "Students on the trail.",
+          "grammaticalRoleExplanation": "Main Subject."
+        },
+        {
+          "id": "cs6-t8",
+          "text": "reached",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Main Verb",
+          "meaningInSentence": "Arrived at.",
+          "grammaticalRoleExplanation": "Main finite verb."
+        },
+        {
+          "id": "cs6-t9",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Specifies summit.",
+          "grammaticalRoleExplanation": "Determiner."
+        },
+        {
+          "id": "cs6-t10",
+          "text": "summit",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Object",
+          "meaningInSentence": "Top of the hill.",
+          "grammaticalRoleExplanation": "Direct object of 'reached'.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cs6-subj",
+          "role": "subject",
+          "label": "Main Subject",
+          "tokenIds": ["cs6-t6", "cs6-t7"],
+          "questionPrompt": "Who reached the summit?",
+          "plainExplanation": "'the hikers' is the Main Subject.",
+          "textbookRule": "One clause-linking conjunction is enough—never combine 'Although' + 'but'.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"]
+        },
+        {
+          "id": "cs6-pred",
+          "role": "predicate",
+          "label": "Concession & Main Predicate",
+          "tokenIds": ["cs6-t1", "cs6-t2", "cs6-t3", "cs6-t4", "cs6-t5", "cs6-t8", "cs6-t9", "cs6-t10"],
+          "questionPrompt": "Despite what challenge did they reach it?",
+          "plainExplanation": "'Although the hill was steep,' states the obstacle cleanly with a single comma.",
+          "textbookRule": "Use either 'Although ..., ...' (Complex) OR '..., but ...' (Compound)—never both.",
+          "provenance": "supplementary-bridge",
+          "sourceRefIds": ["src-conj-bridge"]
+        }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "the hikers",
+        "subjectHeadWord": "hikers",
+        "predicateText": "reached the summit although the hill was steep",
+        "predicateHeadWord": "reached",
+        "patternNote": "Single Subordinator 'Although' + Clause + , + Main Clause (No 'but'!)."
+      }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "conj-step-01",
+      "stepNumber": 1,
+      "type": "show-sentence",
+      "visualMode": "compare-dual",
+      "title": "Conjunctions vs Prepositions: The Clause Test",
+      "badgeLabel": "Topic 1 · Bridge Boundary",
+      "shortPrompt": "Conjunctions link words, phrases, or clauses. Look after 'after/before/since' to spot a finite verb!",
+      "explanation": "Compare 'After morning assembly ended, ...' (Conjunction + Clause) with 'After morning assembly, ...' (Preposition + Noun Phrase).",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "conj-s1-clause",
+      "comparisonSentenceId": "conj-s1-prep",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-conj-bridge", "src-pseb9-ch4-conjunctions"],
+      "clausePatternData": {
+        "mode": "phrase-vs-clause",
+        "categoryBadge": "Topic 1 · Preposition vs Conjunction Test",
+        "whyItWorks": "Words such as 'before, after, since, until, for' can play two roles. Counting whether a finite verb follows tells you instantly which job the word is doing.",
+        "ruleSummary": "Connector + Noun Phrase (no finite verb) = Preposition; Connector + Subject & Finite Verb = Conjunction.",
+        "keyTerms": [
+          {
+            "term": "Conjunction",
+            "meaning": "A joining word that connects words, phrases, or whole clauses ('and, but, because, after')."
+          },
+          {
+            "term": "Finite Verb Test",
+            "meaning": "Check after the bridge word: if you find a Subject + finite verb ('assembly ended'), it is a Conjunction."
+          }
+        ],
+        "segments": [
+          {
+            "label": "Conjunction",
+            "text": "After",
+            "tone": "linker",
+            "subLabel": "Clause connector"
+          },
+          {
+            "label": "Clause Subject",
+            "text": "morning assembly",
+            "tone": "subject",
+            "subLabel": "Who / What"
+          },
+          {
+            "label": "Finite Verb",
+            "text": "ended",
+            "tone": "verb",
+            "subLabel": "Proves it is a Clause"
+          }
+        ],
+        "relationDiagram": {
+          "relationType": "dependent",
+          "leftLabel": "Time Clause (Conjunction)",
+          "leftText": "After morning assembly ended,",
+          "connectorLabel": "joins to",
+          "rightLabel": "Main Clause",
+          "rightText": "the choir practiced.",
+          "caption": "With 'ended' present, 'After' connects two clauses."
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Fresh apples and ripe bananas",
+            "highlightBadge": "Joining Words",
+            "stepByStep": "1) 'and' connects two noun phrases inside one list. 2) No second clause is created.",
+            "whyCorrect": "Conjunctions can join single words, phrases, or full clauses."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Wait until lunch (Prep) vs Wait until the bell rings (Conj).",
+            "highlightBadge": "Boundary Check",
+            "stepByStep": "1) 'until lunch' -> noun only = Preposition. 2) 'until the bell rings' -> 'rings' is a finite verb = Conjunction.",
+            "whyCorrect": "Always look for a finite verb after the connector."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Treating 'before/after/since' as prepositions even when a full clause follows.",
+          "correctText": "Check the words right after 'before/after/since' for a finite verb.",
+          "whyWrong": "Seeing the finite verb prevents confusing phrases with subordinate clauses."
+        },
+        "boardNote": {
+          "label": "Word-Class Bridge",
+          "text": "This boundary directly connects Topic 1 of Prepositions with Clause linking."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Boundary Quick Check",
+        "prompt": "In 'We stayed inside since rain was falling', why is 'since' a Conjunction?",
+        "options": [
+          {
+            "id": "c1-a",
+            "label": "It is followed by a Subject + finite verb ('rain was falling').",
+            "isCorrect": true,
+            "explanation": "Spot on! 'rain' (Subject) + 'was falling' (finite verb) forms a clause, so 'since' acts as a Conjunction."
+          },
+          {
+            "id": "c1-b",
+            "label": "It sits at the end of the sentence.",
+            "isCorrect": false,
+            "explanation": "It sits in the middle linking two clauses together."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conj-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "Coordinating Conjunctions: Linking Equal Partners",
+      "badgeLabel": "Topic 2 · FANBOYS",
+      "shortPrompt": "Coordinating conjunctions (and, but, or, so, yet, for, nor) join equal words, phrases, or independent clauses.",
+      "explanation": "Each coordinator signals an exact logical link: addition (and), contrast (but/yet), choice (or), or result (so).",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "conj-s2-coord",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 2 · Equal Coordinators (FANBOYS)",
+        "whyItWorks": "Both sides of a coordinating conjunction can stand as complete independent sentences on their own. Adding a comma + coordinator combines them into one smooth Compound Sentence.",
+        "ruleSummary": "Coordinating conjunctions (for, and, nor, but, or, yet, so) join grammatically equal partners.",
+        "keyTerms": [
+          {
+            "term": "Addition / Choice / Result",
+            "meaning": "'and' adds; 'or' gives a choice; 'so' shows result."
+          },
+          {
+            "term": "Contrast ('but' / 'yet')",
+            "meaning": "'but' and 'yet' introduce an unexpected contrast."
+          }
+        ],
+        "segments": [
+          {
+            "label": "Independent Clause 1",
+            "text": "The test was challenging,",
+            "tone": "independent",
+            "subLabel": "Can stand alone"
+          },
+          {
+            "label": "Coordinator",
+            "text": "yet",
+            "tone": "linker",
+            "subLabel": "Surprising contrast"
+          },
+          {
+            "label": "Independent Clause 2",
+            "text": "Mira solved every sum.",
+            "tone": "independent",
+            "subLabel": "Equal rank"
+          }
+        ],
+        "relationDiagram": {
+          "relationType": "equal",
+          "leftLabel": "Clause 1",
+          "leftText": "The test was challenging,",
+          "connectorLabel": "yet (contrast)",
+          "rightLabel": "Clause 2",
+          "rightText": "Mira solved every sum.",
+          "caption": "Both clauses carry equal weight; 'yet' highlights the positive surprise."
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Drink coconut water, or have warm buttermilk.",
+            "highlightBadge": "OR = Choice",
+            "stepByStep": "1) Two healthy options are offered. 2) 'or' clearly marks an alternative.",
+            "whyCorrect": "Choose 'or' whenever presenting alternatives."
+          },
+          {
+            "level": "Medium",
+            "sentence": "The sun set early, so we packed our cricket bats.",
+            "highlightBadge": "SO = Result",
+            "stepByStep": "1) Cause: sunset. 2) Consequence: packing up. 3) 'so' points directly to the result.",
+            "whyCorrect": "Never confuse 'so' (points to result) with 'because' (points to reason)."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "The crops grew tall, but it rained well.",
+          "correctText": "The crops grew tall, for it rained well. (OR: It rained well, so the crops grew tall.)",
+          "whyWrong": "'but' marks contrast, whereas good rain helping crops is a cause-and-result relationship."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Coordinator Quick Check",
+        "prompt": "Which coordinator joins a cause on the left to its logical result on the right?",
+        "options": [
+          {
+            "id": "c2-a",
+            "label": "so",
+            "isCorrect": true,
+            "explanation": "Correct! Example: 'It rained well, so the garden bloomed.'"
+          },
+          {
+            "id": "c2-b",
+            "label": "yet",
+            "isCorrect": false,
+            "explanation": "'yet' signals surprising contrast, not a logical result."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conj-step-03",
+      "stepNumber": 3,
+      "type": "show-relationship",
+      "visualMode": "relationship-arcs",
+      "title": "Correlative Pairs & Parallel Balance",
+      "badgeLabel": "Topic 3 · Paired Bridges",
+      "shortPrompt": "Correlative conjunctions work in fixed pairs (either...or, neither...nor, both...and, not only...but also).",
+      "explanation": "Keep the words after both halves grammatically parallel, and match the verb in 'either...or / neither...nor' to the nearest subject.",
+      "characterId": "mira",
+      "characterExpression": "curious",
+      "sentenceId": "conj-s3-corr",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 3 · Two-Part Teams",
+        "whyItWorks": "Correlative pairs frame two equal elements like bookends. Matching the same part of speech after both bookends keeps sentences balanced and natural.",
+        "ruleSummary": "Pair exact halves (either...or, neither...nor, not only...but also) and keep parallel structure.",
+        "segments": [
+          {
+            "label": "Half 1",
+            "text": "Either",
+            "tone": "linker",
+            "subLabel": "Opens pair"
+          },
+          {
+            "label": "Item A",
+            "text": "fresh fruit",
+            "tone": "subject",
+            "subLabel": "Noun Phrase"
+          },
+          {
+            "label": "Half 2",
+            "text": "or",
+            "tone": "linker",
+            "subLabel": "Closes pair"
+          },
+          {
+            "label": "Item B",
+            "text": "warm milk",
+            "tone": "subject",
+            "subLabel": "Noun Phrase (nearest)"
+          },
+          {
+            "label": "Singular Verb",
+            "text": "is served",
+            "tone": "verb",
+            "subLabel": "Matches 'milk'"
+          }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Both Mira and Arjun carried saplings.",
+            "highlightBadge": "BOTH...AND (Always Plural)",
+            "stepByStep": "1) Pairs two people together. 2) 'Both...and' always takes a plural verb.",
+            "whyCorrect": "It combines both items into a plural team."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "Neither the captain nor the players were late.",
+            "highlightBadge": "Nearest Subject Concord",
+            "stepByStep": "1) Two subjects: 'captain' (singular) and 'players' (plural). 2) Verb sits right next to 'players', so choose 'were'.",
+            "whyCorrect": "Proximity rule governs 'either...or' and 'neither...nor'."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Pairing 'neither' with 'or' (e.g., 'Neither Rohan or Priya came').",
+          "correctText": "Always pair 'neither' with 'nor', and 'either' with 'or'.",
+          "whyWrong": "Mixing the pairs breaks the correlative frame."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Correlative Check",
+        "prompt": "Complete: 'Not only did Arjun water the plants, ___ he also cleared the leaves.'",
+        "options": [
+          {
+            "id": "c3-a",
+            "label": "but",
+            "isCorrect": true,
+            "explanation": "Yes! 'Not only ... but ... also' is the standard correlative pair."
+          },
+          {
+            "id": "c3-b",
+            "label": "and",
+            "isCorrect": false,
+            "explanation": "'Not only' pairs with 'but (also)', not 'and'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conj-step-04",
+      "stepNumber": 4,
+      "type": "explain-role",
+      "visualMode": "split-blueprint",
+      "title": "Subordinating Conjunctions: Time, Reason & Place",
+      "badgeLabel": "Topic 4 · Dependent Clauses",
+      "shortPrompt": "Subordinating conjunctions (because, since, as, when, while, where) attach a helper clause to a main clause.",
+      "explanation": "When the dependent clause leads the sentence, place a comma before the main clause. When it comes second, skip the comma.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "conj-s4-sub",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-clauses-conjunctions", "src-pseb9-ch4-conjunctions"],
+      "clausePatternData": {
+        "mode": "independent-vs-dependent",
+        "categoryBadge": "Topic 4 · Complex Sentences & Comma Rule",
+        "whyItWorks": "Putting a subordinator in front of a complete clause turns it into a Dependent Clause that leans on a Main Clause for full completion.",
+        "ruleSummary": "Front Dependent Clause + Comma + Main Clause; Main Clause + Dependent Clause (no comma needed).",
+        "segments": [
+          {
+            "label": "Subordinator",
+            "text": "Because",
+            "tone": "linker",
+            "subLabel": "Reason hook"
+          },
+          {
+            "label": "Dependent Clause",
+            "text": "healthy food nourishes the body,",
+            "tone": "dependent",
+            "subLabel": "Needs comma in front position"
+          },
+          {
+            "label": "Main Clause",
+            "text": "we eat green vegetables daily.",
+            "tone": "independent",
+            "subLabel": "Complete core thought"
+          }
+        ],
+        "relationDiagram": {
+          "relationType": "dependent",
+          "leftLabel": "Dependent Reason Clause",
+          "leftText": "Because healthy food nourishes the body,",
+          "connectorLabel": "supports",
+          "rightLabel": "Main Independent Clause",
+          "rightText": "we eat green vegetables daily.",
+          "caption": "Flip order: 'We eat green vegetables daily because healthy food nourishes the body.' (no comma)"
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Plant the hibiscus where sunlight reaches directly.",
+            "highlightBadge": "WHERE = Place",
+            "stepByStep": "1) Main clause first ('Plant the hibiscus'). 2) Dependent place clause second -> no comma.",
+            "whyCorrect": "Shows exact location using a subordinating clause."
+          },
+          {
+            "level": "Medium",
+            "sentence": "While the pot boiled, Mira chopped fresh ginger.",
+            "highlightBadge": "WHILE = Simultaneous Time",
+            "stepByStep": "1) Dependent clause first -> comma after 'boiled'. 2) Two actions happening at once.",
+            "whyCorrect": "Comma cleanly marks where the introductory clause ends."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Leaving a dependent clause standing alone: 'Because healthy food nourishes the body.'",
+          "correctText": "Attach it to a main clause: 'Because healthy food nourishes the body, we eat green vegetables daily.'",
+          "whyWrong": "A dependent clause alone is a sentence fragment."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Comma Placement Check",
+        "prompt": "Which sentence punctuates the subordinate clause accurately?",
+        "options": [
+          {
+            "id": "c4-a",
+            "label": "When the bell rang, the students formed a neat line.",
+            "isCorrect": true,
+            "explanation": "Correct! An introductory dependent clause is separated from the main clause by a comma."
+          },
+          {
+            "id": "c4-b",
+            "label": "The students formed a neat line, when the bell rang.",
+            "isCorrect": false,
+            "explanation": "When the dependent 'when' clause comes at the end, no comma is normally needed before 'when'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conj-step-05",
+      "stepNumber": 5,
+      "type": "explain-meaning",
+      "visualMode": "meaning-callout",
+      "title": "Condition, Concession & Comparison ('if, unless, although, than')",
+      "badgeLabel": "Topic 5 · Conditions & Contrast",
+      "shortPrompt": "'if' sets a condition; 'unless' means 'if not'; 'although' marks concession; 'than' marks comparison.",
+      "explanation": "Because 'unless' already carries negative meaning ('if...not'), use a positive verb right after it.",
+      "characterId": "arjun",
+      "characterExpression": "thinking",
+      "sentenceId": "conj-s5-cond",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-clauses-conjunctions", "src-pseb9-ch4-conjunctions"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Conditionals & Contrast",
+        "whyItWorks": "Subordinating conjunctions encode sharp logic: 'unless' acts as an automatic negative switch, so adding 'not' creates an accidental double negative.",
+        "ruleSummary": "'Unless' = 'If ... not'; use a positive verb inside the 'unless' clause.",
+        "segments": [
+          {
+            "label": "Condition Switch",
+            "text": "Unless",
+            "tone": "linker",
+            "subLabel": "Means 'if not'"
+          },
+          {
+            "label": "Positive Clause",
+            "text": "you water the saplings,",
+            "tone": "dependent",
+            "subLabel": "Positive verb 'water'"
+          },
+          {
+            "label": "Consequence",
+            "text": "the roots will dry out.",
+            "tone": "independent",
+            "subLabel": "Result if condition fails"
+          }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "If you water the saplings, they will grow tall.",
+            "highlightBadge": "IF = Positive Condition",
+            "stepByStep": "1) Action: watering. 2) Expected result: growing tall.",
+            "whyCorrect": "Simple Cause-Condition to Result."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "Walking briskly is healthier than sitting indoors all day.",
+            "highlightBadge": "THAN = Comparison",
+            "stepByStep": "1) Compares two habits. 2) Use 'than' (not 'then') for comparisons.",
+            "whyCorrect": "'than' compares; 'then' refers to time order."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Unless you do not water the saplings, they will dry out.",
+          "correctText": "Unless you water the saplings, the roots will dry out.",
+          "whyWrong": "'Unless' already means 'if not'—putting 'do not' reverses the intended meaning!"
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Unless vs If Check",
+        "prompt": "Which sentence has the same meaning as 'If you do not rest, you will feel tired'?",
+        "options": [
+          {
+            "id": "c5-a",
+            "label": "Unless you rest, you will feel tired.",
+            "isCorrect": true,
+            "explanation": "Spot on! 'Unless you rest' cleanly equals 'If you do not rest'."
+          },
+          {
+            "id": "c5-b",
+            "label": "Unless you do not rest, you will feel tired.",
+            "isCorrect": false,
+            "explanation": "Never put 'not' inside an 'unless' clause."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conj-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "structure-split",
+      "title": "Avoiding Double Conjunctions & Error Proofing",
+      "badgeLabel": "Topic 6 · Error Proofing",
+      "shortPrompt": "Use ONE connector between two clauses—never combine 'Although..., but...' or 'Because..., so...'.",
+      "explanation": "A sentence with 2 clauses needs only 1 clause-linking conjunction. Keeping both causes a double-bridge error.",
+      "characterId": "mira",
+      "characterExpression": "happy",
+      "sentenceId": "conj-s6-concess",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-conj-bridge", "src-pseb9-ch4-conjunctions"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 6 · One Bridge Rule",
+        "whyItWorks": "In English syntax, one conjunction links two clauses together (N clauses need N − 1 linkers). Writing 'Although' at the front AND 'but' in the middle connects the pair twice.",
+        "ruleSummary": "Never use 'although + but' or 'because + so' together—pick just ONE linker for the two clauses.",
+        "segments": [
+          {
+            "label": "Single Linker",
+            "text": "Although",
+            "tone": "linker",
+            "subLabel": "Subordinator at start"
+          },
+          {
+            "label": "Clause 1",
+            "text": "the hill was steep,",
+            "tone": "dependent",
+            "subLabel": "No 'but' after comma!"
+          },
+          {
+            "label": "Clause 2",
+            "text": "the hikers reached the summit.",
+            "tone": "independent",
+            "subLabel": "Clean main clause"
+          }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Option A: Although it was hot, we walked steadily.",
+            "highlightBadge": "Complex (Subordinator)",
+            "stepByStep": "1) Keeps 'Although'. 2) Uses a comma alone before 'we walked steadily'.",
+            "whyCorrect": "1 linker for 2 clauses."
+          },
+          {
+            "level": "Easy",
+            "sentence": "Option B: It was hot, but we walked steadily.",
+            "highlightBadge": "Compound (Coordinator)",
+            "stepByStep": "1) Drops 'Although'. 2) Keeps ', but' in the middle.",
+            "whyCorrect": "Also valid: 1 linker for 2 clauses!"
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Although the hill was steep, but the hikers reached the summit.",
+          "correctText": "Although the hill was steep, the hikers reached the summit.",
+          "whyWrong": "'Although' already links the clauses; adding 'but' creates a double conjunction error."
+        },
+        "boardNote": {
+          "label": "Golden Formula",
+          "text": "Two clauses = ONE conjunction bridge. Always check for 'Although...but' and 'Because...so'!"
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Final Error Check",
+        "prompt": "Which sentence avoids a double-conjunction mistake?",
+        "options": [
+          {
+            "id": "c6-a",
+            "label": "Because the sun was bright, we wore cotton caps.",
+            "isCorrect": true,
+            "explanation": "Correct! One subordinator ('Because') links the two clauses cleanly."
+          },
+          {
+            "id": "c6-b",
+            "label": "Because the sun was bright, so we wore cotton caps.",
+            "isCorrect": false,
+            "explanation": "'Because' and 'so' cannot be used together for the same pair of clauses."
+          }
+        ]
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "conj-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Conjunction",
+      "instruction": "Tap the conjunction that connects the two independent clauses in this sentence.",
+      "hint": "Look for the coordinating connector placed right after the comma.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"],
+      "targetRole": "predicate",
+      "sentence": {
+        "id": "conj-lab-a-s1",
+        "title": "Monsoon Pond",
+        "rawText": "The monsoon arrived, and the pond filled with clear water.",
+        "contextTag": "Nature",
+        "tokens": [
+          {
+            "id": "ca-t1",
+            "text": "The",
+            "category": "determiner",
+            "groupRole": "subject",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies monsoon.",
+            "grammaticalRoleExplanation": "Opens first subject."
+          },
+          {
+            "id": "ca-t2",
+            "text": "monsoon",
+            "category": "noun",
+            "groupRole": "subject",
+            "isHeadWord": true,
+            "roleLabel": "Noun",
+            "meaningInSentence": "Seasonal rains.",
+            "grammaticalRoleExplanation": "Clause 1 subject."
+          },
+          {
+            "id": "ca-t3",
+            "text": "arrived",
+            "category": "verb",
+            "groupRole": "predicate",
+            "roleLabel": "Finite Verb",
+            "meaningInSentence": "Came.",
+            "grammaticalRoleExplanation": "Clause 1 verb.",
+            "punctuationAfter": ","
+          },
+          {
+            "id": "ca-t4",
+            "text": "and",
+            "category": "conjunction",
+            "groupRole": "predicate",
+            "roleLabel": "Coordinating Conjunction",
+            "meaningInSentence": "Joins the two events.",
+            "grammaticalRoleExplanation": "Links both equal independent clauses."
+          },
+          {
+            "id": "ca-t5",
+            "text": "the",
+            "category": "determiner",
+            "groupRole": "subject",
+            "roleLabel": "Determiner",
+            "meaningInSentence": "Specifies pond.",
+            "grammaticalRoleExplanation": "Opens second subject."
+          },
+          {
+            "id": "ca-t6",
+            "text": "pond",
+            "category": "noun",
+            "groupRole": "subject",
+            "roleLabel": "Noun",
+            "meaningInSentence": "Water body.",
+            "grammaticalRoleExplanation": "Clause 2 subject."
+          },
+          {
+            "id": "ca-t7",
+            "text": "filled",
+            "category": "verb",
+            "groupRole": "predicate",
+            "isHeadWord": true,
+            "roleLabel": "Finite Verb",
+            "meaningInSentence": "Became full.",
+            "grammaticalRoleExplanation": "Clause 2 verb."
+          },
+          {
+            "id": "ca-t8",
+            "text": "with",
+            "category": "preposition",
+            "groupRole": "predicate",
+            "roleLabel": "Preposition",
+            "meaningInSentence": "Shows contents.",
+            "grammaticalRoleExplanation": "Starts prepositional phrase."
+          },
+          {
+            "id": "ca-t9",
+            "text": "clear",
+            "category": "adjective",
+            "groupRole": "predicate",
+            "roleLabel": "Adjective",
+            "meaningInSentence": "Clean and transparent.",
+            "grammaticalRoleExplanation": "Modifies water."
+          },
+          {
+            "id": "ca-t10",
+            "text": "water",
+            "category": "noun",
+            "groupRole": "predicate",
+            "roleLabel": "Noun",
+            "meaningInSentence": "Rainwater.",
+            "grammaticalRoleExplanation": "Object of 'with'.",
+            "punctuationAfter": "."
+          }
+        ],
+        "groups": [
+          {
+            "id": "ca-g1",
+            "role": "subject",
+            "label": "Clause Subjects",
+            "tokenIds": ["ca-t1", "ca-t2", "ca-t5", "ca-t6"],
+            "questionPrompt": "Which words are the subjects?",
+            "plainExplanation": "'The monsoon' and 'the pond'.",
+            "textbookRule": "Coordinating conjunctions link two equal clauses.",
+            "provenance": "original-practice",
+            "sourceRefIds": ["src-pseb9-ch4-conjunctions"]
+          },
+          {
+            "id": "ca-g2",
+            "role": "predicate",
+            "label": "Predicates & Conjunction",
+            "tokenIds": ["ca-t3", "ca-t4", "ca-t7", "ca-t8", "ca-t9", "ca-t10"],
+            "questionPrompt": "Which word joins them?",
+            "plainExplanation": "'and' links the two clauses cleanly.",
+            "textbookRule": "'and' is a coordinating conjunction showing addition.",
+            "provenance": "original-practice",
+            "sourceRefIds": ["src-pseb9-ch4-conjunctions"]
+          }
+        ],
+        "relationships": [],
+        "structureSummary": {
+          "subjectText": "The monsoon ... | the pond ...",
+          "subjectHeadWord": "monsoon",
+          "predicateText": "arrived, and the pond filled with clear water.",
+          "predicateHeadWord": "filled"
+        }
+      },
+      "correctTokenIds": ["ca-t4"],
+      "correctTitle": "Conjunction Spotted!",
+      "incorrectTitle": "Look for the Connector",
+      "correctFeedback": "Excellent! 'and' is the coordinating conjunction linking 'The monsoon arrived' and 'the pond filled with clear water'.",
+      "incorrectFeedback": "Check the joining word right after the comma that links both events together.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "conj-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Sort Connectors by Type",
+      "instruction": "Sort each conjunction into Coordinating (links equal partners) or Subordinating (introduces a dependent clause).",
+      "hint": "Coordinating = FANBOYS (for, and, nor, but, or, yet, so). Subordinating = because, although, when, unless, etc.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"],
+      "promptText": "Which conjunction family does each word belong to?",
+      "categories": [
+        {
+          "id": "coordinating",
+          "label": "Coordinating",
+          "helperText": "Links equal partners (FANBOYS)"
+        },
+        {
+          "id": "subordinating",
+          "label": "Subordinating",
+          "helperText": "Introduces a dependent clause"
+        }
+      ],
+      "items": [
+        {
+          "id": "cb-1",
+          "text": "but",
+          "correctCategory": "coordinating",
+          "explanation": "'but' joins equal contrasting words or clauses."
+        },
+        {
+          "id": "cb-2",
+          "text": "because",
+          "correctCategory": "subordinating",
+          "explanation": "'because' introduces a dependent reason clause."
+        },
+        {
+          "id": "cb-3",
+          "text": "yet",
+          "correctCategory": "coordinating",
+          "explanation": "'yet' is a coordinating conjunction showing contrast."
+        },
+        {
+          "id": "cb-4",
+          "text": "although",
+          "correctCategory": "subordinating",
+          "explanation": "'although' introduces a dependent concession clause."
+        },
+        {
+          "id": "cb-5",
+          "text": "so",
+          "correctCategory": "coordinating",
+          "explanation": "'so' links a cause to its equal result clause."
+        },
+        {
+          "id": "cb-6",
+          "text": "unless",
+          "correctCategory": "subordinating",
+          "explanation": "'unless' introduces a dependent conditional clause."
+        }
+      ],
+      "completeFeedback": "Great work! You separated coordinating connectors cleanly from subordinating clause hooks.",
+      "incorrectFeedback": "Check whether the word belongs to FANBOYS (equal partners) or opens a dependent clause."
+    },
+    {
+      "id": "conj-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build a Complex Reason Sentence",
+      "instruction": "Arrange the word tiles to build a sentence starting with a 'Because' reason clause.",
+      "hint": "Start with 'Because fresh lemons boost health,' followed by the main clause 'we add them'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-clauses-conjunctions", "src-conj-bridge"],
+      "promptContext": "Connect a nutrition reason to a daily habit.",
+      "tiles": [
+        { "id": "cc-1", "text": "Because", "groupRole": "predicate", "category": "conjunction" },
+        { "id": "cc-2", "text": "fresh", "groupRole": "predicate", "category": "adjective" },
+        { "id": "cc-3", "text": "lemons", "groupRole": "predicate", "category": "noun" },
+        { "id": "cc-4", "text": "boost", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-5", "text": "health,", "groupRole": "predicate", "category": "noun" },
+        { "id": "cc-6", "text": "we", "groupRole": "subject", "category": "pronoun" },
+        { "id": "cc-7", "text": "add", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-8", "text": "them", "groupRole": "predicate", "category": "pronoun" },
+        { "id": "cc-9", "text": "daily.", "groupRole": "predicate", "category": "adverb" }
+      ],
+      "correctOrderIds": ["cc-1", "cc-2", "cc-3", "cc-4", "cc-5", "cc-6", "cc-7", "cc-8", "cc-9"],
+      "subjectText": "we",
+      "predicateText": "add them daily because fresh lemons boost health",
+      "part1Label": "Main Subject",
+      "part2Label": "Reason + Main Predicate",
+      "correctTitle": "Complex Sentence Built!",
+      "incorrectTitle": "Check the Clause Order",
+      "correctFeedback": "Well built! Starting with 'Because' gives the reason clearly, separated from the main clause by a comma.",
+      "incorrectFeedback": "Place the 'Because...' reason clause (ending with 'health,') first, followed by 'we add them daily.'."
+    },
+    {
+      "id": "conj-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Shift Meaning with Connectors",
+      "instruction": "Tap at least two conjunctions to see how one bridge word changes the relationship between the clauses.",
+      "hint": "Compare addition ('and'), contrast ('but'), and time/reason ('when / because').",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-conj-bridge"],
+      "beforeText": "The garden soil was dry,",
+      "afterText": "the morning shower revived the herbs.",
+      "originalWord": "and",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Clause Connector",
+      "options": [
+        {
+          "id": "cd-1",
+          "word": "but",
+          "category": "conjunction",
+          "meaningEffect": "Turns the dry soil and rain into a welcome contrast.",
+          "roleImpactNote": "Coordinating contrast between two independent clauses.",
+          "isGrammatical": true
+        },
+        {
+          "id": "cd-2",
+          "word": "and",
+          "category": "conjunction",
+          "meaningEffect": "Presents the two events simply as sequential facts.",
+          "roleImpactNote": "Coordinating addition without emphasis on contrast.",
+          "isGrammatical": true
+        },
+        {
+          "id": "cd-3",
+          "word": "until",
+          "category": "conjunction",
+          "meaningEffect": "Shows the soil stayed dry right up to the moment rain arrived.",
+          "roleImpactNote": "Subordinating time limit linking the second clause.",
+          "isGrammatical": true
+        }
+      ],
+      "takeaway": "Choosing between 'but', 'and', and 'until' transforms contrast into sequence or time boundary."
+    },
+    {
+      "id": "conj-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Pick the Right Conditional Conjunction",
+      "instruction": "Choose the conjunction that expresses 'if you do not' without repeating 'not'.",
+      "hint": "Notice the positive verb 'water' inside the first clause and the negative result 'will not sprout'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-clauses-conjunctions", "src-pseb9-ch4-conjunctions"],
+      "sentenceBeforeBlank": "",
+      "sentenceAfterBlank": "you water the seeds daily, the saplings will not sprout.",
+      "missingRole": "predicate",
+      "correctTitle": "Condition Connected!",
+      "incorrectTitle": "Check the Condition Logic",
+      "options": [
+        {
+          "id": "ce-1",
+          "text": "Unless",
+          "isCorrect": true,
+          "feedback": "Correct! 'Unless you water...' means 'If you do not water...', matching the negative result cleanly."
+        },
+        {
+          "id": "ce-2",
+          "text": "Because",
+          "isCorrect": false,
+          "feedback": "Watering the seeds would help them sprout, not prevent them!"
+        },
+        {
+          "id": "ce-3",
+          "text": "If",
+          "isCorrect": false,
+          "feedback": "'If you water...' contradicts 'will not sprout' here."
+        },
+        {
+          "id": "ce-4",
+          "text": "And",
+          "isCorrect": false,
+          "feedback": "'And' cannot open a conditional clause like this at the start of the sentence."
+        }
+      ]
+    },
+    {
+      "id": "conj-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Fix the Double-Conjunction Error",
+      "instruction": "Spot what is wrong in this draft notice and pick the clean repair.",
+      "hint": "Count how many conjunctions are linking the two clauses.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives", "src-conj-bridge"],
+      "draftBadgeLabel": "Broken Noticeboard Draft",
+      "repairedBadgeLabel": "Clean Repaired Sentence",
+      "brokenSentence": "Although the wind blew strongly, but the school banner stayed firm.",
+      "repairedSentence": "Although the wind blew strongly, the school banner stayed firm.",
+      "question": "How should we repair the connector error in this sentence?",
+      "correctTitle": "Double Bridge Removed!",
+      "incorrectTitle": "Count the Bridges",
+      "options": [
+        {
+          "id": "cf-1",
+          "label": "Remove 'but' because 'Although' already connects the contrast.",
+          "isCorrect": true,
+          "feedback": "Spot on! Never combine 'Although' with 'but'—one conjunction links two clauses."
+        },
+        {
+          "id": "cf-2",
+          "label": "Change 'but' to 'so' after the comma.",
+          "isCorrect": false,
+          "feedback": "Adding 'so' still keeps two conjunctions ('Although' and 'so') linking the same clauses."
+        },
+        {
+          "id": "cf-3",
+          "label": "Remove the comma between 'strongly' and 'but'.",
+          "isCorrect": false,
+          "feedback": "Removing the comma leaves the double conjunction 'Although ... but' broken."
+        }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "conj-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Boundary Check: Preposition or Conjunction?",
+      "instruction": "First tap the connector word 'Before', then identify what role it plays.",
+      "sentence": {
+        "id": "conj-p1",
+        "title": "Before Science Club",
+        "rawText": "Before the experiment started, Mira checked every flask.",
+        "contextTag": "Science Lab",
+        "tokens": [
+          { "id": "cp1-t1", "text": "Before", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Subordinating Conjunction", "meaningInSentence": "Shows time sequence.", "grammaticalRoleExplanation": "Followed by clause 'the experiment started'." },
+          { "id": "cp1-t2", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies experiment.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "cp1-t3", "text": "experiment", "category": "noun", "groupRole": "predicate", "roleLabel": "Noun", "meaningInSentence": "Lab test.", "grammaticalRoleExplanation": "Subject of time clause." },
+          { "id": "cp1-t4", "text": "started", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Verb", "meaningInSentence": "Began.", "grammaticalRoleExplanation": "Finite verb proves 'Before' links a clause.", "punctuationAfter": "," },
+          { "id": "cp1-t5", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Main Subject." },
+          { "id": "cp1-t6", "text": "checked", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Inspected.", "grammaticalRoleExplanation": "Main finite verb." },
+          { "id": "cp1-t7", "text": "every", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Each.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "cp1-t8", "text": "flask", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Glass container.", "grammaticalRoleExplanation": "Direct object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "cp1-g1", "role": "subject", "label": "Main Subject", "tokenIds": ["cp1-t5"], "questionPrompt": "Who checked?", "plainExplanation": "Mira", "textbookRule": "Main Subject.", "provenance": "original-practice", "sourceRefIds": ["src-conj-bridge"] },
+          { "id": "cp1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["cp1-t1", "cp1-t2", "cp1-t3", "cp1-t4", "cp1-t6", "cp1-t7", "cp1-t8"], "questionPrompt": "When?", "plainExplanation": "Before the experiment started.", "textbookRule": "Clause connector.", "provenance": "original-practice", "sourceRefIds": ["src-conj-bridge"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "checked every flask before the experiment started", "predicateHeadWord": "checked" }
+      },
+      "subjectTokenIds": ["cp1-t5"],
+      "predicateTokenIds": ["cp1-t1", "cp1-t2", "cp1-t3", "cp1-t4", "cp1-t6", "cp1-t7", "cp1-t8"],
+      "targetTokenIds": ["cp1-t1"],
+      "targetPrompt": "Step 1: Tap the time connector word opening the sentence",
+      "imperativeQuestion": "What role does 'Before' play in this sentence?",
+      "imperativeOptions": [
+        {
+          "id": "cp1-o1",
+          "label": "Subordinating Conjunction (followed by finite verb 'started')",
+          "isCorrect": true,
+          "feedback": "Correct! 'the experiment started' is a clause with the finite verb 'started', so 'Before' is a Conjunction."
+        },
+        {
+          "id": "cp1-o2",
+          "label": "Preposition (followed only by a noun)",
+          "isCorrect": false,
+          "feedback": "Notice 'started' right after 'experiment'—that finite verb makes it a clause, not just a noun phrase."
+        }
+      ],
+      "successFeedback": "Clean boundary spotting! Finite verb = Conjunction.",
+      "hint": "Look for a finite verb right after 'the experiment'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-conj-bridge"]
+    },
+    {
+      "id": "conj-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Correlative Subject-Verb Concord",
+      "instruction": "Choose the verb that agrees with the correlative subject.",
+      "sentence": {
+        "id": "conj-p2",
+        "title": "Correlative Concord",
+        "rawText": "Neither the coach nor the players ___ late for morning practice.",
+        "contextTag": "School Sports",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Neither the coach nor the players", "subjectHeadWord": "players", "predicateText": "were late for morning practice", "predicateHeadWord": "were" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which verb completes the sentence accurately?",
+      "imperativeOptions": [
+        {
+          "id": "cp2-o1",
+          "label": "were",
+          "isCorrect": true,
+          "feedback": "Spot on! With 'neither...nor', the verb matches the nearest subject ('the players' -> plural 'were')."
+        },
+        {
+          "id": "cp2-o2",
+          "label": "was",
+          "isCorrect": false,
+          "feedback": "The nearest subject before the verb is plural ('the players'), not singular ('the coach')."
+        }
+      ],
+      "successFeedback": "Great! Always check the closest noun after 'or' or 'nor'.",
+      "hint": "Look at the noun sitting right beside the blank: 'the players'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-assam-ch12-conjunctives"]
+    },
+    {
+      "id": "conj-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Logical Coordinator Choice",
+      "instruction": "Pick the coordinating conjunction that connects these two clauses logically.",
+      "sentence": {
+        "id": "conj-p3",
+        "title": "ISRO Exhibition",
+        "rawText": "The satellite model was delicate, ___ the team packed it in soft foam.",
+        "contextTag": "Science Fair",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The satellite model ... | the team ...", "subjectHeadWord": "model", "predicateText": "was delicate, so the team packed it in soft foam", "predicateHeadWord": "packed" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which coordinator shows the logical result?",
+      "imperativeOptions": [
+        {
+          "id": "cp3-o1",
+          "label": "so",
+          "isCorrect": true,
+          "feedback": "Correct! Being delicate is the reason; packing it in soft foam is the logical result ('so')."
+        },
+        {
+          "id": "cp3-o2",
+          "label": "yet",
+          "isCorrect": false,
+          "feedback": "'yet' shows unexpected contrast, whereas packing something delicate is expected."
+        },
+        {
+          "id": "cp3-o3",
+          "label": "nor",
+          "isCorrect": false,
+          "feedback": "'nor' joins two negative clauses."
+        }
+      ],
+      "successFeedback": "Exact cause-to-result link with 'so'!",
+      "hint": "Ask whether packing the delicate model is a result or a surprise.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions"]
+    },
+    {
+      "id": "conj-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "arjun",
+      "title": "Eliminate Double Conjunctions",
+      "instruction": "Select the sentence that uses subordination cleanly without extra connectors.",
+      "sentence": {
+        "id": "conj-p4",
+        "title": "Garden Harvest",
+        "rawText": "Choose the grammatically clean sentence:",
+        "contextTag": "School Garden",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "we", "subjectHeadWord": "we", "predicateText": "harvested crisp spinach because the compost enriched the bed", "predicateHeadWord": "harvested" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which sentence has zero connector errors?",
+      "imperativeOptions": [
+        {
+          "id": "cp4-o1",
+          "label": "Because the compost enriched the bed, we harvested crisp spinach.",
+          "isCorrect": true,
+          "feedback": "Spot on! One subordinator ('Because') links the two clauses cleanly with a comma."
+        },
+        {
+          "id": "cp4-o2",
+          "label": "Because the compost enriched the bed, so we harvested crisp spinach.",
+          "isCorrect": false,
+          "feedback": "Avoid pairing 'Because' and 'so' together—choose only one conjunction."
+        },
+        {
+          "id": "cp4-o3",
+          "label": "Although the compost enriched the bed, but we harvested crisp spinach.",
+          "isCorrect": false,
+          "feedback": "'Although' and 'but' cannot join the same two clauses."
+        }
+      ],
+      "successFeedback": "Sharp proofreading! One conjunction bridge connects two clauses.",
+      "hint": "Watch out for sentences that put 'Because...so' or 'Although...but' together.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-conjunctions", "src-conj-bridge"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Conjunction Bridges Mastered!",
+    "celebrationMessage": "Mira, Arjun, and Śukaji connected every scattered notice cleanly—separating phrases from clauses, balancing correlative pairs, and removing double bridges!",
+    "learnedPoints": [
+      "Use the finite-verb boundary check to distinguish Prepositions ('After morning assembly') from Conjunctions ('After morning assembly ended').",
+      "Coordinating conjunctions (for, and, nor, but, or, yet, so) join equal partners, using a comma before linking two independent clauses.",
+      "Correlative pairs (either...or, neither...nor, not only...but also) maintain parallel structure and follow nearest-subject verb agreement.",
+      "Subordinating conjunctions (because, when, while, if, unless, although) introduce dependent clauses; never combine 'Although..., but...' or 'Because..., so...'."
+    ],
+    "restoredSectionLabel": "Connected sentences pinned cleanly to the Courtyard Board:",
+    "repairedMessages": [
+      "After morning assembly ended, the choir practiced.",
+      "The test was challenging, yet Mira solved every sum.",
+      "Either fresh fruit or warm milk is served at break.",
+      "Although the hill was steep, the hikers reached the summit."
+    ],
+    "rewardLabel": "Master Bridge Builder Star"
+  }
+}
