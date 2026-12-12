@@ -432,6 +432,7 @@ export default function App() {
         />
       ) : (
         <AppShell
+          showScrollHint
           scrollContainerRef={mainScrollRef}
           className={[
             'text-[#333333]',
