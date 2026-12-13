@@ -112,6 +112,14 @@ const GUIDE_CONCEPT_NOTES: Record<string, string> = {
     'Prepositions bridge nouns and pronouns to show time, place, direction, and meansâ€”with context shaping every choice.',
   'c9-mission-12':
     'Conjunctions join words, phrases, or clausesâ€”using coordinating links for equal parts and subordinators for cause, time, condition, or contrast.',
+  'c9-mission-13':
+    'Count finite verbs and linkers to distinguish 1-clause Simple sentences, equal-clause Compound sentences, and Main + Dependent Complex sentences.',
+  'c9-mission-14':
+    'Subordinate clauses act as Nouns (Subject/Object slots), Relative Adjectives (defining vs comma-wrapped non-defining), or Adverbs (time, reason, purpose, concession).',
+  'c9-mission-15':
+    'Conditionals pair an if/unless Condition Clause with a matching Result Clause across Zero (fact), First (real future), Second (imaginary), and Third (unreal past) levels.',
+  'c9-mission-16':
+    'Negatives and questions balance helping verbs cleanly, invert auxiliaries before Subjects (except Subject Wh-questions), match question tags, and preserve meaning in transformations.',
 };
 
 function GuideSections({ selectedPart, onSelectPart, glossaryQuery, onGlossaryQuery, selectedTerm, onSelectTerm, isGlossaryOpen, onGlossaryOpen, glossaryLetter, onGlossaryLetter, searchRef, browseRef, closeRef, progress, onStartLesson }: any) {

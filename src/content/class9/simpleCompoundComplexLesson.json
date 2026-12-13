@@ -1,0 +1,1018 @@
+{
+  "lessonId": "c9-lesson-simple-compound-complex",
+  "missionId": "c9-mission-13",
+  "classLevel": 9,
+  "moduleId": "cat-sentence-clauses",
+  "moduleTitle": "Sentence Structure & Clauses",
+  "missionTitle": "Simple, Compound & Complex Sentences",
+  "topic": "One-Clause Simple Sentences, Compound Coordination, Complex Subordination & Synthesis",
+  "estimatedMinutes": 9,
+  "situationBrief": {
+    "title": "Combining Field Notes at the Observatory",
+    "description": "Learn how finite verbs tell Simple, Compound, and Complex sentences apart—and how to join short notes without comma splices or double bridges.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Editing the Night-Sky Logbook",
+    "settingLabel": "School Astronomy Club",
+    "previewSectionTitle": "Choppy Observation Strips",
+    "cardPreviewLabel": "Combine into smooth sentences",
+    "scatteredFragments": [
+      "The sky cleared after dusk.",
+      "Arjun aimed the brass telescope.",
+      "Jupiter shone brightly.",
+      "Tiny moons orbited beside it."
+    ],
+    "beats": [
+      {
+        "id": "scc-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Reads the short logbook strips",
+        "dialogue": "Every note on our astronomy board makes sense, Arjun, but reading ten tiny sentences in a row sounds choppy!"
+      },
+      {
+        "id": "scc-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Tests joining two notes together",
+        "dialogue": "Should we keep a single finite verb, join two equal notes with 'and' or 'but', or hook one inside a 'when' or 'although' clause?",
+        "cardPreviewText": "The sky cleared, ___ Arjun aimed the telescope."
+      },
+      {
+        "id": "scc-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Introduces Simple, Compound & Complex patterns",
+        "dialogue": "Count the finite verbs! One finite verb makes a Simple sentence. Two equal main clauses make a Compound sentence, and one main plus a helper clause makes a Complex sentence."
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Distinguish Simple (1 independent clause), Compound (2+ independent clauses), and Complex (1 independent + 1+ dependent clauses) sentences by counting finite verbs and linkers.",
+      "Combine short sentences smoothly into Simple, Compound, or Complex forms depending on the exact logical relationship.",
+      "Fix comma splices and double-conjunction errors cleanly across Compound and Complex structures."
+    ],
+    "knowledgeOutcome": "Synthesize astronomy logs, eco-club reports, and school science notes into clear, varied sentences."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-pseb9-ch5-scc",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board (PSEB)",
+      "bookTitle": "A Practice Book of ENGLISH GRAMMAR & COMPOSITION (GRAMMAR IN USE) for Class IX",
+      "chapter": "Chapter 5: Simple and Complex Sentences",
+      "bookPages": "53-60",
+      "pdfPages": "59-66",
+      "provenance": "textbook-derived",
+      "note": "Defines a simple sentence as one subject and one predicate, progressing into complex clauses."
+    },
+    {
+      "id": "src-od10-ch2-scc",
+      "sourceTextbookId": "odisha-learn-practise-10",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - X",
+      "chapter": "Chapter 2: Types of Sentences",
+      "bookPages": "13-22",
+      "pdfPages": "19-28",
+      "provenance": "textbook-derived",
+      "note": "Covers finite verbs, single-clause simple sentences, compound coordination, and complex subordination."
+    },
+    {
+      "id": "src-assam-ch1-ch16-scc",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Ch. 1 (L4, L7-L8) & Ch. 16: Transformation",
+      "bookPages": "5-12, 260-281",
+      "pdfPages": "14-21, 269-290",
+      "provenance": "textbook-derived",
+      "note": "Covers structural kinds of sentences and Simple/Compound/Complex sentence synthesis and transformation."
+    },
+    {
+      "id": "src-scc-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Sentence Structure Synthesis & Comma-Splice Repair Bridge",
+      "chapter": "Simple, Compound & Complex Sentences",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Visualises non-finite phrases inside Simple sentences alongside comma-splice and double-bridge repairs."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "conjunction-elements",
+    "preposition-relation",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "scc-s1-simple",
+      "title": "Starter Sentence · Simple Sentence with Phrase",
+      "rawText": "Seeing the bright planet, Arjun adjusted the brass telescope.",
+      "contextTag": "Astronomy Club",
+      "note": "Even with an opening '-ing' phrase ('Seeing the bright planet'), there is only ONE finite verb ('adjusted'), so this is a Simple sentence.",
+      "tokens": [
+        {
+          "id": "sc1-t1",
+          "text": "Seeing",
+          "category": "verb",
+          "groupRole": "predicate",
+          "roleLabel": "Participle (Non-Finite)",
+          "meaningInSentence": "Describes what Arjun noticed first.",
+          "grammaticalRoleExplanation": "An '-ing' participle without a tense helper is non-finite—it does NOT create a second clause."
+        },
+        {
+          "id": "sc1-t2",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to the planet.",
+          "grammaticalRoleExplanation": "Modifies 'planet'."
+        },
+        {
+          "id": "sc1-t3",
+          "text": "bright",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Describes the planet's glow.",
+          "grammaticalRoleExplanation": "Modifies 'planet'."
+        },
+        {
+          "id": "sc1-t4",
+          "text": "planet",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Phrase Object",
+          "meaningInSentence": "Jupiter or Venus in the sky.",
+          "grammaticalRoleExplanation": "Completes the opening participle phrase.",
+          "punctuationAfter": ","
+        },
+        {
+          "id": "sc1-t5",
+          "text": "Arjun",
+          "category": "noun",
+          "groupRole": "subject",
+          "isHeadWord": true,
+          "roleLabel": "Subject Head-Noun",
+          "meaningInSentence": "Names who adjusted the telescope.",
+          "grammaticalRoleExplanation": "Single Subject of the whole Simple sentence."
+        },
+        {
+          "id": "sc1-t6",
+          "text": "adjusted",
+          "category": "verb",
+          "groupRole": "predicate",
+          "isHeadWord": true,
+          "roleLabel": "Finite Verb",
+          "meaningInSentence": "Shows the main past action.",
+          "grammaticalRoleExplanation": "The ONLY finite verb here—proving this is a Simple sentence."
+        },
+        {
+          "id": "sc1-t7",
+          "text": "the",
+          "category": "determiner",
+          "groupRole": "predicate",
+          "roleLabel": "Determiner",
+          "meaningInSentence": "Points to the telescope.",
+          "grammaticalRoleExplanation": "Modifies 'telescope'."
+        },
+        {
+          "id": "sc1-t8",
+          "text": "brass",
+          "category": "adjective",
+          "groupRole": "predicate",
+          "roleLabel": "Adjective",
+          "meaningInSentence": "Tells what the tube is made of.",
+          "grammaticalRoleExplanation": "Modifies 'telescope'."
+        },
+        {
+          "id": "sc1-t9",
+          "text": "telescope",
+          "category": "noun",
+          "groupRole": "predicate",
+          "roleLabel": "Direct Object",
+          "meaningInSentence": "Names the viewing instrument.",
+          "grammaticalRoleExplanation": "Receives the action 'adjusted'.",
+          "punctuationAfter": "."
+        }
+      ],
+      "groups": [
+        {
+          "id": "sc1-subj",
+          "role": "subject",
+          "label": "Subject",
+          "tokenIds": ["sc1-t5"],
+          "questionPrompt": "Who adjusted the telescope?",
+          "plainExplanation": "'Arjun' is the sole Subject.",
+          "textbookRule": "A Simple sentence contains one Subject-Predicate pair and one finite verb.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-od10-ch2-scc", "src-pseb9-ch5-scc"]
+        },
+        {
+          "id": "sc1-pred",
+          "role": "predicate",
+          "label": "Predicate & Opening Phrase",
+          "tokenIds": ["sc1-t1", "sc1-t2", "sc1-t3", "sc1-t4", "sc1-t6", "sc1-t7", "sc1-t8", "sc1-t9"],
+          "questionPrompt": "What happened?",
+          "plainExplanation": "The opening phrase 'Seeing the bright planet,' has no finite verb; 'adjusted' is the single finite verb.",
+          "textbookRule": "Participle phrases add detail without adding a second finite clause.",
+          "provenance": "textbook-derived",
+          "sourceRefIds": ["src-assam-ch1-ch16-scc", "src-scc-bridge"]
+        }
+      ],
+      "relationships": [
+        {
+          "id": "sc1-r1",
+          "type": "verb-subject",
+          "label": "Single finite verb link",
+          "fromTokenIds": ["sc1-t6"],
+          "toTokenIds": ["sc1-t5"],
+          "explanation": "'adjusted' is the single finite verb locked to Subject 'Arjun'.",
+          "activeInLesson": true
+        }
+      ],
+      "structureSummary": {
+        "subjectText": "Arjun",
+        "subjectHeadWord": "Arjun",
+        "predicateText": "adjusted the brass telescope seeing the bright planet",
+        "predicateHeadWord": "adjusted",
+        "patternNote": "Participle Phrase + Main Clause (1 Finite Verb = Simple Sentence)."
+      }
+    },
+    {
+      "id": "scc-s2-compound",
+      "title": "Starter Sentence · Compound Sentence",
+      "rawText": "The clouds drifted away, and Jupiter shone clearly.",
+      "contextTag": "Night Sky",
+      "note": "Two equal Independent Clauses joined by comma + coordinating conjunction 'and' form a Compound sentence.",
+      "tokens": [
+        { "id": "sc2-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to clouds.", "grammaticalRoleExplanation": "Opens Clause 1." },
+        { "id": "sc2-t2", "text": "clouds", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject 1", "meaningInSentence": "Evening clouds.", "grammaticalRoleExplanation": "Subject of Clause 1." },
+        { "id": "sc2-t3", "text": "drifted", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Verb 1", "meaningInSentence": "Moved across the sky.", "grammaticalRoleExplanation": "Finite verb of Clause 1." },
+        { "id": "sc2-t4", "text": "away", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Shows direction.", "grammaticalRoleExplanation": "Modifies 'drifted'.", "punctuationAfter": "," },
+        { "id": "sc2-t5", "text": "and", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Coordinator", "meaningInSentence": "Joins two equal events.", "grammaticalRoleExplanation": "FANBOYS coordinator linking two Independent Clauses." },
+        { "id": "sc2-t6", "text": "Jupiter", "category": "noun", "groupRole": "subject", "roleLabel": "Subject 2", "meaningInSentence": "The giant planet.", "grammaticalRoleExplanation": "Subject of Clause 2." },
+        { "id": "sc2-t7", "text": "shone", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb 2", "meaningInSentence": "Glowed brightly.", "grammaticalRoleExplanation": "Finite verb of Clause 2." },
+        { "id": "sc2-t8", "text": "clearly", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "How it shone.", "grammaticalRoleExplanation": "Modifies 'shone'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "sc2-subj", "role": "subject", "label": "Subjects", "tokenIds": ["sc2-t1", "sc2-t2", "sc2-t6"], "questionPrompt": "Who or what?", "plainExplanation": "'The clouds' and 'Jupiter'.", "textbookRule": "Each Independent Clause has its own Subject.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch2-scc"] },
+        { "id": "sc2-pred", "role": "predicate", "label": "Predicates & Coordinator", "tokenIds": ["sc2-t3", "sc2-t4", "sc2-t5", "sc2-t7", "sc2-t8"], "questionPrompt": "What happened?", "plainExplanation": "Two finite verbs joined by 'and'.", "textbookRule": "Compound = Independent Clause + , FANBOYS + Independent Clause.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch2-scc"] }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "The clouds | Jupiter",
+        "subjectHeadWord": "clouds",
+        "predicateText": "drifted away, and Jupiter shone clearly.",
+        "predicateHeadWord": "shone",
+        "patternNote": "2 Independent Clauses linked by ', and' = Compound Sentence."
+      }
+    },
+    {
+      "id": "scc-s3-complex",
+      "title": "Starter Sentence · Complex Sentence",
+      "rawText": "When the clouds cleared, Mira sketched four craters.",
+      "contextTag": "Moon Watch",
+      "note": "'When the clouds cleared' cannot stand alone as a full thought; it depends on the Main Clause 'Mira sketched four craters'.",
+      "tokens": [
+        { "id": "sc3-t1", "text": "When", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Subordinator", "meaningInSentence": "Signals the time condition.", "grammaticalRoleExplanation": "Turns 'the clouds cleared' into a Dependent Clause." },
+        { "id": "sc3-t2", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to clouds.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "sc3-t3", "text": "clouds", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Clouds.", "grammaticalRoleExplanation": "Subject inside dependent clause." },
+        { "id": "sc3-t4", "text": "cleared", "category": "verb", "groupRole": "predicate", "roleLabel": "Dependent Finite Verb", "meaningInSentence": "Parted.", "grammaticalRoleExplanation": "Finite verb inside dependent clause.", "punctuationAfter": "," },
+        { "id": "sc3-t5", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Student observer.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "sc3-t6", "text": "sketched", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Finite Verb", "meaningInSentence": "Drew.", "grammaticalRoleExplanation": "Main finite verb." },
+        { "id": "sc3-t7", "text": "four", "category": "determiner", "groupRole": "predicate", "roleLabel": "Numeral Determiner", "meaningInSentence": "Count.", "grammaticalRoleExplanation": "Modifies 'craters'." },
+        { "id": "sc3-t8", "text": "craters", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Lunar craters.", "grammaticalRoleExplanation": "Object of 'sketched'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "sc3-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["sc3-t5"], "questionPrompt": "Who sketched?", "plainExplanation": "'Mira' is the Main Subject.", "textbookRule": "A Complex sentence has 1 Main Clause + 1+ Subordinate Clauses.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch2-scc", "src-pseb9-ch5-scc"] },
+        { "id": "sc3-pred", "role": "predicate", "label": "Time Clause & Main Predicate", "tokenIds": ["sc3-t1", "sc3-t2", "sc3-t3", "sc3-t4", "sc3-t6", "sc3-t7", "sc3-t8"], "questionPrompt": "When and what?", "plainExplanation": "'When the clouds cleared,' tells when Mira sketched four craters.", "textbookRule": "Fronted dependent clauses take a comma before the main clause.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch2-scc"] }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "Mira",
+        "subjectHeadWord": "Mira",
+        "predicateText": "sketched four craters when the clouds cleared",
+        "predicateHeadWord": "sketched",
+        "patternNote": "Dependent Clause ('When...') + , + Independent Clause = Complex Sentence."
+      }
+    },
+    {
+      "id": "scc-s4-synthesis",
+      "title": "Starter Sentence · Same Idea, Compound Contrast",
+      "rawText": "The chill was sharp, yet every observer stayed outside.",
+      "contextTag": "Observatory",
+      "note": "Two contrasting sentences can be joined into a Compound sentence ('..., yet ...') OR a Complex sentence ('Although ..., ...').",
+      "tokens": [
+        { "id": "sc4-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Specifies chill.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "sc4-t2", "text": "chill", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject 1", "meaningInSentence": "Night cold.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "sc4-t3", "text": "was", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Verb 1", "meaningInSentence": "Linking verb.", "grammaticalRoleExplanation": "Finite verb 1." },
+        { "id": "sc4-t4", "text": "sharp", "category": "adjective", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Biting cold.", "grammaticalRoleExplanation": "Describes 'chill'.", "punctuationAfter": "," },
+        { "id": "sc4-t5", "text": "yet", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Coordinator", "meaningInSentence": "Contrast.", "grammaticalRoleExplanation": "Equal rank contrast coordinator." },
+        { "id": "sc4-t6", "text": "every", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Each one.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "sc4-t7", "text": "observer", "category": "noun", "groupRole": "subject", "roleLabel": "Subject 2", "meaningInSentence": "Student watcher.", "grammaticalRoleExplanation": "Subject 2." },
+        { "id": "sc4-t8", "text": "stayed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb 2", "meaningInSentence": "Remained.", "grammaticalRoleExplanation": "Finite verb 2." },
+        { "id": "sc4-t9", "text": "outside", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "On the terrace.", "grammaticalRoleExplanation": "Place adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "sc4-subj", "role": "subject", "label": "Subjects", "tokenIds": ["sc4-t1", "sc4-t2", "sc4-t6", "sc4-t7"], "questionPrompt": "Subjects?", "plainExplanation": "'The chill' and 'every observer'.", "textbookRule": "Compound contrast uses 'but' or 'yet'.", "provenance": "original-practice", "sourceRefIds": ["src-assam-ch1-ch16-scc"] },
+        { "id": "sc4-pred", "role": "predicate", "label": "Predicates", "tokenIds": ["sc4-t3", "sc4-t4", "sc4-t5", "sc4-t8", "sc4-t9"], "questionPrompt": "Predicates?", "plainExplanation": "Linked by 'yet'.", "textbookRule": "Use ', yet' or 'Although'—never both.", "provenance": "original-practice", "sourceRefIds": ["src-assam-ch1-ch16-scc"] }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "The chill | every observer",
+        "subjectHeadWord": "chill",
+        "predicateText": "was sharp, yet every observer stayed outside.",
+        "predicateHeadWord": "stayed",
+        "patternNote": "Compound Contrast (Independent + , yet + Independent)."
+      }
+    },
+    {
+      "id": "scc-s4-complex-compare",
+      "title": "Compare · Complex Concession",
+      "rawText": "Although the chill was sharp, every observer stayed outside.",
+      "contextTag": "Observatory",
+      "note": "Replacing ', yet' with opening 'Although' turns the first half into a Dependent Clause, making a Complex sentence.",
+      "tokens": [
+        { "id": "sc4c-t1", "text": "Although", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Subordinator", "meaningInSentence": "Concession hook.", "grammaticalRoleExplanation": "Subordinates the first clause." },
+        { "id": "sc4c-t2", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to chill.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "sc4c-t3", "text": "chill", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Cold air.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "sc4c-t4", "text": "was", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Verb 1", "meaningInSentence": "Linking verb.", "grammaticalRoleExplanation": "Finite verb 1." },
+        { "id": "sc4c-t5", "text": "sharp", "category": "adjective", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Cold.", "grammaticalRoleExplanation": "Complement.", "punctuationAfter": "," },
+        { "id": "sc4c-t6", "text": "every", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Each.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "sc4c-t7", "text": "observer", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "sc4c-t8", "text": "stayed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Remained.", "grammaticalRoleExplanation": "Main verb." },
+        { "id": "sc4c-t9", "text": "outside", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Outdoors.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "sc4c-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["sc4c-t6", "sc4c-t7"], "questionPrompt": "Who stayed?", "plainExplanation": "'every observer'.", "textbookRule": "Complex concession keeps one subordinator only.", "provenance": "original-practice", "sourceRefIds": ["src-assam-ch1-ch16-scc"] },
+        { "id": "sc4c-pred", "role": "predicate", "label": "Predicate & Concession", "tokenIds": ["sc4c-t1", "sc4c-t2", "sc4c-t3", "sc4c-t4", "sc4c-t5", "sc4c-t8", "sc4c-t9"], "questionPrompt": "What happened?", "plainExplanation": "Stayed outside despite the sharp chill.", "textbookRule": "Subordinator + Clause + , + Main Clause.", "provenance": "original-practice", "sourceRefIds": ["src-assam-ch1-ch16-scc"] }
+      ],
+      "relationships": [],
+      "structureSummary": {
+        "subjectText": "every observer",
+        "subjectHeadWord": "observer",
+        "predicateText": "stayed outside although the chill was sharp",
+        "predicateHeadWord": "stayed",
+        "patternNote": "Complex Concession (Dependent 'Although...' + , + Independent)."
+      }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "scc-step-01",
+      "stepNumber": 1,
+      "type": "show-sentence",
+      "visualMode": "plain-sentence",
+      "title": "Simple Sentences: Count the Finite Verbs",
+      "badgeLabel": "Topic 1 · Simple Sentence",
+      "shortPrompt": "A Simple sentence has ONE Independent Clause (one finite verb)—even when it opens with a phrase or lists two nouns.",
+      "explanation": "Do not judge by length! Count the finite verbs: 'Seeing the bright planet' is a non-finite phrase, so 'adjusted' is the single finite verb.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "scc-s1-simple",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch5-scc", "src-od10-ch2-scc"],
+      "clausePatternData": {
+        "mode": "phrase-vs-clause",
+        "categoryBadge": "Topic 1 · One Finite Verb = Simple Sentence",
+        "whyItWorks": "Non-finite phrases ('Seeing...', 'To win...', 'In spite of...') add rich detail without creating a second finite clause.",
+        "ruleSummary": "Simple Sentence = 1 Independent Clause containing exactly 1 finite verb.",
+        "keyTerms": [
+          {
+            "term": "Simple Sentence",
+            "meaning": "A sentence with one Subject–Predicate pair and one finite verb."
+          },
+          {
+            "term": "Compound Subject / Verb inside Simple",
+            "meaning": "'Mira and Arjun cheered and clapped' is still Simple if one group shares one clause without two separate clauses."
+          }
+        ],
+        "segments": [
+          { "label": "Non-Finite Phrase", "text": "Seeing the bright planet,", "tone": "phrase", "subLabel": "No finite verb" },
+          { "label": "Subject", "text": "Arjun", "tone": "subject", "subLabel": "Who" },
+          { "label": "Finite Verb + Object", "text": "adjusted the brass telescope.", "tone": "verb", "subLabel": "1 finite verb" }
+        ],
+        "relationDiagram": {
+          "relationType": "single-clause",
+          "leftLabel": "Phrase (Detail)",
+          "leftText": "Seeing the bright planet,",
+          "connectorLabel": "supports",
+          "rightLabel": "One Independent Clause",
+          "rightText": "Arjun adjusted the brass telescope.",
+          "caption": "Only one finite verb ('adjusted') -> Simple Sentence."
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "The pole star gleams in the north.",
+            "highlightBadge": "Short Simple",
+            "stepByStep": "1) One Subject ('The pole star'). 2) One finite verb ('gleams').",
+            "whyCorrect": "Classic one-clause Simple sentence."
+          },
+          {
+            "level": "Medium",
+            "sentence": "To observe Saturn clearly, we climbed to the terrace.",
+            "highlightBadge": "Simple with Infinitive Phrase",
+            "stepByStep": "1) 'To observe...' is a non-finite infinitive phrase. 2) 'climbed' is the only finite verb.",
+            "whyCorrect": "Long opening phrases still stay inside a Simple sentence."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Calling 'Opening the notebook, Mira sketched Mars' a Complex sentence.",
+          "correctText": "Recognise 'Opening the notebook' as a participle phrase (Simple sentence).",
+          "whyWrong": "'Opening' without an auxiliary has no tense, so there is only 1 finite verb ('sketched')."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Simple Sentence Check",
+        "prompt": "Why is 'Having checked the lenses, the students stepped outside' a Simple sentence?",
+        "options": [
+          {
+            "id": "scc1-a",
+            "label": "It has only one finite verb ('stepped') and one main Subject ('the students').",
+            "isCorrect": true,
+            "explanation": "Exact! 'Having checked the lenses' is a non-finite participle phrase, leaving just one independent clause."
+          },
+          {
+            "id": "scc1-b",
+            "label": "Because it has a comma after 'lenses'.",
+            "isCorrect": false,
+            "explanation": "Commas can separate introductory phrases in Simple sentences too—count finite verbs instead."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scc-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "Compound Sentences: Two Equal Clauses",
+      "badgeLabel": "Topic 2 · Compound Sentence",
+      "shortPrompt": "A Compound sentence links two or more Independent Clauses of equal rank using FANBOYS or a semicolon.",
+      "explanation": "Break the sentence at the coordinator: both halves must stand completely on their own as independent sentences!",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "scc-s2-compound",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-assam-ch1-ch16-scc"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 2 · Equal Rank (Coordination)",
+        "whyItWorks": "Neither clause depends on the other. Joining them with ', + FANBOYS' (for, and, nor, but, or, yet, so) or ';' shows balance, contrast, choice, or result.",
+        "ruleSummary": "Compound Sentence = Independent Clause + , Coordinator (FANBOYS) + Independent Clause.",
+        "keyTerms": [
+          { "term": "Independent Clause", "meaning": "Contains a Subject + finite verb and makes complete sense alone." },
+          { "term": "FANBOYS Coordinators", "meaning": "for, and, nor, but, or, yet, so." }
+        ],
+        "segments": [
+          { "label": "Independent Clause 1", "text": "The clouds drifted away,", "tone": "independent", "subLabel": "Complete alone" },
+          { "label": "Coordinator", "text": "and", "tone": "linker", "subLabel": "FANBOYS" },
+          { "label": "Independent Clause 2", "text": "Jupiter shone clearly.", "tone": "independent", "subLabel": "Complete alone" }
+        ],
+        "relationDiagram": {
+          "relationType": "equal",
+          "leftLabel": "Independent Clause 1",
+          "leftText": "The clouds drifted away,",
+          "connectorLabel": "and",
+          "rightLabel": "Independent Clause 2",
+          "rightText": "Jupiter shone clearly.",
+          "caption": "Both clauses hold equal weight—neither is subordinated."
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "The bell rang, so the students lined up.",
+            "highlightBadge": "Result Link",
+            "stepByStep": "1) 'The bell rang.' (Independent). 2) 'the students lined up.' (Independent). 3) Joined by ', so'.",
+            "whyCorrect": "Two equal finite clauses joined with a coordinator."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Pack warm shawls, or you will shiver on the roof.",
+            "highlightBadge": "Imperative + Statement",
+            "stepByStep": "1) Command clause 'Pack warm shawls' (understood 'you'). 2) ', or' + second independent clause.",
+            "whyCorrect": "Imperatives still count as full independent clauses."
+          }
+        ]
+      },
+      "checkpointData": {
+        "topicLabel": "Compound vs Simple Check",
+        "prompt": "Which sentence is truly a Compound sentence?",
+        "options": [
+          {
+            "id": "scc2-a",
+            "label": "Mira cleaned the lens, and Arjun recorded the data.",
+            "isCorrect": true,
+            "explanation": "Yes! Both 'Mira cleaned the lens' and 'Arjun recorded the data' have their own Subject and finite verb."
+          },
+          {
+            "id": "scc2-b",
+            "label": "Mira cleaned the lens and recorded the data.",
+            "isCorrect": false,
+            "explanation": "Here 'and' joins two verbs for one Subject ('Mira'), so there is only one clause (Simple with compound predicate)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scc-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "relationship-arcs",
+      "title": "Complex Sentences: Main + Dependent Clause",
+      "badgeLabel": "Topic 3 · Complex Sentence",
+      "shortPrompt": "A Complex sentence pairs ONE Independent Clause with one or more Dependent Clauses led by a subordinator or relative word.",
+      "explanation": "A hook word like 'when', 'because', 'although', or 'who' makes its clause incomplete on its own so it must attach to a Main Clause.",
+      "characterId": "mira",
+      "characterExpression": "curious",
+      "sentenceId": "scc-s3-complex",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch5-scc", "src-od10-ch2-scc"],
+      "clausePatternData": {
+        "mode": "independent-vs-dependent",
+        "categoryBadge": "Topic 3 · Main + Helper Clause",
+        "whyItWorks": "Subordinators show exact hierarchy: one clause gives the main message while the dependent clause adds time, reason, contrast, or noun/adjective detail.",
+        "ruleSummary": "Complex Sentence = 1 Independent Clause + 1 or more Dependent Clauses.",
+        "keyTerms": [
+          { "term": "Subordinating Hooks", "meaning": "when, while, because, since, although, if, unless, after, before." },
+          { "term": "Relative Hooks", "meaning": "who, whom, whose, which, that (describing a noun)." }
+        ],
+        "segments": [
+          { "label": "Dependent Time Clause", "text": "When the clouds cleared,", "tone": "dependent", "subLabel": "Needs main clause" },
+          { "label": "Independent Main Clause", "text": "Mira sketched four craters.", "tone": "independent", "subLabel": "Main message" }
+        ],
+        "relationDiagram": {
+          "relationType": "dependent",
+          "leftLabel": "Dependent Clause",
+          "leftText": "When the clouds cleared,",
+          "connectorLabel": "hooks onto",
+          "rightLabel": "Independent Clause",
+          "rightText": "Mira sketched four craters.",
+          "caption": "'When...' leans on 'Mira sketched four craters' to complete the thought."
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "We stayed indoors because lightning flashed nearby.",
+            "highlightBadge": "Reason Clause",
+            "stepByStep": "1) Main clause: 'We stayed indoors'. 2) Dependent clause: 'because lightning flashed nearby'.",
+            "whyCorrect": "No comma is needed when the dependent clause comes second."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "The comet that appears every seventy-six years returned.",
+            "highlightBadge": "Embedded Relative Clause",
+            "stepByStep": "1) Main clause: 'The comet ... returned'. 2) Relative clause 'that appears every seventy-six years' describes 'comet'.",
+            "whyCorrect": "Dependent clauses can sit inside the main Subject too!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scc-step-04",
+      "stepNumber": 4,
+      "type": "compare-example",
+      "visualMode": "compare-dual",
+      "title": "Synthesis: Saying One Idea Three Ways",
+      "badgeLabel": "Topic 4 · Transformation & Synthesis",
+      "shortPrompt": "Two short facts can become a Simple, Compound, or Complex sentence depending on how you pack them.",
+      "explanation": "Compare how Compound ('..., yet ...') and Complex ('Although ..., ...') express the exact same contrast with different structures.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "scc-s4-synthesis",
+      "comparisonSentenceId": "scc-s4-complex-compare",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch1-ch16-scc", "src-od10-ch2-scc"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 4 · Compound vs Complex Transformation",
+        "whyItWorks": "Contrast can be shown via a phrase (Simple: 'In spite of the sharp chill, every observer stayed outside'), a coordinator (Compound: ', yet'), or a subordinator (Complex: 'Although').",
+        "ruleSummary": "Simple uses a phrase; Compound uses ', FANBOYS'; Complex uses a subordinator—keep the meaning intact.",
+        "segments": [
+          { "label": "Simple Contrast", "text": "In spite of the sharp chill, every observer stayed outside.", "tone": "phrase", "subLabel": "1 finite verb" },
+          { "label": "Compound Contrast", "text": "The chill was sharp, yet every observer stayed outside.", "tone": "independent", "subLabel": "2 equal clauses" },
+          { "label": "Complex Contrast", "text": "Although the chill was sharp, every observer stayed outside.", "tone": "dependent", "subLabel": "Dependent + Main" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Although the chill was sharp, yet every observer stayed outside.",
+          "correctText": "Although the chill was sharp, every observer stayed outside.",
+          "whyWrong": "Mixing Complex 'Although' with Compound 'yet/but' breaks sentence grammar—pick only one!"
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Synthesis Quick Check",
+        "prompt": "How can you turn 'It rained heavily. The pond overflowed.' into a Complex sentence?",
+        "options": [
+          {
+            "id": "scc4-a",
+            "label": "Because it rained heavily, the pond overflowed.",
+            "isCorrect": true,
+            "explanation": "Spot on! 'Because' subordinates the cause clause and links cleanly to the main result clause."
+          },
+          {
+            "id": "scc4-b",
+            "label": "It rained heavily, so the pond overflowed.",
+            "isCorrect": false,
+            "explanation": "Using ', so' makes a Compound sentence (two equal independent clauses), not a Complex sentence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scc-step-05",
+      "stepNumber": 5,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Fixing Comma Splices & Fragment Errors",
+      "badgeLabel": "Topic 5 · Punctuation Guard",
+      "shortPrompt": "A comma alone CANNOT glue two Independent Clauses together—that error is called a comma splice.",
+      "explanation": "When two full clauses meet, use comma + FANBOYS, a semicolon (;), a period, or turn one half into a dependent clause with a subordinator.",
+      "characterId": "gyan",
+      "characterExpression": "thinking",
+      "sentenceId": "scc-s2-compound",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-scc-bridge", "src-od10-ch2-scc"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Avoiding Comma Splices & Fragments",
+        "whyItWorks": "A comma is too weak to hold two finite sentences together by itself, and a dependent clause punctuated alone ('Because the clouds cleared.') is an incomplete fragment.",
+        "ruleSummary": "Never join two independent clauses with only a comma; never leave a dependent clause standing alone as a sentence.",
+        "segments": [
+          { "label": "Comma + FANBOYS", "text": "The clouds drifted away, and Jupiter shone clearly.", "tone": "independent", "subLabel": "Compound fix" },
+          { "label": "Semicolon", "text": "The clouds drifted away; Jupiter shone clearly.", "tone": "linker", "subLabel": "Clean semicolon" },
+          { "label": "Subordinator", "text": "When the clouds drifted away, Jupiter shone clearly.", "tone": "dependent", "subLabel": "Complex fix" }
+        ],
+        "commonMistake": {
+          "incorrectText": "The clouds drifted away, Jupiter shone clearly.",
+          "correctText": "The clouds drifted away, and Jupiter shone clearly.",
+          "whyWrong": "Joining two complete clauses with only a comma creates a comma splice."
+        }
+      }
+    },
+    {
+      "id": "scc-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "The 3-Step Clause Counter Check",
+      "badgeLabel": "Topic 6 · Final Check",
+      "shortPrompt": "Spot any sentence type in seconds: count finite verbs, check for subordinators, and verify punctuation.",
+      "explanation": "1 finite verb = Simple. 2+ independent clauses with FANBOYS/; = Compound. 1 main + 1+ dependent clauses = Complex.",
+      "characterId": "shuka",
+      "characterExpression": "celebrating",
+      "sentenceId": "scc-s3-complex",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-assam-ch1-ch16-scc"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 6 · Sentence Structure Scorecard",
+        "whyItWorks": "Even tricky sentences with 'and' inside lists ('apples and bananas') stay Simple because they have only one finite clause.",
+        "ruleSummary": "Always count Finite Clauses—not just connecting words—before classifying Simple, Compound, or Complex.",
+        "segments": [
+          { "label": "Simple", "text": "1 Independent Clause", "tone": "phrase", "subLabel": "1 finite verb" },
+          { "label": "Compound", "text": "2+ Independent Clauses", "tone": "independent", "subLabel": "FANBOYS or ;" },
+          { "label": "Complex", "text": "1 Main + 1+ Dependent", "tone": "dependent", "subLabel": "Subordinator / Relative" }
+        ],
+        "boardNote": {
+          "label": "Compound–Complex Preview",
+          "text": "If a sentence combines 2+ Independent Clauses AND 1+ Dependent Clauses ('When rain stopped, Mira set up the tripod, and Arjun adjusted the focus'), it is called a Compound–Complex sentence."
+        }
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "scc-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Subordinating Hook",
+      "instruction": "Tap the single word that turns the first clause into a Dependent Clause inside this Complex sentence.",
+      "hint": "Look at the opening word that prevents the first half from standing alone.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-pseb9-ch5-scc"],
+      "targetRole": "predicate",
+      "sentence": {
+        "id": "scc-lab-a-s1",
+        "title": "Observatory Roof",
+        "rawText": "Although the breeze felt cool, the students watched the meteor shower.",
+        "contextTag": "Astronomy Club",
+        "tokens": [
+          { "id": "sa-t1", "text": "Although", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Subordinating Conjunction", "meaningInSentence": "Creates concession.", "grammaticalRoleExplanation": "Turns 'the breeze felt cool' into a Dependent Clause." },
+          { "id": "sa-t2", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to breeze.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "sa-t3", "text": "breeze", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Evening wind.", "grammaticalRoleExplanation": "Subject of dependent clause." },
+          { "id": "sa-t4", "text": "felt", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Verb 1", "meaningInSentence": "Seemed.", "grammaticalRoleExplanation": "Finite verb inside dependent clause." },
+          { "id": "sa-t5", "text": "cool", "category": "adjective", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Slightly cold.", "grammaticalRoleExplanation": "Adjective.", "punctuationAfter": "," },
+          { "id": "sa-t6", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to students.", "grammaticalRoleExplanation": "Opens main subject." },
+          { "id": "sa-t7", "text": "students", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Club members.", "grammaticalRoleExplanation": "Main Subject." },
+          { "id": "sa-t8", "text": "watched", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Finite Verb", "meaningInSentence": "Observed.", "grammaticalRoleExplanation": "Main finite verb." },
+          { "id": "sa-t9", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to shower.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "sa-t10", "text": "meteor", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Shooting stars.", "grammaticalRoleExplanation": "Modifies shower." },
+          { "id": "sa-t11", "text": "shower", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Night sky event.", "grammaticalRoleExplanation": "Direct object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "sa-g1", "role": "subject", "label": "Main Subject", "tokenIds": ["sa-t6", "sa-t7"], "questionPrompt": "Who watched?", "plainExplanation": "'the students'.", "textbookRule": "Main Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch2-scc"] },
+          { "id": "sa-g2", "role": "predicate", "label": "Subordinator & Predicates", "tokenIds": ["sa-t1", "sa-t2", "sa-t3", "sa-t4", "sa-t5", "sa-t8", "sa-t9", "sa-t10", "sa-t11"], "questionPrompt": "Which word hooks the dependent clause?", "plainExplanation": "'Although' marks the dependent clause.", "textbookRule": "Subordinating conjunctions create Complex sentences.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch2-scc"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "the students", "subjectHeadWord": "students", "predicateText": "watched the meteor shower although the breeze felt cool", "predicateHeadWord": "watched" }
+      },
+      "correctTokenIds": ["sa-t1"],
+      "correctTitle": "Subordinator Spotted!",
+      "incorrectTitle": "Look for the Clause Hook",
+      "correctFeedback": "Spot on! 'Although' turns 'the breeze felt cool' into a Dependent Clause, making the sentence Complex.",
+      "incorrectFeedback": "Tap the very first word ('Although') that makes the opening clause depend on the main clause.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "scc-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Classify Simple, Compound & Complex",
+      "instruction": "Sort each sentence into Simple, Compound, or Complex by counting its finite clauses and linkers.",
+      "hint": "1 finite verb = Simple. Two full clauses + FANBOYS = Compound. Main + dependent subordinator/relative clause = Complex.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-assam-ch1-ch16-scc"],
+      "promptText": "Which structure does each sentence have?",
+      "categories": [
+        { "id": "simple", "label": "Simple", "helperText": "1 finite clause", "tone": "subject" },
+        { "id": "compound", "label": "Compound", "helperText": "Equal clauses (FANBOYS)", "tone": "predicate" },
+        { "id": "complex", "label": "Complex", "helperText": "Main + dependent clause", "tone": "future" }
+      ],
+      "items": [
+        { "id": "sb-1", "text": "Opening the atlas, Ravi found the constellation.", "correctCategory": "simple", "explanation": "'Opening the atlas' is a participle phrase; 'found' is the single finite verb." },
+        { "id": "sb-2", "text": "The moon rose early, so we packed our lanterns.", "correctCategory": "compound", "explanation": "Two equal independent clauses joined by ', so'." },
+        { "id": "sb-3", "text": "When the bell rang, the courtyard filled quickly.", "correctCategory": "complex", "explanation": "'When the bell rang' is a dependent time clause hooked onto the main clause." },
+        { "id": "sb-4", "text": "Fresh figs and crisp apples sat in the basket.", "correctCategory": "simple", "explanation": "Only one finite verb ('sat')—'and' only joins two nouns." },
+        { "id": "sb-5", "text": "Mira checked the compass, yet the needle spun.", "correctCategory": "compound", "explanation": "Two complete clauses joined by contrast coordinator 'yet'." },
+        { "id": "sb-6", "text": "The rover that landed near the pole sent data.", "correctCategory": "complex", "explanation": "Contains the dependent relative clause 'that landed near the pole'." }
+      ],
+      "completeFeedback": "Awesome sorting! You counted finite clauses instead of getting tricked by commas or phrases.",
+      "incorrectFeedback": "Check whether any connector links two full finite clauses—or just words/phrases inside one clause."
+    },
+    {
+      "id": "scc-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build a Complex Sentence",
+      "instruction": "Arrange the tiles to form a clear Complex sentence starting with a dependent clause.",
+      "hint": "Start with 'Although the clouds gathered,' followed by the main clause 'the telescope captured Mars.'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-scc-bridge"],
+      "promptContext": "Describe a clear sky observation despite passing clouds.",
+      "tiles": [
+        { "id": "sc-t3", "text": "clouds", "groupRole": "predicate", "category": "noun" },
+        { "id": "sc-t6", "text": "telescope", "groupRole": "subject", "category": "noun" },
+        { "id": "sc-t1", "text": "Although", "groupRole": "predicate", "category": "conjunction" },
+        { "id": "sc-t7", "text": "captured", "groupRole": "predicate", "category": "verb" },
+        { "id": "sc-t4", "text": "gathered,", "groupRole": "predicate", "category": "verb" },
+        { "id": "sc-t2", "text": "the", "groupRole": "predicate", "category": "determiner" },
+        { "id": "sc-t8", "text": "Mars.", "groupRole": "predicate", "category": "noun" },
+        { "id": "sc-t5", "text": "the", "groupRole": "subject", "category": "determiner" }
+      ],
+      "correctOrderIds": ["sc-t1", "sc-t2", "sc-t3", "sc-t4", "sc-t5", "sc-t6", "sc-t7", "sc-t8"],
+      "subjectText": "the telescope",
+      "predicateText": "captured Mars although the clouds gathered",
+      "part1Label": "Main Subject",
+      "part2Label": "Main & Dependent Predicate",
+      "correctTitle": "Complex Sentence Built!",
+      "incorrectTitle": "Check Clause Order",
+      "correctFeedback": "Well built! The dependent concession clause leads cleanly into the main clause.",
+      "incorrectFeedback": "Place 'Although the clouds gathered,' first, then 'the telescope captured Mars.'."
+    },
+    {
+      "id": "scc-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Shift Compound to Complex",
+      "instruction": "Tap at least two joiners to see how swapping the connector changes the sentence between Compound and Complex.",
+      "hint": "Try 'so' (Compound result), 'when' (Complex time), and 'because' (Complex cause).",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-assam-ch1-ch16-scc", "src-scc-bridge"],
+      "beforeText": "The tripod stood steady,",
+      "afterText": "the star photo looked sharp.",
+      "originalWord": "so",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Clause Joiner",
+      "options": [
+        { "id": "sd-1", "word": "so", "category": "conjunction", "meaningEffect": "Makes a Compound sentence showing logical result.", "roleImpactNote": "Links two equal Independent Clauses.", "isGrammatical": true },
+        { "id": "sd-2", "word": "because", "category": "conjunction", "meaningEffect": "Makes a Complex sentence treating the second half as the reason (if meaning fits).", "roleImpactNote": "Subordinates the second clause.", "isGrammatical": true },
+        { "id": "sd-3", "word": "and", "category": "conjunction", "meaningEffect": "Makes a Compound sentence presenting both facts side by side.", "roleImpactNote": "Equal addition between two Independent Clauses.", "isGrammatical": true }
+      ],
+      "takeaway": "Swapping between coordinators ('so', 'and') and subordinators ('because') shifts sentence rank and structure!"
+    },
+    {
+      "id": "scc-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Join Two Equal Clauses Cleanly",
+      "instruction": "Pick the correct punctuation + coordinator to avoid a comma splice.",
+      "hint": "Both sides are full independent clauses showing contrast ('heavy fog' vs 'launch succeeded').",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-scc-bridge", "src-od10-ch2-scc"],
+      "sentenceBeforeBlank": "Morning fog covered the pad",
+      "sentenceAfterBlank": "the weather balloon lifted off on schedule.",
+      "missingRole": "predicate",
+      "correctTitle": "Comma Splice Avoided!",
+      "incorrectTitle": "Check Punctuation & Logic",
+      "options": [
+        { "id": "se-1", "text": ", yet", "isCorrect": true, "feedback": "Spot on! Comma + 'yet' connects two contrasting Independent Clauses into a clean Compound sentence." },
+        { "id": "se-2", "text": ",", "isCorrect": false, "feedback": "A comma alone between two independent clauses creates a comma splice error." },
+        { "id": "se-3", "text": ", because", "isCorrect": false, "feedback": "Heavy fog did not cause an on-time launch—contrast ('yet' / 'but') is needed." },
+        { "id": "se-4", "text": "so", "isCorrect": false, "feedback": "Without a comma and with wrong cause-result meaning, 'so' does not fit here." }
+      ]
+    },
+    {
+      "id": "scc-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Repair the Fragment & Comma Splice",
+      "instruction": "Inspect the broken logbook draft and choose the accurate repair.",
+      "hint": "Notice that a comma alone separates two independent statements.",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-scc-bridge", "src-assam-ch1-ch16-scc"],
+      "draftBadgeLabel": "Comma-Splice Draft",
+      "repairedBadgeLabel": "Clean Compound Sentence",
+      "brokenSentence": "The lens was dusty, Arjun wiped it carefully.",
+      "repairedSentence": "The lens was dusty, so Arjun wiped it carefully.",
+      "question": "Why is the original draft grammatically incorrect?",
+      "correctTitle": "Splice Repaired!",
+      "incorrectTitle": "Look Between the Clauses",
+      "options": [
+        { "id": "sf-1", "label": "Two independent clauses are joined by only a comma—add 'so' (or a semicolon).", "isCorrect": true, "feedback": "Exact! Adding 'so' after the comma turns the comma splice into a well-punctuated Compound sentence." },
+        { "id": "sf-2", "label": "'dusty' should be an adverb 'dustily'.", "isCorrect": false, "feedback": "After linking verb 'was', adjective 'dusty' is completely correct." },
+        { "id": "sf-3", "label": "'carefully' cannot stand at the end of a clause.", "isCorrect": false, "feedback": "'carefully' sits naturally at the end of the predicate." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "scc-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Simple vs Complex Check",
+      "instruction": "First tap the single finite verb in this sentence, then identify the sentence structure.",
+      "sentence": {
+        "id": "scc-p1",
+        "title": "Before Dusk",
+        "rawText": "Climbing to the terrace, Mira set up the star chart.",
+        "contextTag": "Astronomy Club",
+        "tokens": [
+          { "id": "sp1-t1", "text": "Climbing", "category": "verb", "groupRole": "predicate", "roleLabel": "Participle (Non-Finite)", "meaningInSentence": "Action before setting up.", "grammaticalRoleExplanation": "Non-finite participle." },
+          { "id": "sp1-t2", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Direction.", "grammaticalRoleExplanation": "Preposition." },
+          { "id": "sp1-t3", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to terrace.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "sp1-t4", "text": "terrace", "category": "noun", "groupRole": "predicate", "roleLabel": "Noun", "meaningInSentence": "Roof area.", "grammaticalRoleExplanation": "Object of 'to'.", "punctuationAfter": "," },
+          { "id": "sp1-t5", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Observer.", "grammaticalRoleExplanation": "Subject." },
+          { "id": "sp1-t6", "text": "set", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Arranged.", "grammaticalRoleExplanation": "Only finite verb in the sentence." },
+          { "id": "sp1-t7", "text": "up", "category": "adverb", "groupRole": "predicate", "roleLabel": "Verb Particle", "meaningInSentence": "Completes 'set up'.", "grammaticalRoleExplanation": "Particle." },
+          { "id": "sp1-t8", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies chart.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "sp1-t9", "text": "star", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Constellation guide.", "grammaticalRoleExplanation": "Modifies chart." },
+          { "id": "sp1-t10", "text": "chart", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Sky map.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "sp1-g1", "role": "subject", "label": "Subject", "tokenIds": ["sp1-t5"], "questionPrompt": "Who?", "plainExplanation": "Mira", "textbookRule": "One Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch2-scc"] },
+          { "id": "sp1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["sp1-t1", "sp1-t2", "sp1-t3", "sp1-t4", "sp1-t6", "sp1-t7", "sp1-t8", "sp1-t9", "sp1-t10"], "questionPrompt": "Action?", "plainExplanation": "set up the star chart.", "textbookRule": "One finite verb 'set'.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch2-scc"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "set up the star chart climbing to the terrace", "predicateHeadWord": "set" }
+      },
+      "subjectTokenIds": ["sp1-t5"],
+      "predicateTokenIds": ["sp1-t1", "sp1-t2", "sp1-t3", "sp1-t4", "sp1-t6", "sp1-t7", "sp1-t8", "sp1-t9", "sp1-t10"],
+      "targetTokenIds": ["sp1-t6"],
+      "targetPrompt": "Step 1: Tap the main finite verb ('set') — remember 'Climbing' is non-finite!",
+      "imperativeQuestion": "How should this sentence be classified?",
+      "imperativeOptions": [
+        { "id": "sp1-o1", "label": "Simple sentence (1 finite clause + 1 opening participle phrase)", "isCorrect": true, "feedback": "Spot on! Only 'set' is finite, so it is a single-clause Simple sentence." },
+        { "id": "sp1-o2", "label": "Complex sentence (because it begins with a comma phrase)", "isCorrect": false, "feedback": "'Climbing to the terrace' lacks a finite verb, so it is a phrase, not a dependent clause." }
+      ],
+      "successFeedback": "Great eye! Non-finite phrases never create a second clause.",
+      "hint": "Find the verb that carries tense after 'Mira'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-assam-ch1-ch16-scc"]
+    },
+    {
+      "id": "scc-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Synthesise Without a Comma Splice",
+      "instruction": "Select the correctly punctuated Compound sentence.",
+      "sentence": {
+        "id": "scc-p2",
+        "title": "Clean Punctuation",
+        "rawText": "Combine: 'The moon appeared full.' + 'Stars near it looked faint.'",
+        "contextTag": "Night Sky",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The moon | Stars", "subjectHeadWord": "moon", "predicateText": "appeared full, so stars near it looked faint", "predicateHeadWord": "looked" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which option forms a clean Compound sentence?",
+      "imperativeOptions": [
+        { "id": "sp2-o1", "label": "The moon appeared full, so stars near it looked faint.", "isCorrect": true, "feedback": "Correct! Comma + 'so' connects the two equal clauses properly." },
+        { "id": "sp2-o2", "label": "The moon appeared full, stars near it looked faint.", "isCorrect": false, "feedback": "Joining two full clauses with only a comma creates a comma splice." },
+        { "id": "sp2-o3", "label": "Because the moon appeared full, so stars near it looked faint.", "isCorrect": false, "feedback": "Avoid pairing 'Because' and 'so' together." }
+      ],
+      "successFeedback": "Clean Compound syntax with zero splices!",
+      "hint": "Look for comma + one FANBOYS coordinator.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-scc-bridge"]
+    },
+    {
+      "id": "scc-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Convert Compound to Simple",
+      "instruction": "Choose the Simple sentence that expresses the same idea with just ONE finite verb.",
+      "sentence": {
+        "id": "scc-p3",
+        "title": "Sentence Compression",
+        "rawText": "Compound: 'The wind blew gently, and the kite rose high.'",
+        "contextTag": "Courtyard",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "the kite", "subjectHeadWord": "kite", "predicateText": "rose high in the gentle wind", "predicateHeadWord": "rose" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which version is a true Simple sentence?",
+      "imperativeOptions": [
+        { "id": "sp3-o1", "label": "With the wind blowing gently, the kite rose high.", "isCorrect": true, "feedback": "Yes! Turning 'blew' into participle 'blowing' leaves just one finite verb ('rose')—a Simple sentence." },
+        { "id": "sp3-o2", "label": "Because the wind blew gently, the kite rose high.", "isCorrect": false, "feedback": "Both 'blew' and 'rose' are finite verbs here, making this Complex." }
+      ],
+      "successFeedback": "Clean transformation from Compound to Simple!",
+      "hint": "Count the finite verbs in each choice—only a Simple sentence has just one.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch1-ch16-scc"]
+    },
+    {
+      "id": "scc-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Spot the Complex Sentence",
+      "instruction": "Identify which sentence has ONE Independent Clause plus ONE Dependent Clause.",
+      "sentence": {
+        "id": "scc-p4",
+        "title": "Clause Classification",
+        "rawText": "Pick the Complex sentence:",
+        "contextTag": "Science Lab",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Students", "subjectHeadWord": "Students", "predicateText": "recorded readings until the timer beeped", "predicateHeadWord": "recorded" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which sentence is Complex?",
+      "imperativeOptions": [
+        { "id": "sp4-o1", "label": "Students recorded readings until the timer beeped.", "isCorrect": true, "feedback": "Exact! 'until the timer beeped' is a dependent time clause attached to the main clause." },
+        { "id": "sp4-o2", "label": "Students recorded readings and packed the beakers.", "isCorrect": false, "feedback": "Only one Subject ('Students') shares two verbs—that is a Simple sentence." },
+        { "id": "sp4-o3", "label": "The timer beeped, and the students packed the beakers.", "isCorrect": false, "feedback": "Two equal clauses linked by 'and' make a Compound sentence." }
+      ],
+      "successFeedback": "Mastery confirmed across Simple, Compound, and Complex structures!",
+      "hint": "Look for a subordinating connector followed by its own Subject + finite verb.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch2-scc", "src-pseb9-ch5-scc"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Sentence Structures Mastered!",
+    "celebrationMessage": "Mira, Arjun, and Śukaji turned the observatory's choppy strips into varied Simple, Compound, and Complex sentences!",
+    "learnedPoints": [
+      "Simple sentences contain exactly ONE Independent Clause (1 finite verb), even when opening with a participle or prepositional phrase.",
+      "Compound sentences join 2+ Independent Clauses of equal rank using ', + FANBOYS' or a semicolon (;).",
+      "Complex sentences pair 1 Independent Clause with 1+ Dependent Clauses introduced by subordinators or relative pronouns.",
+      "Always fix comma splices with a coordinator or subordinator, and never combine 'Although' with 'but/yet'."
+    ],
+    "restoredSectionLabel": "Cleanly combined Astronomy Club entries:",
+    "repairedMessages": [
+      "Seeing the bright planet, Arjun adjusted the brass telescope.",
+      "The clouds drifted away, and Jupiter shone clearly.",
+      "When the clouds cleared, Mira sketched four craters.",
+      "Although the chill was sharp, every observer stayed outside."
+    ],
+    "rewardLabel": "Clause Architect Badge"
+  }
+}

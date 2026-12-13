@@ -1,0 +1,779 @@
+{
+  "lessonId": "c10-lesson-clauses",
+  "missionId": "c9-mission-14",
+  "classLevel": 10,
+  "moduleId": "cat-sentence-clauses",
+  "moduleTitle": "Sentence Structure & Clauses",
+  "missionTitle": "Noun, Relative & Adverb Clauses",
+  "topic": "Functions of Subordinate Clauses: Noun (That/Wh-), Relative (Defining/Non-Defining) & Adverb Clauses",
+  "estimatedMinutes": 10,
+  "situationBrief": {
+    "title": "Sorting Archive Clues in the School Library",
+    "description": "Learn how one dependent clause acts as a Noun ('What?'), a Relative Adjective ('Which one?'), or an Adverb ('When / Why / How?').",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Decoding the Library Catalogue Cards",
+    "settingLabel": "School Archive & Library",
+    "previewSectionTitle": "Three Clause Jobs on One Desk",
+    "cardPreviewLabel": "Spot the role of each highlighted clause",
+    "scatteredFragments": [
+      "... that the solar cell worked.",
+      "... who designed the circuit ...",
+      "... before the library closed.",
+      "... which stood on the top shelf ..."
+    ],
+    "beats": [
+      {
+        "id": "cls-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Reads three cards starting with 'that' and 'who'",
+        "dialogue": "Wait a second, Arjun! All three dependent clauses start with hook words like 'that', 'who', or 'before', yet they behave completely differently inside each sentence!"
+      },
+      {
+        "id": "cls-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Tests swapping a clause with one word",
+        "dialogue": "Look! In 'Mira proved that the solar cell worked', the clause answers 'proved WHAT?'. In 'The student who designed the circuit smiled', it describes 'student'!",
+        "cardPreviewText": "Mira proved [something] vs The student [which one?] smiled."
+      },
+      {
+        "id": "cls-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Names the three subordinate clause roles",
+        "dialogue": "Brilliant test! Every subordinate clause plays one of three parts of speech: a Noun Clause (Subject/Object), a Relative Adjective Clause (describes a noun), or an Adverb Clause (tells when, why, or under what condition)."
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Identify Noun Clauses using the 'something' substitution test (Subject, Direct Object, or Complement roles) and keep statement word order inside embedded Wh-clauses.",
+      "Form Defining (no commas, who/which/that) and Non-Defining (commas required, never 'that') Relative Clauses accurately.",
+      "Recognise Adverb Clauses of Time, Reason, Purpose, Contrast, and Condition, and distinguish 'that' in Noun vs Relative clauses."
+    ],
+    "knowledgeOutcome": "Analyse library research notes, student inventions, and nature logs using clear syntactic tests."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od10-ch7-ch8",
+      "sourceTextbookId": "odisha-learn-practise-10",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - X",
+      "chapter": "Ch. 7 Noun & Relative Clauses (pp. 71-81) & Ch. 8 Adverb Clauses (pp. 82-89)",
+      "bookPages": "71-89",
+      "pdfPages": "77-95",
+      "provenance": "textbook-derived",
+      "note": "Teaches Noun clause roles, Defining vs Non-defining relative clauses, and Adverb clauses of time, reason, condition, and concession."
+    },
+    {
+      "id": "src-assam-ch7-ch8",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Ch. 7: Clauses (pp. 102-112) & Ch. 8: Clause Analysis (pp. 113-119)",
+      "bookPages": "102-119",
+      "pdfPages": "111-128",
+      "provenance": "textbook-derived",
+      "note": "Covers subordinate Noun, Adjective (Relative), and Adverb clauses plus clause parsing."
+    },
+    {
+      "id": "src-pseb9-ch5-clauses",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board (PSEB)",
+      "bookTitle": "A Practice Book of ENGLISH GRAMMAR & COMPOSITION (GRAMMAR IN USE) for Class IX",
+      "chapter": "Chapter 5: Simple and Complex Sentences",
+      "bookPages": "53-60",
+      "pdfPages": "59-66",
+      "provenance": "textbook-derived",
+      "note": "Covers Noun, Adjective, and Adverb clause identification and joining."
+    },
+    {
+      "id": "src-cls-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Three-Job Clause Substitution & Relative Comma Bridge",
+      "chapter": "Noun, Relative & Adverb Clauses",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Provides the 'Something' test for Noun Clauses, 'That' Noun vs Relative contrast, and embedded Wh-statement word order checks."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "pronoun-noun",
+    "conjunction-elements",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "cls-s1-noun",
+      "title": "Starter Sentence · Noun Clause as Object",
+      "rawText": "Arjun noticed that the solar meter worked steadily.",
+      "contextTag": "Science Archive",
+      "note": "'that the solar meter worked steadily' replaces a single noun ('something') as the Direct Object of 'noticed'.",
+      "tokens": [
+        { "id": "cl1-t1", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Student researcher.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cl1-t2", "text": "noticed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Observed.", "grammaticalRoleExplanation": "Transitive verb taking a Noun Clause as its Object." },
+        { "id": "cl1-t3", "text": "that", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Noun Clause Introducer", "meaningInSentence": "Introduces the fact.", "grammaticalRoleExplanation": "Subordinator opening the Noun Clause (cannot be replaced by 'which')." },
+        { "id": "cl1-t4", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies meter.", "grammaticalRoleExplanation": "Determiner inside Noun Clause." },
+        { "id": "cl1-t5", "text": "solar", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Sun-powered.", "grammaticalRoleExplanation": "Modifies 'meter'." },
+        { "id": "cl1-t6", "text": "meter", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Measuring gauge.", "grammaticalRoleExplanation": "Subject of the Noun Clause." },
+        { "id": "cl1-t7", "text": "worked", "category": "verb", "groupRole": "predicate", "roleLabel": "Clause Verb", "meaningInSentence": "Operated.", "grammaticalRoleExplanation": "Finite verb of the Noun Clause." },
+        { "id": "cl1-t8", "text": "steadily", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Without stopping.", "grammaticalRoleExplanation": "Modifies 'worked'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cl1-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cl1-t1"], "questionPrompt": "Who noticed?", "plainExplanation": "'Arjun' is the Main Subject.", "textbookRule": "Ask 'noticed WHAT?'—the entire clause answering 'what' is a Noun Clause.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] },
+        { "id": "cl1-pred", "role": "predicate", "label": "Verb + Noun Clause Object", "tokenIds": ["cl1-t2", "cl1-t3", "cl1-t4", "cl1-t5", "cl1-t6", "cl1-t7", "cl1-t8"], "questionPrompt": "What did Arjun notice?", "plainExplanation": "'that the solar meter worked steadily' fills the Object slot of 'noticed'.", "textbookRule": "A Noun Clause acts just like a noun (Subject, Object, or Complement).", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8", "src-cls-bridge"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Arjun", "subjectHeadWord": "Arjun", "predicateText": "noticed that the solar meter worked steadily.", "predicateHeadWord": "noticed", "patternNote": "S + V + Noun Clause (answers 'Arjun noticed WHAT?')." }
+    },
+    {
+      "id": "cls-s2-relative",
+      "title": "Starter Sentence · Defining Relative Clause",
+      "rawText": "The student who built the glider won first prize.",
+      "contextTag": "Science Fair",
+      "note": "'who built the glider' describes the noun 'student' (answers 'Which student?')—no commas because it defines exactly who won.",
+      "tokens": [
+        { "id": "cl2-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to student.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cl2-t2", "text": "student", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject Head-Noun", "meaningInSentence": "The creator.", "grammaticalRoleExplanation": "Antecedent noun described by 'who built the glider'." },
+        { "id": "cl2-t3", "text": "who", "category": "pronoun", "groupRole": "subject", "roleLabel": "Relative Pronoun", "meaningInSentence": "Refers back to 'student'.", "grammaticalRoleExplanation": "Subject relative pronoun for a person (never use 'which' for people)." },
+        { "id": "cl2-t4", "text": "built", "category": "verb", "groupRole": "subject", "roleLabel": "Clause Verb", "meaningInSentence": "Constructed.", "grammaticalRoleExplanation": "Finite verb inside relative clause." },
+        { "id": "cl2-t5", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to glider.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cl2-t6", "text": "glider", "category": "noun", "groupRole": "subject", "roleLabel": "Clause Object", "meaningInSentence": "Model plane.", "grammaticalRoleExplanation": "Object inside relative clause." },
+        { "id": "cl2-t7", "text": "won", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Earned.", "grammaticalRoleExplanation": "Main Predicate verb for Subject 'The student'." },
+        { "id": "cl2-t8", "text": "first", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Top rank.", "grammaticalRoleExplanation": "Modifies 'prize'." },
+        { "id": "cl2-t9", "text": "prize", "category": "noun", "groupRole": "predicate", "roleLabel": "Main Object", "meaningInSentence": "Award.", "grammaticalRoleExplanation": "Object of 'won'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cl2-subj", "role": "subject", "label": "Subject + Relative Clause", "tokenIds": ["cl2-t1", "cl2-t2", "cl2-t3", "cl2-t4", "cl2-t5", "cl2-t6"], "questionPrompt": "Which student won?", "plainExplanation": "'The student who built the glider' is the full expanded Subject.", "textbookRule": "A Defining Relative Clause narrows down which noun we mean and takes NO commas.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] },
+        { "id": "cl2-pred", "role": "predicate", "label": "Main Predicate", "tokenIds": ["cl2-t7", "cl2-t8", "cl2-t9"], "questionPrompt": "What did that student do?", "plainExplanation": "'won first prize.'", "textbookRule": "The main verb sits outside the relative clause.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] }
+      ],
+      "relationships": [
+        { "id": "cl2-r1", "type": "pronoun-noun", "label": "Relative pronoun refers to noun", "fromTokenIds": ["cl2-t3"], "toTokenIds": ["cl2-t2"], "explanation": "'who' refers to 'student' and sits directly after it.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "The student who built the glider", "subjectHeadWord": "student", "predicateText": "won first prize.", "predicateHeadWord": "won", "patternNote": "Noun ('student') + Defining Relative Clause ('who built the glider') + Main Verb." }
+    },
+    {
+      "id": "cls-s3-nondefining",
+      "title": "Compare · Non-Defining Relative Clause",
+      "rawText": "Dr. Vikram, who led the robotics club, praised our glider.",
+      "contextTag": "Science Fair",
+      "note": "Because 'Dr. Vikram' already names a specific person, ', who led the robotics club,' is extra information enclosed in commas (and NEVER uses 'that').",
+      "tokens": [
+        { "id": "cl3-t1", "text": "Dr.", "category": "noun", "groupRole": "subject", "roleLabel": "Title", "meaningInSentence": "Honorific.", "grammaticalRoleExplanation": "Part of proper name." },
+        { "id": "cl3-t2", "text": "Vikram", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Proper Noun Subject", "meaningInSentence": "Club mentor.", "grammaticalRoleExplanation": "Already uniquely identified proper noun.", "punctuationAfter": "," },
+        { "id": "cl3-t3", "text": "who", "category": "pronoun", "groupRole": "subject", "roleLabel": "Non-Defining Relative", "meaningInSentence": "Adds extra detail about Dr. Vikram.", "grammaticalRoleExplanation": "Use 'who/which'—never 'that'—after commas." },
+        { "id": "cl3-t4", "text": "led", "category": "verb", "groupRole": "subject", "roleLabel": "Clause Verb", "meaningInSentence": "Guided.", "grammaticalRoleExplanation": "Verb inside extra clause." },
+        { "id": "cl3-t5", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Specifies club.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cl3-t6", "text": "robotics", "category": "noun", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Club topic.", "grammaticalRoleExplanation": "Modifies 'club'." },
+        { "id": "cl3-t7", "text": "club", "category": "noun", "groupRole": "subject", "roleLabel": "Clause Object", "meaningInSentence": "Team.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "," },
+        { "id": "cl3-t8", "text": "praised", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Commended.", "grammaticalRoleExplanation": "Main verb." },
+        { "id": "cl3-t9", "text": "our", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Belonging to us.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cl3-t10", "text": "glider", "category": "noun", "groupRole": "predicate", "roleLabel": "Main Object", "meaningInSentence": "Model glider.", "grammaticalRoleExplanation": "Direct object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cl3-subj", "role": "subject", "label": "Subject + Extra Clause", "tokenIds": ["cl3-t1", "cl3-t2", "cl3-t3", "cl3-t4", "cl3-t5", "cl3-t6", "cl3-t7"], "questionPrompt": "Who praised it?", "plainExplanation": "'Dr. Vikram'—with extra note ', who led the robotics club,'.", "textbookRule": "Non-defining relative clauses take commas on both sides and never use 'that'.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] },
+        { "id": "cl3-pred", "role": "predicate", "label": "Main Predicate", "tokenIds": ["cl3-t8", "cl3-t9", "cl3-t10"], "questionPrompt": "What did he do?", "plainExplanation": "'praised our glider.'", "textbookRule": "Removing the comma-wrapped clause still leaves a complete, clear sentence.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Dr. Vikram, who led the robotics club,", "subjectHeadWord": "Vikram", "predicateText": "praised our glider.", "predicateHeadWord": "praised", "patternNote": "Proper Noun + , Non-Defining Relative Clause ('who/which', never 'that') , + Main Predicate." }
+    },
+    {
+      "id": "cls-s4-adverb",
+      "title": "Starter Sentence · Adverb Clause of Reason & Purpose",
+      "rawText": "Mira watered the seedlings early so that the roots stayed cool.",
+      "contextTag": "Eco Garden",
+      "note": "'so that the roots stayed cool' modifies the verb 'watered'—explaining WHY / FOR WHAT PURPOSE Mira watered early.",
+      "tokens": [
+        { "id": "cl4-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Gardener.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cl4-t2", "text": "watered", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Gave water.", "grammaticalRoleExplanation": "Verb modified by the Adverb Clause." },
+        { "id": "cl4-t3", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies seedlings.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cl4-t4", "text": "seedlings", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Young plants.", "grammaticalRoleExplanation": "Direct object." },
+        { "id": "cl4-t5", "text": "early", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Time.", "grammaticalRoleExplanation": "Adverb of time." },
+        { "id": "cl4-t6", "text": "so", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Purpose Link", "meaningInSentence": "Part of 'so that'.", "grammaticalRoleExplanation": "Introduces Adverb Clause of Purpose." },
+        { "id": "cl4-t7", "text": "that", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Purpose Link", "meaningInSentence": "Completes 'so that'.", "grammaticalRoleExplanation": "Paired purpose subordinator." },
+        { "id": "cl4-t8", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies roots.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cl4-t9", "text": "roots", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Plant roots.", "grammaticalRoleExplanation": "Subject of Adverb Clause." },
+        { "id": "cl4-t10", "text": "stayed", "category": "verb", "groupRole": "predicate", "roleLabel": "Clause Verb", "meaningInSentence": "Remained.", "grammaticalRoleExplanation": "Finite verb of Adverb Clause." },
+        { "id": "cl4-t11", "text": "cool", "category": "adjective", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Fresh and cool.", "grammaticalRoleExplanation": "Complement.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cl4-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cl4-t1"], "questionPrompt": "Who watered?", "plainExplanation": "'Mira'.", "textbookRule": "Adverb clauses modify verbs, adjectives, or adverbs.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] },
+        { "id": "cl4-pred", "role": "predicate", "label": "Main Action + Adverb Clause", "tokenIds": ["cl4-t2", "cl4-t3", "cl4-t4", "cl4-t5", "cl4-t6", "cl4-t7", "cl4-t8", "cl4-t9", "cl4-t10", "cl4-t11"], "questionPrompt": "For what purpose did she water early?", "plainExplanation": "'so that the roots stayed cool' answers Why / Purpose.", "textbookRule": "Adverb clauses express Time, Place, Reason, Purpose, Result, or Concession.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch7-ch8"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "watered the seedlings early so that the roots stayed cool.", "predicateHeadWord": "watered", "patternNote": "Main Clause + Adverb Clause of Purpose ('so that...')." }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "cls-step-01",
+      "stepNumber": 1,
+      "type": "introduce-objective",
+      "visualMode": "plain-sentence",
+      "title": "One Dependent Clause, Three Jobs",
+      "badgeLabel": "Topic 1 · Clause Roles",
+      "shortPrompt": "Look at WHAT the dependent clause does in the sentence—not just its starting word!",
+      "explanation": "Notice how 'that' can start a Noun Clause OR a Relative Clause. Asking 'What?' vs 'Which noun?' vs 'When/Why?' separates all three instantly.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "cls-s1-noun",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-assam-ch7-ch8"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 1 · The Function Test",
+        "whyItWorks": "Subordinate clauses borrow the job of single words: a Noun slot, an Adjective modifier on a noun, or an Adverb modifier on a verb.",
+        "ruleSummary": "Noun Clause = answers 'What/Who?'; Relative Clause = describes a noun ('Which?'); Adverb Clause = answers 'When/Why/How?'.",
+        "keyTerms": [
+          { "term": "Noun Clause", "meaning": "Acts like a noun (Subject, Object, or Complement)." },
+          { "term": "Relative (Adjective) Clause", "meaning": "Follows and describes a noun ('who, which, that, whose')." },
+          { "term": "Adverb Clause", "meaning": "Modifies a verb (Time, Reason, Purpose, Contrast, Condition)." }
+        ],
+        "segments": [
+          { "label": "Noun Clause", "text": "that the solar meter worked", "tone": "object", "subLabel": "Answers 'What?'" },
+          { "label": "Relative Clause", "text": "who built the glider", "tone": "complement", "subLabel": "Describes 'student'" },
+          { "label": "Adverb Clause", "text": "so that roots stayed cool", "tone": "adverbial", "subLabel": "Tells 'Why / Purpose'" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "I know where Arjun kept the compass.",
+            "highlightBadge": "Noun Clause",
+            "stepByStep": "1) Ask 'I know WHAT?' -> 'where Arjun kept the compass'. 2) It can swap with 'something'!",
+            "whyCorrect": "Even though 'where' sounds like place, here the whole clause is the Direct Object of 'know'."
+          },
+          {
+            "level": "Medium",
+            "sentence": "The shelf where Arjun kept the compass is locked.",
+            "highlightBadge": "Relative Clause",
+            "stepByStep": "1) Look directly before 'where': the noun 'shelf'. 2) The clause identifies WHICH shelf.",
+            "whyCorrect": "When a clause describes a noun right in front of it, it is a Relative Clause."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cls-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "Noun Clauses & the 'Something' Test",
+      "badgeLabel": "Topic 2 · Noun Clauses",
+      "shortPrompt": "Replace the suspect clause with the word 'something'—if the sentence stays grammatical, it is a Noun Clause!",
+      "explanation": "'Arjun noticed [something]' -> 'Arjun noticed [that the solar meter worked steadily]'. Noun Clauses can even stand as the Subject!",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "cls-s1-noun",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-cls-bridge"],
+      "clausePatternData": {
+        "mode": "independent-vs-dependent",
+        "categoryBadge": "Topic 2 · Noun Clauses in Action",
+        "whyItWorks": "Noun Clauses open with 'that', 'whether/if', or Wh-words ('what, why, how, who, where') and fill Subject, Object, or Complement positions.",
+        "ruleSummary": "If a clause swaps cleanly with 'something' or 'it', it is a Noun Clause.",
+        "segments": [
+          { "label": "Main Subject", "text": "Arjun", "tone": "subject", "subLabel": "Who" },
+          { "label": "Main Verb", "text": "noticed", "tone": "verb", "subLabel": "Action" },
+          { "label": "Noun Clause Object", "text": "that the solar meter worked steadily.", "tone": "object", "subLabel": "Replaces 'something'" }
+        ],
+        "relationDiagram": {
+          "relationType": "dependent",
+          "leftLabel": "Main Clause Frame",
+          "leftText": "Arjun noticed [something]",
+          "connectorLabel": "filled by",
+          "rightLabel": "Noun Clause",
+          "rightText": "that the solar meter worked steadily.",
+          "caption": "Removing the Noun Clause leaves 'Arjun noticed ___' incomplete!"
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "What Mira painted won a gold star.",
+            "highlightBadge": "Subject Noun Clause",
+            "stepByStep": "1) '[Something] won a gold star.' 2) 'What Mira painted' sits in the Subject slot before 'won'.",
+            "whyCorrect": "Noun Clauses can act as the whole Subject."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "The truth is that regular practice builds confidence.",
+            "highlightBadge": "Complement Noun Clause",
+            "stepByStep": "1) Follows linking verb 'is'. 2) Renames 'The truth'.",
+            "whyCorrect": "Noun Clauses also follow 'be' as Subject Complements."
+          }
+        ]
+      },
+      "checkpointData": {
+        "topicLabel": "Noun Clause Check",
+        "prompt": "In 'Whether we cycle or walk depends on the weather', what role does the bolded opening clause 'Whether we cycle or walk' play?",
+        "options": [
+          { "id": "cls2-a", "label": "Noun Clause acting as the Subject of 'depends'", "isCorrect": true, "explanation": "Yes! '[It] depends on the weather'—the entire clause sits in the Subject slot." },
+          { "id": "cls2-b", "label": "Relative Clause modifying 'weather'", "isCorrect": false, "explanation": "'weather' appears at the end; this opening clause answers 'WHAT depends?'." }
+        ]
+      }
+    },
+    {
+      "id": "cls-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "relationship-arcs",
+      "title": "Relative Clauses: Who, Which, That, Whose",
+      "badgeLabel": "Topic 3 · Relative Clauses",
+      "shortPrompt": "A Relative Clause sits right after a noun (its antecedent) and modifies it like an adjective.",
+      "explanation": "Match the linker to the noun: 'who/whom/whose' for people, 'which' for things, and 'that' in defining clauses for either.",
+      "characterId": "mira",
+      "characterExpression": "curious",
+      "sentenceId": "cls-s2-relative",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-assam-ch7-ch8"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 3 · Matching Antecedents",
+        "whyItWorks": "Because the relative pronoun stands in for the noun right before it, you should NEVER repeat 'he/she/it' later inside the same relative clause!",
+        "ruleSummary": "Place a Relative Clause directly beside its noun, and match 'who' (people), 'which' (things), 'whose' (possession), or 'that' (defining).",
+        "segments": [
+          { "label": "Antecedent Noun", "text": "The student", "tone": "subject", "subLabel": "Person" },
+          { "label": "Relative Clause", "text": "who built the glider", "tone": "dependent", "subLabel": "Describes 'student'" },
+          { "label": "Main Predicate", "text": "won first prize.", "tone": "verb", "subLabel": "Main action" }
+        ],
+        "commonMistake": {
+          "incorrectText": "The student who he built the glider won first prize.",
+          "correctText": "The student who built the glider won first prize.",
+          "whyWrong": "'who' already acts as the subject inside the relative clause—never add 'he/she/it' beside it!"
+        }
+      }
+    },
+    {
+      "id": "cls-step-04",
+      "stepNumber": 4,
+      "type": "compare-example",
+      "visualMode": "compare-dual",
+      "title": "Defining vs Non-Defining Relative Clauses",
+      "badgeLabel": "Topic 4 · Commas & 'That'",
+      "shortPrompt": "Does the clause identify WHICH noun (Defining = NO commas) or give extra side-info about an already known noun (Non-Defining = COMMAS)?",
+      "explanation": "Compare 'The student who built the glider...' (needed ID, no commas) with 'Dr. Vikram, who led the robotics club,...' (extra side note, commas, never 'that').",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "cls-s2-relative",
+      "comparisonSentenceId": "cls-s3-nondefining",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 4 · The Comma & 'That' Rule",
+        "whyItWorks": "Commas act like parentheses around Non-Defining clauses: you could lift the clause out and still know exactly who 'Dr. Vikram' is.",
+        "ruleSummary": "Defining = essential (no commas, 'that' allowed). Non-defining = extra info (use commas, NEVER 'that').",
+        "segments": [
+          { "label": "Defining (Essential)", "text": "The student who built the glider won.", "tone": "independent", "subLabel": "No commas; 'that' OK" },
+          { "label": "Non-Defining (Extra)", "text": "Dr. Vikram, who led the club, smiled.", "tone": "linker", "subLabel": "Commas required; NO 'that'" }
+        ],
+        "commonMistake": {
+          "incorrectText": "My father, that teaches physics, loves star charts.",
+          "correctText": "My father, who teaches physics, loves star charts.",
+          "whyWrong": "In Non-Defining clauses set off by commas, use 'who' or 'which'—never 'that'."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Relative Comma Check",
+        "prompt": "Which sentence punctuates a Non-Defining Relative Clause accurately?",
+        "options": [
+          { "id": "cls4-a", "label": "Mount Abu, which has an infrared observatory, sits in Rajasthan.", "isCorrect": true, "explanation": "Correct! 'Mount Abu' is a unique proper noun, so the extra clause takes commas and uses 'which' (not 'that')." },
+          { "id": "cls4-b", "label": "Mount Abu, that has an infrared observatory, sits in Rajasthan.", "isCorrect": false, "explanation": "Never use 'that' inside a comma-separated Non-Defining Relative Clause." }
+        ]
+      }
+    },
+    {
+      "id": "cls-step-05",
+      "stepNumber": 5,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Adverb Clauses: Time, Reason, Purpose & Concession",
+      "badgeLabel": "Topic 5 · Adverb Clauses",
+      "shortPrompt": "Adverb Clauses tell WHEN, WHERE, WHY, HOW, or UNDER WHAT CONDITION the main action happens.",
+      "explanation": "Most Adverb Clauses are movable! Put them at the end without a comma, or move them to the front with a comma.",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "cls-s4-adverb",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-assam-ch7-ch8"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Adverbial Roles",
+        "whyItWorks": "Unlike Relative Clauses (glued right after a noun) and Noun Clauses (locked into Subject/Object slots), Adverb Clauses float cleanly to the front or back of a sentence.",
+        "ruleSummary": "Adverb Clauses modify verbs using time ('when/until'), reason ('because/since'), purpose ('so that'), or concession ('although').",
+        "segments": [
+          { "label": "Main Clause", "text": "Mira watered the seedlings early", "tone": "independent", "subLabel": "Main action" },
+          { "label": "Adverb Clause (Purpose)", "text": "so that the roots stayed cool.", "tone": "adverbial", "subLabel": "Answers 'Why?'" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Before the sun grew hot, the team finished weeding.",
+            "highlightBadge": "Time (Fronted)",
+            "stepByStep": "1) 'Before the sun grew hot,' tells WHEN. 2) Comma follows the fronted Adverb Clause.",
+            "whyCorrect": "Answers 'When did they finish weeding?'."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Although the tray looked heavy, Gyan lifted it easily.",
+            "highlightBadge": "Concession",
+            "stepByStep": "1) 'Although...' gives a surprising obstacle. 2) Modifies the main outcome.",
+            "whyCorrect": "Expresses concession without adding 'but'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cls-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "Word Order Inside Noun Clauses",
+      "badgeLabel": "Topic 6 · Word Order Trap",
+      "shortPrompt": "Inside a Noun Clause (embedded question), keep statement order: Subject BEFORE Verb!",
+      "explanation": "Direct questions flip Verb before Subject ('Where is the library?'), but embedded Noun Clauses flip back to Subject before Verb ('Tell me where the library is.').",
+      "characterId": "gyan",
+      "characterExpression": "thinking",
+      "sentenceId": "cls-s1-noun",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-cls-bridge", "src-od10-ch7-ch8"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 6 · Embedded Noun Clause Order",
+        "whyItWorks": "Because the whole sentence is already a statement or polite request ('Tell me...'), the inner Noun Clause stays in Subject + Verb statement order without 'do/does/did'.",
+        "ruleSummary": "In Noun Clauses beginning with Wh-words, place Subject before Verb and end with a full stop if the outer clause is a statement.",
+        "segments": [
+          { "label": "Outer Prompt", "text": "Tell me", "tone": "independent", "subLabel": "Main clause" },
+          { "label": "Wh-Linker", "text": "where", "tone": "linker", "subLabel": "Question word" },
+          { "label": "Subject + Verb", "text": "the science shelf is.", "tone": "object", "subLabel": "Statement order" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Do you know where is the science shelf?",
+          "correctText": "Do you know where the science shelf is?",
+          "whyWrong": "Only the outer question ('Do you know...?') inverts; the inner Noun Clause keeps 'the science shelf' before 'is'."
+        }
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "cls-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Relative Pronoun",
+      "instruction": "Tap the relative pronoun that links the descriptive clause back to 'The telescope'.",
+      "hint": "Find the pronoun standing right after 'telescope'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch7-ch8"],
+      "targetRole": "subject",
+      "sentence": {
+        "id": "cls-lab-a-s1",
+        "title": "Observatory Lens",
+        "rawText": "The telescope which Mira polished focuses crisply.",
+        "contextTag": "Science Archive",
+        "tokens": [
+          { "id": "ca-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to telescope.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "ca-t2", "text": "telescope", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Antecedent Noun", "meaningInSentence": "Optical tool.", "grammaticalRoleExplanation": "Main Subject noun." },
+          { "id": "ca-t3", "text": "which", "category": "pronoun", "groupRole": "subject", "roleLabel": "Relative Pronoun", "meaningInSentence": "Refers to 'telescope'.", "grammaticalRoleExplanation": "Introduces the Relative Clause describing 'telescope'." },
+          { "id": "ca-t4", "text": "Mira", "category": "noun", "groupRole": "subject", "roleLabel": "Clause Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject inside relative clause." },
+          { "id": "ca-t5", "text": "polished", "category": "verb", "groupRole": "subject", "roleLabel": "Clause Verb", "meaningInSentence": "Cleaned.", "grammaticalRoleExplanation": "Verb inside relative clause." },
+          { "id": "ca-t6", "text": "focuses", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Shows clearly.", "grammaticalRoleExplanation": "Main finite verb." },
+          { "id": "ca-t7", "text": "crisply", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Sharply.", "grammaticalRoleExplanation": "Modifies 'focuses'.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "ca-g1", "role": "subject", "label": "Expanded Subject", "tokenIds": ["ca-t1", "ca-t2", "ca-t3", "ca-t4", "ca-t5"], "questionPrompt": "Which telescope?", "plainExplanation": "'which' introduces the relative clause.", "textbookRule": "Relative pronouns introduce adjective clauses after nouns.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch7-ch8"] },
+          { "id": "ca-g2", "role": "predicate", "label": "Main Predicate", "tokenIds": ["ca-t6", "ca-t7"], "questionPrompt": "Action?", "plainExplanation": "'focuses crisply.'", "textbookRule": "Main Predicate.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch7-ch8"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The telescope which Mira polished", "subjectHeadWord": "telescope", "predicateText": "focuses crisply.", "predicateHeadWord": "focuses" }
+      },
+      "correctTokenIds": ["ca-t3"],
+      "correctTitle": "Relative Pronoun Found!",
+      "incorrectTitle": "Look After the Noun",
+      "correctFeedback": "Spot on! 'which' connects 'Mira polished' directly to the thing noun 'telescope'.",
+      "incorrectFeedback": "Tap the relative pronoun ('which') directly after 'The telescope'.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "cls-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Sort Noun, Relative & Adverb Clauses",
+      "instruction": "Read the bracketed clause in each item and sort it by its grammatical job.",
+      "hint": "Swaps with 'something' = Noun. Describes a noun right before it = Relative. Tells when/why/condition = Adverb.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-assam-ch7-ch8"],
+      "promptText": "Which kind of subordinate clause is highlighted?",
+      "categories": [
+        { "id": "noun", "label": "Noun Clause", "helperText": "Acts as Subject / Object", "tone": "sky" },
+        { "id": "relative", "label": "Relative Clause", "helperText": "Describes a noun", "tone": "subject" },
+        { "id": "adverb", "label": "Adverb Clause", "helperText": "Tells when / why / condition", "tone": "predicate" }
+      ],
+      "items": [
+        { "id": "cb-1", "text": "Arjun believes [that daily practice helps].", "correctCategory": "noun", "explanation": "Swaps with 'something' ('Arjun believes something')—Direct Object Noun Clause." },
+        { "id": "cb-2", "text": "The book [that sits on the desk] is mine.", "correctCategory": "relative", "explanation": "Describes the noun 'book' right before it." },
+        { "id": "cb-3", "text": "We stayed indoors [because hail fell].", "correctCategory": "adverb", "explanation": "Tells WHY we stayed indoors—Adverb Clause of Reason." },
+        { "id": "cb-4", "text": "[What she discovered] amazed the teacher.", "correctCategory": "noun", "explanation": "Acts as the Subject of 'amazed' ('[It] amazed the teacher')." },
+        { "id": "cb-5", "text": "The mentor [who guided our team] arrived.", "correctCategory": "relative", "explanation": "Describes the person noun 'mentor'." },
+        { "id": "cb-6", "text": "[When the bell rang], everyone stood up.", "correctCategory": "adverb", "explanation": "Tells WHEN everyone stood up—Adverb Clause of Time." }
+      ],
+      "completeFeedback": "Superb analysis! Using the job test lets you identify Noun, Relative, and Adverb clauses effortlessly.",
+      "incorrectFeedback": "Ask whether the clause replaces 'something' (Noun), describes a noun beside it (Relative), or answers When/Why (Adverb)."
+    },
+    {
+      "id": "cls-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build an Embedded Noun Clause",
+      "instruction": "Arrange the tiles with clean statement word order inside the Noun Clause.",
+      "hint": "Keep 'the compass' BEFORE 'is.' after 'where'!",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-cls-bridge", "src-od10-ch7-ch8"],
+      "promptContext": "Ask politely while keeping embedded statement word order.",
+      "tiles": [
+        { "id": "cc-t5", "text": "is.", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-t2", "text": "me", "groupRole": "predicate", "category": "pronoun" },
+        { "id": "cc-t4", "text": "the", "groupRole": "predicate", "category": "determiner" },
+        { "id": "cc-t1", "text": "Tell", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-t6", "text": "compass", "groupRole": "predicate", "category": "noun" },
+        { "id": "cc-t3", "text": "where", "groupRole": "predicate", "category": "conjunction" }
+      ],
+      "correctOrderIds": ["cc-t1", "cc-t2", "cc-t3", "cc-t4", "cc-t6", "cc-t5"],
+      "subjectText": "(You)",
+      "predicateText": "Tell me where the compass is.",
+      "part1Label": "Understood Subject",
+      "part2Label": "Verb + Noun Clause",
+      "correctTitle": "Noun Clause Built!",
+      "incorrectTitle": "Check Statement Order",
+      "correctFeedback": "Exact! Embedded Wh-clauses place the Subject ('the compass') before the verb ('is.').",
+      "incorrectFeedback": "Remember statement order inside 'where ...': put 'the compass' before 'is.'."
+    },
+    {
+      "id": "cls-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Match Relative Pronouns to Nouns",
+      "instruction": "Tap at least two relative connectors to see how they introduce different details about 'the student'.",
+      "hint": "Try 'who' (subject for people) and 'whose' (possession).",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch7-ch8"],
+      "beforeText": "The student",
+      "afterText": "project won the science medal smiled proudly.",
+      "originalWord": "whose",
+      "slotGroupRole": "subject",
+      "slotLabel": "Relative Connector",
+      "options": [
+        { "id": "cd-1", "word": "whose", "category": "pronoun", "meaningEffect": "Shows possession ('the student's project won').", "roleImpactNote": "Possessive relative pronoun—fits directly before noun 'project'!", "isGrammatical": true },
+        { "id": "cd-2", "word": "who", "category": "pronoun", "meaningEffect": "Would need a verb next, not 'project'—ungrammatical right before 'project'!", "roleImpactNote": "Subject pronoun ('who built') cannot modify 'project' directly.", "isGrammatical": false },
+        { "id": "cd-3", "word": "which", "category": "pronoun", "meaningEffect": "Cannot refer to a person ('The student')!", "roleImpactNote": "'which' refers to things, not people.", "isGrammatical": false }
+      ],
+      "takeaway": "'whose' shows possession before a noun ('whose project'), whereas 'who' stands in for the person directly before a verb!"
+    },
+    {
+      "id": "cls-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Choose the Right Non-Defining Linker",
+      "instruction": "Complete this comma-separated Non-Defining Relative Clause.",
+      "hint": "Notice the commas around the extra clause and the thing noun 'Jaipur Observatory'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8"],
+      "sentenceBeforeBlank": "Jantar Mantar in Jaipur,",
+      "sentenceAfterBlank": "holds huge stone sundials, attracts students every winter.",
+      "missingRole": "subject",
+      "correctTitle": "Non-Defining Clause Linked!",
+      "incorrectTitle": "Remember the Comma Rule",
+      "options": [
+        { "id": "ce-1", "text": "which", "isCorrect": true, "feedback": "Spot on! A comma-set Non-Defining clause about a place/thing uses 'which', never 'that'." },
+        { "id": "ce-2", "text": "that", "isCorrect": false, "feedback": "Never use 'that' inside a Non-Defining Relative Clause between commas!" },
+        { "id": "ce-3", "text": "who", "isCorrect": false, "feedback": "'who' is used for people, whereas Jantar Mantar is a monument." },
+        { "id": "ce-4", "text": "what", "isCorrect": false, "feedback": "'what' means 'the thing that' and does not follow an explicit noun like 'Jantar Mantar'." }
+      ]
+    },
+    {
+      "id": "cls-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Remove the Duplicate Pronoun",
+      "instruction": "Spot the grammar slip inside this Relative Clause and pick the clean fix.",
+      "hint": "Check if a pronoun repeats the work already done by 'that'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-cls-bridge"],
+      "draftBadgeLabel": "Broken Relative Draft",
+      "repairedBadgeLabel": "Clean Relative Clause",
+      "brokenSentence": "The seedling that we planted it yesterday sprouted a leaf.",
+      "repairedSentence": "The seedling that we planted yesterday sprouted a leaf.",
+      "question": "Why does the draft sentence need repair?",
+      "correctTitle": "Duplicate Pronoun Removed!",
+      "incorrectTitle": "Look Inside the Relative Clause",
+      "options": [
+        { "id": "cf-1", "label": "Remove 'it' because 'that' already represents 'The seedling' as the object of 'planted'.", "isCorrect": true, "feedback": "Spot on! Relative pronouns ('that/which/who') already fill the noun slot inside the clause." },
+        { "id": "cf-2", "label": "Change 'sprouted' to 'sprout'.", "isCorrect": false, "feedback": "'sprouted' matches past time ('yesterday') cleanly." },
+        { "id": "cf-3", "label": "Put commas around 'yesterday'.", "isCorrect": false, "feedback": "Adding commas does not remove the extra pronoun 'it'." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "cls-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Noun Clause vs Relative Clause ('that')",
+      "instruction": "First tap the word 'that', then classify the clause it introduces.",
+      "sentence": {
+        "id": "cls-p1",
+        "title": "Lab Result",
+        "rawText": "Mira proved that the rainwater filter worked.",
+        "contextTag": "Eco Lab",
+        "tokens": [
+          { "id": "cp1-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject." },
+          { "id": "cp1-t2", "text": "proved", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Demonstrated.", "grammaticalRoleExplanation": "Transitive verb." },
+          { "id": "cp1-t3", "text": "that", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Subordinator", "meaningInSentence": "Introduces fact.", "grammaticalRoleExplanation": "Introduces the Noun Clause answering 'proved WHAT?'." },
+          { "id": "cp1-t4", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "cp1-t5", "text": "rainwater", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Type of filter.", "grammaticalRoleExplanation": "Modifier." },
+          { "id": "cp1-t6", "text": "filter", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Filter.", "grammaticalRoleExplanation": "Subject of Noun Clause." },
+          { "id": "cp1-t7", "text": "worked", "category": "verb", "groupRole": "predicate", "roleLabel": "Clause Verb", "meaningInSentence": "Succeeded.", "grammaticalRoleExplanation": "Verb of Noun Clause.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "cp1-g1", "role": "subject", "label": "Subject", "tokenIds": ["cp1-t1"], "questionPrompt": "Who proved?", "plainExplanation": "Mira", "textbookRule": "Main Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch7-ch8"] },
+          { "id": "cp1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["cp1-t2", "cp1-t3", "cp1-t4", "cp1-t5", "cp1-t6", "cp1-t7"], "questionPrompt": "What did Mira prove?", "plainExplanation": "that the rainwater filter worked.", "textbookRule": "Noun Clause Object.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch7-ch8"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "proved that the rainwater filter worked.", "predicateHeadWord": "proved" }
+      },
+      "subjectTokenIds": ["cp1-t1"],
+      "predicateTokenIds": ["cp1-t2", "cp1-t3", "cp1-t4", "cp1-t5", "cp1-t6", "cp1-t7"],
+      "targetTokenIds": ["cp1-t3"],
+      "targetPrompt": "Step 1: Tap the connector word 'that'",
+      "imperativeQuestion": "What kind of clause does 'that' introduce here?",
+      "imperativeOptions": [
+        { "id": "cp1-o1", "label": "Noun Clause (answers 'proved WHAT?' and has no noun directly before 'that')", "isCorrect": true, "feedback": "Spot on! 'proved' is a verb, not a noun—'Mira proved [something]' confirms it is a Noun Clause." },
+        { "id": "cp1-o2", "label": "Relative Clause (describes 'proved')", "isCorrect": false, "feedback": "Relative Clauses describe nouns; 'proved' is a verb." }
+      ],
+      "successFeedback": "Sharp test! Verb + 'that ...' = Noun Clause; Noun + 'that ...' = Relative Clause.",
+      "hint": "Check the word right before 'that'—is 'proved' a noun or a verb?",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch7-ch8", "src-cls-bridge"]
+    },
+    {
+      "id": "cls-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Non-Defining Clause Rule",
+      "instruction": "Choose the sentence that follows the Non-Defining Relative Clause rules.",
+      "sentence": {
+        "id": "cls-p2",
+        "title": "Archive Bio",
+        "rawText": "Select the grammatically correct sentence:",
+        "contextTag": "Library",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Kalpana Chawla, who inspired millions,", "subjectHeadWord": "Chawla", "predicateText": "studied aerospace engineering.", "predicateHeadWord": "studied" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which sentence punctuates and introduces the extra clause correctly?",
+      "imperativeOptions": [
+        { "id": "cp2-o1", "label": "Dr. Kalam, who inspired young scientists, loved teaching.", "isCorrect": true, "feedback": "Correct! Commas surround the extra clause, and 'who' (not 'that') refers to a person." },
+        { "id": "cp2-o2", "label": "Dr. Kalam, that inspired young scientists, loved teaching.", "isCorrect": false, "feedback": "Never use 'that' in a comma-separated Non-Defining Relative Clause." }
+      ],
+      "successFeedback": "Exact! Proper nouns take commas and 'who/which', never 'that'.",
+      "hint": "Never place 'that' after a comma in a Non-Defining clause.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8"]
+    },
+    {
+      "id": "cls-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Embedded Question Word Order",
+      "instruction": "Pick the sentence with clean Noun Clause word order.",
+      "sentence": {
+        "id": "cls-p3",
+        "title": "Archive Desk",
+        "rawText": "Complete: 'Can you explain ___'",
+        "contextTag": "Library",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "you", "subjectHeadWord": "you", "predicateText": "can explain why stars twinkle?", "predicateHeadWord": "explain" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which ending keeps the Noun Clause grammatical?",
+      "imperativeOptions": [
+        { "id": "cp3-o1", "label": "...why stars twinkle?", "isCorrect": true, "feedback": "Spot on! Inside the Noun Clause, Subject ('stars') comes before Verb ('twinkle'), without extra 'do'." },
+        { "id": "cp3-o2", "label": "...why do stars twinkle?", "isCorrect": false, "feedback": "'Can you explain...' already inverted the outer question—keep statement order inside 'why stars twinkle'." }
+      ],
+      "successFeedback": "Statement order inside embedded Wh-clauses mastered!",
+      "hint": "Keep Subject before Verb after 'why' when an outer question already exists.",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-cls-bridge"]
+    },
+    {
+      "id": "cls-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Spot the Adverb Clause Type",
+      "instruction": "Identify the meaning of the Adverb Clause in this sentence.",
+      "sentence": {
+        "id": "cls-p4",
+        "title": "Garden Care",
+        "rawText": "We mulched the soil so that moisture would stay inside.",
+        "contextTag": "Eco Garden",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "We", "subjectHeadWord": "We", "predicateText": "mulched the soil so that moisture would stay inside.", "predicateHeadWord": "mulched" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "What kind of Adverb Clause is 'so that moisture would stay inside'?",
+      "imperativeOptions": [
+        { "id": "cp4-o1", "label": "Adverb Clause of Purpose (explains the goal of mulching)", "isCorrect": true, "feedback": "Correct! 'so that...' signals the intended purpose." },
+        { "id": "cp4-o2", "label": "Adverb Clause of Time", "isCorrect": false, "feedback": "Time clauses answer 'When?' with words like 'when, before, until'." }
+      ],
+      "successFeedback": "All three subordinate clause roles mastered!",
+      "hint": "Ask whether 'so that...' tells WHEN or FOR WHAT GOAL.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch7-ch8"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Subordinate Clauses Decoded!",
+    "celebrationMessage": "Mira, Arjun, and Śukaji sorted every archive card—distinguishing Noun, Relative, and Adverb clauses by the exact job each one performs!",
+    "learnedPoints": [
+      "Noun Clauses fill Subject, Object, or Complement slots and swap cleanly with 'something' (keeping Subject before Verb in Wh-clauses).",
+      "Relative Clauses follow and describe a noun using 'who/whose' (people), 'which' (things), or 'that' (defining only).",
+      "Defining Relative Clauses need NO commas; Non-Defining Relative Clauses require commas and NEVER use 'that'.",
+      "Adverb Clauses modify verbs for Time, Reason, Purpose, Contrast, or Condition and take a comma when placed at the start."
+    ],
+    "restoredSectionLabel": "Indexed library clause models:",
+    "repairedMessages": [
+      "Arjun noticed that the solar meter worked steadily.",
+      "The student who built the glider won first prize.",
+      "Dr. Vikram, who led the robotics club, praised our glider.",
+      "Mira watered the seedlings early so that the roots stayed cool."
+    ],
+    "rewardLabel": "Clause Analyst Star"
+  }
+}

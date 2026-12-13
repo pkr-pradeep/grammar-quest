@@ -1,0 +1,774 @@
+{
+  "lessonId": "c9-lesson-negatives-interrogatives",
+  "missionId": "c9-mission-16",
+  "classLevel": 9,
+  "moduleId": "cat-sentence-clauses",
+  "moduleTitle": "Sentence Structure & Clauses",
+  "missionTitle": "Negatives, Interrogatives & Transformations",
+  "topic": "Do-Support Negatives, Subject–Auxiliary Inversion, Question Tags & Meaning-Preserving Transformations",
+  "estimatedMinutes": 10,
+  "situationBrief": {
+    "title": "Fact-Checking the School Quiz & Bulletin Board",
+    "description": "Master negative statements, Yes/No and Wh-questions, question tags, and meaning-preserving sentence transformations without double negatives or tense slips.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Auditing the Quiz Club Answer Cards",
+    "settingLabel": "School Quiz Room",
+    "previewSectionTitle": "Draft Cards Needing Quick Fixes",
+    "cardPreviewLabel": "Spot helper verbs, tags, and clean rewrites",
+    "scatteredFragments": [
+      "Mira did not knew the score?",
+      "Who did plant the mango sapling?",
+      "I am on duty today, amn't I?",
+      "She didn't see nothing inside."
+    ],
+    "beats": [
+      {
+        "id": "neg-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Spots tense and tag slips on four quiz drafts",
+        "dialogue": "Look at these quiz board drafts, Arjun! Almost every card mixes up helping verbs—like writing 'did not knew' or 'didn't see nothing'!"
+      },
+      {
+        "id": "neg-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Tests helper verbs and subject questions",
+        "dialogue": "Once 'did' steps in to carry the past tense, the main verb drops back to base V1 ('know')! And when 'Who' asks about the Subject, we don't insert 'did' at all!",
+        "cardPreviewText": "Did Mira know...? vs Who planted the sapling?"
+      },
+      {
+        "id": "neg-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Organises negatives, questions, tags, and transformations",
+        "dialogue": "Exact rule! One helper verb carries tense and polarity, question tags mirror that helper in reverse, and transformations reshape form while protecting exact meaning."
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Form negatives and questions cleanly by keeping existing auxiliaries or inserting 'do / does / did' + base verb (V1), while preserving Subject-question order ('Who wrote...?').",
+      "Add accurate Question Tags matching auxiliary verb, pronoun, and opposite polarity (including 'aren't I?' and 'shall we?'), and eliminate double negatives.",
+      "Transform sentences between Assertive, Interrogative, Exclamatory, Affirmative, and Negative forms without altering original meaning."
+    ],
+    "knowledgeOutcome": "Edit quiz prompts, school bulletins, and debate statements with clear polarity and precision."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od9-ch11-negi",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - IX",
+      "chapter": "Chapter 11: Interrogatives and Negatives",
+      "bookPages": "135-140",
+      "pdfPages": "141-146",
+      "provenance": "textbook-derived",
+      "note": "Covers Yes/No & Wh-questions, negative verb formation, 'aren't I?' / 'I'm not' tag polarity, and hidden negatives."
+    },
+    {
+      "id": "src-assam-ch3-ch16-negi",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Ch. 3: Negative & Interrogative (pp. 25-39) & Ch. 16: Transformation (pp. 260-281)",
+      "bookPages": "25-39, 260-281",
+      "pdfPages": "34-48, 269-290",
+      "provenance": "textbook-derived",
+      "note": "Teaches Affirmative<->Negative, Assertive<->Interrogative, and Exclamatory<->Assertive meaning-preserving transformations."
+    },
+    {
+      "id": "src-neg-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Operator Tension, Subject-Wh & Tag Polarity Bridge",
+      "chapter": "Negatives, Interrogatives & Transformations",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Contrasts Subject Wh-questions vs Object Wh-questions and provides clear double-negative and question-tag tests."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "pronoun-noun",
+    "conjunction-elements"
+  ],
+  "sentences": [
+    {
+      "id": "neg-s1-dosupport",
+      "title": "Starter Sentence · Negative with Do-Support",
+      "rawText": "Arjun did not forget the glass prism yesterday.",
+      "contextTag": "Quiz Prep",
+      "note": "'did' carries the past tense and takes 'not', so the main verb stays in its base V1 form ('forget', never '*forgot').",
+      "tokens": [
+        { "id": "ng1-t1", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Quiz member.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "ng1-t2", "text": "did", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Helper (Operator)", "meaningInSentence": "Carries Past Tense.", "grammaticalRoleExplanation": "Inserted 'do'-operator marked for Past Simple." },
+        { "id": "ng1-t3", "text": "not", "category": "adverb", "groupRole": "predicate", "roleLabel": "Negative Adverb", "meaningInSentence": "Negates the verb.", "grammaticalRoleExplanation": "Sits directly after the helper verb." },
+        { "id": "ng1-t4", "text": "forget", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Leave behind.", "grammaticalRoleExplanation": "Stays in plain V1 form because 'did' already carries past tense." },
+        { "id": "ng1-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to prism.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "ng1-t6", "text": "glass", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Material.", "grammaticalRoleExplanation": "Modifies 'prism'." },
+        { "id": "ng1-t7", "text": "prism", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Optics tool.", "grammaticalRoleExplanation": "Object." },
+        { "id": "ng1-t8", "text": "yesterday", "category": "adverb", "groupRole": "predicate", "roleLabel": "Time Adverb", "meaningInSentence": "Previous day.", "grammaticalRoleExplanation": "Time clue matching 'did'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "ng1-subj", "role": "subject", "label": "Subject", "tokenIds": ["ng1-t1"], "questionPrompt": "Who did not forget?", "plainExplanation": "'Arjun'.", "textbookRule": "Negative do-support inserts do/does/did before 'not'.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch11-negi"] },
+        { "id": "ng1-pred", "role": "predicate", "label": "Operator + Not + V1 Predicate", "tokenIds": ["ng1-t2", "ng1-t3", "ng1-t4", "ng1-t5", "ng1-t6", "ng1-t7", "ng1-t8"], "questionPrompt": "What is the negative verb phrase?", "plainExplanation": "'did not forget' keeps 'forget' in base V1.", "textbookRule": "Always pair do / does / did + not with base V1.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch11-negi", "src-assam-ch3-ch16-negi"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Arjun", "subjectHeadWord": "Arjun", "predicateText": "did not forget the glass prism yesterday.", "predicateHeadWord": "forget", "patternNote": "Subject + did not + Base V1 ('forget') + Object." }
+    },
+    {
+      "id": "neg-s2-whinversion",
+      "title": "Starter Sentence · Object Wh-Question (Inversion)",
+      "rawText": "Where did Mira place the solar panel?",
+      "contextTag": "Science Desk",
+      "note": "When a Wh-word asks about place, time, or object, invert the helper ('did') in front of the Subject ('Mira') and keep V1 ('place').",
+      "tokens": [
+        { "id": "ng2-t1", "text": "Where", "category": "adverb", "groupRole": "predicate", "roleLabel": "Wh-Adverb", "meaningInSentence": "Asks about place.", "grammaticalRoleExplanation": "Fronted question word." },
+        { "id": "ng2-t2", "text": "did", "category": "verb", "groupRole": "predicate", "roleLabel": "Inverted Helper", "meaningInSentence": "Carries Past Tense.", "grammaticalRoleExplanation": "Moves ahead of Subject 'Mira'." },
+        { "id": "ng2-t3", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Doer.", "grammaticalRoleExplanation": "Sits between helper 'did' and main verb 'place'." },
+        { "id": "ng2-t4", "text": "place", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Put down.", "grammaticalRoleExplanation": "Plain V1 after 'did'." },
+        { "id": "ng2-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to panel.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "ng2-t6", "text": "solar", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Sun-powered.", "grammaticalRoleExplanation": "Modifies 'panel'." },
+        { "id": "ng2-t7", "text": "panel", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Device.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "?" }
+      ],
+      "groups": [
+        { "id": "ng2-subj", "role": "subject", "label": "Subject", "tokenIds": ["ng2-t3"], "questionPrompt": "Who placed it?", "plainExplanation": "'Mira'.", "textbookRule": "Yes/No and Object Wh-questions place Subject after the first auxiliary.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch11-negi"] },
+        { "id": "ng2-pred", "role": "predicate", "label": "Question Frame", "tokenIds": ["ng2-t1", "ng2-t2", "ng2-t4", "ng2-t5", "ng2-t6", "ng2-t7"], "questionPrompt": "What is asked?", "plainExplanation": "'Where did ... place the solar panel?'", "textbookRule": "Wh- + Auxiliary + Subject + Base Verb (V1).", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "did place the solar panel where?", "predicateHeadWord": "place", "patternNote": "Wh-word + did + Subject + Base V1 ('place')?" }
+    },
+    {
+      "id": "neg-s2-subjectwh",
+      "title": "Compare · Subject Wh-Question (No 'Do')",
+      "rawText": "Who calibrated the brass barometer?",
+      "contextTag": "Weather Desk",
+      "note": "When 'Who' or 'What' IS the Subject, keep normal statement word order—do NOT insert 'did' unless emphasising!",
+      "tokens": [
+        { "id": "ng2s-t1", "text": "Who", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Wh-Pronoun", "meaningInSentence": "Asks who did the action.", "grammaticalRoleExplanation": "Functions directly as the Subject." },
+        { "id": "ng2s-t2", "text": "calibrated", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Past Verb (V2)", "meaningInSentence": "Adjusted accurately.", "grammaticalRoleExplanation": "Keeps V2 directly after Subject 'Who' without 'did'." },
+        { "id": "ng2s-t3", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to barometer.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "ng2s-t4", "text": "brass", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Material.", "grammaticalRoleExplanation": "Modifies 'barometer'." },
+        { "id": "ng2s-t5", "text": "barometer", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Pressure gauge.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "?" }
+      ],
+      "groups": [
+        { "id": "ng2s-subj", "role": "subject", "label": "Subject", "tokenIds": ["ng2s-t1"], "questionPrompt": "Which word is Subject?", "plainExplanation": "'Who' is the Subject.", "textbookRule": "Subject Wh-questions drop 'do/does/did' and use normal verb tense.", "provenance": "textbook-derived", "sourceRefIds": ["src-neg-bridge", "src-od9-ch11-negi"] },
+        { "id": "ng2s-pred", "role": "predicate", "label": "Predicate", "tokenIds": ["ng2s-t2", "ng2s-t3", "ng2s-t4", "ng2s-t5"], "questionPrompt": "What happened?", "plainExplanation": "'calibrated the brass barometer?'", "textbookRule": "Subject Wh- + Finite Verb + Object.", "provenance": "textbook-derived", "sourceRefIds": ["src-neg-bridge"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Who", "subjectHeadWord": "Who", "predicateText": "calibrated the brass barometer?", "predicateHeadWord": "calibrated", "patternNote": "Subject Wh-Question: Who + Finite V2 ('calibrated')?" }
+    },
+    {
+      "id": "neg-s3-qtag",
+      "title": "Starter Sentence · Question Tag Balance",
+      "rawText": "Mira packed fresh dates, didn't she?",
+      "contextTag": "Field Trip",
+      "note": "Positive statement ('packed' = Past Simple) takes a negative tag ('didn't she?') using the matching helper and subject pronoun.",
+      "tokens": [
+        { "id": "ng3-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Replaced by 'she' in the tag." },
+        { "id": "ng3-t2", "text": "packed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Past Simple Verb", "meaningInSentence": "Put in bag.", "grammaticalRoleExplanation": "Positive Past Simple triggers negative 'didn't'." },
+        { "id": "ng3-t3", "text": "fresh", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Crisp.", "grammaticalRoleExplanation": "Modifies 'dates'." },
+        { "id": "ng3-t4", "text": "dates", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Healthy fruit.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "," },
+        { "id": "ng3-t5", "text": "didn't", "category": "verb", "groupRole": "predicate", "roleLabel": "Negative Tag Helper", "meaningInSentence": "Confirming question.", "grammaticalRoleExplanation": "Opposite polarity + Past Simple operator." },
+        { "id": "ng3-t6", "text": "she", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Tag Pronoun", "meaningInSentence": "Refers to 'Mira'.", "grammaticalRoleExplanation": "Tags always use a pronoun, never a noun.", "punctuationAfter": "?" }
+      ],
+      "groups": [
+        { "id": "ng3-subj", "role": "subject", "label": "Subject", "tokenIds": ["ng3-t1"], "questionPrompt": "Who packed?", "plainExplanation": "'Mira' -> 'she' in the tag.", "textbookRule": "Question tags always repeat the Subject as a pronoun.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch11-negi"] },
+        { "id": "ng3-pred", "role": "predicate", "label": "Statement Verb & Tag", "tokenIds": ["ng3-t2", "ng3-t3", "ng3-t4", "ng3-t5", "ng3-t6"], "questionPrompt": "How does the tag match?", "plainExplanation": "Positive Past Simple 'packed' -> negative 'didn't she?'.", "textbookRule": "Positive statement -> negative tag; negative statement -> positive tag.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch11-negi"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "packed fresh dates, didn't she?", "predicateHeadWord": "packed", "patternNote": "Positive Past Statement + Negative Past Tag ('didn't she?')." }
+    },
+    {
+      "id": "neg-s4-transform",
+      "title": "Starter Sentence · Meaning-Preserving Transformation",
+      "rawText": "Only disciplined practice builds real fluency.",
+      "contextTag": "Debate Club",
+      "note": "In Affirmative -> Negative transformations, replace 'Only' with 'None but' (persons) or 'Nothing but' (things) so the meaning stays 100% identical.",
+      "tokens": [
+        { "id": "ng4-t1", "text": "Only", "category": "adverb", "groupRole": "subject", "roleLabel": "Restrictive Word", "meaningInSentence": "Exclusively.", "grammaticalRoleExplanation": "Transforms to 'Nothing but' / 'None but' in negative form." },
+        { "id": "ng4-t2", "text": "disciplined", "category": "adjective", "groupRole": "subject", "roleLabel": "Adjective", "meaningInSentence": "Steady.", "grammaticalRoleExplanation": "Modifies 'practice'." },
+        { "id": "ng4-t3", "text": "practice", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head-Noun", "meaningInSentence": "Regular training.", "grammaticalRoleExplanation": "Subject head-noun." },
+        { "id": "ng4-t4", "text": "builds", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Creates.", "grammaticalRoleExplanation": "Present Simple verb." },
+        { "id": "ng4-t5", "text": "real", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Genuine.", "grammaticalRoleExplanation": "Modifies 'fluency'." },
+        { "id": "ng4-t6", "text": "fluency", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Smooth skill.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "ng4-subj", "role": "subject", "label": "Subject", "tokenIds": ["ng4-t1", "ng4-t2", "ng4-t3"], "questionPrompt": "What builds fluency?", "plainExplanation": "'Only disciplined practice' (= 'Nothing but disciplined practice').", "textbookRule": "'Only' -> 'Nothing but' / 'None but' keeps meaning unchanged.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch3-ch16-negi"] },
+        { "id": "ng4-pred", "role": "predicate", "label": "Predicate", "tokenIds": ["ng4-t4", "ng4-t5", "ng4-t6"], "questionPrompt": "What does it do?", "plainExplanation": "'builds real fluency.'", "textbookRule": "True transformations change grammar form, never truth value.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch3-ch16-negi"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Only disciplined practice", "subjectHeadWord": "practice", "predicateText": "builds real fluency.", "predicateHeadWord": "builds", "patternNote": "Only X -> Nothing but X (negative form with identical meaning)." }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "neg-step-01",
+      "stepNumber": 1,
+      "type": "show-sentence",
+      "visualMode": "plain-sentence",
+      "title": "Forming Negatives: Auxiliaries vs Do-Support",
+      "badgeLabel": "Topic 1 · Negative Verbs",
+      "shortPrompt": "If a sentence already has a helper ('is, are, was, have, can, will'), place 'not' after it. Otherwise insert 'do / does / did + not + V1'.",
+      "explanation": "Think of 'do / does / did' as a spare battery: once 'did' carries Past Tense, the main verb drops back to its plain V1 shape ('forget', never '*forgot').",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "neg-s1-dosupport",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-assam-ch3-ch16-negi"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 1 · Never Double-Mark Tense",
+        "whyItWorks": "English verbs carry tense on only ONE word in a finite verb phrase—the first auxiliary (helper). Plain Simple Present and Simple Past statements borrow 'do/does/did' when turning negative.",
+        "ruleSummary": "Keep existing auxiliary + not; or insert do / does / did + not + base verb (V1).",
+        "segments": [
+          { "label": "Own Helper", "text": "She has not finished the chart.", "tone": "verb", "subLabel": "Keep 'has' + not" },
+          { "label": "Present Do-Support", "text": "Mira does not skip breakfast.", "tone": "independent", "subLabel": "does not + V1 (no -s)" },
+          { "label": "Past Do-Support", "text": "Arjun did not forget the prism.", "tone": "dependent", "subLabel": "did not + V1 (no V2)" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "They are not opening the observatory tonight.",
+            "highlightBadge": "Keep Existing Helper",
+            "stepByStep": "1) Helper 'are' is already present. 2) Insert 'not' directly after 'are'.",
+            "whyCorrect": "Never insert 'do' when 'be/have/modal' is already present."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Ravi does not carry heavy trays alone.",
+            "highlightBadge": "Singular Does + V1",
+            "stepByStep": "1) From 'carries', pull '-s' onto 'does'. 2) Drop 'carries' back to base V1 'carry'.",
+            "whyCorrect": "Only 'does' carries the singular '-s'."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "Arjun did not forgot the glass prism.",
+          "correctText": "Arjun did not forget the glass prism.",
+          "whyWrong": "'did' already signals Past Simple—keeping 'forgot' marks past tense twice!"
+        }
+      }
+    },
+    {
+      "id": "neg-step-02",
+      "stepNumber": 2,
+      "type": "compare-example",
+      "visualMode": "compare-dual",
+      "title": "Yes/No, Object Wh- & Subject Wh-Questions",
+      "badgeLabel": "Topic 2 · Question Word Order",
+      "shortPrompt": "Yes/No and Object Wh-questions move the helper BEFORE the Subject—but Subject Wh-questions ('Who wrote...?') skip 'do/did'!",
+      "explanation": "Compare Starter ('Where did Mira place...?') with Compare ('Who calibrated...?'): when 'Who/What' IS the Subject, keep statement order!",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "neg-s2-whinversion",
+      "comparisonSentenceId": "neg-s2-subjectwh",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 2 · Inversion vs Subject Questions",
+        "whyItWorks": "When asking about the place or object, the Subject is known ('Mira'), so the helper hops left over 'Mira'. When 'Who' IS the unknown Subject, there is nothing to hop over!",
+        "ruleSummary": "Object/Adverb Wh-: Wh- + Helper + Subject + V1. Subject Wh-: Who/What + Finite Verb.",
+        "segments": [
+          { "label": "Yes/No Question", "text": "Did Mira place the panel?", "tone": "independent", "subLabel": "Helper + Subject + V1" },
+          { "label": "Object/Place Wh-", "text": "Where did Mira place it?", "tone": "linker", "subLabel": "Wh- + Helper + Subject + V1" },
+          { "label": "Subject Wh-", "text": "Who calibrated the barometer?", "tone": "subject", "subLabel": "Who + V2 (No 'did')" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Where Mira placed the solar panel?",
+          "correctText": "Where did Mira place the solar panel?",
+          "whyWrong": "In standard English questions, Place/Time/Object Wh-words need helper inversion ('did Mira place')."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Question Order Check",
+        "prompt": "Which Subject question is written accurately?",
+        "options": [
+          {
+            "id": "neg2-a",
+            "label": "Who planted the neem saplings near the gate?",
+            "isCorrect": true,
+            "explanation": "Exact! 'Who' is the Subject, so it pairs directly with past verb 'planted' without 'did'."
+          },
+          {
+            "id": "neg2-b",
+            "label": "When you visited the museum yesterday?",
+            "isCorrect": false,
+            "explanation": "'When' asks about time (not Subject), so it requires helper inversion: 'When did you visit...?'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neg-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Question Tags: Opposite Polarity & Pronoun",
+      "badgeLabel": "Topic 3 · Question Tags",
+      "shortPrompt": "A Question Tag flips positive to negative (or negative to positive), echoes the exact helper verb, and ends with a pronoun.",
+      "explanation": "Watch special tags: 'I am on duty, aren't I?' uses 'aren't I?' (while 'I'm not late, am I?' stays 'am I?'), and 'Let's start, shall we?' uses 'shall we?'.",
+      "characterId": "mira",
+      "characterExpression": "curious",
+      "sentenceId": "neg-s3-qtag",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 3 · Balancing Question Tags",
+        "whyItWorks": "Question tags work like tiny mirrors: positive statements get a negative tag; negative statements (including 'never', 'seldom', 'hardly') get a positive tag.",
+        "ruleSummary": "Statement (+) -> Tag (-); Statement (-) -> Tag (+); always match helper verb and Subject pronoun.",
+        "segments": [
+          { "label": "Positive -> Negative", "text": "Mira packed fresh dates, didn't she?", "tone": "independent", "subLabel": "packed -> didn't" },
+          { "label": "Negative -> Positive", "text": "She rarely misses practice, does she?", "tone": "dependent", "subLabel": "'rarely' counts negative" },
+          { "label": "Special 'I am' Rule", "text": "I am on duty today, aren't I?", "tone": "linker", "subLabel": "Use 'aren't I?' (not 'amn't')" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Arjun can read star maps, can't he?",
+            "highlightBadge": "Modal Tag",
+            "stepByStep": "1) Helper 'can' -> 'can't'. 2) Subject 'Arjun' -> 'he'.",
+            "whyCorrect": "Mirrors helper and swaps name for pronoun."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "Let's check the rain gauge before recess, shall we?",
+            "highlightBadge": "Let's Tag",
+            "stepByStep": "1) Suggestion opening 'Let's' always pairs with 'shall we?'.",
+            "whyCorrect": "Fixed grammar rule for 'Let's'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "neg-step-04",
+      "stepNumber": 4,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Hidden Negatives & No Double Negatives",
+      "badgeLabel": "Topic 4 · Clean Polarity",
+      "shortPrompt": "Standard English keeps ONE negative word per clause: never pair 'not' with 'nothing', 'nobody', 'nowhere', or 'never'.",
+      "explanation": "Words like 'hardly', 'scarcely', 'seldom', and 'never' already make the clause negative—so pair them with 'any/ever', and give them POSITIVE question tags!",
+      "characterId": "gyan",
+      "characterExpression": "thinking",
+      "sentenceId": "neg-s1-dosupport",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 4 · One Negative Per Clause",
+        "whyItWorks": "When 'didn't' already negates the verb, adding 'nothing' creates a double negative; swap the second word to 'anything' or drop 'didn't'.",
+        "ruleSummary": "Never combine 'not' with 'nothing / nobody / never'—choose 'didn't find anything' OR 'found nothing'.",
+        "segments": [
+          { "label": "Way 1 (Verb Negative)", "text": "We did not find anything in the drawer.", "tone": "independent", "subLabel": "not + anything" },
+          { "label": "Way 2 (Pronoun Negative)", "text": "We found nothing in the drawer.", "tone": "verb", "subLabel": "positive verb + nothing" },
+          { "label": "Hidden Negative Words", "text": "hardly · scarcely · seldom · never", "tone": "dependent", "subLabel": "Already negative!" }
+        ],
+        "commonMistake": {
+          "incorrectText": "We didn't see nobody near the science shed.",
+          "correctText": "We didn't see anybody near the science shed.",
+          "whyWrong": "'didn't' and 'nobody' are two negatives fighting in one clause."
+        }
+      }
+    },
+    {
+      "id": "neg-step-05",
+      "stepNumber": 5,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "Assertive ↔ Interrogative & Exclamatory",
+      "badgeLabel": "Topic 5 · Form Transformations",
+      "shortPrompt": "Rhetorical questions and exclamations can swap into plain statements without changing the core meaning.",
+      "explanation": "When converting Assertive -> Interrogative, flip the polarity ('Who can count the stars?' = 'No one can count the stars.'). For Exclamatory -> Assertive, restore Subject + Verb + 'very/great'.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "neg-s2-subjectwh",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch3-ch16-negi"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 5 · Meaning-Preserving Conversions",
+        "whyItWorks": "A rhetorical question expects no real reply—it emphasises an assertive statement by flipping positive/negative or 'Everyone/No one' into 'Who?'.",
+        "ruleSummary": "Assertive <-> Rhetorical Question flips polarity; Exclamatory 'How/What' restores Subject + Verb + 'very/great'.",
+        "segments": [
+          { "label": "Rhetorical Question", "text": "Who can forget our first solar eclipse?", "tone": "linker", "subLabel": "Interrogative form" },
+          { "label": "Same Assertive Meaning", "text": "No one can forget our first solar eclipse.", "tone": "independent", "subLabel": "Flips 'Who' -> 'No one'" },
+          { "label": "Exclamatory -> Assertive", "text": "How clear the mountain air is! -> The mountain air is very clear.", "tone": "dependent", "subLabel": "'How' -> 'very'" }
+        ]
+      }
+    },
+    {
+      "id": "neg-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "Affirmative ↔ Negative Transformations",
+      "badgeLabel": "Topic 6 · Final Check",
+      "shortPrompt": "Turn Affirmative into Negative WITHOUT altering meaning using proven pairs: 'Only -> None/Nothing but', 'too...to -> so...that...cannot'.",
+      "explanation": "Never just stick 'not' into an Affirmative sentence if you want to keep the SAME meaning—pair 'not' with an opposite word or structural swap!",
+      "characterId": "shuka",
+      "characterExpression": "celebrating",
+      "sentenceId": "neg-s4-transform",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch3-ch16-negi"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 6 · Same-Meaning Polarity Swaps",
+        "whyItWorks": "Two shifts—a negative structure plus a matching opposite or exclusive word ('Nothing but', 'so...that...cannot', 'never forgets')—cancel out so the exact message stays true.",
+        "ruleSummary": "'Only' -> 'None/Nothing but'; 'too...to' -> 'so...that...cannot'; 'Always' -> 'Never' + antonym.",
+        "segments": [
+          { "label": "Only -> Nothing/None but", "text": "Nothing but disciplined practice builds real fluency.", "tone": "independent", "subLabel": "Same meaning!" },
+          { "label": "too...to -> so...that...cannot", "text": "The box is too heavy to lift. -> so heavy that I cannot lift it.", "tone": "verb", "subLabel": "Negative result clause" },
+          { "label": "Always -> Never + Opposite", "text": "He always speaks clearly. -> He never speaks unclearly.", "tone": "dependent", "subLabel": "Double reversal keeps meaning" }
+        ],
+        "boardNote": {
+          "label": "Every -> No...without Pair",
+          "text": "'Every rose has a thorn' transforms cleanly into 'There is no rose without a thorn' while preserving exact meaning."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Transformation Check",
+        "prompt": "Transform 'Only dedicated reading sharpens vocabulary' into a Negative sentence with the SAME meaning:",
+        "options": [
+          {
+            "id": "neg6-a",
+            "label": "Nothing but dedicated reading sharpens vocabulary.",
+            "isCorrect": true,
+            "explanation": "Spot on! Replacing 'Only' with 'Nothing but' gives a negative form with 100% identical meaning."
+          },
+          {
+            "id": "neg6-b",
+            "label": "Dedicated reading does not sharpen vocabulary.",
+            "isCorrect": false,
+            "explanation": "Inserting 'does not' alone reverses the meaning instead of preserving it."
+          }
+        ]
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "neg-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Base Verb After 'Did'",
+      "instruction": "Tap the plain V1 base verb that stays uninflected because 'Did' already carries Past Tense.",
+      "hint": "Look after Subject 'Mira'—find the action word that has no '-ed' ending.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od9-ch11-negi"],
+      "targetRole": "predicate",
+      "sentence": {
+        "id": "neg-lab-a-s1",
+        "title": "Quiz Equipment",
+        "rawText": "Did Mira pack the glass lens safely?",
+        "contextTag": "Quiz Prep",
+        "tokens": [
+          { "id": "na-t1", "text": "Did", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Helper", "meaningInSentence": "Carries past tense.", "grammaticalRoleExplanation": "Inverted operator." },
+          { "id": "na-t2", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject." },
+          { "id": "na-t3", "text": "pack", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Place safely.", "grammaticalRoleExplanation": "Base V1 verb paired with 'Did'." },
+          { "id": "na-t4", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies lens.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "na-t5", "text": "glass", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Material.", "grammaticalRoleExplanation": "Modifies lens." },
+          { "id": "na-t6", "text": "lens", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Optic glass.", "grammaticalRoleExplanation": "Object." },
+          { "id": "na-t7", "text": "safely", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Carefully.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "?" }
+        ],
+        "groups": [
+          { "id": "na-g1", "role": "subject", "label": "Subject", "tokenIds": ["na-t2"], "questionPrompt": "Who packed?", "plainExplanation": "'Mira'.", "textbookRule": "Subject sits between 'Did' and V1.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch11-negi"] },
+          { "id": "na-g2", "role": "predicate", "label": "Question Predicate", "tokenIds": ["na-t1", "na-t3", "na-t4", "na-t5", "na-t6", "na-t7"], "questionPrompt": "Which word stays in V1 form?", "plainExplanation": "'pack' stays V1 because 'Did' takes the past tense.", "textbookRule": "Did + Subject + V1.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch11-negi"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "did pack the glass lens safely?", "predicateHeadWord": "pack" }
+      },
+      "correctTokenIds": ["na-t3"],
+      "correctTitle": "Base Verb Spotted!",
+      "incorrectTitle": "Look After the Subject",
+      "correctFeedback": "Spot on! 'pack' stays in base V1 form because 'Did' already carries the past tense at the front.",
+      "incorrectFeedback": "Tap the main action word ('pack') right after 'Mira'—notice it has no '-ed' ending.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "neg-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Classify Question Types",
+      "instruction": "Sort each question into Yes/No Question, Inverted Wh-Question, or Subject Wh-Question (No 'Do').",
+      "hint": "Starts with helper = Yes/No. Wh- + helper + Subject = Inverted Wh-. Who/What directly before finite verb = Subject Wh-.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"],
+      "promptText": "Which question structure does each sentence use?",
+      "categories": [
+        { "id": "yesno", "label": "Yes / No Question", "helperText": "Helper + Subject + Verb", "tone": "subject" },
+        { "id": "objwh", "label": "Inverted Wh-Question", "helperText": "Wh- + Helper + Subject + V1", "tone": "predicate" },
+        { "id": "subjwh", "label": "Subject Wh- (No 'Do')", "helperText": "Who / What + Finite Verb", "tone": "future" }
+      ],
+      "items": [
+        { "id": "nb-1", "text": "Have the students tuned the radio?", "correctCategory": "yesno", "explanation": "Helper 'Have' fronts Subject 'the students' for a Yes/No answer." },
+        { "id": "nb-2", "text": "Does fresh lemon water cool you down?", "correctCategory": "yesno", "explanation": "Inserted 'Does' opens a Yes/No question." },
+        { "id": "nb-3", "text": "When did Arjun finish the wind vane?", "correctCategory": "objwh", "explanation": "'When' + inverted helper 'did' + Subject 'Arjun' + V1 'finish'." },
+        { "id": "nb-4", "text": "Why does oil float above clear water?", "correctCategory": "objwh", "explanation": "'Why' + inverted helper 'does' + Subject 'oil' + V1 'float'." },
+        { "id": "nb-5", "text": "Who designed this rainwater filter?", "correctCategory": "subjwh", "explanation": "'Who' IS the Subject, so it takes 'designed' directly without 'did'." },
+        { "id": "nb-6", "text": "What caused the needle to spin north?", "correctCategory": "subjwh", "explanation": "'What' IS the Subject, followed straight by V2 'caused'." }
+      ],
+      "completeFeedback": "Great work! You spotted when 'do/did' inversion is needed—and when Subject questions skip it.",
+      "incorrectFeedback": "Ask whether the Wh-word itself performs the action (Subject Wh-) or asks about time/place/object."
+    },
+    {
+      "id": "neg-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build an Inverted Wh-Question",
+      "instruction": "Arrange the scrambled tiles to form a clean Past Simple Wh-question with Subject–Auxiliary inversion.",
+      "hint": "Start with 'Where did', then place Subject 'Arjun', then base verb 'place the brass compass?'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"],
+      "promptContext": "Ask where Arjun kept the observatory compass.",
+      "tiles": [
+        { "id": "nc-t4", "text": "place", "groupRole": "predicate", "category": "verb" },
+        { "id": "nc-t2", "text": "did", "groupRole": "predicate", "category": "verb" },
+        { "id": "nc-t6", "text": "brass", "groupRole": "predicate", "category": "adjective" },
+        { "id": "nc-t1", "text": "Where", "groupRole": "predicate", "category": "adverb" },
+        { "id": "nc-t7", "text": "compass?", "groupRole": "predicate", "category": "noun" },
+        { "id": "nc-t3", "text": "Arjun", "groupRole": "subject", "category": "noun" },
+        { "id": "nc-t5", "text": "the", "groupRole": "predicate", "category": "determiner" }
+      ],
+      "correctOrderIds": ["nc-t1", "nc-t2", "nc-t3", "nc-t4", "nc-t5", "nc-t6", "nc-t7"],
+      "subjectText": "Arjun",
+      "predicateText": "did place the brass compass where?",
+      "part1Label": "Subject",
+      "part2Label": "Inverted Question Frame",
+      "correctTitle": "Question Inverted Cleanly!",
+      "incorrectTitle": "Check Helper Before Subject",
+      "correctFeedback": "Spot on! 'Where did Arjun place the brass compass?' follows Wh- + did + Subject + V1.",
+      "incorrectFeedback": "Place 'Where did' before 'Arjun', followed by base verb 'place the brass compass?'."
+    },
+    {
+      "id": "neg-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Test Question Tag Helpers",
+      "instruction": "Tap at least two tag helpers to see why only one matches Present Simple singular 'brings'.",
+      "hint": "'brings' has no 'is/was' and is Present Simple singular—test 'doesn't', 'isn't', and 'didn't'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"],
+      "beforeText": "Mira brings fresh fruit every day,",
+      "afterText": "she?",
+      "originalWord": "doesn't",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Question Tag",
+      "options": [
+        { "id": "nd-1", "word": "doesn't", "category": "verb", "meaningEffect": "Matches positive Present Simple singular 'brings' with a negative tag.", "roleImpactNote": "Exact auxiliary + opposite polarity.", "isGrammatical": true },
+        { "id": "nd-2", "word": "isn't", "category": "verb", "meaningEffect": "Wrong helper—'brings' is a main verb, not a form of 'be'!", "roleImpactNote": "Mismatches verb family.", "isGrammatical": false },
+        { "id": "nd-3", "word": "didn't", "category": "verb", "meaningEffect": "Wrong tense—'brings' + 'every day' is Present Simple, not Past!", "roleImpactNote": "Mismatches statement tense.", "isGrammatical": false }
+      ],
+      "takeaway": "A Question Tag must mirror BOTH the tense and the verb family of the main clause!"
+    },
+    {
+      "id": "neg-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Pick the Right Question Tag",
+      "instruction": "Choose the standard Question Tag that completes this 'I am' statement.",
+      "hint": "Positive 'I am' pairs with a special plural-shaped negative tag ('aren't I?')—while 'I'm not' uses 'am I?'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi"],
+      "sentenceBeforeBlank": "I am leading the morning quiz team today,",
+      "sentenceAfterBlank": "",
+      "missingRole": "predicate",
+      "correctTitle": "Question Tag Matched!",
+      "incorrectTitle": "Check Special 'I am' Tag",
+      "options": [
+        { "id": "ne-1", "text": "aren't I?", "isCorrect": true, "feedback": "Spot on! Standard English pairs positive 'I am ...' with 'aren't I?'." },
+        { "id": "ne-2", "text": "amn't I?", "isCorrect": false, "feedback": "Standard grammar avoids 'amn't' and uses 'aren't I?' instead." },
+        { "id": "ne-3", "text": "don't I?", "isCorrect": false, "feedback": "The statement uses 'am', not an action verb, so keep 'be' rather than 'do'." },
+        { "id": "ne-4", "text": "isn't I?", "isCorrect": false, "feedback": "'isn't' never pairs with pronoun 'I'." }
+      ]
+    },
+    {
+      "id": "neg-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Repair Double Negatives & Tense Slips",
+      "instruction": "Inspect this faulty quiz card and verify the accurate correction.",
+      "hint": "Count how many negative words sit inside one simple sentence.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi", "src-neg-bridge"],
+      "draftBadgeLabel": "Double-Negative Draft",
+      "repairedBadgeLabel": "Clean Negative",
+      "brokenSentence": "The scouts did not spot nobody near the sundial.",
+      "repairedSentence": "The scouts did not spot anybody near the sundial.",
+      "question": "What makes the original draft ungrammatical?",
+      "correctTitle": "Double Negative Fixed!",
+      "incorrectTitle": "Count the Negatives",
+      "options": [
+        { "id": "nf-1", "label": "'did not' and 'nobody' form a double negative—swap 'nobody' to 'anybody'.", "isCorrect": true, "feedback": "Exact! With 'did not' already negating the verb, use 'anybody' (or write 'spotted nobody')." },
+        { "id": "nf-2", "label": "'spot' should be past tense 'spotted'.", "isCorrect": false, "feedback": "After 'did not', base verb 'spot' (V1) is completely right." },
+        { "id": "nf-3", "label": "'near' needs a preposition 'to'.", "isCorrect": false, "feedback": "'near the sundial' is already complete." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "neg-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Do-Support Tension Check",
+      "instruction": "First tap the inserted past helper ('did'), then select the rule it enforces on the main verb.",
+      "sentence": {
+        "id": "neg-p1",
+        "title": "Quiz Log",
+        "rawText": "Arjun did not miss a single clue.",
+        "contextTag": "Quiz Club",
+        "tokens": [
+          { "id": "np1-t1", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject." },
+          { "id": "np1-t2", "text": "did", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Helper", "meaningInSentence": "Marks past tense.", "grammaticalRoleExplanation": "Carries Past Simple." },
+          { "id": "np1-t3", "text": "not", "category": "adverb", "groupRole": "predicate", "roleLabel": "Negative", "meaningInSentence": "Negates.", "grammaticalRoleExplanation": "Adverb." },
+          { "id": "np1-t4", "text": "miss", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Fail to catch.", "grammaticalRoleExplanation": "Stays V1 after 'did'." },
+          { "id": "np1-t5", "text": "a", "category": "determiner", "groupRole": "predicate", "roleLabel": "Article", "meaningInSentence": "One.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "np1-t6", "text": "single", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Even one.", "grammaticalRoleExplanation": "Adjective." },
+          { "id": "np1-t7", "text": "clue", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Hint.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "np1-g1", "role": "subject", "label": "Subject", "tokenIds": ["np1-t1"], "questionPrompt": "Who?", "plainExplanation": "Arjun", "textbookRule": "Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch11-negi"] },
+          { "id": "np1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["np1-t2", "np1-t3", "np1-t4", "np1-t5", "np1-t6", "np1-t7"], "questionPrompt": "What?", "plainExplanation": "did not miss a single clue.", "textbookRule": "did not + V1.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch11-negi"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Arjun", "subjectHeadWord": "Arjun", "predicateText": "did not miss a single clue.", "predicateHeadWord": "miss" }
+      },
+      "subjectTokenIds": ["np1-t1"],
+      "predicateTokenIds": ["np1-t2", "np1-t3", "np1-t4", "np1-t5", "np1-t6", "np1-t7"],
+      "targetTokenIds": ["np1-t2"],
+      "targetPrompt": "Step 1: Tap the inserted past helper ('did') in this negative sentence!",
+      "imperativeQuestion": "What form must follow 'did not'?",
+      "imperativeOptions": [
+        { "id": "np1-o1", "label": "Base verb V1 ('miss')—never past tense 'missed'", "isCorrect": true, "feedback": "Exact! 'did' carries the past tense so the main verb stays V1." },
+        { "id": "np1-o2", "label": "Past tense V2 ('missed')", "isCorrect": false, "feedback": "'*did not missed' double-marks past tense." }
+      ],
+      "successFeedback": "Clean do-support accuracy!",
+      "hint": "Tap the word right before 'not'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od9-ch11-negi"]
+    },
+    {
+      "id": "neg-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Hidden Negative Question Tag",
+      "instruction": "Select the tag that correctly follows a clause containing 'seldom'.",
+      "sentence": {
+        "id": "neg-p2",
+        "title": "Tag Polarity",
+        "rawText": "Mira seldom forgets her lab badge, ___",
+        "contextTag": "Science Lab",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "seldom forgets her lab badge, does she?", "predicateHeadWord": "forgets" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which question tag fits cleanly?",
+      "imperativeOptions": [
+        { "id": "np2-o1", "label": "does she?", "isCorrect": true, "feedback": "Spot on! 'seldom' is already negative in meaning, so it takes a positive tag ('does she?')." },
+        { "id": "np2-o2", "label": "doesn't she?", "isCorrect": false, "feedback": "Look closely at 'seldom'—hidden negatives require a POSITIVE tag!" },
+        { "id": "np2-o3", "label": "is she?", "isCorrect": false, "feedback": "'forgets' is Present Simple main verb, so use 'does', not 'is'." }
+      ],
+      "successFeedback": "Great catch on hidden negatives!",
+      "hint": "'seldom' acts as a negative, so flip the tag to POSITIVE + Present Simple 'does'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch11-negi"]
+    },
+    {
+      "id": "neg-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Transform Too ... To -> So ... That",
+      "instruction": "Convert 'The riddle is too complex to solve quickly' into a Negative sentence with the same meaning.",
+      "sentence": {
+        "id": "neg-p3",
+        "title": "Negative Transformation",
+        "rawText": "The riddle is too complex to solve quickly.",
+        "contextTag": "Quiz Club",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The riddle", "subjectHeadWord": "riddle", "predicateText": "is so complex that it cannot be solved quickly.", "predicateHeadWord": "is" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which transformation keeps the exact meaning?",
+      "imperativeOptions": [
+        { "id": "np3-o1", "label": "The riddle is so complex that one cannot solve it quickly.", "isCorrect": true, "feedback": "Exact! 'too X to Y' transforms into 'so X that ... cannot Y'." },
+        { "id": "np3-o2", "label": "The riddle is not too complex to solve quickly.", "isCorrect": false, "feedback": "Simply adding 'not' flips the meaning into the exact opposite!" }
+      ],
+      "successFeedback": "Meaning-preserving transformation nailed!",
+      "hint": "'too ... to' becomes 'so ... that ... cannot'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch3-ch16-negi"]
+    },
+    {
+      "id": "neg-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Exclamatory to Assertive",
+      "instruction": "Change 'How bright the Orion belt looks tonight!' into a clean Assertive statement.",
+      "sentence": {
+        "id": "neg-p4",
+        "title": "Sentence Type Transformation",
+        "rawText": "How bright the Orion belt looks tonight!",
+        "contextTag": "Observatory",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The Orion belt", "subjectHeadWord": "belt", "predicateText": "looks very bright tonight.", "predicateHeadWord": "looks" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which statement matches the exclamatory sentence accurately?",
+      "imperativeOptions": [
+        { "id": "np4-o1", "label": "The Orion belt looks very bright tonight.", "isCorrect": true, "feedback": "Exact! Restore Subject-first order and replace 'How' with 'very'." },
+        { "id": "np4-o2", "label": "Does the Orion belt look bright tonight?", "isCorrect": false, "feedback": "That is an Interrogative question, not an Assertive statement." },
+        { "id": "np4-o3", "label": "The Orion belt looks how bright tonight.", "isCorrect": false, "feedback": "Replace 'how' with 'very' or 'extremely' in an Assertive statement." }
+      ],
+      "successFeedback": "Complete mastery of Negatives, Interrogatives & Transformations!",
+      "hint": "Put the Subject ('The Orion belt') first and replace 'How' with 'very'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch3-ch16-negi"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Negatives, Questions & Transformations Mastered!",
+    "celebrationMessage": "Every quiz card and bulletin statement is now error-free, cleanly tagged, and grammatically balanced!",
+    "learnedPoints": [
+      "Keep existing auxiliaries (+ not) or insert 'do / does / did + not + base verb (V1)'—never double-mark past tense.",
+      "Yes/No and Object Wh-questions invert the helper before the Subject; Subject Wh-questions ('Who calibrated...?') omit 'do/did'.",
+      "Question tags flip polarity, echo the helper and pronoun, use 'aren't I?' for 'I am', and treat 'hardly/seldom' as negative.",
+      "Transformations ('Only -> None/Nothing but', 'too...to -> so...that...cannot', 'How...!' -> 'very...') change sentence shape while preserving exact meaning."
+    ],
+    "restoredSectionLabel": "Verified Quiz Room Sentences:",
+    "repairedMessages": [
+      "Arjun did not forget the glass prism yesterday.",
+      "Where did Mira place the solar panel?",
+      "Who calibrated the brass barometer?",
+      "Mira packed fresh dates, didn't she?",
+      "Nothing but disciplined practice builds real fluency."
+    ],
+    "rewardLabel": "Transformation Master Badge"
+  }
+}

@@ -24,6 +24,10 @@ import class9NounTypes from '../class9/nounTypesLesson.json';
 import class9Determiners from '../class9/determinersLesson.json';
 import class9Pronouns from '../class9/pronounsLesson.json';
 import class9Conjunctions from '../class9/conjunctionsLesson.json';
+import class9SimpleCompoundComplex from '../class9/simpleCompoundComplexLesson.json';
+import class9Clauses from '../class9/clausesLesson.json';
+import class9Conditionals from '../class9/conditionalsLesson.json';
+import class9NegativesInterrogatives from '../class9/negativesInterrogativesLesson.json';
 import { adaptLegacyNounLesson } from './legacyNounLessonAdapter';
 
 const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
@@ -51,6 +55,14 @@ const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
   'c10-mission-11': adaptLegacyNounLesson(class9Pronouns, 'c10-mission-11'),
   'c9-mission-12': class9Conjunctions as GrammarLessonDefinition,
   'c10-mission-12': class9Conjunctions as GrammarLessonDefinition,
+  'c9-mission-13': class9SimpleCompoundComplex as GrammarLessonDefinition,
+  'c10-mission-13': class9SimpleCompoundComplex as GrammarLessonDefinition,
+  'c9-mission-14': class9Clauses as GrammarLessonDefinition,
+  'c10-mission-14': class9Clauses as GrammarLessonDefinition,
+  'c9-mission-15': class9Conditionals as GrammarLessonDefinition,
+  'c10-mission-15': class9Conditionals as GrammarLessonDefinition,
+  'c9-mission-16': class9NegativesInterrogatives as GrammarLessonDefinition,
+  'c10-mission-16': class9NegativesInterrogatives as GrammarLessonDefinition,
 };
 
 export function getLessonForMission(missionId: string): GrammarLessonDefinition | null {

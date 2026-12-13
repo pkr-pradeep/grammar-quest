@@ -1,0 +1,838 @@
+{
+  "lessonId": "c9-lesson-conditionals",
+  "missionId": "c9-mission-15",
+  "classLevel": 9,
+  "moduleId": "cat-sentence-clauses",
+  "moduleTitle": "Sentence Structure & Clauses",
+  "missionTitle": "Conditionals",
+  "topic": "Condition & Result Clauses: Zero, First, Second, Third Conditionals & Unless",
+  "estimatedMinutes": 10,
+  "situationBrief": {
+    "title": "Planning the School Eco-Garden Watering Chart",
+    "description": "Learn how 'if' and 'unless' link a Condition Clause to a Result Clause across real facts, future plans, imaginary ideas, and past reflections.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Setting Rules for the Eco-Garden Noticeboard",
+    "settingLabel": "School Eco-Garden",
+    "previewSectionTitle": "Four Garden Scenarios",
+    "cardPreviewLabel": "Match each condition to its tense pattern",
+    "scatteredFragments": [
+      "If plants get zero water, leaves wilt.",
+      "If clouds gather today, we will cover the compost.",
+      "If I had a weather balloon, I would map the wind.",
+      "If we had checked the tap, water would not have spilled."
+    ],
+    "beats": [
+      {
+        "id": "cond-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Reads four 'If' cards pinned on the garden shed",
+        "dialogue": "Every rule on this eco-garden board begins with 'If', Arjun—yet the verbs change from 'get' to 'had' to 'had checked'!"
+      },
+      {
+        "id": "cond-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Compares real plans with imaginary wishes",
+        "dialogue": "Wait—'If clouds gather, we will cover' sounds like a real plan for today, while 'If I had a weather balloon' sounds purely imaginary!",
+        "cardPreviewText": "Real plan: If + Present, will ... | Imaginary: If + Past, would ..."
+      },
+      {
+        "id": "cond-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Maps the four conditional levels plus 'unless'",
+        "dialogue": "Spot on! Each Conditional matches a reality level: Zero for universal facts, First for likely future plans, Second for imaginary scenarios, and Third for past might-have-beens!"
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Identify the Condition ('if'/'unless') Clause and Result Clause inside any conditional Complex sentence and punctuate fronted 'if'-clauses with a comma.",
+      "Distinguish Zero (scientific facts), First (likely future — no 'will' in the 'if'-clause), Second (imaginary/improbable — Past Simple / 'were' + 'would + V1'), and Third (past unfulfilled — 'had + V3' + 'would have + V3') conditionals.",
+      "Use 'unless' accurately as 'if ... not' without introducing double negatives."
+    ],
+    "knowledgeOutcome": "Express science laws, weather plans, hypothetical designs, and ecological reflections accurately."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od10-ch8-cond",
+      "sourceTextbookId": "odisha-learn-practise-10",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - X",
+      "chapter": "Chapter 8: Adverb Clauses (Conditionals)",
+      "bookPages": "84-86",
+      "pdfPages": "90-92",
+      "provenance": "textbook-derived",
+      "note": "Covers open/real, improbable/imaginary, and unfulfilled conditionals with tense-sequence rules."
+    },
+    {
+      "id": "src-pseb9-ch4-cond",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board (PSEB)",
+      "bookTitle": "A Practice Book of ENGLISH GRAMMAR & COMPOSITION (GRAMMAR IN USE) for Class IX",
+      "chapter": "Chapter 4: Conjunctions ('If' Table)",
+      "bookPages": "43",
+      "pdfPages": "49",
+      "provenance": "textbook-derived",
+      "note": "Summarises Zero, First, Second, and Third conditional verb combinations."
+    },
+    {
+      "id": "src-assam-ch1-cond",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Chapter 1: Lesson 9 (Conditional Clauses & Unless)",
+      "bookPages": "14-17",
+      "pdfPages": "23-26",
+      "provenance": "textbook-derived",
+      "note": "Teaches 'if' vs 'unless' transformations and conditional clause balance."
+    },
+    {
+      "id": "src-cond-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Conditional Tense-Lock & No-Will-In-If-Clause Bridge",
+      "chapter": "Conditionals",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Highlights the no-'will'/no-'would have' guard inside the condition clause and positive verb rule with 'unless'."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "conjunction-elements",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "cond-s1-zero",
+      "title": "Starter Sentence · Zero Conditional (Fact)",
+      "rawText": "If sunlight hits clear water, the surface warms gently.",
+      "contextTag": "Science Garden",
+      "note": "Zero Conditional states a reliable law of nature: Present Simple ('hits') in the condition clause and Present Simple ('warms') in the result clause.",
+      "tokens": [
+        { "id": "cd1-t1", "text": "If", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Condition Hook", "meaningInSentence": "Introduces the condition.", "grammaticalRoleExplanation": "Subordinating conjunction opening the Condition Clause." },
+        { "id": "cd1-t2", "text": "sunlight", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Subject", "meaningInSentence": "Solar rays.", "grammaticalRoleExplanation": "Uncountable singular Subject of the condition clause." },
+        { "id": "cd1-t3", "text": "hits", "category": "verb", "groupRole": "predicate", "roleLabel": "Condition Verb (V1+s)", "meaningInSentence": "Strikes.", "grammaticalRoleExplanation": "Present Simple verb inside the Zero Conditional 'if'-clause." },
+        { "id": "cd1-t4", "text": "clear", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Transparent.", "grammaticalRoleExplanation": "Modifies 'water'." },
+        { "id": "cd1-t5", "text": "water", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Object", "meaningInSentence": "Pond water.", "grammaticalRoleExplanation": "Object of 'hits'.", "punctuationAfter": "," },
+        { "id": "cd1-t6", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to surface.", "grammaticalRoleExplanation": "Opens the Main Clause Subject." },
+        { "id": "cd1-t7", "text": "surface", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Top layer of water.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cd1-t8", "text": "warms", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Result Verb (V1+s)", "meaningInSentence": "Grows warmer.", "grammaticalRoleExplanation": "Present Simple finite verb in the Result Clause." },
+        { "id": "cd1-t9", "text": "gently", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "How it warms.", "grammaticalRoleExplanation": "Modifies 'warms'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cd1-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cd1-t6", "cd1-t7"], "questionPrompt": "What warms?", "plainExplanation": "'the surface' is the Main Subject.", "textbookRule": "Fronted condition clauses take a comma before the main Subject.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch4-cond"] },
+        { "id": "cd1-pred", "role": "predicate", "label": "Condition & Result Predicate", "tokenIds": ["cd1-t1", "cd1-t2", "cd1-t3", "cd1-t4", "cd1-t5", "cd1-t8", "cd1-t9"], "questionPrompt": "Under what condition and with what result?", "plainExplanation": "If sunlight hits clear water -> warms gently.", "textbookRule": "Zero Conditional: If + Present Simple, Present Simple.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch4-cond", "src-od10-ch8-cond"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "the surface", "subjectHeadWord": "surface", "predicateText": "warms gently if sunlight hits clear water", "predicateHeadWord": "warms", "patternNote": "Zero Conditional: If + Present Simple ('hits'), Present Simple ('warms')." }
+    },
+    {
+      "id": "cond-s2-first",
+      "title": "Starter Sentence · First Conditional (Likely Future)",
+      "rawText": "If rain falls tonight, we will collect clean water.",
+      "contextTag": "Rainwater Harvest",
+      "note": "First Conditional uses Present Simple ('falls')—NEVER 'will fall'—inside the 'if'-clause, paired with 'will + base verb' ('will collect') in the result clause.",
+      "tokens": [
+        { "id": "cd2-t1", "text": "If", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Condition Hook", "meaningInSentence": "Real future condition.", "grammaticalRoleExplanation": "Opens Condition Clause." },
+        { "id": "cd2-t2", "text": "rain", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Subject", "meaningInSentence": "Rainwater.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "cd2-t3", "text": "falls", "category": "verb", "groupRole": "predicate", "roleLabel": "Present Simple Verb", "meaningInSentence": "Occurs tonight.", "grammaticalRoleExplanation": "Present Simple stands in for future inside the 'if'-clause." },
+        { "id": "cd2-t4", "text": "tonight", "category": "adverb", "groupRole": "predicate", "roleLabel": "Time Adverb", "meaningInSentence": "This evening.", "grammaticalRoleExplanation": "Modifies 'falls'.", "punctuationAfter": "," },
+        { "id": "cd2-t5", "text": "we", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Our team.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cd2-t6", "text": "will", "category": "verb", "groupRole": "predicate", "roleLabel": "Future Modal", "meaningInSentence": "Likely future action.", "grammaticalRoleExplanation": "Future helper in the Result Clause ONLY." },
+        { "id": "cd2-t7", "text": "collect", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Gather.", "grammaticalRoleExplanation": "Base verb after 'will'." },
+        { "id": "cd2-t8", "text": "clean", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Pure.", "grammaticalRoleExplanation": "Modifies 'water'." },
+        { "id": "cd2-t9", "text": "water", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Stored rainwater.", "grammaticalRoleExplanation": "Object of 'collect'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cd2-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cd2-t5"], "questionPrompt": "Who will collect?", "plainExplanation": "'we'.", "textbookRule": "First Conditional describes a real possibility.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch8-cond"] },
+        { "id": "cd2-pred", "role": "predicate", "label": "Condition & Future Result", "tokenIds": ["cd2-t1", "cd2-t2", "cd2-t3", "cd2-t4", "cd2-t6", "cd2-t7", "cd2-t8", "cd2-t9"], "questionPrompt": "What is the condition and result?", "plainExplanation": "If rain falls (Present Simple) -> will collect (will + V1).", "textbookRule": "Never put 'will' inside the 'if'-clause of a First Conditional.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch8-cond", "src-cond-bridge"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "we", "subjectHeadWord": "we", "predicateText": "will collect clean water if rain falls tonight", "predicateHeadWord": "collect", "patternNote": "First Conditional: If + Present Simple ('falls'), will + V1 ('will collect')." }
+    },
+    {
+      "id": "cond-s3-second",
+      "title": "Starter Sentence · Second Conditional (Imaginary)",
+      "rawText": "If I were a botanist, I would grow rare orchids.",
+      "contextTag": "Eco Dream",
+      "note": "Second Conditional uses Past Simple (and formal 'were' even with 'I/he/she') + 'would + V1' for unreal or imaginary situations.",
+      "tokens": [
+        { "id": "cd3-t1", "text": "If", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Condition Hook", "meaningInSentence": "Signals imaginary thought.", "grammaticalRoleExplanation": "Condition subordinator." },
+        { "id": "cd3-t2", "text": "I", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Condition Subject", "meaningInSentence": "Speaker.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "cd3-t3", "text": "were", "category": "verb", "groupRole": "predicate", "roleLabel": "Subjunctive Past", "meaningInSentence": "Imagined role.", "grammaticalRoleExplanation": "Formal Second Conditional uses 'were' for all subjects." },
+        { "id": "cd3-t4", "text": "a", "category": "determiner", "groupRole": "predicate", "roleLabel": "Article", "meaningInSentence": "One.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cd3-t5", "text": "botanist", "category": "noun", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Plant scientist.", "grammaticalRoleExplanation": "Complement.", "punctuationAfter": "," },
+        { "id": "cd3-t6", "text": "I", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Speaker.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cd3-t7", "text": "would", "category": "verb", "groupRole": "predicate", "roleLabel": "Conditional Modal", "meaningInSentence": "Imagined result.", "grammaticalRoleExplanation": "Pairs with Past Simple 'were'." },
+        { "id": "cd3-t8", "text": "grow", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Cultivate.", "grammaticalRoleExplanation": "Base verb after 'would'." },
+        { "id": "cd3-t9", "text": "rare", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Uncommon.", "grammaticalRoleExplanation": "Modifies 'orchids'." },
+        { "id": "cd3-t10", "text": "orchids", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Flowering plants.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cd3-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cd3-t6"], "questionPrompt": "Who would grow?", "plainExplanation": "'I'.", "textbookRule": "Second Conditional imagines an unlikely present or future.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch8-cond"] },
+        { "id": "cd3-pred", "role": "predicate", "label": "Imaginary Condition & Result", "tokenIds": ["cd3-t1", "cd3-t2", "cd3-t3", "cd3-t4", "cd3-t5", "cd3-t7", "cd3-t8", "cd3-t9", "cd3-t10"], "questionPrompt": "What is imagined?", "plainExplanation": "If I were a botanist -> would grow.", "textbookRule": "Second Conditional: If + Past Simple / were, would + V1.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch8-cond", "src-pseb9-ch4-cond"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "I", "subjectHeadWord": "I", "predicateText": "would grow rare orchids if I were a botanist", "predicateHeadWord": "grow", "patternNote": "Second Conditional: If + were / V2, would + V1." }
+    },
+    {
+      "id": "cond-s4-third",
+      "title": "Starter Sentence · Third Conditional (Unfulfilled Past)",
+      "rawText": "If Mira had tested the soil, the saplings would have thrived.",
+      "contextTag": "Garden Review",
+      "note": "Third Conditional looks back at a past event that did not happen: 'had + V3' in the 'if'-clause and 'would have + V3' in the result clause.",
+      "tokens": [
+        { "id": "cd4-t1", "text": "If", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Condition Hook", "meaningInSentence": "Past might-have-been.", "grammaticalRoleExplanation": "Subordinator." },
+        { "id": "cd4-t2", "text": "Mira", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "cd4-t3", "text": "had", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Perfect Helper", "meaningInSentence": "Past before past.", "grammaticalRoleExplanation": "Pairs with 'tested'." },
+        { "id": "cd4-t4", "text": "tested", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Participle (V3)", "meaningInSentence": "Checked nutrients.", "grammaticalRoleExplanation": "V3 inside Past Perfect." },
+        { "id": "cd4-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to soil.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cd4-t6", "text": "soil", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Object", "meaningInSentence": "Garden earth.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "," },
+        { "id": "cd4-t7", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to saplings.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cd4-t8", "text": "saplings", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Young trees.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cd4-t9", "text": "would", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Conditional Modal", "meaningInSentence": "Unreal past result.", "grammaticalRoleExplanation": "Part of 'would have thrived'." },
+        { "id": "cd4-t10", "text": "have", "category": "verb", "groupRole": "predicate", "roleLabel": "Perfect Helper", "meaningInSentence": "Marks past result.", "grammaticalRoleExplanation": "Part of 'would have thrived'." },
+        { "id": "cd4-t11", "text": "thrived", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Past Participle (V3)", "meaningInSentence": "Grown strongly.", "grammaticalRoleExplanation": "Main V3.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cd4-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cd4-t7", "cd4-t8"], "questionPrompt": "What would have thrived?", "plainExplanation": "'the saplings'.", "textbookRule": "Third Conditional reflects on unchangeable past events.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch8-cond"] },
+        { "id": "cd4-pred", "role": "predicate", "label": "Past Condition & Result", "tokenIds": ["cd4-t1", "cd4-t2", "cd4-t3", "cd4-t4", "cd4-t5", "cd4-t6", "cd4-t9", "cd4-t10", "cd4-t11"], "questionPrompt": "What didn't happen?", "plainExplanation": "She did not test the soil, so they did not thrive.", "textbookRule": "Third Conditional: If + had + V3, would have + V3.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch8-cond", "src-pseb9-ch4-cond"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "the saplings", "subjectHeadWord": "saplings", "predicateText": "would have thrived if Mira had tested the soil", "predicateHeadWord": "thrived", "patternNote": "Third Conditional: If + had + V3 ('had tested'), would have + V3 ('would have thrived')." }
+    },
+    {
+      "id": "cond-s5-unless",
+      "title": "Starter Sentence · Negative Condition with Unless",
+      "rawText": "Unless you mulch the beds, moisture evaporates fast.",
+      "contextTag": "Garden Care",
+      "note": "'Unless' means 'If ... not', so the verb inside the 'unless'-clause ('mulch') stays affirmative.",
+      "tokens": [
+        { "id": "cd5-t1", "text": "Unless", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Negative Condition Hook", "meaningInSentence": "Means 'If ... not'.", "grammaticalRoleExplanation": "Already carries negative force." },
+        { "id": "cd5-t2", "text": "you", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Condition Subject", "meaningInSentence": "Gardener.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "cd5-t3", "text": "mulch", "category": "verb", "groupRole": "predicate", "roleLabel": "Affirmative Verb", "meaningInSentence": "Cover with leaves.", "grammaticalRoleExplanation": "Keep positive—never write '*unless you do not mulch'." },
+        { "id": "cd5-t4", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to beds.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "cd5-t5", "text": "beds", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Object", "meaningInSentence": "Garden plots.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "," },
+        { "id": "cd5-t6", "text": "moisture", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Soil dampness.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "cd5-t7", "text": "evaporates", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Dries up.", "grammaticalRoleExplanation": "Main verb." },
+        { "id": "cd5-t8", "text": "fast", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Quickly.", "grammaticalRoleExplanation": "Modifies 'evaporates'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "cd5-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["cd5-t6"], "questionPrompt": "What evaporates?", "plainExplanation": "'moisture'.", "textbookRule": "Unless = If ... not.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch1-cond"] },
+        { "id": "cd5-pred", "role": "predicate", "label": "Unless Clause & Main Verb", "tokenIds": ["cd5-t1", "cd5-t2", "cd5-t3", "cd5-t4", "cd5-t5", "cd5-t7", "cd5-t8"], "questionPrompt": "When does moisture evaporate fast?", "plainExplanation": "If you do NOT mulch the beds.", "textbookRule": "Use a positive verb immediately after 'unless'.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch1-cond", "src-cond-bridge"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "moisture", "subjectHeadWord": "moisture", "predicateText": "evaporates fast unless you mulch the beds", "predicateHeadWord": "evaporates", "patternNote": "Unless + Affirmative Verb = If + Negative Verb." }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "cond-step-01",
+      "stepNumber": 1,
+      "type": "show-sentence",
+      "visualMode": "plain-sentence",
+      "title": "Two Clauses & The Zero Conditional",
+      "badgeLabel": "Topic 1 · Condition + Result (Zero)",
+      "shortPrompt": "Every conditional sentence pairs a Condition Clause ('if...') with a Result Clause—and Zero Conditional states universal facts.",
+      "explanation": "When an 'if'-clause comes first, add a comma before the Result Clause. When both halves state a rule that is always true, use Present Simple in both.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "cond-s1-zero",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-cond", "src-od10-ch8-cond"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 1 · Zero Conditional (Always True)",
+        "whyItWorks": "In scientific laws and daily habits, 'if' works just like 'whenever'. Both the condition and result stay in Present Simple.",
+        "ruleSummary": "Zero Conditional = If + Present Simple, Present Simple (use a comma when 'if' comes first).",
+        "keyTerms": [
+          { "term": "Condition Clause", "meaning": "The dependent 'if' or 'unless' clause setting the requirement." },
+          { "term": "Result Clause", "meaning": "The main independent clause stating what follows." }
+        ],
+        "segments": [
+          { "label": "Condition Clause (If + V1)", "text": "If sunlight hits clear water,", "tone": "dependent", "subLabel": "Present Simple + comma" },
+          { "label": "Result Clause (V1)", "text": "the surface warms gently.", "tone": "independent", "subLabel": "Always true result" }
+        ],
+        "relationDiagram": {
+          "relationType": "dependent",
+          "leftLabel": "Condition (Cause)",
+          "leftText": "If sunlight hits clear water,",
+          "connectorLabel": "leads to",
+          "rightLabel": "Result (Fact)",
+          "rightText": "the surface warms gently.",
+          "caption": "Flip order cleanly without comma: 'The surface warms gently if sunlight hits clear water.'"
+        },
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "If you freeze water, it turns into ice.",
+            "highlightBadge": "Science Fact",
+            "stepByStep": "1) Condition: 'If you freeze water,' (Present Simple). 2) Result: 'it turns into ice.' (Present Simple).",
+            "whyCorrect": "True every single time."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Leaves droop if their roots stay dry for days.",
+            "highlightBadge": "If-Clause Second",
+            "stepByStep": "1) Result first: 'Leaves droop'. 2) Condition second: 'if their roots stay dry for days'—no comma needed.",
+            "whyCorrect": "Omit the comma when the Main Clause comes first."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cond-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "First Conditional: Real Future Plans",
+      "badgeLabel": "Topic 2 · First Conditional",
+      "shortPrompt": "Use First Conditional for a real, likely future possibility: Present Simple in the 'if'-clause, 'will + V1' in the Result Clause.",
+      "explanation": "Even when talking about tomorrow or tonight, English keeps Present Simple inside the 'if'-clause—never put 'will' right after 'if'!",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "cond-s2-first",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-cond-bridge"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 2 · Likely Future (No 'will' after 'if')",
+        "whyItWorks": "The subordinator 'if' already points forward into the condition, so the verb inside the 'if'-clause stays in Present Simple while 'will/can/may + V1' marks the future result.",
+        "ruleSummary": "First Conditional = If + Present Simple, will / can / may + base verb (V1).",
+        "segments": [
+          { "label": "Condition (Present Simple)", "text": "If rain falls tonight,", "tone": "dependent", "subLabel": "Never 'will fall'" },
+          { "label": "Result (will + V1)", "text": "we will collect clean water.", "tone": "independent", "subLabel": "Likely future plan" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "If Mira arrives early, we will water the saplings.",
+            "highlightBadge": "Singular Subject + -s",
+            "stepByStep": "1) 'Mira arrives' uses Present Simple (-s). 2) Result uses 'will water'.",
+            "whyCorrect": "Matches singular subject inside Present Simple 'if'-clause."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Wear a wide hat if the noon sun shines brightly.",
+            "highlightBadge": "Result with Imperative",
+            "stepByStep": "1) Imperative main clause 'Wear a wide hat'. 2) Present Simple condition 'if the noon sun shines brightly'.",
+            "whyCorrect": "Real conditionals can also give advice or commands in the result clause."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "If rain will fall tonight, we will collect clean water.",
+          "correctText": "If rain falls tonight, we will collect clean water.",
+          "whyWrong": "Using future 'will' inside the First Conditional 'if'-clause breaks the tense rule."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "First Conditional Guard",
+        "prompt": "Choose the grammatically accurate First Conditional sentence:",
+        "options": [
+          {
+            "id": "cond2-a",
+            "label": "If the bus arrives on time, we will reach the museum before noon.",
+            "isCorrect": true,
+            "explanation": "Spot on! Present Simple ('arrives') in the 'if'-clause pairs with 'will reach' in the Result Clause."
+          },
+          {
+            "id": "cond2-b",
+            "label": "If the bus will arrive on time, we will reach the museum before noon.",
+            "isCorrect": false,
+            "explanation": "Keep 'will' out of the 'if'-clause—use Present Simple 'arrives' instead."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cond-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "compare-dual",
+      "title": "Second Conditional: Imaginary Now",
+      "badgeLabel": "Topic 3 · Second Conditional",
+      "shortPrompt": "Use Second Conditional for imaginary, contrary-to-fact, or unlikely present/future ideas: Past Simple (or 'were') + 'would + V1'.",
+      "explanation": "Notice that 'were' and Past Simple here do NOT mean past time—they signal distance from reality ('imagining what is not true right now').",
+      "characterId": "mira",
+      "characterExpression": "thinking",
+      "sentenceId": "cond-s3-second",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-pseb9-ch4-cond"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 3 · Imaginary Present / Unlikely Future",
+        "whyItWorks": "Shifting one tense back (Past Simple / 'were' + 'would/could') signals a hypothetical world rather than a real plan.",
+        "ruleSummary": "Second Conditional = If + Past Simple (or 'were'), would / could + base verb (V1).",
+        "segments": [
+          { "label": "Imaginary Condition (were / V2)", "text": "If I were a botanist,", "tone": "dependent", "subLabel": "Not true right now" },
+          { "label": "Imagined Result (would + V1)", "text": "I would grow rare orchids.", "tone": "independent", "subLabel": "Imaginary outcome" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "If our courtyard had a greenhouse, we could grow winter tomatoes.",
+            "highlightBadge": "Past Simple + Could",
+            "stepByStep": "1) 'had' shows imaginary present state. 2) 'could grow' expresses imagined ability.",
+            "whyCorrect": "Clean Second Conditional pairing."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "If Arjun knew the formula, he would solve the puzzle immediately.",
+            "highlightBadge": "Contrary to Fact Now",
+            "stepByStep": "1) 'knew' = he does not know it right now. 2) 'would solve' = imagined present result.",
+            "whyCorrect": "Past Simple in 'if' + 'would + V1' expresses an unreal present."
+          }
+        ],
+        "commonMistake": {
+          "incorrectText": "If I were a botanist, I will grow rare orchids.",
+          "correctText": "If I were a botanist, I would grow rare orchids.",
+          "whyWrong": "Past/subjunctive 'were' requires 'would' (not real-future 'will')."
+        }
+      }
+    },
+    {
+      "id": "cond-step-04",
+      "stepNumber": 4,
+      "type": "explain-role",
+      "visualMode": "timeline-shift",
+      "title": "Third Conditional: Unfulfilled Past",
+      "badgeLabel": "Topic 4 · Third Conditional",
+      "shortPrompt": "Use Third Conditional to imagine how a past event could have turned out differently: 'If + had + V3, would have + V3'.",
+      "explanation": "Since the moment is already over, nothing can change it. Never put 'would have' inside the 'if'-clause—keep 'had + V3' there!",
+      "characterId": "gyan",
+      "characterExpression": "explaining",
+      "sentenceId": "cond-s4-third",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-cond-bridge"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 4 · Impossible Past Might-Have-Been",
+        "whyItWorks": "Past Perfect ('had tested') locks the unreal condition in the past, while 'would have + V3' locks the imagined result in the past.",
+        "ruleSummary": "Third Conditional = If + had + Past Participle (V3), would have + Past Participle (V3).",
+        "segments": [
+          { "label": "Past Condition (had + V3)", "text": "If Mira had tested the soil,", "tone": "dependent", "subLabel": "Never 'would have'" },
+          { "label": "Past Result (would have + V3)", "text": "the saplings would have thrived.", "tone": "independent", "subLabel": "Did not happen" }
+        ],
+        "commonMistake": {
+          "incorrectText": "If Mira would have tested the soil, the saplings would have thrived.",
+          "correctText": "If Mira had tested the soil, the saplings would have thrived.",
+          "whyWrong": "Keep 'had + V3' inside the 'if'-clause; reserve 'would have + V3' for the Result Clause."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Third Conditional Match",
+        "prompt": "Complete: 'If we had closed the shed door earlier, the seedlings ___ safe.'",
+        "options": [
+          {
+            "id": "cond4-a",
+            "label": "would have stayed",
+            "isCorrect": true,
+            "explanation": "Exact! 'had closed' (If + had + V3) pairs with 'would have stayed' (would have + V3)."
+          },
+          {
+            "id": "cond4-b",
+            "label": "would stay",
+            "isCorrect": false,
+            "explanation": "'would stay' belongs to Second Conditional (now), whereas 'had closed' refers to an unfulfilled past event."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cond-step-05",
+      "stepNumber": 5,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Negative Conditions: Unless vs If ... not",
+      "badgeLabel": "Topic 5 · Unless Rule",
+      "shortPrompt": "'Unless' already means 'If ... not'—so the verb right after 'unless' MUST stay affirmative!",
+      "explanation": "Read 'Unless you mulch' aloud as 'If you do not mulch'. Adding 'do not' after 'unless' creates a double negative and reverses the meaning.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "cond-s5-unless",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch1-cond", "src-cond-bridge"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Unless = If ... not",
+        "whyItWorks": "Because 'unless' carries the negative word inside it, rewriting 'If you do not mulch' replaces BOTH 'If' and 'do not' with 'Unless'.",
+        "ruleSummary": "Unless + Affirmative Verb = If + Negative Verb (never use 'unless ... not').",
+        "segments": [
+          { "label": "With If ... not", "text": "If you do not mulch the beds,", "tone": "phrase", "subLabel": "Negative verb" },
+          { "label": "With Unless", "text": "Unless you mulch the beds,", "tone": "dependent", "subLabel": "Positive verb" },
+          { "label": "Same Result", "text": "moisture evaporates fast.", "tone": "independent", "subLabel": "Unchanged" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Unless you do not mulch the beds, moisture evaporates fast.",
+          "correctText": "Unless you mulch the beds, moisture evaporates fast.",
+          "whyWrong": "'Unless' + 'do not' forms a double negative that flips the intended warning."
+        }
+      }
+    },
+    {
+      "id": "cond-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "The 4-Level Conditional Chart",
+      "badgeLabel": "Topic 6 · Final Check",
+      "shortPrompt": "Lock both halves together: always match the Reality Level of the 'if'-clause to its Result Clause.",
+      "explanation": "Zero = V1 + V1. First = V1 + will V1. Second = V2/were + would V1. Third = had V3 + would have V3.",
+      "characterId": "shuka",
+      "characterExpression": "celebrating",
+      "sentenceId": "cond-s2-first",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch4-cond", "src-od10-ch8-cond"],
+      "clausePatternData": {
+        "mode": "clause-relationship",
+        "categoryBadge": "Topic 6 · Conditional Tense Locks",
+        "whyItWorks": "When one half is fixed, the other half must stay in the exact matching conditional level.",
+        "ruleSummary": "Zero (V1 -> V1), First (V1 -> will V1), Second (V2/were -> would V1), Third (had V3 -> would have V3).",
+        "segments": [
+          { "label": "Zero · Fact", "text": "If + V1 -> V1", "tone": "independent", "subLabel": "Universal truth" },
+          { "label": "First · Real Future", "text": "If + V1 -> will + V1", "tone": "verb", "subLabel": "Likely plan" },
+          { "label": "Second · Imaginary", "text": "If + V2 / were -> would + V1", "tone": "dependent", "subLabel": "Unreal now" },
+          { "label": "Third · Past Regret", "text": "If + had V3 -> would have + V3", "tone": "linker", "subLabel": "Unreal past" }
+        ],
+        "boardNote": {
+          "label": "Formal Inversion Note",
+          "text": "Formal writing sometimes drops 'if' and fronts 'Were' or 'Had': 'Were I a botanist, I would...' or 'Had Mira tested the soil, the saplings would have thrived.'"
+        }
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "cond-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Condition Verb",
+      "instruction": "Tap the Present Simple finite verb inside the 'if'-clause of this First Conditional sentence.",
+      "hint": "Find the action word inside 'If rain ___ tonight,'—remember First Conditional uses Present Simple here.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch8-cond"],
+      "targetRole": "predicate",
+      "sentence": {
+        "id": "cond-lab-a-s1",
+        "title": "Eco-Garden Plan",
+        "rawText": "If rain falls tonight, we will check the rainwater tank.",
+        "contextTag": "Eco-Garden",
+        "tokens": [
+          { "id": "ca-t1", "text": "If", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Condition Hook", "meaningInSentence": "Condition.", "grammaticalRoleExplanation": "Subordinator." },
+          { "id": "ca-t2", "text": "rain", "category": "noun", "groupRole": "predicate", "roleLabel": "Condition Subject", "meaningInSentence": "Rainwater.", "grammaticalRoleExplanation": "Subject 1." },
+          { "id": "ca-t3", "text": "falls", "category": "verb", "groupRole": "predicate", "roleLabel": "Condition Verb", "meaningInSentence": "Drops.", "grammaticalRoleExplanation": "Present Simple verb inside the First Conditional 'if'-clause." },
+          { "id": "ca-t4", "text": "tonight", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Tonight.", "grammaticalRoleExplanation": "Time adverb.", "punctuationAfter": "," },
+          { "id": "ca-t5", "text": "we", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Team.", "grammaticalRoleExplanation": "Main Subject." },
+          { "id": "ca-t6", "text": "will", "category": "verb", "groupRole": "predicate", "roleLabel": "Future Modal", "meaningInSentence": "Future helper.", "grammaticalRoleExplanation": "Result modal." },
+          { "id": "ca-t7", "text": "check", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Result Base Verb", "meaningInSentence": "Inspect.", "grammaticalRoleExplanation": "Result verb." },
+          { "id": "ca-t8", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Specifies tank.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "ca-t9", "text": "rainwater", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Water type.", "grammaticalRoleExplanation": "Modifies tank." },
+          { "id": "ca-t10", "text": "tank", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Storage tank.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "ca-g1", "role": "subject", "label": "Main Subject", "tokenIds": ["ca-t5"], "questionPrompt": "Who will check?", "plainExplanation": "'we'.", "textbookRule": "Main Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch8-cond"] },
+          { "id": "ca-g2", "role": "predicate", "label": "Condition & Result Verbs", "tokenIds": ["ca-t1", "ca-t2", "ca-t3", "ca-t4", "ca-t6", "ca-t7", "ca-t8", "ca-t9", "ca-t10"], "questionPrompt": "Which verb sits inside the 'if'-clause?", "plainExplanation": "'falls' is Present Simple inside the 'if'-clause.", "textbookRule": "First Conditional keeps Present Simple inside the 'if'-clause.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch8-cond"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "we", "subjectHeadWord": "we", "predicateText": "will check the rainwater tank if rain falls tonight", "predicateHeadWord": "check" }
+      },
+      "correctTokenIds": ["ca-t3"],
+      "correctTitle": "Condition Verb Found!",
+      "incorrectTitle": "Check Inside the If-Clause",
+      "correctFeedback": "Spot on! 'falls' is Present Simple inside the First Conditional 'if'-clause, matching 'will check' in the Result Clause.",
+      "incorrectFeedback": "Look inside the opening 'If rain ___ tonight,' clause and tap the single Present Simple verb.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "cond-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Classify Conditional Levels",
+      "instruction": "Sort each sentence into Real (Zero / First), Imaginary Now (Second), or Unfulfilled Past (Third).",
+      "hint": "V1 + V1 / will = Real. V2 / were + would = Imaginary Now. had V3 + would have V3 = Unfulfilled Past.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-pseb9-ch4-cond"],
+      "promptText": "Which conditional level matches each sentence?",
+      "categories": [
+        { "id": "real", "label": "Zero / First (Real)", "helperText": "V1 -> V1 / will + V1", "tone": "present" },
+        { "id": "second", "label": "Second (Imaginary)", "helperText": "V2 / were -> would + V1", "tone": "future" },
+        { "id": "third", "label": "Third (Unreal Past)", "helperText": "had V3 -> would have V3", "tone": "past" }
+      ],
+      "items": [
+        { "id": "cb-1", "text": "If you boil water, it evaporates steadily.", "correctCategory": "real", "explanation": "Present Simple + Present Simple = Zero Conditional (universal science fact)." },
+        { "id": "cb-2", "text": "If the compost warms up, microbes multiply fast.", "correctCategory": "real", "explanation": "Zero Conditional using Present Simple on both sides." },
+        { "id": "cb-3", "text": "If Arjun built a sundial, we would test it at noon.", "correctCategory": "second", "explanation": "'built' (V2) + 'would test' = Second Conditional (imaginary idea)." },
+        { "id": "cb-4", "text": "If I were taller, I would prune the high neem branch.", "correctCategory": "second", "explanation": "'were' + 'would prune' = Second Conditional." },
+        { "id": "cb-5", "text": "If we had shut the valve, no water would have leaked.", "correctCategory": "third", "explanation": "'had shut' + 'would have leaked' = Third Conditional (unfulfilled past)." },
+        { "id": "cb-6", "text": "If Mira had packed the lens, she would have filmed the owl.", "correctCategory": "third", "explanation": "'had packed' + 'would have filmed' = Third Conditional." }
+      ],
+      "completeFeedback": "Excellent! You locked every condition tense cleanly to its matching result tense.",
+      "incorrectFeedback": "Check the verbs in BOTH clauses: Present/will (Real), Past/'were' + would (Second), had V3 + would have V3 (Third)."
+    },
+    {
+      "id": "cond-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build a Second Conditional Sentence",
+      "instruction": "Arrange the scrambled tiles to form a grammatical Second Conditional sentence.",
+      "hint": "Start with 'If we saved rainwater,' then build 'our garden would bloom.'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-cond-bridge"],
+      "promptContext": "Express an imaginary water-saving scenario for the school garden.",
+      "tiles": [
+        { "id": "cc-t5", "text": "our", "groupRole": "subject", "category": "determiner" },
+        { "id": "cc-t3", "text": "saved", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-t8", "text": "bloom.", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-t1", "text": "If", "groupRole": "predicate", "category": "conjunction" },
+        { "id": "cc-t7", "text": "would", "groupRole": "predicate", "category": "verb" },
+        { "id": "cc-t4", "text": "rainwater,", "groupRole": "predicate", "category": "noun" },
+        { "id": "cc-t2", "text": "we", "groupRole": "predicate", "category": "pronoun" },
+        { "id": "cc-t6", "text": "garden", "groupRole": "subject", "category": "noun" }
+      ],
+      "correctOrderIds": ["cc-t1", "cc-t2", "cc-t3", "cc-t4", "cc-t5", "cc-t6", "cc-t7", "cc-t8"],
+      "subjectText": "our garden",
+      "predicateText": "would bloom if we saved rainwater",
+      "part1Label": "Main Subject",
+      "part2Label": "Condition & Result Predicate",
+      "correctTitle": "Second Conditional Built!",
+      "incorrectTitle": "Check Condition Before Result",
+      "correctFeedback": "Well built! Past Simple 'saved' inside the 'if'-clause locks cleanly with 'would bloom'.",
+      "incorrectFeedback": "Order: 'If we saved rainwater,' followed by 'our garden would bloom.'."
+    },
+    {
+      "id": "cond-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Match Modal to the If-Clause Tense",
+      "instruction": "Tap at least two helpers to test which ones match the Present Simple 'if'-clause ('If Mira checks the gauge').",
+      "hint": "Present Simple 'checks' sets up a Real First Conditional—try 'will', 'can', and unreal 'would'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch4-cond", "src-cond-bridge"],
+      "beforeText": "If Mira checks the rain gauge, she",
+      "afterText": "record today's level.",
+      "originalWord": "will",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Result Modal",
+      "options": [
+        { "id": "cd-1", "word": "will", "category": "verb", "meaningEffect": "States a likely future action (First Conditional).", "roleImpactNote": "Standard future modal pairing with Present Simple 'checks'.", "isGrammatical": true },
+        { "id": "cd-2", "word": "can", "category": "verb", "meaningEffect": "States ability or possibility in a real conditional.", "roleImpactNote": "Valid modal in real present/future Result Clauses.", "isGrammatical": true },
+        { "id": "cd-3", "word": "would", "category": "verb", "meaningEffect": "Mismatches Present Simple 'checks'—'would' requires Past Simple 'checked'!", "roleImpactNote": "Mixes First and Second Conditional tenses.", "isGrammatical": false }
+      ],
+      "takeaway": "Keep real conditionals ('checks') paired with 'will/can/may', and save 'would' for imaginary Past Simple ('checked')."
+    },
+    {
+      "id": "cond-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Lock the Third Conditional",
+      "instruction": "Choose the verb form that completes this Third Conditional sentence accurately.",
+      "hint": "Look at the Result Clause: 'would have warned' tells you the past event did NOT happen.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-cond-bridge"],
+      "sentenceBeforeBlank": "If Arjun",
+      "sentenceAfterBlank": "the barometer earlier, he would have warned the gardeners.",
+      "missingRole": "predicate",
+      "correctTitle": "Third Conditional Locked!",
+      "incorrectTitle": "Match 'would have warned'",
+      "options": [
+        { "id": "ce-1", "text": "had checked", "isCorrect": true, "feedback": "Spot on! Third Conditional always pairs 'had + V3' inside the 'if'-clause with 'would have + V3' in the Result Clause." },
+        { "id": "ce-2", "text": "would have checked", "isCorrect": false, "feedback": "Never place 'would have' inside the 'if'-clause—use 'had checked'." },
+        { "id": "ce-3", "text": "checked", "isCorrect": false, "feedback": "Past Simple 'checked' goes with 'would warn' (Second Conditional), not 'would have warned'." },
+        { "id": "ce-4", "text": "will check", "isCorrect": false, "feedback": "Never use 'will' in an 'if'-clause, especially for an unfulfilled past event." }
+      ]
+    },
+    {
+      "id": "cond-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Fix the 'Will' Trap Inside If",
+      "instruction": "Spot what is wrong in this garden noticeboard draft and verify the clean correction.",
+      "hint": "Check the verbs inside the opening 'If' clause.",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-cond-bridge", "src-od10-ch8-cond"],
+      "draftBadgeLabel": "Broken First Conditional",
+      "repairedBadgeLabel": "Correct First Conditional",
+      "brokenSentence": "If it will drizzle tomorrow, we will shift the pots indoors.",
+      "repairedSentence": "If it drizzles tomorrow, we will shift the pots indoors.",
+      "question": "Why does the first draft break First Conditional grammar?",
+      "correctTitle": "If-Clause Repaired!",
+      "incorrectTitle": "Inspect the Opening Clause",
+      "options": [
+        { "id": "cf-1", "label": "First Conditional forbids 'will' inside the 'if'-clause—use Present Simple 'drizzles'.", "isCorrect": true, "feedback": "Exact! Present Simple ('drizzles') stands for future inside 'if', while 'will shift' stays in the Result Clause." },
+        { "id": "cf-2", "label": "'tomorrow' cannot appear inside an 'if'-clause.", "isCorrect": false, "feedback": "'tomorrow' is completely fine with Present Simple ('If it drizzles tomorrow')." },
+        { "id": "cf-3", "label": "'will shift' should become 'shifted'.", "isCorrect": false, "feedback": "'will shift' is the proper future form for the Result Clause." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "cond-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Spot the Condition Clause Verb",
+      "instruction": "First tap the affirmative verb inside the 'unless'-clause, then pick the matching meaning.",
+      "sentence": {
+        "id": "cond-p1",
+        "title": "Compost Care",
+        "rawText": "Unless you turn the compost, the centre stays cold.",
+        "contextTag": "Eco-Garden",
+        "tokens": [
+          { "id": "cp1-t1", "text": "Unless", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Negative Condition", "meaningInSentence": "If not.", "grammaticalRoleExplanation": "Subordinator." },
+          { "id": "cp1-t2", "text": "you", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Subject 1", "meaningInSentence": "Gardener.", "grammaticalRoleExplanation": "Subject 1." },
+          { "id": "cp1-t3", "text": "turn", "category": "verb", "groupRole": "predicate", "roleLabel": "Condition Verb", "meaningInSentence": "Mix over.", "grammaticalRoleExplanation": "Affirmative verb after 'Unless'." },
+          { "id": "cp1-t4", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to compost.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "cp1-t5", "text": "compost", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Organic heap.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "," },
+          { "id": "cp1-t6", "text": "the", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Points to centre.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "cp1-t7", "text": "centre", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Middle of heap.", "grammaticalRoleExplanation": "Main Subject." },
+          { "id": "cp1-t8", "text": "stays", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Remains.", "grammaticalRoleExplanation": "Main verb." },
+          { "id": "cp1-t9", "text": "cold", "category": "adjective", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Cool.", "grammaticalRoleExplanation": "Complement.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "cp1-g1", "role": "subject", "label": "Main Subject", "tokenIds": ["cp1-t6", "cp1-t7"], "questionPrompt": "What stays cold?", "plainExplanation": "the centre", "textbookRule": "Main Subject.", "provenance": "original-practice", "sourceRefIds": ["src-assam-ch1-cond"] },
+          { "id": "cp1-g2", "role": "predicate", "label": "Condition & Result", "tokenIds": ["cp1-t1", "cp1-t2", "cp1-t3", "cp1-t4", "cp1-t5", "cp1-t8", "cp1-t9"], "questionPrompt": "What is the condition?", "plainExplanation": "Unless you turn the compost.", "textbookRule": "Unless takes a positive verb.", "provenance": "original-practice", "sourceRefIds": ["src-assam-ch1-cond"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "the centre", "subjectHeadWord": "centre", "predicateText": "stays cold unless you turn the compost", "predicateHeadWord": "stays" }
+      },
+      "subjectTokenIds": ["cp1-t6", "cp1-t7"],
+      "predicateTokenIds": ["cp1-t1", "cp1-t2", "cp1-t3", "cp1-t4", "cp1-t5", "cp1-t8", "cp1-t9"],
+      "targetTokenIds": ["cp1-t3"],
+      "targetPrompt": "Step 1: Tap the positive verb inside 'Unless you ___ the compost,'!",
+      "imperativeQuestion": "Which 'if'-sentence has the exact same meaning?",
+      "imperativeOptions": [
+        { "id": "cp1-o1", "label": "If you do not turn the compost, the centre stays cold.", "isCorrect": true, "feedback": "Exact! 'Unless + positive verb' equals 'If + negative verb'." },
+        { "id": "cp1-o2", "label": "If you turn the compost, the centre stays cold.", "isCorrect": false, "feedback": "'Unless' adds negative meaning ('if you do NOT')." }
+      ],
+      "successFeedback": "Great work with negative conditions!",
+      "hint": "Tap the action word right after 'Unless you'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-assam-ch1-cond"]
+    },
+    {
+      "id": "cond-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Second Conditional Subjunctive",
+      "instruction": "Pick the correct Second Conditional sentence for an imaginary situation.",
+      "sentence": {
+        "id": "cond-p2",
+        "title": "Imaginary Role",
+        "rawText": "Imagine being the school librarian:",
+        "contextTag": "Library",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "I", "subjectHeadWord": "I", "predicateText": "would add more science atlases if I were the librarian", "predicateHeadWord": "add" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which option forms a clean Second Conditional sentence?",
+      "imperativeOptions": [
+        { "id": "cp2-o1", "label": "If I were the school librarian, I would add more science atlases.", "isCorrect": true, "feedback": "Correct! 'If + were' locks properly with 'would add'." },
+        { "id": "cp2-o2", "label": "If I were the school librarian, I will add more science atlases.", "isCorrect": false, "feedback": "Use 'would' rather than 'will' alongside hypothetical 'were'." },
+        { "id": "cp2-o3", "label": "If I am the school librarian, I would add more science atlases.", "isCorrect": false, "feedback": "Do not mix Present 'am' with imaginary 'would'." }
+      ],
+      "successFeedback": "Clean Second Conditional pairing!",
+      "hint": "Match 'were' in the 'if'-clause with 'would + V1' in the result.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch8-cond", "src-pseb9-ch4-cond"]
+    },
+    {
+      "id": "cond-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Third Conditional Alignment",
+      "instruction": "Complete the Third Conditional sentence about yesterday's experiment.",
+      "sentence": {
+        "id": "cond-p3",
+        "title": "Past Experiment",
+        "rawText": "If we ___ the beaker gently, the solution would have stayed clear.",
+        "contextTag": "Chemistry Lab",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "the solution", "subjectHeadWord": "solution", "predicateText": "would have stayed clear if we had stirred the beaker gently", "predicateHeadWord": "stayed" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which verb form fills the blank?",
+      "imperativeOptions": [
+        { "id": "cp3-o1", "label": "had stirred", "isCorrect": true, "feedback": "Spot on! 'had stirred' matches 'would have stayed'." },
+        { "id": "cp3-o2", "label": "would have stirred", "isCorrect": false, "feedback": "Keep 'would have' out of the 'if'-clause." },
+        { "id": "cp3-o3", "label": "stirred", "isCorrect": false, "feedback": "Past Simple 'stirred' pairs with 'would stay', not 'would have stayed'." }
+      ],
+      "successFeedback": "Third Conditional tense lock nailed!",
+      "hint": "Look at 'would have stayed'—Third Conditional needs 'had + V3' after 'If'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch8-cond"]
+    },
+    {
+      "id": "cond-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Avoid Double Negatives with Unless",
+      "instruction": "Choose the error-free negative condition sentence.",
+      "sentence": {
+        "id": "cond-p4",
+        "title": "Water Conservation",
+        "rawText": "Select the correct warning:",
+        "contextTag": "Eco-Garden",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "the sprouts", "subjectHeadWord": "sprouts", "predicateText": "will dry out unless you shade them", "predicateHeadWord": "dry" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which sentence uses 'unless' accurately?",
+      "imperativeOptions": [
+        { "id": "cp4-o1", "label": "Unless you shade the sprouts, they will dry out.", "isCorrect": true, "feedback": "Exact! 'Unless' + positive verb ('shade') + future result ('will dry out')." },
+        { "id": "cp4-o2", "label": "Unless you do not shade the sprouts, they will dry out.", "isCorrect": false, "feedback": "Avoid putting 'do not' inside an 'unless'-clause." },
+        { "id": "cp4-o3", "label": "Unless you will shade the sprouts, they dry out.", "isCorrect": false, "feedback": "Avoid 'will' inside a First Conditional 'unless'-clause." }
+      ],
+      "successFeedback": "Mastery confirmed across all four Conditionals and 'Unless'!",
+      "hint": "'Unless' takes an affirmative Present Simple verb with no 'not' or 'will'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-assam-ch1-cond", "src-cond-bridge"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Conditionals Mastered!",
+    "celebrationMessage": "You matched every 'if' and 'unless' rule on the Eco-Garden chart to its exact reality level!",
+    "learnedPoints": [
+      "Zero Conditional (If + Present Simple, Present Simple) states universal facts and natural laws.",
+      "First Conditional (If + Present Simple, will + V1) expresses likely future outcomes—never put 'will' inside the 'if'-clause.",
+      "Second Conditional (If + Past Simple / were, would + V1) expresses imaginary or unlikely present/future scenarios.",
+      "Third Conditional (If + had + V3, would have + V3) reflects on unfulfilled past events—never put 'would have' inside the 'if'-clause.",
+      "'Unless' means 'If ... not' and takes an affirmative verb."
+    ],
+    "restoredSectionLabel": "Verified Eco-Garden Conditional Rules:",
+    "repairedMessages": [
+      "If sunlight hits clear water, the surface warms gently.",
+      "If rain falls tonight, we will collect clean water.",
+      "If I were a botanist, I would grow rare orchids.",
+      "If Mira had tested the soil, the saplings would have thrived.",
+      "Unless you mulch the beds, moisture evaporates fast."
+    ],
+    "rewardLabel": "Conditional Strategist Badge"
+  }
+}

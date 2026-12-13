@@ -161,6 +161,30 @@ const WHY_WORKS_SUBTITLES: Record<string, string> = {
   'conj-step-04': 'How subordinators turn a clause into a helper.',
   'conj-step-05': 'Choosing conditions, contrasts, and comparisons cleanly.',
   'conj-step-06': 'Why two clauses only ever take one bridge.',
+  'scc-step-01': 'Why non-finite phrases never create a second clause.',
+  'scc-step-02': 'How coordinators join two self-standing clauses.',
+  'scc-step-03': 'How hook words create hierarchy between clauses.',
+  'scc-step-04': 'Keeping meaning constant across three sentence shapes.',
+  'scc-step-05': 'Why a comma alone cannot glue two full clauses.',
+  'scc-step-06': 'Using finite clause counts to classify any sentence.',
+  'cls-step-01': 'Letting the slot inside the sentence prove clause type.',
+  'cls-step-02': 'Testing Noun Clauses with a one-word replacement.',
+  'cls-step-03': 'Connecting relative pronouns cleanly to their noun.',
+  'cls-step-04': 'How commas separate essential ID from side notes.',
+  'cls-step-05': 'Why Adverb Clauses float freely to front or back.',
+  'cls-step-06': 'Keeping Subject-before-Verb order inside Noun Clauses.',
+  'cond-step-01': 'Why universal facts stay in Present Simple on both sides.',
+  'cond-step-02': 'Why if already marks future so will stays in Result.',
+  'cond-step-03': 'How Past Simple / were signals an imagined world.',
+  'cond-step-04': 'Locking unfulfilled past conditions with had + V3.',
+  'cond-step-05': 'Why unless replaces both if and not together.',
+  'cond-step-06': 'Keeping Condition and Result in the same reality level.',
+  'neg-step-01': 'Letting only the first auxiliary carry tense.',
+  'neg-step-02': 'Why Subject Wh-questions keep statement word order.',
+  'neg-step-03': 'Matching helper, pronoun, and opposite tag polarity.',
+  'neg-step-04': 'Keeping one negative signal per finite clause.',
+  'neg-step-05': 'Flipping polarity or word order without changing sense.',
+  'neg-step-06': 'Using paired reversals so truth value stays identical.',
 };
 
 const BOARD_NOTE_SUBTITLES: Record<string, string> = {
@@ -174,6 +198,9 @@ const BOARD_NOTE_SUBTITLES: Record<string, string> = {
   'prep-step-11': 'Formal fronting vs everyday questions.',
   'conj-step-01': 'Spotting prepositions vs conjunctions.',
   'conj-step-06': 'Catching double-bridge mistakes.',
+  'scc-step-06': 'Combining two main clauses with a dependent clause.',
+  'cond-step-06': 'Formal if-omission with Were and Had.',
+  'neg-step-06': 'Turning Every statements into There is no ... without.',
 };
 
 function extractStarterBadge(sentenceTitle: string): string {
@@ -220,7 +247,7 @@ function formatRememberText(stepId: string, ruleSummary?: string): string | null
 
   // Preserve leading uppercase for grammar abbreviations, numbers, or proper terms
   const keepCapsStart =
-    /^(?:[0-9]|S\s*=|S\b|V\b|O\b|C\b|A\b|IO\b|DO\b|SV|IC\b|DC\b|ISRO|Independent|Dependent|Coordination|Subordination|Active|Passive|Present|Past|Perfect|Progressive|Future|Modal|Preposition|Subject|Object|Pronoun|Intransitive|Tool\b|Doer\b|Zero\b|V-en\b|V2\b|V3\b)/.test(
+    /^(?:[0-9]|S\s*=|S\b|V\b|O\b|C\b|A\b|IO\b|DO\b|SV|IC\b|DC\b|ISRO|Independent|Dependent|Coordination|Subordination|Active|Passive|Present|Past|Perfect|Progressive|Future|Modal|Preposition|Subject|Object|Pronoun|Intransitive|Tool\b|Doer\b|Zero\b|First\b|Second\b|Third\b|Simple\b|Compound\b|Complex\b|Noun\b|Relative\b|Adverb\b|Defining\b|Unless\b|Statement\b|Assertive\b|Never\b|Always\b|Keep\b|Place\b|V-en\b|V2\b|V3\b)/.test(
       trimmed,
     );
   const formattedBody = keepCapsStart
