@@ -312,6 +312,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
       header={lessonHeader}
       utilityMaxWidthClassName="max-w-[920px]"
       scrollContainerRef={lessonScrollRef}
+      scrollContainerClassName={phase === 'story' ? 'flex flex-col' : ''}
       footerPortalClassName={
         phase === 'guided'
           ? '!z-40 !border-0 !bg-transparent !p-0'
@@ -328,7 +329,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
         initial={prefersReducedMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.18 }}
-        className="w-full"
+        className={phase === 'story' ? 'w-full flex-1 min-h-0 flex flex-col' : 'w-full'}
       >
         {/* Active Lesson Stage */}
         {phase === 'story' && lesson.storyIntro ? (

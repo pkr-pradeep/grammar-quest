@@ -10,7 +10,7 @@
  * ============================================================================
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ZoomIn } from 'lucide-react';
 import { Character } from '../Character';
@@ -23,6 +23,9 @@ import type {
 
 import type { StorySceneVariant } from '../../schemas/grammarEngine.schema';
 
+const CANONICAL_SCENE_WIDTH = 358;
+const CANONICAL_SCENE_HEIGHT = 236;
+
 export interface CourtyardNoticeboardSceneProps {
   mode: 'scattered' | 'repaired';
   sceneVariant?: StorySceneVariant;
@@ -32,6 +35,12 @@ export interface CourtyardNoticeboardSceneProps {
   animationSeed?: number;
   className?: string;
   zoomedView?: boolean;
+  /** Scale scene + overlays proportionally as one unit inside a flex slot */
+  fitContainer?: boolean;
+  /** Suppresses the internal Read board trigger/modal when an external sibling trigger is used */
+  hideBoardTrigger?: boolean;
+  /** Optional sibling controls/captions aligned to the fitted scene frame (outside role="img") */
+  overlaySibling?: React.ReactNode;
 }
 
 const SPEAKER_BY_FOCUS: Record<
@@ -189,14 +198,47 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
   animationSeed = 0,
   className = '',
   zoomedView = false,
+  fitContainer = false,
+  hideBoardTrigger = false,
+  overlaySibling,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const [isBoardZoomOpen, setIsBoardZoomOpen] = useState(false);
   const zoomTriggerRef = useRef<HTMLButtonElement | null>(null);
   const zoomOkayRef = useRef<HTMLButtonElement | null>(null);
+  const fitOuterRef = useRef<HTMLDivElement | null>(null);
+  const [slotSize, setSlotSize] = useState<{ width: number; height: number } | null>(null);
   const shouldAnimate = !prefersReducedMotion && !isPaused;
   const activeSpeaker = SPEAKER_BY_FOCUS[sceneFocus];
   const isStoryMode = mode === 'scattered';
+
+  useLayoutEffect(() => {
+    if (!fitContainer || zoomedView) {
+      setSlotSize(null);
+      return;
+    }
+    const el = fitOuterRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setSlotSize((prev) =>
+          prev &&
+          Math.abs(prev.width - rect.width) < 0.5 &&
+          Math.abs(prev.height - rect.height) < 0.5
+            ? prev
+            : { width: rect.width, height: rect.height },
+        );
+      }
+    };
+
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fitContainer, zoomedView]);
 
   const miraPose =
     mode === 'repaired'
@@ -358,26 +400,23 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
     );
   };
 
-  return (
-    <div
-      role="group"
-      aria-label={sceneAriaLabel}
-      className={[
-        'relative w-full overflow-hidden rounded-[18px] border border-[#E5E2D9] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
+  const svgClassName = zoomedView
+    ? 'mx-auto block h-auto max-h-[46dvh] w-full max-w-full select-none'
+    : fitContainer
+      ? 'w-full h-[206px] block select-none'
+      : 'w-full h-[186px] sm:h-[224px] block select-none';
+
+  const characterRowOffsetClass = fitContainer
+    ? '-mt-[76px] sm:-mt-[84px]'
+    : '-mt-[76px] sm:-mt-[92px]';
+
+  const sceneArtContent = (
+    <>
       {/* 2D Courtyard & Wooden Noticeboard SVG Backdrop */}
       <svg
         viewBox={zoomedView ? '304 28 236 154' : '0 0 640 250'}
         aria-hidden="true"
-        className={
-          zoomedView
-            ? 'mx-auto block h-auto max-h-[46dvh] w-full max-w-full select-none'
-            : 'w-full h-[186px] sm:h-[224px] block select-none'
-        }
+        className={svgClassName}
       >
         {/* Subtle Drifting Clouds in Sky (Story & Repaired ambient life) */}
         <g className={!prefersReducedMotion ? 'gq-story-cloud' : ''} opacity="0.78">
@@ -1158,7 +1197,7 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
             </g>
           </g>
         )}
-        {!zoomedView ? (
+        {!zoomedView && !hideBoardTrigger ? (
           <g
             onClick={() => setIsBoardZoomOpen(true)}
             style={{ cursor: 'zoom-in' }}
@@ -1177,7 +1216,12 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
 
       {/* Foreground Master Characters Overlay (Immutable SVG Masters) */}
       {!zoomedView && isStoryMode ? (
-        <div className="pointer-events-none flex items-end justify-between pl-3 pr-6 sm:px-8 -mt-[76px] sm:-mt-[92px] pb-2 relative z-10">
+        <div
+          className={[
+            'pointer-events-none flex items-end justify-between pl-3 pr-6 sm:px-8 pb-2 relative z-10',
+            characterRowOffsetClass,
+          ].join(' ')}
+        >
           <div className="flex items-end gap-2 sm:gap-4">
             {renderStoryCharacter('mira', 68, miraPose, miraExpr)}
             {renderStoryCharacter('arjun', 68, arjunPose, arjunExpr)}
@@ -1185,7 +1229,12 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
           {renderStoryCharacter('shuka', 64, shukaPose, shukaExpr, true)}
         </div>
       ) : !zoomedView ? (
-        <div className="pointer-events-none flex items-end justify-between pl-3 pr-6 sm:px-8 -mt-[76px] sm:-mt-[92px] pb-2 relative z-10">
+        <div
+          className={[
+            'pointer-events-none flex items-end justify-between pl-3 pr-6 sm:px-8 pb-2 relative z-10',
+            characterRowOffsetClass,
+          ].join(' ')}
+        >
           <div className="flex items-end gap-2 sm:gap-4">
             {(
               [
@@ -1255,7 +1304,7 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
         </div>
       ) : null}
 
-      {!zoomedView ? (
+      {!zoomedView && !hideBoardTrigger ? (
         <>
           <button
             ref={zoomTriggerRef}
@@ -1309,6 +1358,84 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
           </ModalDialog>
         </>
       ) : null}
+    </>
+  );
+
+  if (fitContainer && !zoomedView) {
+    let boxW: number | undefined;
+    let boxH: number | undefined;
+    let stageW = CANONICAL_SCENE_WIDTH;
+    let scale = 1;
+
+    if (slotSize) {
+      if (slotSize.width < 640) {
+        const maxHeightByWidth = (slotSize.width * CANONICAL_SCENE_HEIGHT) / CANONICAL_SCENE_WIDTH;
+        boxH = Math.min(CANONICAL_SCENE_HEIGHT, slotSize.height, maxHeightByWidth);
+        boxW = (boxH * CANONICAL_SCENE_WIDTH) / CANONICAL_SCENE_HEIGHT;
+        scale = boxH / CANONICAL_SCENE_HEIGHT;
+        stageW = CANONICAL_SCENE_WIDTH;
+      } else {
+        boxH = Math.min(CANONICAL_SCENE_HEIGHT, slotSize.height);
+        boxW = slotSize.width;
+        scale = boxH / CANONICAL_SCENE_HEIGHT;
+        stageW = boxW / scale;
+      }
+    }
+
+    return (
+      <div
+        ref={fitOuterRef}
+        className="w-full h-full flex items-center justify-center"
+      >
+        <div
+          style={
+            boxW !== undefined && boxH !== undefined
+              ? { width: `${Math.round(boxW)}px`, height: `${Math.round(boxH)}px` }
+              : undefined
+          }
+          className={[
+            'relative',
+            boxW === undefined ? 'aspect-[358/236] sm:aspect-auto sm:w-full h-full max-h-[236px] max-w-full' : '',
+            className,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <div
+            role={hideBoardTrigger ? 'img' : 'group'}
+            aria-label={sceneAriaLabel}
+            className="relative w-full h-full overflow-hidden rounded-[18px] border border-[#E5E2D9] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]"
+          >
+            <div
+              aria-hidden="true"
+              className="origin-top-left"
+              style={{
+                width: slotSize ? `${stageW}px` : '100%',
+                height: `${CANONICAL_SCENE_HEIGHT}px`,
+                transform: Math.abs(scale - 1) > 0.002 ? `scale(${scale})` : undefined,
+              }}
+            >
+              {sceneArtContent}
+            </div>
+          </div>
+          {overlaySibling}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role={hideBoardTrigger ? 'img' : 'group'}
+      aria-label={sceneAriaLabel}
+      className={[
+        'relative w-full overflow-hidden rounded-[18px] border border-[#E5E2D9] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]',
+        className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      {sceneArtContent}
     </div>
   );
 };
