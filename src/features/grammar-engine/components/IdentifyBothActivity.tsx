@@ -195,10 +195,10 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70]">
+        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
           {activity.title}
         </h3>
-        <p className="text-sm text-[#333333]">{activity.instruction}</p>
+        <p className="text-sm text-[#333333] dark:text-[#B4B9CE]">{activity.instruction}</p>
       </div>
 
       {/* Phase Banner */}
@@ -206,10 +206,10 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
         className={[
           'rounded-[12px] border px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold transition-colors',
           phase === 'subject'
-            ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
+            ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70] dark:bg-[#2C2314] dark:border-[#B4771E] dark:text-[#F3EFE4]'
             : phase === 'predicate'
-              ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]'
-              : 'bg-[#D9FAF5] border-[#1FA89A] text-[#0E5A42]',
+              ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#F3EFE4]'
+              : 'bg-[#D9FAF5] border-[#1FA89A] text-[#0E5A42] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#62D6C8]',
         ].join(' ')}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -229,7 +229,7 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
       </div>
 
       {/* Sentence Token Stage */}
-      <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
+      <div className="rounded-[16px] bg-white dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-4 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           {activity.sentence.tokens.map((token, idx) => {
             const isConfirmedSubject =
@@ -290,15 +290,15 @@ export const IdentifyBothActivity: React.FC<IdentifyBothActivityProps> = ({
             leftContent={
               <span className="tabular-nums">
                 Selected words:{' '}
-                <strong className="text-[#263A70]">{activeSelection.length}</strong>
+                <strong className="text-[#263A70] dark:text-[#F3EFE4]">{activeSelection.length}</strong>
               </span>
             }
           />
         ) : (
-          <div className="pt-1 text-xs text-[#4B5C8A]">
+          <div className="pt-1 text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
             <span className="tabular-nums">
               Selected words:{' '}
-              <strong className="text-[#263A70]">
+              <strong className="text-[#263A70] dark:text-[#F3EFE4]">
                 {phase === 'done'
                   ? activity.sentence.tokens.length
                   : activeSelection.length}

@@ -1217,6 +1217,10 @@ a {
   box-shadow: 0 0 0 1.5px #cdbf96, 0 6px 0 #cdbf96;
 }
 
+html.dark .gq-floor-grout {
+  box-shadow: 0 0 0 1.5px #384468, 0 6px 0 #0e1322;
+}
+
 @keyframes gq-tile-drop-in {
   0% {
     opacity: 0;
@@ -1271,8 +1275,21 @@ a {
   }
 }
 
+@keyframes gq-cta-gentle-pulse-dark {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(246, 185, 59, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(246, 185, 59, 0);
+  }
+}
+
 .gq-cta-gentle-pulse {
   animation: gq-cta-gentle-pulse 2.2s ease-in-out infinite;
+}
+
+html.dark .gq-cta-gentle-pulse {
+  animation: gq-cta-gentle-pulse-dark 2.2s ease-in-out infinite;
 }
 
 @keyframes gq-progress-amber-pulse {

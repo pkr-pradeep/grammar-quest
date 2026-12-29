@@ -279,10 +279,10 @@ export const ScrollMoreHint: React.FC<ScrollMoreHintProps> = ({
       aria-label={mode === 'up' ? returnToTopAriaLabel : ariaLabel}
       className={[
         'pointer-events-auto w-11 h-11 min-w-[44px] min-h-[44px] rounded-full shrink-0',
-        'bg-[#1B2559] hover:bg-[#141D47] text-white',
-        'inline-flex items-center justify-center shadow-[0_6px_16px_rgba(27,37,89,0.28)]',
+        'bg-[#1B2559] dark:bg-[#232E56] hover:bg-[#141D47] dark:hover:bg-[#2D3B6E] text-white dark:border dark:border-[#4A5A8F]',
+        'inline-flex items-center justify-center shadow-[0_6px_16px_rgba(27,37,89,0.28)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.45)]',
         'transition-transform duration-150 active:scale-95 cursor-pointer',
-        'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+        'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
       ].join(' ')}
     >
       {mode === 'up' ? (

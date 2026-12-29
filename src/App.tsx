@@ -29,6 +29,7 @@ import {
 import { loadAllAssessmentAttempts } from './storage/assessmentRepository';
 import { AppShell, MobileBottomNav, TopAppBar } from './components';
 import { installAudioGestureUnlock } from './services/feedback/feedbackService';
+import { initializeTheme } from './services/theme/themeService';
 import { Dashboard } from './features/home/Dashboard';
 import { WelcomePage } from './features/home/WelcomePage';
 import { FoundationSectionView } from './features/placeholders/FoundationSectionView';
@@ -186,6 +187,9 @@ export default function App() {
   const mainScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => installAudioGestureUnlock(), []);
+  useEffect(() => {
+    initializeTheme();
+  }, []);
 
   useEffect(() => {
     if (!(import.meta.env && import.meta.env.DEV)) return;
@@ -443,14 +447,14 @@ export default function App() {
           showScrollHint
           scrollContainerRef={mainScrollRef}
           className={[
-            'text-[#333333]',
+            'text-[#333333] dark:text-[#E5E2D9]',
             (activeSection === 'home' ||
               activeSection === 'missions' ||
               activeSection === 'guide' ||
               activeSection === 'progress') &&
             !previewMission
-              ? 'bg-[#FBF6EA]'
-              : 'bg-[#FDFCF9]',
+              ? 'bg-[#FBF6EA] dark:bg-[#141A2B]'
+              : 'bg-[#FDFCF9] dark:bg-[#111626]',
           ].join(' ')}
           header={
             <TopAppBar
@@ -490,9 +494,9 @@ export default function App() {
               {storageWarning ? (
                 <div
                   role="status"
-                  className="mb-5 flex items-start gap-2.5 rounded-[14px] bg-[#FEE8E7] border border-[#F7C2BF] px-4 py-3 text-sm text-[#263A70]"
+                  className="mb-5 flex items-start gap-2.5 rounded-[14px] bg-[#FEE8E7] dark:bg-[#311A1D] border border-[#F7C2BF] dark:border-[#7F3439] px-4 py-3 text-sm text-[#263A70] dark:text-[#F3EFE4]"
                 >
-                  <AlertCircle className="w-4 h-4 shrink-0 text-[#9E2A25] mt-0.5" aria-hidden="true" />
+                  <AlertCircle className="w-4 h-4 shrink-0 text-[#9E2A25] dark:text-[#FCA5A5] mt-0.5" aria-hidden="true" />
                   <span>{storageWarning}</span>
                 </div>
               ) : null}
@@ -500,7 +504,7 @@ export default function App() {
               {import.meta.env && import.meta.env.DEV && isDevSheetOpen && DevCharacterReferenceSheet ? (
                 <Suspense
                   fallback={
-                    <div className="py-8 text-sm text-[#4B5C8A]">Loading developer sheet…</div>
+                    <div className="py-8 text-sm text-[#4B5C8A] dark:text-[#B4B9CE]">Loading developer sheet…</div>
                   }
                 >
                   <DevCharacterReferenceSheet onBack={closeDevSheet} />
@@ -531,8 +535,8 @@ export default function App() {
               )}
             </main>
 
-            <footer className="hidden md:block border-t border-[#E5E2D9] bg-white/70 shrink-0">
-              <div className="max-w-[1120px] mx-auto px-6 py-4 flex items-center justify-between text-xs text-[#4B5C8A]">
+            <footer className="hidden md:block border-t border-[#E5E2D9] dark:border-[#2E3859] bg-white/70 dark:bg-[#161D31]/90 shrink-0">
+              <div className="max-w-[1120px] mx-auto px-6 py-4 flex items-center justify-between text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
                 <span>Grammar Quest — Interactive English Grammar</span>
                 <span>Saved on this device • No sign-in required</span>
               </div>

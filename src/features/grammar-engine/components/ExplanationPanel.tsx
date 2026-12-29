@@ -129,8 +129,8 @@ export const ExplanationPanel: React.FC<ExplanationPanelProps> = ({
         .filter(Boolean)
         .join(' ')}
       style={{
-        backgroundColor: theme.tint,
-        border: `1.5px solid ${theme.solid}`,
+        backgroundColor: theme.tintVar,
+        border: `1.5px solid ${theme.borderVar}`,
         transition: prefersReducedMotion
           ? 'none'
           : 'background-color 0.35s ease, border-color 0.35s ease',
@@ -158,11 +158,11 @@ export const ExplanationPanel: React.FC<ExplanationPanelProps> = ({
               </span>
               <span
                 className="text-xs font-semibold"
-                style={{ color: theme.solid }}
+                style={{ color: theme.fgVar }}
               >
                 {theme.roleLabel}
               </span>
-              <span className="text-[11px] font-semibold text-[#4B5C8A]">
+              <span className="text-[11px] font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
                 · {badgeLabel}
               </span>
             </div>
@@ -175,7 +175,7 @@ export const ExplanationPanel: React.FC<ExplanationPanelProps> = ({
                   setSourcesOpen((prev) => !prev);
                 }}
                 aria-expanded={sourcesOpen}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#263A70] hover:underline py-0.5 cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#263A70] dark:text-[#F3EFE4] hover:underline py-0.5 cursor-pointer shrink-0"
               >
                 <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
                 <span>Textbook note</span>
@@ -188,10 +188,10 @@ export const ExplanationPanel: React.FC<ExplanationPanelProps> = ({
             ) : null}
           </div>
 
-          <h2 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] leading-snug">
+          <h2 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4] leading-snug">
             {title}
           </h2>
-          <p className="text-[15px] sm:text-base font-medium text-[#263A70] leading-[1.5]">
+          <p className="text-[15px] sm:text-base font-medium text-[#263A70] dark:text-[#F3EFE4] leading-[1.5]">
             {shortPrompt}
           </p>
 
@@ -199,20 +199,20 @@ export const ExplanationPanel: React.FC<ExplanationPanelProps> = ({
           <div className="grid pt-0.5">
             <p
               aria-hidden="true"
-              className="col-start-1 row-start-1 invisible pointer-events-none select-none text-[15px] sm:text-base text-[#333333] leading-[1.5]"
+              className="col-start-1 row-start-1 invisible pointer-events-none select-none text-[15px] sm:text-base text-[#333333] dark:text-[#E5E2D9] leading-[1.5]"
             >
               {explanation}
             </p>
             <p
               aria-live="polite"
-              className="col-start-1 row-start-1 text-[15px] sm:text-base text-[#333333] leading-[1.5]"
+              className="col-start-1 row-start-1 text-[15px] sm:text-base text-[#333333] dark:text-[#E5E2D9] leading-[1.5]"
             >
               {displayedExplanation}
               {isActivelyTyping ? (
                 <span
                   aria-hidden="true"
                   className="inline-block w-[2px] h-[1em] align-middle ml-0.5 rounded-full gq-story-caret"
-                  style={{ backgroundColor: theme.solid }}
+                  style={{ backgroundColor: theme.fgVar }}
                 />
               ) : null}
             </p>
@@ -223,15 +223,17 @@ export const ExplanationPanel: React.FC<ExplanationPanelProps> = ({
       {sourcesOpen && sourceReferences.length > 0 ? (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="mt-1.5 rounded-[12px] bg-white/95 border border-[#E5E2D9] p-2.5 space-y-1.5 text-xs text-[#333333]"
+          className="mt-1.5 rounded-[12px] bg-white/95 dark:bg-[#1B2238]/95 border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 space-y-1.5 text-xs text-[#333333] dark:text-[#E5E2D9]"
         >
-          <p className="font-semibold text-[#263A70]">
+          <p className="font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             {PROVENANCE_LABEL[provenance]}
           </p>
           <ul className="space-y-1">
             {sourceReferences.map((ref) => (
               <li key={ref.id} className="leading-snug">
-                <span className="font-semibold text-[#263A70]">{ref.board}</span>
+                <span className="font-semibold text-[#263A70] dark:text-[#F3EFE4]">
+                  {ref.board}
+                </span>
                 {' · '}
                 <span>{ref.bookTitle}</span>
                 {' · '}

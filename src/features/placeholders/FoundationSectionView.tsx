@@ -82,7 +82,7 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
       {previewMission ? (
         <Card surface="cream" padding="md" elevated className="sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[16px] bg-white border border-[#F2DFB6] flex items-center justify-center shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[16px] bg-white dark:bg-[#1E2640] border border-[#F2DFB6] dark:border-[#6E5322] flex items-center justify-center shrink-0">
               <MissionIllustration
                 kind={previewMission.iconKind}
                 className="w-12 h-12 sm:w-14 sm:h-14"
@@ -92,26 +92,26 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="neutral">Coming soon</Badge>
                 {previewMission.estimatedMinutes ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5C8A] tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE] tabular-nums">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     Estimated time: {previewMission.estimatedMinutes} min
                   </span>
                 ) : null}
               </div>
-              <h1 className="font-heading text-xl sm:text-2xl font-semibold text-[#263A70]">
+              <h1 className="font-heading text-xl sm:text-2xl font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                 {previewMission.title}
               </h1>
-              <p className="text-sm font-medium text-[#A15C00]">
+              <p className="text-sm font-medium text-[#A15C00] dark:text-[#FFC64B]">
                 {previewMission.topicLabel}
               </p>
             </div>
           </div>
 
           <Card surface="white" padding="md" className="space-y-2">
-            <p className="text-sm sm:text-base text-[#333333]">
+            <p className="text-sm sm:text-base text-[#333333] dark:text-[#E5E2D9]">
               {previewMission.shortDescription}
             </p>
-            <p className="text-sm text-[#4B5C8A]">
+            <p className="text-sm text-[#4B5C8A] dark:text-[#B4B9CE]">
               This lesson is not available yet. Please check back soon.
             </p>
           </Card>

@@ -42,6 +42,7 @@ import type {
 } from '../../../schemas/grammarEngine.schema';
 import { GRAMMATICAL_CATEGORY_META } from '../categoryMeta';
 import { playLearningFeedback } from '../../../services/feedback/feedbackService';
+import { useTheme } from '../../../hooks/useTheme';
 
 export interface SentenceTypesStepViewProps {
   stepId: string;
@@ -60,63 +61,139 @@ interface TileTheme {
   bgHex: string;
   borderHex: string;
   badgeHex: string;
+  accentTextHex: string;
   ringRgba: string;
 }
 
-const TONE_THEMES: Record<ClauseSegmentTone, TileTheme> = {
+const LIGHT_TONE_THEMES: Record<ClauseSegmentTone, TileTheme> = {
   independent: {
     bgHex: '#D7F5EE',
     borderHex: '#1FA89B',
     badgeHex: '#0F7F76',
+    accentTextHex: '#0F7F76',
     ringRgba: 'rgba(31, 168, 155, 0.28)',
   },
   verb: {
     bgHex: '#D7F5EE',
     borderHex: '#1FA89B',
     badgeHex: '#0F7F76',
+    accentTextHex: '#0F7F76',
     ringRgba: 'rgba(31, 168, 155, 0.28)',
   },
   object: {
     bgHex: '#E3EFFE',
     borderHex: '#3E7BD8',
     badgeHex: '#2B5FB4',
+    accentTextHex: '#2B5FB4',
     ringRgba: 'rgba(62, 123, 216, 0.28)',
   },
   subject: {
     bgHex: '#FDEBC0',
     borderHex: '#E9A62B',
     badgeHex: '#8F4A0C',
+    accentTextHex: '#8F4A0C',
     ringRgba: 'rgba(233, 166, 43, 0.32)',
   },
   dependent: {
     bgHex: '#FDEBC0',
     borderHex: '#E9A62B',
     badgeHex: '#8F4A0C',
+    accentTextHex: '#8F4A0C',
     ringRgba: 'rgba(233, 166, 43, 0.32)',
   },
   complement: {
     bgHex: '#ECE6FB',
     borderHex: '#6B4FD1',
     badgeHex: '#4B35A6',
+    accentTextHex: '#4B35A6',
     ringRgba: 'rgba(107, 79, 209, 0.28)',
   },
   linker: {
     bgHex: '#ECE6FB',
     borderHex: '#6B4FD1',
     badgeHex: '#4B35A6',
+    accentTextHex: '#4B35A6',
     ringRgba: 'rgba(107, 79, 209, 0.28)',
   },
   phrase: {
     bgHex: '#F5F2EA',
     borderHex: '#A69C85',
     badgeHex: '#4A5170',
+    accentTextHex: '#4A5170',
     ringRgba: 'rgba(166, 156, 133, 0.28)',
   },
   adverbial: {
     bgHex: '#FDECE8',
     borderHex: '#D96857',
     badgeHex: '#9E2A25',
+    accentTextHex: '#9E2A25',
     ringRgba: 'rgba(217, 104, 87, 0.28)',
+  },
+};
+
+const DARK_TONE_THEMES: Record<ClauseSegmentTone, TileTheme> = {
+  independent: {
+    bgHex: '#132C2B',
+    borderHex: '#227C74',
+    badgeHex: '#0D7068',
+    accentTextHex: '#62D6C8',
+    ringRgba: 'rgba(98, 214, 200, 0.32)',
+  },
+  verb: {
+    bgHex: '#132C2B',
+    borderHex: '#227C74',
+    badgeHex: '#0D7068',
+    accentTextHex: '#62D6C8',
+    ringRgba: 'rgba(98, 214, 200, 0.32)',
+  },
+  object: {
+    bgHex: '#162744',
+    borderHex: '#3B82F6',
+    badgeHex: '#2B5FB4',
+    accentTextHex: '#7BB0FF',
+    ringRgba: 'rgba(123, 176, 255, 0.3)',
+  },
+  subject: {
+    bgHex: '#2C2314',
+    borderHex: '#B4771E',
+    badgeHex: '#8F4A0C',
+    accentTextHex: '#F6B93B',
+    ringRgba: 'rgba(246, 185, 59, 0.34)',
+  },
+  dependent: {
+    bgHex: '#2C2314',
+    borderHex: '#B4771E',
+    badgeHex: '#8F4A0C',
+    accentTextHex: '#F6B93B',
+    ringRgba: 'rgba(246, 185, 59, 0.34)',
+  },
+  complement: {
+    bgHex: '#261D42',
+    borderHex: '#7A63D9',
+    badgeHex: '#5B43C2',
+    accentTextHex: '#B8A3F5',
+    ringRgba: 'rgba(184, 163, 245, 0.32)',
+  },
+  linker: {
+    bgHex: '#261D42',
+    borderHex: '#7A63D9',
+    badgeHex: '#5B43C2',
+    accentTextHex: '#B8A3F5',
+    ringRgba: 'rgba(184, 163, 245, 0.32)',
+  },
+  phrase: {
+    bgHex: '#1E253B',
+    borderHex: '#4A5A8F',
+    badgeHex: '#384366',
+    accentTextHex: '#B4B9CE',
+    ringRgba: 'rgba(180, 185, 206, 0.28)',
+  },
+  adverbial: {
+    bgHex: '#311A1D',
+    borderHex: '#A8484D',
+    badgeHex: '#9E2A25',
+    accentTextHex: '#F5897E',
+    ringRgba: 'rgba(245, 137, 126, 0.32)',
   },
 };
 
@@ -309,6 +386,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
   onUserEngage,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const { isDark } = useTheme();
   const baseId = useId();
 
   // A. Starter Sentence state (plus optional Compare view toggle)
@@ -471,8 +549,9 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
       segments.length === keyTerms.length &&
       matchedTermIndices.size === keyTerms.length;
 
+    const toneThemes = isDark ? DARK_TONE_THEMES : LIGHT_TONE_THEMES;
     const tiles = segments.map((segment, idx) => {
-      const theme = TONE_THEMES[segment.tone] ?? TONE_THEMES.independent;
+      const theme = toneThemes[segment.tone] ?? toneThemes.independent;
       const resolvedTermIdx = resolvedIndices[idx];
       const termEntry =
         isOneToOne && resolvedTermIdx >= 0 ? keyTerms[resolvedTermIdx] : undefined;
@@ -497,7 +576,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
 
     const extraKeyTerms = isOneToOne ? [] : keyTerms;
     return { tiles, unmappedTerms: extraKeyTerms };
-  }, [clausePatternData]);
+  }, [clausePatternData, isDark]);
 
   const activeSegmentTile =
     segmentData.tiles[selectedSegmentIdx] ?? segmentData.tiles[0] ?? null;
@@ -549,12 +628,12 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
         aria-labelledby={`${baseId}-starter-heading`}
         data-paginate-block
         data-paginate-name="Starter Sentence"
-        className="rounded-[22px] bg-white border border-[#E9E1CB] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
+        className="rounded-[22px] bg-white dark:bg-[#1B2238] border border-[#E9E1CB] dark:border-[#2E3859] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
       >
         <div className="flex items-center justify-between gap-2">
           <h2
             id={`${baseId}-starter-heading`}
-            className="text-[15.5px] sm:text-base font-extrabold text-[#1B2559] leading-tight"
+            className="text-[15.5px] sm:text-base font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-tight"
           >
             {showingCompare ? 'Compare Sentence' : 'Starter Sentence'}
           </h2>
@@ -562,8 +641,8 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
             className={[
               'inline-flex items-center px-2.5 py-1 rounded-full border text-[11px] font-extrabold leading-none whitespace-nowrap max-w-[58%] truncate',
               showingCompare
-                ? 'bg-[#E3EFFE] border-[#9CC0F6] text-[#2B5FB4]'
-                : 'bg-[#D7F5EE] border-[#9CDFD0] text-[#0F7F76]',
+                ? 'bg-[#E3EFFE] border-[#9CC0F6] text-[#2B5FB4] dark:bg-[#162744] dark:border-[#3B82F6] dark:text-[#7BB0FF]'
+                : 'bg-[#D7F5EE] border-[#9CDFD0] text-[#0F7F76] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#62D6C8]',
             ].join(' ')}
           >
             {starterBadge}
@@ -575,7 +654,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           <div
             role="tablist"
             aria-label="Compare sentences"
-            className="grid grid-cols-2 gap-1.5 p-1 rounded-[12px] bg-[#F5F2EA]"
+            className="grid grid-cols-2 gap-1.5 p-1 rounded-[12px] bg-[#F5F2EA] dark:bg-[#141A2B]"
           >
             <button
               type="button"
@@ -584,10 +663,10 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               onClick={() => handleSwitchCompare(false)}
               className={[
                 'min-h-[40px] px-2.5 py-1 rounded-[9px] text-[12.5px] font-extrabold transition-colors cursor-pointer whitespace-nowrap truncate',
-                'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
                 !showingCompare
-                  ? 'bg-[#1B2559] text-white shadow-xs'
-                  : 'text-[#4B5C8A] hover:text-[#1B2559]',
+                  ? 'bg-[#1B2559] text-white shadow-xs dark:bg-[#F6B93B] dark:text-[#141A2B]'
+                  : 'text-[#4B5C8A] hover:text-[#1B2559] dark:text-[#B4B9CE] dark:hover:text-[#F3EFE4]',
               ].join(' ')}
             >
               Starter Sentence
@@ -599,10 +678,10 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               onClick={() => handleSwitchCompare(true)}
               className={[
                 'min-h-[40px] px-2.5 py-1 rounded-[9px] text-[12.5px] font-extrabold transition-colors cursor-pointer whitespace-nowrap truncate',
-                'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
                 showingCompare
-                  ? 'bg-[#1B2559] text-white shadow-xs'
-                  : 'text-[#4B5C8A] hover:text-[#1B2559]',
+                  ? 'bg-[#1B2559] text-white shadow-xs dark:bg-[#F6B93B] dark:text-[#141A2B]'
+                  : 'text-[#4B5C8A] hover:text-[#1B2559] dark:text-[#B4B9CE] dark:hover:text-[#F3EFE4]',
               ].join(' ')}
             >
               Compare Sentence
@@ -632,10 +711,10 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                 aria-pressed={isSelected}
                 className={[
                   'h-[44px] min-h-[44px] px-1.5 min-[360px]:px-2 rounded-[12px] border-[1.5px] inline-flex items-center justify-center gap-1 min-[360px]:gap-1.5 text-[11.5px] min-[360px]:text-[12.5px] sm:text-[13px] font-bold whitespace-nowrap transition-colors cursor-pointer',
-                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
                   isSelected
-                    ? 'bg-[#1B2559] border-[#1B2559] text-white'
-                    : 'bg-[#FDFCF9] border-[#D8D1BE] text-[#1B2559] hover:bg-[#F5F2EA]',
+                    ? 'bg-[#1B2559] border-[#1B2559] text-white dark:bg-[#F6B93B] dark:border-[#F6B93B] dark:text-[#141A2B]'
+                    : 'bg-[#FDFCF9] border-[#D8D1BE] text-[#1B2559] hover:bg-[#F5F2EA] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#232D4B]',
                 ].join(' ')}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -661,38 +740,38 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
             );
             const isVerbHead = Boolean(token.isHeadWord && token.category === 'verb');
 
-            let bgHex = '#FFFFFF';
-            let borderHex = '#D8D1BE';
+            let bgHex = 'var(--gq-token-default-bg)';
+            let borderHex = 'var(--gq-token-default-border)';
             let isFaded = false;
 
             if (selectedConcept === 'subject') {
               if (isSubjectWord) {
-                bgHex = '#FDEBC0';
-                borderHex = '#E5B24A';
+                bgHex = 'var(--gq-token-subject-bg)';
+                borderHex = 'var(--gq-token-subject-border)';
               } else {
                 isFaded = true;
               }
             } else if (selectedConcept === 'predicate') {
               if (isPredicateWord) {
-                bgHex = '#D7F5EE';
-                borderHex = '#1FA89B';
+                bgHex = 'var(--gq-token-predicate-bg)';
+                borderHex = 'var(--gq-token-predicate-border)';
               } else {
                 isFaded = true;
               }
             } else if (selectedConcept === 'structure') {
               if (isNounHead) {
-                bgHex = '#E3EFFE';
-                borderHex = '#3E7BD8';
+                bgHex = isDark ? '#162744' : '#E3EFFE';
+                borderHex = isDark ? '#3B82F6' : '#3E7BD8';
               } else if (isVerbHead) {
-                bgHex = '#DDF6E7';
-                borderHex = '#1F9E5A';
+                bgHex = isDark ? '#132C2B' : '#DDF6E7';
+                borderHex = isDark ? '#227C74' : '#1F9E5A';
               } else {
                 isFaded = true;
               }
             }
 
             if (isWordSelected) {
-              borderHex = '#1B2559';
+              borderHex = isDark ? '#F6B93B' : '#1B2559';
               isFaded = false;
             }
 
@@ -726,14 +805,14 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                 className={[
                   'inline-flex flex-col items-center justify-center min-h-[44px] min-w-[44px] px-2.5 py-1.5 rounded-[12px] border-[2.5px]',
                   'transition-colors duration-150 select-none cursor-pointer',
-                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
-                  isWordSelected ? 'shadow-sm' : 'hover:border-[#4B5C8A]',
+                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
+                  isWordSelected ? 'shadow-sm' : 'hover:border-[#4B5C8A] dark:hover:border-[#6A7CB5]',
                 ].join(' ')}
               >
-                <span className="text-[15px] font-bold leading-tight text-[#1B2559] whitespace-nowrap">
+                <span className="text-[15px] font-bold leading-tight text-[#1B2559] dark:text-[#F3EFE4] whitespace-nowrap">
                   {token.text}
                   {token.punctuationAfter ? (
-                    <span className="text-[#4B5C8A] font-semibold">
+                    <span className="text-[#4B5C8A] dark:text-[#B4B9CE] font-semibold">
                       {token.punctuationAfter}
                     </span>
                   ) : null}
@@ -746,7 +825,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                   <span aria-hidden="true">{catMeta.symbol}</span>
                   <span>{catMeta.shortLabel}</span>
                   {token.isHeadWord ? (
-                    <span className="text-[#1B2559] font-extrabold">· Head</span>
+                    <span className="text-[#1B2559] dark:text-[#F3EFE4] font-extrabold">· Head</span>
                   ) : null}
                 </span>
               </motion.button>
@@ -757,12 +836,12 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
         {/* Stable Caption Area (>= 58px height) */}
         <div
           aria-live="polite"
-          className="min-h-[58px] rounded-[14px] bg-[#FDFCF9] border border-[#E5E2D9] px-3 py-2 flex items-center"
+          className="min-h-[58px] rounded-[14px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] px-3 py-2 flex items-center"
         >
-          <p className="text-[13px] leading-snug text-[#4A5170]">
+          <p className="text-[13px] leading-snug text-[#4A5170] dark:text-[#B4B9CE]">
             {starterCaption.prefix ? (
               <>
-                <strong className="font-extrabold text-[#1B2559]">
+                <strong className="font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                   {starterCaption.prefix}:{' '}
                 </strong>
                 <span>{starterCaption.body}</span>
@@ -785,21 +864,21 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           {sectionBHeading ? (
             <h2
               id={`${baseId}-types-heading`}
-              className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] px-0.5"
+              className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] dark:text-[#B4B9CE] px-0.5"
             >
               {sectionBHeading}
             </h2>
           ) : null}
 
           {clausePatternData?.categoryBadge === 'Exclamatory vs Interrogative Check' ? (
-            <div className="rounded-[14px] border-2 border-dashed border-[#CFC9BA] bg-white px-3.5 py-3 space-y-2.5">
-              <div className="flex items-center gap-2 text-[#1B2559]">
+            <div className="rounded-[14px] border-2 border-dashed border-[#CFC9BA] dark:border-[#3A466D] bg-white dark:bg-[#1B2238] px-3.5 py-3 space-y-2.5">
+              <div className="flex items-center gap-2 text-[#1B2559] dark:text-[#F3EFE4]">
                 <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <h3 className="text-sm font-extrabold">Quick check: is it a question?</h3>
               </div>
               {segmentData.tiles[0] ? (
-                <p className="text-[13px] text-[#4B5C8A] leading-snug">
-                  <strong className="font-bold text-[#1B2559]">
+                <p className="text-[13px] text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
+                  <strong className="font-bold text-[#1B2559] dark:text-[#F3EFE4]">
                     {segmentData.tiles[0].badgeLabel}:{' '}
                   </strong>
                   “{segmentData.tiles[0].exampleText}”
@@ -812,24 +891,24 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                 {segmentData.tiles.slice(1, 3).map((tile) => (
                   <li
                     key={tile.key}
-                    className="flex items-start gap-2 text-[13px] text-[#333333] leading-snug"
+                    className="flex items-start gap-2 text-[13px] text-[#333333] dark:text-[#E5E2D9] leading-snug"
                   >
                     <CheckCircle2
-                      className="w-4 h-4 shrink-0 mt-0.5 text-[#0F7F76]"
+                      className="w-4 h-4 shrink-0 mt-0.5 text-[#0F7F76] dark:text-[#62D6C8]"
                       aria-hidden="true"
                     />
                     <span>
-                      <strong className="font-bold text-[#1B2559]">{tile.badgeLabel}: </strong>
+                      <strong className="font-bold text-[#1B2559] dark:text-[#F3EFE4]">{tile.badgeLabel}: </strong>
                       {tile.exampleText}
                       {tile.caption ? ` — ${tile.caption}` : ''}
                     </span>
                   </li>
                 ))}
               </ul>
-              <p className="text-[12.5px] text-[#4B5C8A] leading-snug">
+              <p className="text-[12.5px] text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
                 {clausePatternData.ruleSummary}
               </p>
-              <p className="font-extrabold text-[#1B2559] text-[13px] leading-snug">
+              <p className="font-extrabold text-[#1B2559] dark:text-[#F3EFE4] text-[13px] leading-snug">
                 So it is Exclamatory (!), not Interrogative (?).
               </p>
             </div>
@@ -859,7 +938,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                         : undefined,
                     }}
                     className={[
-                      'relative rounded-[18px] border-[1.5px] p-3 text-left flex flex-col justify-between gap-2 transition-shadow cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                      'relative rounded-[18px] border-[1.5px] p-3 text-left flex flex-col justify-between gap-2 transition-shadow cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
                       isLastOddMobile
                         ? 'col-span-2 sm:col-span-1 min-h-[78px] sm:min-h-[116px]'
                         : 'min-h-[116px]',
@@ -873,11 +952,11 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                         {tile.badgeLabel}
                       </span>
 
-                      <p className="text-[13.5px] font-bold text-[#1B2559] leading-snug break-words">
+                      <p className="text-[13.5px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug break-words">
                         {body}
                         {punctuation ? (
                           <span
-                            style={{ color: tile.badgeHex }}
+                            style={{ color: tile.accentTextHex }}
                             className="text-[17px] font-extrabold leading-none ml-0.5"
                           >
                             {punctuation}
@@ -887,13 +966,13 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                     </div>
 
                     <div className="flex items-end justify-between gap-2">
-                      <span className="text-[11.5px] font-semibold text-[#3B446B] leading-tight">
+                      <span className="text-[11.5px] font-semibold text-[#3B446B] dark:text-[#C8CCE0] leading-tight">
                         {tile.caption}
                       </span>
                       {isSelected ? (
                         <span
                           aria-hidden="true"
-                          className="w-5 h-5 rounded-full bg-[#1B2559] text-white inline-flex items-center justify-center shrink-0"
+                          className="w-5 h-5 rounded-full bg-[#1B2559] dark:bg-[#F6B93B] text-white dark:text-[#141A2B] inline-flex items-center justify-center shrink-0"
                         >
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </span>
@@ -914,10 +993,10 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                 backgroundColor: activeSegmentTile.bgHex,
                 borderColor: activeSegmentTile.borderHex,
               }}
-              className="rounded-[14px] border px-3.5 py-2.5 text-[13px] text-[#1B2559] leading-snug"
+              className="rounded-[14px] border px-3.5 py-2.5 text-[13px] text-[#1B2559] dark:text-[#F3EFE4] leading-snug"
             >
               <strong
-                style={{ color: activeSegmentTile.badgeHex }}
+                style={{ color: activeSegmentTile.accentTextHex }}
                 className="font-extrabold"
               >
                 {activeSegmentTile.stripTitle}:{' '}
@@ -930,21 +1009,21 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           {segmentData.unmappedTerms.length > 0 ? (
             <div
               aria-label="Key grammar terms"
-              className="rounded-[14px] bg-[#FDFCF9] border border-[#E5E2D9] px-3.5 py-2.5 space-y-1.5"
+              className="rounded-[14px] bg-[#FDFCF9] dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] px-3.5 py-2.5 space-y-1.5"
             >
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A]">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] dark:text-[#B4B9CE]">
                 Key terms
               </p>
               <dl className="space-y-1">
                 {segmentData.unmappedTerms.map((item) => (
                   <div
                     key={item.term}
-                    className="text-[12.5px] leading-snug text-[#263A70]"
+                    className="text-[12.5px] leading-snug text-[#263A70] dark:text-[#E5E2D9]"
                   >
-                    <dt className="inline font-extrabold text-[#1B2559]">
+                    <dt className="inline font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                       {item.term}:{' '}
                     </dt>
-                    <dd className="inline font-medium text-[#3B446B]">
+                    <dd className="inline font-medium text-[#3B446B] dark:text-[#B4B9CE]">
                       {item.meaning}
                     </dd>
                   </div>
@@ -957,30 +1036,30 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           {clausePatternData?.relationDiagram ? (
             <div
               aria-label="Clause relationship diagram"
-              className="rounded-[18px] bg-white border border-[#E9E1CB] p-3.5 space-y-2.5 shadow-[var(--gq-shadow-card)]"
+              className="rounded-[18px] bg-white dark:bg-[#1B2238] border border-[#E9E1CB] dark:border-[#2E3859] p-3.5 space-y-2.5 shadow-[var(--gq-shadow-card)]"
             >
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <div className="flex-1 rounded-[14px] bg-[#D7F5EE] border-[1.5px] border-[#1FA89B] px-3 py-2">
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#0F7F76]">
+                <div className="flex-1 rounded-[14px] bg-[#D7F5EE] dark:bg-[#132C2B] border-[1.5px] border-[#1FA89B] dark:border-[#227C74] px-3 py-2">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#0F7F76] dark:text-[#62D6C8]">
                     {clausePatternData.relationDiagram.leftLabel}
                   </p>
-                  <p className="text-[13px] font-bold text-[#1B2559] leading-snug mt-0.5">
+                  <p className="text-[13px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug mt-0.5">
                     {clausePatternData.relationDiagram.leftText}
                   </p>
                 </div>
 
                 <div className="flex sm:flex-col items-center justify-center gap-1 px-1 py-0.5 shrink-0">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#ECE6FB] border border-[#CBBDF3] text-[#4B35A6] text-[11px] font-extrabold whitespace-nowrap">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#ECE6FB] dark:bg-[#261D42] border border-[#CBBDF3] dark:border-[#5B43C2] text-[#4B35A6] dark:text-[#B8A3F5] text-[11px] font-extrabold whitespace-nowrap">
                     {clausePatternData.relationDiagram.connectorLabel}
                   </span>
                   {clausePatternData.relationDiagram.relationType === 'equal' ? (
                     <ArrowLeftRight
-                      className="w-4 h-4 text-[#4B35A6]"
+                      className="w-4 h-4 text-[#4B35A6] dark:text-[#B8A3F5]"
                       aria-hidden="true"
                     />
                   ) : (
                     <ArrowLeft
-                      className="w-4 h-4 text-[#8F4A0C] rotate-90 sm:rotate-0"
+                      className="w-4 h-4 text-[#8F4A0C] dark:text-[#F6B93B] rotate-90 sm:rotate-0"
                       aria-hidden="true"
                     />
                   )}
@@ -990,31 +1069,31 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                   className={[
                     'flex-1 rounded-[14px] border-[1.5px] px-3 py-2',
                     clausePatternData.relationDiagram.relationType === 'equal'
-                      ? 'bg-[#D7F5EE] border-[#1FA89B]'
+                      ? 'bg-[#D7F5EE] border-[#1FA89B] dark:bg-[#132C2B] dark:border-[#227C74]'
                       : clausePatternData.relationDiagram.relationType === 'dependent'
-                        ? 'bg-[#FDEBC0] border-dashed border-[#E9A62B]'
-                        : 'bg-[#F5F2EA] border-[#D8D1BE]',
+                        ? 'bg-[#FDEBC0] border-dashed border-[#E9A62B] dark:bg-[#2C2314] dark:border-[#B4771E]'
+                        : 'bg-[#F5F2EA] border-[#D8D1BE] dark:bg-[#141A2B] dark:border-[#3A466D]',
                   ].join(' ')}
                 >
                   <p
                     className={[
                       'text-[10px] font-extrabold uppercase tracking-[0.06em]',
                       clausePatternData.relationDiagram.relationType === 'equal'
-                        ? 'text-[#0F7F76]'
+                        ? 'text-[#0F7F76] dark:text-[#62D6C8]'
                         : clausePatternData.relationDiagram.relationType === 'dependent'
-                          ? 'text-[#8F4A0C]'
-                          : 'text-[#4B5C8A]',
+                          ? 'text-[#8F4A0C] dark:text-[#F6B93B]'
+                          : 'text-[#4B5C8A] dark:text-[#B4B9CE]',
                     ].join(' ')}
                   >
                     {clausePatternData.relationDiagram.rightLabel}
                   </p>
-                  <p className="text-[13px] font-bold text-[#1B2559] leading-snug mt-0.5">
+                  <p className="text-[13px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug mt-0.5">
                     {clausePatternData.relationDiagram.rightText}
                   </p>
                 </div>
               </div>
 
-              <p className="text-[12.5px] font-medium text-[#4A5170] leading-snug">
+              <p className="text-[12.5px] font-medium text-[#4A5170] dark:text-[#B4B9CE] leading-snug">
                 {clausePatternData.relationDiagram.caption}
               </p>
             </div>
@@ -1028,11 +1107,11 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           aria-labelledby={`${baseId}-examples-heading`}
           data-paginate-block
           data-paginate-name="Examples"
-          className="rounded-[22px] bg-white border border-[#E9E1CB] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
+          className="rounded-[22px] bg-white dark:bg-[#1B2238] border border-[#E9E1CB] dark:border-[#2E3859] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
         >
           <h2
             id={`${baseId}-examples-heading`}
-            className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A]"
+            className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] dark:text-[#B4B9CE]"
           >
             EXAMPLES · EASY TO CHALLENGING
           </h2>
@@ -1040,7 +1119,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           <div
             role="tablist"
             aria-label="Example difficulty"
-            className="grid grid-cols-3 gap-1.5 p-1 rounded-[12px] bg-[#F5F2EA]"
+            className="grid grid-cols-3 gap-1.5 p-1 rounded-[12px] bg-[#F5F2EA] dark:bg-[#141A2B]"
           >
             {progressiveExamples.map((ex, idx) => {
               const isSelected = idx === activeExampleIdx;
@@ -1058,10 +1137,10 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                   }}
                   className={[
                     'min-h-[40px] px-2 py-1 rounded-[9px] text-[12.5px] font-extrabold transition-colors cursor-pointer whitespace-nowrap',
-                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
                     isSelected
-                      ? 'bg-[#1B2559] text-white shadow-xs'
-                      : 'text-[#4B5C8A] hover:text-[#1B2559]',
+                      ? 'bg-[#1B2559] text-white shadow-xs dark:bg-[#F6B93B] dark:text-[#141A2B]'
+                      : 'text-[#4B5C8A] hover:text-[#1B2559] dark:text-[#B4B9CE] dark:hover:text-[#F3EFE4]',
                   ].join(' ')}
                 >
                   {ex.level}
@@ -1085,28 +1164,28 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
             className="space-y-3 pt-0.5"
           >
             <div>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-[7px] bg-[#FFF4D6] border border-[#F2DFB6] text-[#8F4A0C] text-[11px] font-extrabold">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-[7px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#6E5322] text-[#8F4A0C] dark:text-[#F6B93B] text-[11px] font-extrabold">
                 {activeExample.highlightBadge}
               </span>
             </div>
 
-            <p className="text-[17px] font-extrabold text-[#1B2559] leading-snug break-words">
+            <p className="text-[17px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-snug break-words">
               “{activeExample.sentence}”
             </p>
 
             <div className="space-y-2">
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A]">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] dark:text-[#B4B9CE]">
                 STEP BY STEP
               </p>
               <ol className="space-y-2">
                 {activeStepItems.map((stepText, idx) => (
                   <li
                     key={`${idx}-${stepText.slice(0, 12)}`}
-                    className="flex items-start gap-2.5 text-[13px] text-[#333333] leading-snug"
+                    className="flex items-start gap-2.5 text-[13px] text-[#333333] dark:text-[#E5E2D9] leading-snug"
                   >
                     <span
                       aria-hidden="true"
-                      className="w-[22px] h-[22px] rounded-full bg-[#1B2559] text-white text-[11px] font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
+                      className="w-[22px] h-[22px] rounded-full bg-[#1B2559] dark:bg-[#F6B93B] text-white dark:text-[#141A2B] text-[11px] font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
                     >
                       {idx + 1}
                     </span>
@@ -1117,8 +1196,8 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
             </div>
 
             {activeExample.whyCorrect ? (
-              <div className="rounded-[12px] bg-[#E2F5EE] border border-[#9ADFD0] px-3 py-2.5 text-[12.5px] text-[#0B4A41] leading-snug">
-                <strong className="font-extrabold">Why it is right: </strong>
+              <div className="rounded-[12px] bg-[#E2F5EE] dark:bg-[#132C2B] border border-[#9ADFD0] dark:border-[#227C74] px-3 py-2.5 text-[12.5px] text-[#0B4A41] dark:text-[#E5E2D9] leading-snug">
+                <strong className="font-extrabold text-[#0B4A41] dark:text-[#62D6C8]">Why it is right: </strong>
                 <span>{activeExample.whyCorrect}</span>
               </div>
             ) : null}
@@ -1132,22 +1211,22 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           aria-labelledby={`${baseId}-checkpoint-heading`}
           data-paginate-block
           data-paginate-name="Quick Check"
-          className="rounded-[22px] bg-white border border-[#E9E1CB] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
+          className="rounded-[22px] bg-white dark:bg-[#1B2238] border border-[#E9E1CB] dark:border-[#2E3859] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
         >
           <div className="flex items-center justify-between gap-2">
             <h2
               id={`${baseId}-checkpoint-heading`}
-              className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] truncate"
+              className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#4B5C8A] dark:text-[#B4B9CE] truncate"
             >
               {checkpointData.topicLabel}
             </h2>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[7px] bg-[#ECE6FB] border border-[#CBBDF3] text-[#4B35A6] text-[10.5px] font-extrabold whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[7px] bg-[#ECE6FB] dark:bg-[#261D42] border border-[#CBBDF3] dark:border-[#5B43C2] text-[#4B35A6] dark:text-[#B8A3F5] text-[10.5px] font-extrabold whitespace-nowrap shrink-0">
               <HelpCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
               <span>Quick Check</span>
             </span>
           </div>
 
-          <p className="text-[15px] sm:text-[15.5px] font-extrabold text-[#1B2559] leading-snug">
+          <p className="text-[15px] sm:text-[15.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-snug">
             {checkpointData.prompt}
           </p>
 
@@ -1175,12 +1254,12 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                   }}
                   className={[
                     'w-full min-h-[44px] px-3.5 py-2.5 rounded-[14px] border-[1.5px] text-left text-[13px] font-bold flex items-center justify-between gap-2.5 transition-colors cursor-pointer',
-                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]',
                     isCorrectChoice
-                      ? 'bg-[#D7F5EE] border-[#1FA89B] text-[#0B4A41]'
+                      ? 'bg-[#D7F5EE] border-[#1FA89B] text-[#0B4A41] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#F3EFE4]'
                       : isWrongChoice
-                        ? 'bg-[#FDECE8] border-[#D96857] text-[#7F1D1D]'
-                        : 'bg-[#FDFCF9] border-[#D8D1BE] text-[#1B2559] hover:bg-[#F5F2EA]',
+                        ? 'bg-[#FDECE8] border-[#D96857] text-[#7F1D1D] dark:bg-[#311A1D] dark:border-[#A8484D] dark:text-[#F5897E]'
+                        : 'bg-[#FDFCF9] border-[#D8D1BE] text-[#1B2559] hover:bg-[#F5F2EA] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#232D4B]',
                   ].join(' ')}
                 >
                   <span className="min-w-0 flex-1 leading-snug">{opt.label}</span>
@@ -1193,7 +1272,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                     </span>
                   ) : isWrongChoice ? (
                     <AlertTriangle
-                      className="w-4 h-4 text-[#9E2A25] shrink-0"
+                      className="w-4 h-4 text-[#9E2A25] dark:text-[#F5897E] shrink-0"
                       aria-hidden="true"
                     />
                   ) : null}
@@ -1208,18 +1287,18 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               className={[
                 'rounded-[12px] border px-3 py-2.5 text-[12.5px] leading-snug flex items-start gap-2',
                 selectedCheckpointOption.isCorrect
-                  ? 'bg-[#E2F5EE] border-[#9ADFD0] text-[#0B4A41]'
-                  : 'bg-[#FDECE8] border-[#F0C8C0] text-[#7F1D1D]',
+                  ? 'bg-[#E2F5EE] border-[#9ADFD0] text-[#0B4A41] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#E5E2D9]'
+                  : 'bg-[#FDECE8] border-[#F0C8C0] text-[#7F1D1D] dark:bg-[#311A1D] dark:border-[#7F3439] dark:text-[#F3EFE4]',
               ].join(' ')}
             >
               {selectedCheckpointOption.isCorrect ? (
                 <CheckCircle2
-                  className="w-4 h-4 text-[#0F7F76] shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[#0F7F76] dark:text-[#62D6C8] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
               ) : (
                 <AlertTriangle
-                  className="w-4 h-4 text-[#9E2A25] shrink-0 mt-0.5"
+                  className="w-4 h-4 text-[#9E2A25] dark:text-[#F5897E] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
               )}
@@ -1240,13 +1319,13 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
           aria-label="Remember"
           data-paginate-block
           data-paginate-name="Remember"
-          className="rounded-[18px] bg-[#ECE6FB] border border-[#CBBDF3] px-3.5 py-3 flex items-start gap-2.5"
+          className="rounded-[18px] bg-[#ECE6FB] dark:bg-[#261D42] border border-[#CBBDF3] dark:border-[#5B43C2] px-3.5 py-3 flex items-start gap-2.5"
         >
           <Lightbulb
-            className="w-4 h-4 text-[#5B43C2] shrink-0 mt-0.5"
+            className="w-4 h-4 text-[#5B43C2] dark:text-[#B8A3F5] shrink-0 mt-0.5"
             aria-hidden="true"
           />
-          <p className="text-[13px] font-semibold text-[#263A70] leading-snug">
+          <p className="text-[13px] font-semibold text-[#263A70] dark:text-[#F3EFE4] leading-snug">
             {rememberText}
           </p>
         </aside>
@@ -1256,7 +1335,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
       <div className="space-y-2.5" data-paginate-block data-paginate-name="Grammar notes">
         {/* Row 1: Why does this work? */}
         {clausePatternData?.whyItWorks ? (
-          <div className="rounded-[20px] bg-white border border-[#E9E1CB] overflow-hidden">
+          <div className="rounded-[20px] bg-white dark:bg-[#1B2238] border border-[#E9E1CB] dark:border-[#2E3859] overflow-hidden">
             <button
               id={whyButtonId}
               type="button"
@@ -1266,23 +1345,23 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               }}
               aria-expanded={whyExpanded}
               aria-controls={whyPanelId}
-              className="w-full min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FDFCF9] transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[#1B2559]"
+              className="w-full min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FDFCF9] dark:hover:bg-[#232D4B] transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]"
             >
               <span className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 rounded-[11px] bg-[#FFF4D6] text-[#9C4F08] inline-flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-[11px] bg-[#FFF4D6] dark:bg-[#2C2314] text-[#9C4F08] dark:text-[#F6B93B] inline-flex items-center justify-center shrink-0">
                   <Lightbulb className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-extrabold text-[#1B2559] leading-tight">
+                  <span className="block text-[14px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-tight">
                     Why does this work?
                   </span>
-                  <span className="block text-[12px] font-medium text-[#4B5C8A] leading-tight mt-0.5">
+                  <span className="block text-[12px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE] leading-tight mt-0.5">
                     {WHY_WORKS_SUBTITLES[stepId] ?? 'The grammar logic behind this pattern.'}
                   </span>
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#4B5C8A] shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#4B5C8A] dark:text-[#B4B9CE] shrink-0 whitespace-nowrap">
                 <span>{whyExpanded ? 'Hide' : 'Show'}</span>
                 <ChevronDown
                   className={[
@@ -1312,8 +1391,8 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               }}
             >
               <div className="overflow-hidden min-h-0">
-                <div className="px-3.5 pb-3.5 pt-0.5 border-t border-[#F2EFE7]">
-                  <p className="text-[13px] text-[#333333] leading-relaxed pt-2.5">
+                <div className="px-3.5 pb-3.5 pt-0.5 border-t border-[#F2EFE7] dark:border-[#2E3859]">
+                  <p className="text-[13px] text-[#333333] dark:text-[#E5E2D9] leading-relaxed pt-2.5">
                     {clausePatternData.whyItWorks}
                   </p>
                 </div>
@@ -1324,7 +1403,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
 
         {/* Row 2: Common mistake to avoid (when present) */}
         {clausePatternData?.commonMistake ? (
-          <div className="rounded-[20px] bg-[#FFF8F6] border border-[#F0C8C0] overflow-hidden">
+          <div className="rounded-[20px] bg-[#FFF8F6] dark:bg-[#2A171B] border border-[#F0C8C0] dark:border-[#7F3439] overflow-hidden">
             <button
               id={mistakeButtonId}
               type="button"
@@ -1334,23 +1413,23 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               }}
               aria-expanded={mistakeExpanded}
               aria-controls={mistakePanelId}
-              className="w-full min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FDECE8]/60 transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[#1B2559]"
+              className="w-full min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FDECE8]/60 dark:hover:bg-[#381F24] transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]"
             >
               <span className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 rounded-[11px] bg-[#FDECE8] text-[#9E2A25] inline-flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-[11px] bg-[#FDECE8] dark:bg-[#3D2227] text-[#9E2A25] dark:text-[#F5897E] inline-flex items-center justify-center shrink-0">
                   <AlertTriangle className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-extrabold text-[#1B2559] leading-tight">
+                  <span className="block text-[14px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-tight">
                     Common mistake to avoid
                   </span>
-                  <span className="block text-[12px] font-medium text-[#7F1D1D]/85 leading-tight mt-0.5">
+                  <span className="block text-[12px] font-medium text-[#7F1D1D]/85 dark:text-[#F3B0AA] leading-tight mt-0.5">
                     Spot and fix the usual trap.
                   </span>
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#9E2A25] shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#9E2A25] dark:text-[#F5897E] shrink-0 whitespace-nowrap">
                 <span>{mistakeExpanded ? 'Hide' : 'Show'}</span>
                 <ChevronDown
                   className={[
@@ -1380,16 +1459,16 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               }}
             >
               <div className="overflow-hidden min-h-0">
-                <div className="px-3.5 pb-3.5 pt-2.5 border-t border-[#F4D9D3] space-y-2 text-[13px] leading-snug">
-                  <p className="text-[#9E2A25] font-semibold">
+                <div className="px-3.5 pb-3.5 pt-2.5 border-t border-[#F4D9D3] dark:border-[#632A2F] space-y-2 text-[13px] leading-snug">
+                  <p className="text-[#9E2A25] dark:text-[#F5897E] font-semibold">
                     <strong className="font-extrabold">Watch out: </strong>
                     <span className="line-through">
                       {clausePatternData.commonMistake.incorrectText}
                     </span>
                   </p>
-                  <p className="text-[#0B4A41] font-semibold flex items-start gap-1.5">
+                  <p className="text-[#0B4A41] dark:text-[#62D6C8] font-semibold flex items-start gap-1.5">
                     <CheckCircle2
-                      className="w-4 h-4 text-[#0F7F76] shrink-0 mt-0.5"
+                      className="w-4 h-4 text-[#0F7F76] dark:text-[#62D6C8] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>
@@ -1397,7 +1476,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
                       {clausePatternData.commonMistake.correctText}
                     </span>
                   </p>
-                  <p className="text-[#333333] leading-relaxed">
+                  <p className="text-[#333333] dark:text-[#E5E2D9] leading-relaxed">
                     {clausePatternData.commonMistake.whyWrong}
                   </p>
                 </div>
@@ -1408,7 +1487,7 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
 
         {/* Row 3: Grammar note (when boardNote is present) */}
         {clausePatternData?.boardNote && boardNoteInfo ? (
-          <div className="rounded-[20px] bg-[#F4F0FD] border border-[#CBBDF3] overflow-hidden">
+          <div className="rounded-[20px] bg-[#F4F0FD] dark:bg-[#221A3B] border border-[#CBBDF3] dark:border-[#5B43C2] overflow-hidden">
             <button
               id={boardNoteButtonId}
               type="button"
@@ -1418,23 +1497,23 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               }}
               aria-expanded={boardNoteExpanded}
               aria-controls={boardNotePanelId}
-              className="w-full min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#ECE6FB] transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[#1B2559]"
+              className="w-full min-h-[56px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#ECE6FB] dark:hover:bg-[#2B224A] transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F6B93B]"
             >
               <span className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 rounded-[11px] bg-[#ECE6FB] text-[#5B43C2] inline-flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-[11px] bg-[#ECE6FB] dark:bg-[#322756] text-[#5B43C2] dark:text-[#B8A3F5] inline-flex items-center justify-center shrink-0">
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[14px] font-extrabold text-[#1B2559] leading-tight">
+                  <span className="block text-[14px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-tight">
                     {boardNoteInfo.title}
                   </span>
-                  <span className="block text-[12px] font-medium text-[#4B5C8A] leading-tight mt-0.5">
+                  <span className="block text-[12px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE] leading-tight mt-0.5">
                     {boardNoteInfo.subtitle}
                   </span>
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#5B43C2] shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#5B43C2] dark:text-[#B8A3F5] shrink-0 whitespace-nowrap">
                 <span>{boardNoteExpanded ? 'Hide' : 'Show'}</span>
                 <ChevronDown
                   className={[
@@ -1464,8 +1543,8 @@ export const SentenceTypesStepView: React.FC<SentenceTypesStepViewProps> = ({
               }}
             >
               <div className="overflow-hidden min-h-0">
-                <div className="px-3.5 pb-3.5 pt-0.5 border-t border-[#DDD4F7]">
-                  <p className="text-[13px] text-[#263A70] leading-relaxed pt-2.5">
+                <div className="px-3.5 pb-3.5 pt-0.5 border-t border-[#DDD4F7] dark:border-[#49378F]">
+                  <p className="text-[13px] text-[#263A70] dark:text-[#E5E2D9] leading-relaxed pt-2.5">
                     {clausePatternData.boardNote.text}
                   </p>
                 </div>

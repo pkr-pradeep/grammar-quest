@@ -37,6 +37,7 @@ import {
   WelcomeTrioIllustration,
 } from '../../components';
 import { buildHomeDashboardViewModel } from './homeSelectors';
+import { useTheme } from '../../hooks/useTheme';
 
 export interface DashboardProps {
   progress: StudentProgressRecord;
@@ -58,6 +59,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onOpenMissions,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const { isDark } = useTheme();
   const [hasPlayedTileEntrance, setHasPlayedTileEntrance] = useState(false);
 
   const {
@@ -111,34 +113,34 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <section
         aria-label="Welcome to Grammar Quest"
         data-tour="home-dashboard"
-        className="relative overflow-hidden rounded-[22px] bg-[#FFFDF6] border-[1.5px] border-[#E9E1CB] px-4 py-3 sm:px-5 sm:py-4 min-h-[164px] flex items-center"
+        className="relative overflow-hidden rounded-[22px] bg-[#FFFDF6] dark:bg-[#1B2238] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] px-4 py-3 sm:px-5 sm:py-4 min-h-[164px] flex items-center"
       >
-        <TileInnerFrame className="rounded-[18px] border-[#EAE2CC]" />
+        <TileInnerFrame className="rounded-[18px] border-[#EAE2CC] dark:border-[#2F3A5C]" />
         <TileCornerPattern
           anchor="top-left"
-          strokeColor="#1B2559"
-          strokeOpacity={0.07}
+          strokeColor={isDark ? '#FFFFFF' : '#1B2559'}
+          strokeOpacity={isDark ? 0.06 : 0.07}
         />
 
         <div className="relative z-20 max-w-[192px] min-[375px]:max-w-[208px] min-[390px]:max-w-[218px] sm:max-w-[380px] md:max-w-[460px]">
-          <h1 className="text-[20px] min-[360px]:text-[22px] sm:text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#1B2559] min-[375px]:whitespace-nowrap sm:whitespace-normal">
+          <h1 className="text-[20px] min-[360px]:text-[22px] sm:text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#1B2559] dark:text-[#F3EFE4] min-[375px]:whitespace-nowrap sm:whitespace-normal">
             Namaste, Learner!
           </h1>
-          <p className="text-[12.5px] sm:text-[13.5px] font-medium leading-[1.3] text-[#4A5170] mt-0.5">
+          <p className="text-[12.5px] sm:text-[13.5px] font-medium leading-[1.3] text-[#4A5170] dark:text-[#B4B9CE] mt-0.5">
             Explore English grammar step by step.
           </p>
 
           <div className="mt-2">
             <p
               id="home-choose-class-label"
-              className="text-[11px] font-bold text-[#4A5170] leading-tight mb-1"
+              className="text-[11px] font-bold text-[#4A5170] dark:text-[#B4B9CE] leading-tight mb-1"
             >
               Choose your class
             </p>
             <div
               role="radiogroup"
               aria-labelledby="home-choose-class-label"
-              className="inline-flex items-center gap-0.5 rounded-[14px] bg-[#F1E9D2] p-0.5"
+              className="inline-flex items-center gap-0.5 rounded-[14px] bg-[#F1E9D2] dark:bg-[#141A2B] p-0.5"
             >
               {CLASS_OPTIONS.map((classLevel) => {
                 const isSelected = progress.selectedClass === classLevel;
@@ -151,10 +153,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     onClick={() => onSelectClass?.(classLevel)}
                     className={[
                       'min-h-[44px] px-3 rounded-[12px] text-[12px] font-extrabold whitespace-nowrap transition-colors cursor-pointer',
-                      'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                      'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                       isSelected
-                        ? 'bg-[#1B2559] text-white'
-                        : 'bg-transparent text-[#1B2559] hover:bg-[#E7DEC7]/60',
+                        ? 'bg-[#1B2559] dark:bg-[#F6B93B] text-white dark:text-[#1B2559]'
+                        : 'bg-transparent text-[#1B2559] dark:text-[#E5E2D9] hover:bg-[#E7DEC7]/60 dark:hover:bg-[#252E4A]',
                     ].join(' ')}
                   >
                     Class {classLevel}
@@ -170,7 +172,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           aria-hidden="true"
           className="pointer-events-none select-none absolute right-[-4px] bottom-0 z-10 w-[124px] h-[104px] min-[360px]:w-[148px] min-[360px]:h-[120px] min-[390px]:w-[168px] min-[390px]:h-[136px] sm:w-[228px] sm:h-[154px] md:w-[256px] md:h-[164px] flex items-end justify-end"
         >
-          <span className="absolute right-2 bottom-[-14px] w-[108px] h-[108px] min-[390px]:w-[136px] min-[390px]:h-[136px] sm:w-[192px] sm:h-[192px] rounded-full bg-[#FCE9BE]" />
+          <span className="absolute right-2 bottom-[-14px] w-[108px] h-[108px] min-[390px]:w-[136px] min-[390px]:h-[136px] sm:w-[192px] sm:h-[192px] rounded-full bg-[#FCE9BE] dark:bg-[#F6B93B]/20" />
           <WelcomeTrioIllustration className="relative z-10 w-full h-auto max-h-full block translate-y-[2px]" />
         </div>
       </section>
@@ -180,16 +182,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* 2. My Progress Card */}
         <section
           aria-labelledby="learning-progress-heading"
-          className="lg:col-span-5 lg:order-2 rounded-[20px] bg-[#FFFDF6] border-[1.5px] border-[#E9E1CB] px-4 py-2.5 sm:py-3.5 space-y-1.5"
+          className="lg:col-span-5 lg:order-2 rounded-[20px] bg-[#FFFDF6] dark:bg-[#1B2238] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] px-4 py-2.5 sm:py-3.5 space-y-1.5"
         >
           <div className="flex items-center justify-between gap-2">
             <h2
               id="learning-progress-heading"
-              className="text-[15.5px] sm:text-[16.5px] font-extrabold leading-tight text-[#1B2559]"
+              className="text-[15.5px] sm:text-[16.5px] font-extrabold leading-tight text-[#1B2559] dark:text-[#F3EFE4]"
             >
               My Progress
             </h2>
-            <span className="text-[12.5px] font-extrabold text-[#1B2559] tabular-nums whitespace-nowrap">
+            <span className="text-[12.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] tabular-nums whitespace-nowrap">
               {completedCount} of {totalCatalogCount}{' '}
               {totalCatalogCount === 1 ? 'lesson' : 'lessons'} completed
             </span>
@@ -211,13 +213,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   'w-[11px] h-[11px] rounded-[3px] border',
                   sq.completed
                     ? 'bg-[#F6B93B] border-[#E5A21F]'
-                    : 'bg-transparent border-[#C9BE9C]',
+                    : 'bg-transparent border-[#C9BE9C] dark:border-[#49567F]',
                 ].join(' ')}
               />
             ))}
           </div>
 
-          <p className="flex items-center gap-1.5 text-[11.5px] leading-[1.3] font-medium text-[#0B5F58]">
+          <p className="flex items-center gap-1.5 text-[11.5px] leading-[1.3] font-medium text-[#0B5F58] dark:text-[#5EEAD4]">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>
               Each square is a lesson. Filled squares are completed. Saved on this device.
@@ -422,14 +424,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <h2
                   id="also-ready-heading"
-                  className="text-[15.5px] sm:text-[16.5px] font-extrabold leading-tight text-[#1B2559]"
+                  className="text-[15.5px] sm:text-[16.5px] font-extrabold leading-tight text-[#1B2559] dark:text-[#F3EFE4]"
                 >
                   Also ready
                 </h2>
                 <button
                   type="button"
                   onClick={onOpenMissions}
-                  className="inline-flex items-center gap-0.5 min-h-[44px] -my-2 px-1.5 -mr-1.5 rounded-[10px] text-[13px] font-extrabold text-[#1B2559] hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                  className="inline-flex items-center gap-0.5 min-h-[44px] -my-2 px-1.5 -mr-1.5 rounded-[10px] text-[13px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                 >
                   <span>Browse all {totalCatalogCount}</span>
                   <ChevronRight
@@ -460,7 +462,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       className={[
                         'relative flex flex-col justify-between text-left overflow-hidden select-none cursor-pointer',
                         'transition-[transform,filter] duration-[120ms] ease-out active:scale-[0.97] active:brightness-95',
-                        'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                        'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                         'min-h-[132px] h-[132px] px-3 sm:px-3.5 py-2.5',
                         alsoReady.length === 1 ? 'col-span-2' : '',
                         shouldAnimateTileEntrance ? 'gq-tile-enter' : '',
@@ -510,7 +512,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={onOpenMissions}
-                className="inline-flex items-center gap-0.5 min-h-[44px] px-1.5 -mr-1.5 rounded-[10px] text-[13px] font-extrabold text-[#1B2559] hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                className="inline-flex items-center gap-0.5 min-h-[44px] px-1.5 -mr-1.5 rounded-[10px] text-[13px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
               >
                 <span>Browse all {totalCatalogCount}</span>
                 <ChevronRight

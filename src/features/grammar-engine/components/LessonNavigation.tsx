@@ -56,10 +56,10 @@ export const LessonNavigation: React.FC<LessonNavigationProps> = ({
           aria-label={previousAriaLabel ?? 'Previous step'}
           className={[
             'inline-flex items-center justify-center gap-1.5 min-h-[52px] px-3.5 rounded-[14px] border text-sm font-bold whitespace-nowrap transition-colors',
-            'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+            'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]',
             isFirst
-              ? 'border-[#E5E2D9] bg-[#F8F6F0] text-[#9BA5BF] cursor-not-allowed'
-              : 'border-[#CFC9BA] bg-white text-[#1B2559] hover:bg-[#F5F2EA] cursor-pointer',
+              ? 'border-[#E5E2D9] dark:border-[#2E3859] bg-[#F8F6F0] dark:bg-[#161C30] text-[#9BA5BF] dark:text-[#5F6887] cursor-not-allowed'
+              : 'border-[#CFC9BA] dark:border-[#3A466D] bg-white dark:bg-[#1B2238] text-[#1B2559] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] cursor-pointer',
           ].join(' ')}
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -75,10 +75,10 @@ export const LessonNavigation: React.FC<LessonNavigationProps> = ({
             aria-label={isPaused ? 'Resume animations' : 'Pause animations'}
             className={[
               'inline-flex items-center justify-center min-h-[52px] min-w-[52px] rounded-[14px] border transition-colors cursor-pointer',
-              'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+              'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]',
               isPaused
-                ? 'border-[#F59B19] bg-[#FFF1D5] text-[#1B2559]'
-                : 'border-[#CFC9BA] bg-white text-[#1B2559] hover:bg-[#F5F2EA]',
+                ? 'border-[#F59B19] bg-[#FFF1D5] dark:bg-[#342914] text-[#1B2559] dark:text-[#FFF1D5]'
+                : 'border-[#CFC9BA] dark:border-[#3A466D] bg-white dark:bg-[#1B2238] text-[#1B2559] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47]',
             ].join(' ')}
           >
             {isPaused ? (
@@ -92,18 +92,18 @@ export const LessonNavigation: React.FC<LessonNavigationProps> = ({
             type="button"
             onClick={onReplay}
             aria-label="Replay step animation"
-            className="inline-flex items-center justify-center min-h-[52px] min-w-[52px] rounded-[14px] border border-[#CFC9BA] bg-white text-[#1B2559] hover:bg-[#F5F2EA] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+            className="inline-flex items-center justify-center min-h-[52px] min-w-[52px] rounded-[14px] border border-[#CFC9BA] dark:border-[#3A466D] bg-white dark:bg-[#1B2238] text-[#1B2559] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]"
           >
             <RotateCcw className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Prominent Navy Next Button */}
+        {/* Prominent Primary Next Button */}
         <button
           type="button"
           onClick={onNext}
           aria-label={nextAriaLabel}
-          className="inline-flex items-center justify-center gap-1.5 min-h-[52px] px-3.5 sm:px-5 rounded-[14px] bg-[#1B2559] hover:bg-[#141D47] text-white text-sm font-extrabold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+          className="inline-flex items-center justify-center gap-1.5 min-h-[52px] px-3.5 sm:px-5 rounded-[14px] bg-[#1B2559] hover:bg-[#141D47] dark:bg-[#F6B93B] dark:hover:bg-[#EAA825] text-white dark:text-[#141A2B] text-sm font-extrabold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]"
         >
           <span>{nextLabel ?? (isLast ? 'Word Lab' : 'Next')}</span>
           <ArrowRight

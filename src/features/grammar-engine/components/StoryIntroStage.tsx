@@ -26,6 +26,7 @@ import { SPEAKER_THEMES, SpeakerPortrait } from '../speakerTheme';
 import { LessonNavigation } from './LessonNavigation';
 import { playCharacterDialogue } from '../../../services/feedback/feedbackService';
 import { useFeedbackEvent } from '../../../hooks/useFeedbackEvent';
+import { useTheme } from '../../../hooks/useTheme';
 
 export interface StoryIntroStageProps {
   missionId: string;
@@ -46,6 +47,7 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
   onAdvanceStory,
 }) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const { isDark } = useTheme();
   const { scrollToTop } = useAppScroll();
   const [beatIndex, setBeatIndex] = useState(0);
   const [isManuallyPaused, setIsManuallyPaused] = useState(false);
@@ -174,11 +176,11 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
         {/* Compact Scene Header */}
         <div className="flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#A15C00] uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#A15C00] dark:text-[#FBBF24] uppercase tracking-wide">
               <Wind className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{storyIntro.settingLabel}</span>
             </span>
-            <h2 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] truncate">
+            <h2 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4] truncate">
               {storyIntro.sceneTitle}
             </h2>
           </div>
@@ -190,7 +192,7 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                 onAdvanceStory?.();
                 onStartTeaching();
               }}
-              className="inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-[12px] border border-[#E5E2D9] bg-white text-xs font-semibold text-[#263A70] hover:bg-[#F5F2EA] cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 min-h-[44px] px-3.5 rounded-[12px] border border-[#E5E2D9] dark:border-[#2E3859] bg-white dark:bg-[#1B2238] text-xs font-semibold text-[#263A70] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Skip intro</span>
               <FastForward className="w-3.5 h-3.5" aria-hidden="true" />
@@ -215,7 +217,7 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                   <div
                     key={`preview-${activeBeat.id}-${animationSeed}`}
                     className={[
-                      'pointer-events-none absolute top-1 left-1 sm:top-1.5 sm:left-1.5 z-20 rounded-[10px] bg-white/95 border border-dashed px-2 py-0.5 sm:py-1 text-[10.5px] sm:text-xs leading-[1.15] sm:leading-tight font-semibold text-[#263A70] shadow-xs',
+                      'pointer-events-none absolute top-1 left-1 sm:top-1.5 sm:left-1.5 z-20 rounded-[10px] bg-white/95 dark:bg-[#1B2238]/95 border border-dashed px-2 py-0.5 sm:py-1 text-[10.5px] sm:text-xs leading-[1.15] sm:leading-tight font-semibold text-[#263A70] dark:text-[#F3EFE4] shadow-xs',
                       hasHelperPanel
                         ? 'max-w-[calc(100%-150px)] sm:max-w-[calc(100%-180px)]'
                         : 'max-w-[calc(100%-12px)]',
@@ -223,10 +225,10 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                     ]
                       .filter(Boolean)
                       .join(' ')}
-                    style={{ borderColor: theme.solid }}
+                    style={{ borderColor: theme.fgVar }}
                   >
                     {storyIntro.cardPreviewLabel ?? 'Scrap on the ground:'}{' '}
-                    <span style={{ color: theme.solid }}>{activeBeat.cardPreviewText}</span>
+                    <span style={{ color: theme.fgVar }}>{activeBeat.cardPreviewText}</span>
                   </div>
                 ) : null}
 
@@ -237,7 +239,7 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                     onClick={() => setIsBoardOpen(true)}
                     aria-haspopup="dialog"
                     aria-expanded={isBoardOpen}
-                    className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8D2C5] bg-white/95 px-2.5 sm:px-3 text-xs font-bold text-[#263A70] shadow-md hover:bg-white cursor-pointer whitespace-nowrap focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#263A70]"
+                    className="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D8D2C5] dark:border-[#3A466D] bg-white/95 dark:bg-[#1B2238]/95 px-2.5 sm:px-3 text-xs font-bold text-[#263A70] dark:text-[#F3EFE4] shadow-md hover:bg-white dark:hover:bg-[#232C47] cursor-pointer whitespace-nowrap focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#263A70] dark:focus-visible:outline-[#F3EFE4]"
                   >
                     <ZoomIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span className="tabular-nums">
@@ -273,8 +275,8 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
             .filter(Boolean)
             .join(' ')}
           style={{
-            backgroundColor: theme.tint,
-            border: `1.5px solid ${theme.solid}`,
+            backgroundColor: theme.tintVar,
+            border: `1.5px solid ${theme.borderVar}`,
             transition: prefersReducedMotion
               ? 'none'
               : 'background-color 0.35s ease, border-color 0.35s ease',
@@ -286,9 +288,9 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
             className="absolute -top-[7px] w-3 h-3 rotate-45 -translate-x-1/2 pointer-events-none"
             style={{
               left: theme.pointerLeft,
-              backgroundColor: theme.tint,
-              borderLeft: `1.5px solid ${theme.solid}`,
-              borderTop: `1.5px solid ${theme.solid}`,
+              backgroundColor: theme.tintVar,
+              borderLeft: `1.5px solid ${theme.borderVar}`,
+              borderTop: `1.5px solid ${theme.borderVar}`,
               transition: prefersReducedMotion
                 ? 'none'
                 : 'left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.35s ease, border-color 0.35s ease',
@@ -309,12 +311,12 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                   </span>
                   <span
                     className="text-xs font-semibold"
-                    style={{ color: theme.solid }}
+                    style={{ color: theme.fgVar }}
                   >
                     {theme.roleLabel}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-[#263A70]/85 mt-0.5 leading-snug">
+                <p className="text-xs font-medium text-[#263A70]/85 dark:text-[#E5E2D9]/85 mt-0.5 leading-snug">
                   {activeBeat.actionLabel}
                 </p>
               </div>
@@ -335,9 +337,11 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                     style={{
                       backgroundColor:
                         isActive || isCompleted
-                          ? theme.solid
-                          : 'rgba(38, 58, 112, 0.2)',
-                      opacity: isCompleted ? 0.45 : 1,
+                          ? theme.fgVar
+                          : isDark
+                            ? 'rgba(243, 239, 228, 0.24)'
+                            : 'rgba(38, 58, 112, 0.2)',
+                      opacity: isCompleted ? 0.5 : 1,
                       transition: prefersReducedMotion
                         ? 'none'
                         : 'width 0.3s ease, background-color 0.3s ease, opacity 0.3s ease',
@@ -354,21 +358,21 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
             <div className="grid">
               <p
                 aria-hidden="true"
-                className="col-start-1 row-start-1 invisible pointer-events-none select-none text-base font-medium text-[#263A70] leading-[1.5]"
+                className="col-start-1 row-start-1 invisible pointer-events-none select-none text-base font-medium text-[#263A70] dark:text-[#F3EFE4] leading-[1.5]"
               >
                 “{fullDialogue}”
               </p>
               <p
                 aria-hidden="true"
                 aria-live="off"
-                className="col-start-1 row-start-1 text-base font-medium text-[#263A70] leading-[1.5]"
+                className="col-start-1 row-start-1 text-base font-medium text-[#263A70] dark:text-[#F3EFE4] leading-[1.5]"
               >
                 “{displayedDialogue}
                 {isActivelyTyping ? (
                   <span
                     aria-hidden="true"
                     className="inline-block w-[2px] h-[1em] align-middle ml-0.5 rounded-full gq-story-caret"
-                    style={{ backgroundColor: theme.solid }}
+                    style={{ backgroundColor: theme.fgVar }}
                   />
                 ) : (
                   '”'
@@ -390,22 +394,22 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
           closeOnEscape
           initialFocusRef={boardCloseRef}
           returnFocusRef={boardButtonRef}
-          dialogClassName="w-full sm:max-w-lg rounded-t-[24px] sm:rounded-[24px] bg-white border border-[#E5E2D9] shadow-xl max-h-[82dvh] overflow-y-auto"
+          dialogClassName="w-full sm:max-w-lg rounded-t-[24px] sm:rounded-[24px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] shadow-xl max-h-[82dvh] overflow-y-auto"
         >
           <div className="px-4 pt-3 pb-[calc(16px+env(safe-area-inset-bottom,0px))] sm:p-5 space-y-3">
             <div
               aria-hidden="true"
-              className="mx-auto h-1 w-10 rounded-full bg-[#E5E2D9] sm:hidden"
+              className="mx-auto h-1 w-10 rounded-full bg-[#E5E2D9] dark:bg-[#3A466D] sm:hidden"
             />
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-0.5">
                 <h3
                   id={boardTitleId}
-                  className="text-sm font-bold text-[#263A70]"
+                  className="text-sm font-bold text-[#263A70] dark:text-[#F3EFE4]"
                 >
                   {storyIntro.previewSectionTitle ?? `Torn noticeboard scraps (${missionTitle})`}
                 </h3>
-                <p className="text-xs font-semibold text-[#4B5C8A] tabular-nums">
+                <p className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] tabular-nums">
                   Scene {beatIndex + 1} of {beats.length}
                 </p>
               </div>
@@ -415,7 +419,7 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                 type="button"
                 onClick={() => setIsBoardOpen(false)}
                 aria-label="Close"
-                className="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] px-3 rounded-[12px] border border-[#E5E2D9] bg-[#FDFCF9] text-xs font-bold text-[#263A70] hover:bg-[#F5F2EA] cursor-pointer shrink-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                className="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] px-3 rounded-[12px] border border-[#E5E2D9] dark:border-[#3A466D] bg-[#FDFCF9] dark:bg-[#141A2B] text-xs font-bold text-[#263A70] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] cursor-pointer shrink-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]"
               >
                 <X className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Close</span>
@@ -451,12 +455,12 @@ export const StoryIntroStage: React.FC<StoryIntroStageProps> = ({
                     className={[
                       'px-2.5 py-1 rounded-[9px] border text-xs font-medium transition-colors',
                       pulseInScene2 || (pulseInScene3 && isCricketChip)
-                        ? 'bg-[#DDF4F0] border-[#0F7F76] text-[#263A70] font-semibold'
+                        ? 'bg-[#DDF4F0] dark:bg-[#132C2B] border-[#0F7F76] dark:border-[#227C74] text-[#263A70] dark:text-[#D9FAF5] font-semibold'
                         : pulseInScene3 && (isSubjectChip || isCustomMatch)
-                          ? 'bg-[#FFF4D6] border-[#D97706] text-[#263A70] font-semibold'
+                          ? 'bg-[#FFF4D6] dark:bg-[#2C2314] border-[#D97706] dark:border-[#B4771E] text-[#263A70] dark:text-[#FFE7B3] font-semibold'
                           : idx % 2 === 0
-                            ? 'bg-[#FFF4D6] border-[#F2DFB6] text-[#263A70]'
-                            : 'bg-[#D9FAF5] border-[#A8E8DF] text-[#263A70]',
+                            ? 'bg-[#FFF4D6] dark:bg-[#2C2314] border-[#F2DFB6] dark:border-[#6E5322] text-[#263A70] dark:text-[#F3EFE4]'
+                            : 'bg-[#D9FAF5] dark:bg-[#132C2B] border-[#A8E8DF] dark:border-[#227C74] text-[#263A70] dark:text-[#F3EFE4]',
                       pulseClass,
                     ]
                       .filter(Boolean)

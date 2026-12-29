@@ -35,18 +35,20 @@ export const GrammarHighlight: React.FC<GrammarHighlightProps> = ({
       aria-live="polite"
       className={[
         'rounded-[12px] border px-3.5 py-2.5 flex items-start gap-2.5 text-sm',
-        groupMeta ? `${groupMeta.bgClass} ${groupMeta.borderClass}` : 'bg-[#FDFCF9] border-[#E5E2D9]',
+        groupMeta
+          ? `${groupMeta.bgClass} ${groupMeta.borderClass}`
+          : 'bg-[#FDFCF9] dark:bg-[#192036] border-[#E5E2D9] dark:border-[#2E3859]',
       ].join(' ')}
     >
       <span
-        className="w-7 h-7 rounded-[8px] bg-white border border-[#E5E2D9] flex items-center justify-center shrink-0 text-[#263A70]"
+        className="w-7 h-7 rounded-[8px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#3A466D] flex items-center justify-center shrink-0 text-[#263A70] dark:text-[#F3EFE4]"
         aria-hidden="true"
       >
         <Icon className="w-4 h-4" />
       </span>
       <div className="min-w-0 space-y-0.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold text-[#263A70]">{label}</span>
+          <span className="font-semibold text-[#263A70] dark:text-[#F3EFE4]">{label}</span>
           {catMeta ? (
             <span
               style={{ backgroundColor: catMeta.bgVar, color: catMeta.fgVar }}
@@ -57,7 +59,11 @@ export const GrammarHighlight: React.FC<GrammarHighlightProps> = ({
             </span>
           ) : null}
         </div>
-        {detail ? <p className="text-xs sm:text-sm text-[#333333] leading-snug">{detail}</p> : null}
+        {detail ? (
+          <p className="text-xs sm:text-sm text-[#333333] dark:text-[#E5E2D9] leading-snug">
+            {detail}
+          </p>
+        ) : null}
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ export const CelebrationStars: React.FC<CelebrationStarsProps> = ({
   stars,
   total = 3,
   size = 'md',
-  mutedColorClass = 'fill-[#CFE8D9] text-[#8FB9A0]',
+  mutedColorClass = 'fill-[#CFE8D9] dark:fill-[#25304D] text-[#8FB9A0] dark:text-[#4B5B82]',
   ariaLabel,
   className = '',
 }) => {

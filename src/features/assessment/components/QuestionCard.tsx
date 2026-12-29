@@ -34,11 +34,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-[20px] bg-white border border-[#E5E2D9] p-4 sm:p-6 space-y-4 shadow-[var(--gq-shadow-card)]"
+      className="rounded-[20px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-4 sm:p-6 space-y-4 shadow-[var(--gq-shadow-card)]"
     >
       <div className="space-y-1.5">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[#4B5C8A]">
-          <span className="font-semibold text-[#C46B00] tabular-nums">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
+          <span className="font-semibold text-[#C46B00] dark:text-[#F6B93B] tabular-nums">
             Question {questionNumber} of {totalQuestions}
           </span>
           <span aria-hidden="true">·</span>
@@ -47,7 +47,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
         <h3
           id={headingId}
-          className="font-heading text-base sm:text-lg font-semibold text-[#263A70] leading-snug"
+          className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4] leading-snug"
         >
           {question.questionText}
         </h3>

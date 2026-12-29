@@ -1310,7 +1310,7 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
             ref={zoomTriggerRef}
             type="button"
             onClick={() => setIsBoardZoomOpen(true)}
-            className="absolute bottom-2 left-1/2 z-20 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#D8D2C5] bg-white/95 px-3.5 text-sm font-bold text-[#263A70] shadow-md hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#263A70]"
+            className="absolute bottom-2 left-1/2 z-20 inline-flex min-h-[44px] -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#D8D2C5] dark:border-[#3A466D] bg-white/95 dark:bg-[#1B2238]/95 px-3.5 text-sm font-bold text-[#263A70] dark:text-[#F3EFE4] shadow-md hover:bg-white dark:hover:bg-[#232C47] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#263A70] dark:focus-visible:outline-[#F3EFE4]"
           >
             <ZoomIn className="h-4 w-4" aria-hidden="true" />
             <span>Read board</span>
@@ -1323,14 +1323,14 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
             placement="center"
             initialFocusRef={zoomOkayRef}
             returnFocusRef={zoomTriggerRef}
-            dialogClassName="flex w-full max-w-[720px] max-h-[90dvh] flex-col overflow-hidden rounded-[24px] bg-white shadow-xl"
+            dialogClassName="flex w-full max-w-[720px] max-h-[90dvh] flex-col overflow-hidden rounded-[24px] bg-white dark:bg-[#1B2238] border border-transparent dark:border-[#2E3859] shadow-xl"
           >
             <div className="flex max-h-[90dvh] min-h-0 flex-col gap-3 p-4 sm:gap-4 sm:p-6">
               <div className="shrink-0">
-                <h2 className="font-heading text-xl font-extrabold text-[#263A70] sm:text-2xl">
+                <h2 className="font-heading text-xl font-extrabold text-[#263A70] dark:text-[#F3EFE4] sm:text-2xl">
                   Noticeboard close-up
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-[#4B5C8A]">
+                <p className="mt-1 text-sm leading-relaxed text-[#4B5C8A] dark:text-[#B4B9CE]">
                   Take a closer look at the board. Select Okay to return to the scene.
                 </p>
               </div>
@@ -1350,7 +1350,7 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
                 ref={zoomOkayRef}
                 type="button"
                 onClick={() => setIsBoardZoomOpen(false)}
-                className="min-h-[48px] w-full shrink-0 rounded-full bg-[#263A70] px-6 text-base font-bold text-white shadow-sm hover:bg-[#1D2D59] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#263A70]"
+                className="min-h-[48px] w-full shrink-0 rounded-full bg-[#263A70] dark:bg-[#F6B93B] px-6 text-base font-bold text-white dark:text-[#141A2B] shadow-sm hover:bg-[#1D2D59] dark:hover:bg-[#EAA825] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#263A70] dark:focus-visible:outline-[#F3EFE4]"
               >
                 Okay
               </button>
@@ -1404,7 +1404,7 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
           <div
             role={hideBoardTrigger ? 'img' : 'group'}
             aria-label={sceneAriaLabel}
-            className="relative w-full h-full overflow-hidden rounded-[18px] border border-[#E5E2D9] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]"
+            className="relative w-full h-full overflow-hidden rounded-[18px] border border-[#E5E2D9] dark:border-[#333E63] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]"
           >
             <div
               aria-hidden="true"
@@ -1429,7 +1429,7 @@ export const CourtyardNoticeboardScene: React.FC<CourtyardNoticeboardSceneProps>
       role={hideBoardTrigger ? 'img' : 'group'}
       aria-label={sceneAriaLabel}
       className={[
-        'relative w-full overflow-hidden rounded-[18px] border border-[#E5E2D9] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]',
+        'relative w-full overflow-hidden rounded-[18px] border border-[#E5E2D9] dark:border-[#333E63] bg-gradient-to-b from-[#F4FBF9] via-[#FFF9EC] to-[#FFF1D5]',
         className,
       ]
         .filter(Boolean)

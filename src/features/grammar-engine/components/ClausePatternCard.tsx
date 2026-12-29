@@ -44,56 +44,56 @@ const SEGMENT_TONE_STYLES: Record<
   { bg: string; border: string; badgeBg: string; badgeText: string }
 > = {
   subject: {
-    bg: 'bg-[#FFF4D6]',
-    border: 'border-[#F59B19]',
+    bg: 'bg-[#FFF4D6] dark:bg-[#2C2314]',
+    border: 'border-[#F59B19] dark:border-[#B4771E]',
     badgeBg: 'bg-[#FFC64B]',
     badgeText: 'text-[#1B2559]',
   },
   verb: {
-    bg: 'bg-[#D9FAF5]',
-    border: 'border-[#1FA89A]',
+    bg: 'bg-[#D9FAF5] dark:bg-[#132C2B]',
+    border: 'border-[#1FA89A] dark:border-[#227C74]',
     badgeBg: 'bg-[#8DECE0]',
     badgeText: 'text-[#0E5A42]',
   },
   object: {
-    bg: 'bg-[#E6F2FF]',
-    border: 'border-[#3B82F6]',
+    bg: 'bg-[#E6F2FF] dark:bg-[#162744]',
+    border: 'border-[#3B82F6] dark:border-[#3B82F6]',
     badgeBg: 'bg-[#BFDBFE]',
     badgeText: 'text-[#1E3A8A]',
   },
   complement: {
-    bg: 'bg-[#ECE6FB]',
-    border: 'border-[#5B43C2]',
+    bg: 'bg-[#ECE6FB] dark:bg-[#261D42]',
+    border: 'border-[#5B43C2] dark:border-[#7A63D9]',
     badgeBg: 'bg-[#DDD6FE]',
     badgeText: 'text-[#4C1D95]',
   },
   adverbial: {
-    bg: 'bg-[#FDE6E1]',
-    border: 'border-[#C94A3A]',
+    bg: 'bg-[#FDE6E1] dark:bg-[#311A1D]',
+    border: 'border-[#C94A3A] dark:border-[#A8484D]',
     badgeBg: 'bg-[#FECACA]',
     badgeText: 'text-[#7F1D1D]',
   },
   phrase: {
-    bg: 'bg-[#F5F2EA]',
-    border: 'border-dashed border-[#A69C85]',
-    badgeBg: 'bg-[#E9E1CB]',
-    badgeText: 'text-[#4A5170]',
+    bg: 'bg-[#F5F2EA] dark:bg-[#1E253B]',
+    border: 'border-dashed border-[#A69C85] dark:border-[#4A5A8F]',
+    badgeBg: 'bg-[#E9E1CB] dark:bg-[#313B5E]',
+    badgeText: 'text-[#4A5170] dark:text-[#E5E2D9]',
   },
   independent: {
-    bg: 'bg-[#D9FAF5]',
-    border: 'border-[#1FA89A]',
+    bg: 'bg-[#D9FAF5] dark:bg-[#132C2B]',
+    border: 'border-[#1FA89A] dark:border-[#227C74]',
     badgeBg: 'bg-[#0F7F76]',
     badgeText: 'text-white',
   },
   dependent: {
-    bg: 'bg-[#FFF4D6]',
-    border: 'border-dashed border-[#E07F07]',
+    bg: 'bg-[#FFF4D6] dark:bg-[#2C2314]',
+    border: 'border-dashed border-[#E07F07] dark:border-[#B4771E]',
     badgeBg: 'bg-[#B4600F]',
     badgeText: 'text-white',
   },
   linker: {
-    bg: 'bg-[#ECE6FB]',
-    border: 'border-[#5B43C2]',
+    bg: 'bg-[#ECE6FB] dark:bg-[#261D42]',
+    border: 'border-[#5B43C2] dark:border-[#7A63D9]',
     badgeBg: 'bg-[#5B43C2]',
     badgeText: 'text-white',
   },
@@ -147,11 +147,11 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22 }}
-          className="rounded-[14px] border border-[#E5E2D9] bg-[#FDFCF9] p-3 space-y-3"
+          className="rounded-[14px] border border-[#E5E2D9] dark:border-[#2E3859] bg-[#FDFCF9] dark:bg-[#192036] p-3 space-y-3"
         >
           {/* Top Badge & Category */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-[8px] bg-[#ECE6FB] text-[#5B43C2] text-[11px] font-bold uppercase tracking-wide">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-[8px] bg-[#ECE6FB] dark:bg-[#261D42] text-[#5B43C2] dark:text-[#C4B5FD] text-[11px] font-bold uppercase tracking-wide">
               {clausePatternData.categoryBadge}
             </span>
           </div>
@@ -183,11 +183,11 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                     >
                       {seg.label}
                     </span>
-                    <span className="text-[13.5px] sm:text-sm font-bold text-[#1B2559] leading-snug break-words">
+                    <span className="text-[13.5px] sm:text-sm font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug break-words">
                       {seg.text}
                     </span>
                     {seg.subLabel ? (
-                      <span className="text-[11px] font-medium text-[#4B5C8A] leading-tight">
+                      <span className="text-[11px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE] leading-tight">
                         {seg.subLabel}
                       </span>
                     ) : null}
@@ -200,31 +200,31 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
           {/* Visual Clause Relationship Diagram (Topic 5 & 6) */}
           {clausePatternData.relationDiagram ? (
             <div
-              className="rounded-[12px] bg-white border border-[#E5E2D9] p-2.5 sm:p-3 space-y-2"
+              className="rounded-[12px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 sm:p-3 space-y-2"
               aria-label="Clause relationship diagram"
             >
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <div className="flex-1 rounded-[10px] bg-[#D9FAF5] border-2 border-[#1FA89A] px-2.5 py-2">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#0E5A42]">
+                <div className="flex-1 rounded-[10px] bg-[#D9FAF5] dark:bg-[#132C2B] border-2 border-[#1FA89A] dark:border-[#227C74] px-2.5 py-2">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#0E5A42] dark:text-[#5EEAD4]">
                     {clausePatternData.relationDiagram.leftLabel}
                   </p>
-                  <p className="text-xs sm:text-[13px] font-bold text-[#1B2559] leading-snug">
+                  <p className="text-xs sm:text-[13px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug">
                     {clausePatternData.relationDiagram.leftText}
                   </p>
                 </div>
 
                 <div className="flex sm:flex-col items-center justify-center gap-1 px-1.5 py-1 shrink-0">
-                  <span className="px-2 py-0.5 rounded-full bg-[#ECE6FB] border border-[#5B43C2]/40 text-[#5B43C2] text-[11px] font-extrabold whitespace-nowrap">
+                  <span className="px-2 py-0.5 rounded-full bg-[#ECE6FB] dark:bg-[#261D42] border border-[#5B43C2]/40 dark:border-[#7A63D9]/50 text-[#5B43C2] dark:text-[#C4B5FD] text-[11px] font-extrabold whitespace-nowrap">
                     {clausePatternData.relationDiagram.connectorLabel}
                   </span>
                   {clausePatternData.relationDiagram.relationType === 'equal' ? (
                     <ArrowLeftRight
-                      className="w-4 h-4 text-[#5B43C2]"
+                      className="w-4 h-4 text-[#5B43C2] dark:text-[#C4B5FD]"
                       aria-hidden="true"
                     />
                   ) : (
                     <ArrowRight
-                      className="w-4 h-4 text-[#B4600F] sm:rotate-180"
+                      className="w-4 h-4 text-[#B4600F] dark:text-[#FBBF24] sm:rotate-180"
                       aria-hidden="true"
                     />
                   )}
@@ -234,31 +234,31 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                   className={[
                     'flex-1 rounded-[10px] border-2 px-2.5 py-2',
                     clausePatternData.relationDiagram.relationType === 'equal'
-                      ? 'bg-[#D9FAF5] border-[#1FA89A]'
+                      ? 'bg-[#D9FAF5] dark:bg-[#132C2B] border-[#1FA89A] dark:border-[#227C74]'
                       : clausePatternData.relationDiagram.relationType === 'dependent'
-                        ? 'bg-[#FFF4D6] border-dashed border-[#E07F07]'
-                        : 'bg-[#F5F2EA] border-[#CFC9BA]',
+                        ? 'bg-[#FFF4D6] dark:bg-[#2C2314] border-dashed border-[#E07F07] dark:border-[#B4771E]'
+                        : 'bg-[#F5F2EA] dark:bg-[#1E253B] border-[#CFC9BA] dark:border-[#3A466D]',
                   ].join(' ')}
                 >
                   <p
                     className={[
                       'text-[10px] font-extrabold uppercase tracking-wide',
                       clausePatternData.relationDiagram.relationType === 'equal'
-                        ? 'text-[#0E5A42]'
+                        ? 'text-[#0E5A42] dark:text-[#5EEAD4]'
                         : clausePatternData.relationDiagram.relationType === 'dependent'
-                          ? 'text-[#9C4F08]'
-                          : 'text-[#4B5C8A]',
+                          ? 'text-[#9C4F08] dark:text-[#FBBF24]'
+                          : 'text-[#4B5C8A] dark:text-[#B4B9CE]',
                     ].join(' ')}
                   >
                     {clausePatternData.relationDiagram.rightLabel}
                   </p>
-                  <p className="text-xs sm:text-[13px] font-bold text-[#1B2559] leading-snug">
+                  <p className="text-xs sm:text-[13px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug">
                     {clausePatternData.relationDiagram.rightText}
                   </p>
                 </div>
               </div>
 
-              <p className="text-[11.5px] text-[#4B5C8A] leading-snug">
+              <p className="text-[11.5px] text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
                 {clausePatternData.relationDiagram.caption}
               </p>
             </div>
@@ -267,17 +267,19 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
           {/* Unfamiliar Grammar Terms Explained Simply */}
           {clausePatternData.keyTerms && clausePatternData.keyTerms.length > 0 ? (
             <div
-              className="rounded-[10px] bg-[#FFF9EC] border border-[#F2DFB6] px-3 py-2 space-y-1.5"
+              className="rounded-[10px] bg-[#FFF9EC] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#6E5322] px-3 py-2 space-y-1.5"
               aria-label="Key grammar terms"
             >
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#9C4F08]">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-[#9C4F08] dark:text-[#FBBF24]">
                 Key words explained
               </p>
               <dl className="space-y-1">
                 {clausePatternData.keyTerms.map((item) => (
-                  <div key={item.term} className="text-xs leading-snug text-[#263A70]">
-                    <dt className="inline font-bold text-[#1B2559]">{item.term}: </dt>
-                    <dd className="inline text-[#3B446B]">{item.meaning}</dd>
+                  <div key={item.term} className="text-xs leading-snug text-[#263A70] dark:text-[#F3EFE4]">
+                    <dt className="inline font-bold text-[#1B2559] dark:text-[#F3EFE4]">
+                      {item.term}:{' '}
+                    </dt>
+                    <dd className="inline text-[#3B446B] dark:text-[#E5E2D9]">{item.meaning}</dd>
                   </div>
                 ))}
               </dl>
@@ -285,23 +287,23 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
           ) : null}
 
           {/* Why It Works Explanation */}
-          <div className="rounded-[10px] bg-white border border-[#E5E2D9] px-3 py-2 space-y-1">
+          <div className="rounded-[10px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] px-3 py-2 space-y-1">
             <button
               type="button"
               onClick={() => setShowWhyWorks((v) => !v)}
               aria-expanded={showWhyWorks}
-              className="w-full min-h-[36px] flex items-center justify-between gap-2 text-left text-xs font-bold text-[#1B2559] cursor-pointer py-0.5"
+              className="w-full min-h-[36px] flex items-center justify-between gap-2 text-left text-xs font-bold text-[#1B2559] dark:text-[#F3EFE4] cursor-pointer py-0.5"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Lightbulb className="w-3.5 h-3.5 text-[#E07F07] shrink-0" aria-hidden="true" />
+                <Lightbulb className="w-3.5 h-3.5 text-[#E07F07] dark:text-[#FBBF24] shrink-0" aria-hidden="true" />
                 <span>Why does this work?</span>
               </span>
-              <span className="text-[11px] font-semibold text-[#4B5C8A]">
+              <span className="text-[11px] font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
                 {showWhyWorks ? 'Hide' : 'Show'}
               </span>
             </button>
             {showWhyWorks ? (
-              <p className="text-xs sm:text-[13px] text-[#333333] leading-snug">
+              <p className="text-xs sm:text-[13px] text-[#333333] dark:text-[#E5E2D9] leading-snug">
                 {clausePatternData.whyItWorks}
               </p>
             ) : null}
@@ -309,9 +311,9 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
 
           {/* Progressive Examples: Easy -> Medium -> Challenging */}
           {progressiveExamples.length > 0 && activeExample ? (
-            <div className="rounded-[12px] bg-white border border-[#E5E2D9] p-2.5 sm:p-3 space-y-2">
+            <div className="rounded-[12px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 sm:p-3 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-[#4B5C8A]">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-[#4B5C8A] dark:text-[#B4B9CE]">
                   Examples · Easy to Challenging
                 </span>
                 <div className="flex items-center gap-1" role="tablist" aria-label="Example difficulty">
@@ -327,8 +329,8 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                         className={[
                           'min-h-[40px] px-2.5 py-1 rounded-[8px] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap',
                           isActive
-                            ? 'bg-[#1B2559] text-white'
-                            : 'bg-[#F5F2EA] text-[#4B5C8A] hover:text-[#1B2559]',
+                            ? 'bg-[#1B2559] dark:bg-[#F6B93B] text-white dark:text-[#141A2B]'
+                            : 'bg-[#F5F2EA] dark:bg-[#141A2B] text-[#4B5C8A] dark:text-[#B4B9CE] hover:text-[#1B2559] dark:hover:text-[#F3EFE4]',
                         ].join(' ')}
                       >
                         {ex.level}
@@ -338,21 +340,21 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-[10px] bg-[#FDFCF9] border border-[#E5E2D9] p-2.5 space-y-1.5">
+              <div className="rounded-[10px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-[6px] bg-[#FFF4D6] border border-[#F2DFB6] text-[#9C4F08] text-[10.5px] font-extrabold">
+                  <span className="px-2 py-0.5 rounded-[6px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#6E5322] text-[#9C4F08] dark:text-[#FBBF24] text-[10.5px] font-extrabold">
                     {activeExample.highlightBadge}
                   </span>
                 </div>
-                <p className="text-sm font-bold text-[#1B2559] leading-snug break-words">
+                <p className="text-sm font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug break-words">
                   “{activeExample.sentence}”
                 </p>
-                <p className="text-xs text-[#4B5C8A] leading-snug">
-                  <strong className="text-[#263A70]">Step-by-step: </strong>
+                <p className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
+                  <strong className="text-[#263A70] dark:text-[#F3EFE4]">Step-by-step: </strong>
                   {activeExample.stepByStep}
                 </p>
                 {activeExample.whyCorrect ? (
-                  <p className="text-xs text-[#0E5A42] leading-snug">
+                  <p className="text-xs text-[#0E5A42] dark:text-[#6EE7B7] leading-snug">
                     <strong className="font-bold">Why it is right: </strong>
                     {activeExample.whyCorrect}
                   </p>
@@ -369,7 +371,7 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                   type="button"
                   onClick={() => setShowCommonMistake((v) => !v)}
                   aria-expanded={showCommonMistake}
-                  className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-[#9E2A25] hover:underline py-1 cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-[#9E2A25] dark:text-[#FCA5A5] hover:underline py-1 cursor-pointer"
                 >
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
@@ -383,7 +385,7 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                   type="button"
                   onClick={() => setShowBoardNote((v) => !v)}
                   aria-expanded={showBoardNote}
-                  className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-[#5B43C2] hover:underline py-1 cursor-pointer"
+                  className="inline-flex items-center gap-1 min-h-[44px] text-xs font-semibold text-[#5B43C2] dark:text-[#C4B5FD] hover:underline py-1 cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
@@ -395,23 +397,23 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
           ) : null}
 
           {showCommonMistake && clausePatternData.commonMistake ? (
-            <div className="rounded-[10px] bg-white border border-[#E5E2D9] p-2.5 space-y-1.5 text-xs">
-              <p className="text-[#9E2A25] font-semibold">
+            <div className="rounded-[10px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 space-y-1.5 text-xs">
+              <p className="text-[#9E2A25] dark:text-[#FCA5A5] font-semibold">
                 Watch out: <span className="line-through">{clausePatternData.commonMistake.incorrectText}</span>
               </p>
-              <p className="text-[#0E5A42] font-semibold flex items-start gap-1">
+              <p className="text-[#0E5A42] dark:text-[#6EE7B7] font-semibold flex items-start gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Better: {clausePatternData.commonMistake.correctText}</span>
               </p>
-              <p className="text-[#4B5C8A] leading-snug">
+              <p className="text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
                 {clausePatternData.commonMistake.whyWrong}
               </p>
             </div>
           ) : null}
 
           {showBoardNote && clausePatternData.boardNote ? (
-            <div className="rounded-[10px] bg-[#ECE6FB]/60 border border-[#5B43C2]/30 p-2.5 text-xs text-[#263A70] leading-snug">
-              <strong className="font-bold text-[#5B43C2]">
+            <div className="rounded-[10px] bg-[#ECE6FB]/60 dark:bg-[#261D42] border border-[#5B43C2]/30 dark:border-[#7A63D9]/45 p-2.5 text-xs text-[#263A70] dark:text-[#E2DAFC] leading-snug">
+              <strong className="font-bold text-[#5B43C2] dark:text-[#C4B5FD]">
                 {clausePatternData.boardNote.label}:{' '}
               </strong>
               {clausePatternData.boardNote.text}
@@ -424,14 +426,14 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
       {checkpointData ? (
         <section
           aria-label={checkpointData.topicLabel}
-          className="rounded-[14px] border-2 border-[#CBBDF3] bg-[#F7F4FD] p-3 sm:p-3.5 space-y-2.5"
+          className="rounded-[14px] border-2 border-[#CBBDF3] dark:border-[#5B43C2] bg-[#F7F4FD] dark:bg-[#1E1A36] p-3 sm:p-3.5 space-y-2.5"
         >
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#5B43C2]">
+          <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#5B43C2] dark:text-[#C4B5FD]">
             <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{checkpointData.topicLabel}</span>
           </div>
 
-          <p className="text-[13.5px] sm:text-sm font-bold text-[#1B2559] leading-snug">
+          <p className="text-[13.5px] sm:text-sm font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug">
             {checkpointData.prompt}
           </p>
 
@@ -454,10 +456,10 @@ export const ClausePatternCard: React.FC<ClausePatternCardProps> = ({
                   className={[
                     'w-full min-h-[44px] px-3 py-2 rounded-[11px] border-2 text-left text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer',
                     isCorrectChoice
-                      ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#0E5A42]'
+                      ? 'bg-[#D9FAF5] dark:bg-[#123124] border-[#1FA89A] dark:border-[#34D399] text-[#0E5A42] dark:text-[#A7F3D0]'
                       : isWrongChoice
-                        ? 'bg-[#FEE8E7] border-[#C94A3A] text-[#9E2A25]'
-                        : 'bg-white border-[#E5E2D9] text-[#1B2559] hover:border-[#5B43C2]',
+                        ? 'bg-[#FEE8E7] dark:bg-[#38191D] border-[#C94A3A] dark:border-[#F87171] text-[#9E2A25] dark:text-[#FECACA]'
+                        : 'bg-white dark:bg-[#1B2238] border-[#E5E2D9] dark:border-[#3A466D] text-[#1B2559] dark:text-[#F3EFE4] hover:border-[#5B43C2] dark:hover:border-[#9E8CE8]',
                   ].join(' ')}
                 >
                   {opt.label}

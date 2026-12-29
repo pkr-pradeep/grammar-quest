@@ -19,8 +19,11 @@ import {
   CheckCircle2,
   ClipboardCheck,
   FlaskConical,
+  Moon,
   Sparkles,
+  Sun,
 } from 'lucide-react';
+import { useTheme } from '../../../hooks/useTheme';
 import type {
   GrammarLessonDefinition,
   WordLabActivity,
@@ -98,6 +101,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
   suppressGuideAutoPopup = false,
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const { isDark, toggleTheme } = useTheme();
   const hasStory = Boolean(lesson.storyIntro && lesson.storyIntro.beats.length > 0);
   const hasGuided = lesson.wordLabActivities.length > 0;
   const hasIndependent = Boolean(
@@ -253,20 +257,35 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
               type="button"
               onClick={onExit}
               aria-label="Back to Lessons"
-              className="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-[12px] border border-[#E5E2D9] bg-[#FDFCF9] text-[#1B2559] hover:bg-[#F5F2EA] cursor-pointer shrink-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+              className="inline-flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-[12px] border border-[#E5E2D9] dark:border-[#2E3859] bg-[#FDFCF9] dark:bg-[#1B2238] text-[#1B2559] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] cursor-pointer shrink-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]"
             >
               <ArrowLeft className="w-4.5 h-4.5" aria-hidden="true" />
             </button>
 
             <div className="min-w-0">
-              <h1 className="text-[16px] font-extrabold text-[#1B2559] truncate leading-tight">
+              <h1 className="text-[16px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] truncate leading-tight">
                 {lesson.missionTitle}
               </h1>
-              <p className="text-[12px] font-medium text-[#4B5C8A] truncate leading-tight">
+              <p className="text-[12px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE] truncate leading-tight">
                 {lesson.moduleTitle}
               </p>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={isDark}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] bg-transparent border-0 outline-none text-[#1B2559] dark:text-[#F6B93B] hover:opacity-75 transition-opacity cursor-pointer shrink-0 focus-visible:ring-2 focus-visible:ring-[#1B2559] dark:focus-visible:ring-[#F3EFE4] rounded-full"
+          >
+            {isDark ? (
+              <Sun className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Moon className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
 
         {/* Equal-Width Mode Tabs (44px min height, icon above label, #F6B93B active) */}
@@ -274,7 +293,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
           role="tablist"
           aria-label="Lesson stages"
           data-tour="lesson-stage-tabs"
-          className="grid gap-1 p-1 rounded-[12px] bg-[#F5F2EA] border border-[#E5E2D9]"
+          className="grid gap-1 p-1 rounded-[12px] bg-[#F5F2EA] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859]"
           style={{
             gridTemplateColumns: `repeat(${visibleTabs.length}, minmax(0, 1fr))`,
           }}
@@ -290,10 +309,10 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
                 onClick={() => updatePhase(id)}
                 className={[
                   'flex flex-col items-center justify-center gap-0.5 min-h-[44px] px-1 py-1 rounded-[9px] text-[11px] font-bold leading-none whitespace-nowrap transition-colors cursor-pointer min-w-0',
-                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]',
                   isSelected
                     ? 'bg-[#F6B93B] text-[#1B2559] shadow-xs'
-                    : 'text-[#4B5C8A] hover:text-[#1B2559]',
+                    : 'text-[#4B5C8A] dark:text-[#B4B9CE] hover:text-[#1B2559] dark:hover:text-[#F3EFE4]',
                 ].join(' ')}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -308,7 +327,7 @@ export const GrammarTeachingEngine: React.FC<GrammarTeachingEngineProps> = ({
 
   return (
     <AppShell
-      className="bg-[#FDFCF9] text-[#333333]"
+      className="bg-[#FDFCF9] dark:bg-[#111626] text-[#333333] dark:text-[#E5E2D9]"
       header={lessonHeader}
       utilityMaxWidthClassName="max-w-[920px]"
       scrollContainerRef={lessonScrollRef}

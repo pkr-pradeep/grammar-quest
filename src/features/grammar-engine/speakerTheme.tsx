@@ -25,6 +25,9 @@ export interface SpeakerTheme {
   solid: string;
   tint: string;
   border: string;
+  tintVar: string;
+  borderVar: string;
+  fgVar: string;
   ringRgba: string;
   roleLabel: string;
   pointerLeft: string;
@@ -37,6 +40,9 @@ export const SPEAKER_THEMES: Record<CharacterId, SpeakerTheme> = {
     solid: '#C94A3A',
     tint: '#FDE6E1',
     border: '#F2B8B0',
+    tintVar: 'var(--gq-speaker-mira-tint)',
+    borderVar: 'var(--gq-speaker-mira-border)',
+    fgVar: 'var(--gq-speaker-mira-fg)',
     ringRgba: 'rgba(201, 74, 58, 0.42)',
     roleLabel: 'Student',
     pointerLeft: '12%',
@@ -47,6 +53,9 @@ export const SPEAKER_THEMES: Record<CharacterId, SpeakerTheme> = {
     solid: '#0F7F76',
     tint: '#DDF4F0',
     border: '#A2DDD4',
+    tintVar: 'var(--gq-speaker-arjun-tint)',
+    borderVar: 'var(--gq-speaker-arjun-border)',
+    fgVar: 'var(--gq-speaker-arjun-fg)',
     ringRgba: 'rgba(15, 127, 118, 0.42)',
     roleLabel: 'Student',
     pointerLeft: '28%',
@@ -57,6 +66,9 @@ export const SPEAKER_THEMES: Record<CharacterId, SpeakerTheme> = {
     solid: '#26734D',
     tint: '#E5F4E9',
     border: '#A8D4B5',
+    tintVar: 'var(--gq-speaker-shuka-tint)',
+    borderVar: 'var(--gq-speaker-shuka-border)',
+    fgVar: 'var(--gq-speaker-shuka-fg)',
     ringRgba: 'rgba(38, 115, 77, 0.42)',
     roleLabel: 'Wise parrot guide',
     pointerLeft: '87%',
@@ -111,7 +123,7 @@ export const SpeakerPortrait: React.FC<SpeakerPortraitProps> = ({
     >
       <div
         className={[
-          'relative rounded-full overflow-hidden bg-[#FFFDF8]',
+          'relative rounded-full overflow-hidden bg-[#FFFDF8] dark:bg-[#1E2744]',
           animatePop ? 'gq-story-portrait-pop' : '',
         ]
           .filter(Boolean)

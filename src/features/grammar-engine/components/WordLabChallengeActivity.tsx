@@ -142,10 +142,10 @@ export const WordReplacementView: React.FC<{
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70]">
+        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
           {activity.title}
         </h3>
-        <p className="text-sm text-[#333333]">{activity.instruction}</p>
+        <p className="text-sm text-[#333333] dark:text-[#E5E2D9]">{activity.instruction}</p>
       </div>
 
       {activity.characterTip ? (
@@ -157,19 +157,19 @@ export const WordReplacementView: React.FC<{
       ) : null}
 
       {/* Live Sentence Preview */}
-      <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
-        <div className="text-xs font-semibold text-[#4B5C8A]">
+      <div className="rounded-[16px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-4 space-y-3">
+        <div className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
           {activity.slotLabel ?? `Active slot inside ${slotMeta.label}:`}
         </div>
 
-        <p className="text-base sm:text-xl font-semibold text-[#263A70] leading-relaxed flex flex-wrap items-center gap-1.5">
+        <p className="text-base sm:text-xl font-semibold text-[#263A70] dark:text-[#F3EFE4] leading-relaxed flex flex-wrap items-center gap-1.5">
           <span>{activity.beforeText}</span>
           <motion.span
             key={selectedOption.id}
             initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.16 }}
-            className={`inline-flex items-center px-3 py-1 rounded-[10px] border-2 ${slotMeta.bgClass} ${slotMeta.borderClass} text-[#263A70] font-bold`}
+            className={`inline-flex items-center px-3 py-1 rounded-[10px] border-2 ${slotMeta.bgClass} ${slotMeta.borderClass} text-[#263A70] dark:text-[#F3EFE4] font-bold`}
           >
             {selectedOption.word}
           </motion.span>
@@ -177,7 +177,7 @@ export const WordReplacementView: React.FC<{
         </p>
 
         <div className="space-y-1.5 pt-1">
-          <p className="text-xs font-medium text-[#4B5C8A]">
+          <p className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
             Tap at least two word options to compare how meaning changes:
           </p>
           <div className="flex flex-wrap gap-2">
@@ -317,10 +317,10 @@ export const MissingWordsView: React.FC<{
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70]">
+        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
           {activity.title}
         </h3>
-        <p className="text-sm text-[#333333]">{activity.instruction}</p>
+        <p className="text-sm text-[#333333] dark:text-[#E5E2D9]">{activity.instruction}</p>
       </div>
 
       {activity.characterTip ? (
@@ -331,22 +331,22 @@ export const MissingWordsView: React.FC<{
         />
       ) : null}
 
-      <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
+      <div className="rounded-[16px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-4 space-y-3">
         {/* Sentence Blank Frame */}
-        <div className="rounded-[12px] bg-[#FFF4D6] border border-[#F59B19] px-3.5 py-2.5">
-          <p className="text-xs font-semibold text-[#8A4B08]">
+        <div className="rounded-[12px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F59B19] dark:border-[#B4771E] px-3.5 py-2.5">
+          <p className="text-xs font-semibold text-[#8A4B08] dark:text-[#F6B93B]">
             Complete the Sentence
           </p>
-          <p className="text-base sm:text-lg font-semibold text-[#263A70] mt-0.5 flex flex-wrap items-center gap-1.5">
+          <p className="text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4] mt-0.5 flex flex-wrap items-center gap-1.5">
             <span>{activity.sentenceBeforeBlank}</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-[8px] bg-white border border-[#F59B19] text-[#263A70] font-bold min-w-[60px] text-center">
+            <span className="inline-block px-2.5 py-0.5 rounded-[8px] bg-white dark:bg-[#141A2B] border border-[#F59B19] dark:border-[#F6B93B] text-[#263A70] dark:text-[#F6B93B] font-bold min-w-[60px] text-center">
               {selectedOption ? selectedOption.text : '____'}
             </span>
             <span>{activity.sentenceAfterBlank}</span>
           </p>
         </div>
 
-        <p className="text-xs font-medium text-[#4B5C8A]">
+        <p className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
           Choose the missing word to complete the sentence accurately:
         </p>
 
@@ -355,21 +355,30 @@ export const MissingWordsView: React.FC<{
           {activity.options.map((opt) => {
             const isSelected = selectedId === opt.id;
 
-            let optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#1B2250]';
+            let optionStyle =
+              'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#3A466D] text-[#263A70] dark:text-[#F3EFE4] hover:border-[#1B2250] dark:hover:border-[#F6B93B]';
             let iconElement: React.ReactNode = null;
 
             if (checkedState === 'correct') {
               if (isSelected) {
-                optionStyle = 'bg-[#E1F7EE] border-[#7CCBA6] text-[#0F4A33] font-bold';
-                iconElement = <Check className="w-4 h-4 text-[#0F4A33] stroke-[3] shrink-0" />;
+                optionStyle =
+                  'bg-[#E1F7EE] dark:bg-[#132C2B] border-[#7CCBA6] dark:border-[#227C74] text-[#0F4A33] dark:text-[#62D6C8] font-bold';
+                iconElement = (
+                  <Check className="w-4 h-4 text-[#0F4A33] dark:text-[#62D6C8] stroke-[3] shrink-0" />
+                );
               } else {
-                optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#5B6178] opacity-60';
+                optionStyle =
+                  'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#2E3859] text-[#5B6178] dark:text-[#8E96B0] opacity-60';
               }
             } else if (checkedState === 'incorrect' && isSelected) {
-              optionStyle = 'bg-[#FDECEC] border-[#E9A3A3] text-[#8F1D1D] font-bold';
-              iconElement = <X className="w-4 h-4 text-[#8F1D1D] stroke-[3] shrink-0" />;
+              optionStyle =
+                'bg-[#FDECEC] dark:bg-[#311A1D] border-[#E9A3A3] dark:border-[#A8484D] text-[#8F1D1D] dark:text-[#F5897E] font-bold';
+              iconElement = (
+                <X className="w-4 h-4 text-[#8F1D1D] dark:text-[#F5897E] stroke-[3] shrink-0" />
+              );
             } else if (isSelected) {
-              optionStyle = 'bg-[#DDF6EC] border-[#1B2250] text-[#1B2250] font-bold shadow-xs';
+              optionStyle =
+                'bg-[#DDF6EC] dark:bg-[#2C2314] border-[#1B2250] dark:border-[#F6B93B] text-[#1B2250] dark:text-[#F3EFE4] font-bold shadow-xs';
             }
 
             return (
@@ -520,10 +529,10 @@ export const ErrorIdentificationView: React.FC<{
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70]">
+        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
           {activity.title}
         </h3>
-        <p className="text-sm text-[#333333]">{activity.instruction}</p>
+        <p className="text-sm text-[#333333] dark:text-[#E5E2D9]">{activity.instruction}</p>
       </div>
 
       {activity.characterTip ? (
@@ -534,39 +543,48 @@ export const ErrorIdentificationView: React.FC<{
         />
       ) : null}
 
-      <div className="rounded-[16px] bg-white border border-[#E5E2D9] p-4 space-y-3">
+      <div className="rounded-[16px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-4 space-y-3">
         {/* Broken Noticeboard Draft */}
-        <div className="rounded-[12px] bg-[#FEE8E7] border border-[#F7C2BF] px-3.5 py-2.5">
-          <p className="text-xs font-semibold text-[#9E2A25]">
+        <div className="rounded-[12px] bg-[#FEE8E7] dark:bg-[#311A1D] border border-[#F7C2BF] dark:border-[#A8484D] px-3.5 py-2.5">
+          <p className="text-xs font-semibold text-[#9E2A25] dark:text-[#F5897E]">
             {activity.draftBadgeLabel ?? 'Broken Noticeboard Draft'}
           </p>
-          <p className="text-base font-semibold text-[#263A70] mt-0.5">
+          <p className="text-base font-semibold text-[#263A70] dark:text-[#F3EFE4] mt-0.5">
             {activity.brokenSentence}
           </p>
         </div>
 
-        <p className="text-sm font-semibold text-[#263A70]">{activity.question}</p>
+        <p className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">{activity.question}</p>
 
         {/* Diagnostic Options */}
         <div className="space-y-2">
           {activity.options.map((opt) => {
             const isSelected = selectedId === opt.id;
 
-            let optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#1B2250]';
+            let optionStyle =
+              'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#3A466D] text-[#263A70] dark:text-[#F3EFE4] hover:border-[#1B2250] dark:hover:border-[#F6B93B]';
             let iconElement: React.ReactNode = null;
 
             if (checkedState === 'correct') {
               if (isSelected) {
-                optionStyle = 'bg-[#E1F7EE] border-[#7CCBA6] text-[#0F4A33] font-bold';
-                iconElement = <Check className="w-4 h-4 text-[#0F4A33] stroke-[3] shrink-0" />;
+                optionStyle =
+                  'bg-[#E1F7EE] dark:bg-[#132C2B] border-[#7CCBA6] dark:border-[#227C74] text-[#0F4A33] dark:text-[#62D6C8] font-bold';
+                iconElement = (
+                  <Check className="w-4 h-4 text-[#0F4A33] dark:text-[#62D6C8] stroke-[3] shrink-0" />
+                );
               } else {
-                optionStyle = 'bg-[#FDFCF9] border-[#E5E2D9] text-[#5B6178] opacity-60';
+                optionStyle =
+                  'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#2E3859] text-[#5B6178] dark:text-[#8E96B0] opacity-60';
               }
             } else if (checkedState === 'incorrect' && isSelected) {
-              optionStyle = 'bg-[#FDECEC] border-[#E9A3A3] text-[#8F1D1D] font-bold';
-              iconElement = <X className="w-4 h-4 text-[#8F1D1D] stroke-[3] shrink-0" />;
+              optionStyle =
+                'bg-[#FDECEC] dark:bg-[#311A1D] border-[#E9A3A3] dark:border-[#A8484D] text-[#8F1D1D] dark:text-[#F5897E] font-bold';
+              iconElement = (
+                <X className="w-4 h-4 text-[#8F1D1D] dark:text-[#F5897E] stroke-[3] shrink-0" />
+              );
             } else if (isSelected) {
-              optionStyle = 'bg-[#DDF6EC] border-[#1B2250] text-[#1B2250] font-bold shadow-xs';
+              optionStyle =
+                'bg-[#DDF6EC] dark:bg-[#2C2314] border-[#1B2250] dark:border-[#F6B93B] text-[#1B2250] dark:text-[#F3EFE4] font-bold shadow-xs';
             }
 
             return (
@@ -602,11 +620,11 @@ export const ErrorIdentificationView: React.FC<{
 
       {/* Repaired Sentence Display on Success */}
       {checkedState === 'correct' ? (
-        <div className="rounded-[14px] bg-[#FFF1D5] border border-[#F2DFB6] px-4 py-3">
-          <p className="text-xs font-semibold text-[#A15C00]">
+        <div className="rounded-[14px] bg-[#FFF1D5] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#B4771E] px-4 py-3">
+          <p className="text-xs font-semibold text-[#A15C00] dark:text-[#F6B93B]">
             {activity.repairedBadgeLabel ?? 'Complete Repaired Sentence'}
           </p>
-          <p className="text-sm sm:text-base font-semibold text-[#263A70] mt-0.5">
+          <p className="text-sm sm:text-base font-semibold text-[#263A70] dark:text-[#F3EFE4] mt-0.5">
             {activity.repairedSentence}
           </p>
         </div>

@@ -33,8 +33,8 @@ export const Progress: React.FC<ProgressProps> = ({
     <div className={['w-full', className].filter(Boolean).join(' ')}>
       {(label || summaryText) && (
         <div className="flex items-baseline justify-between gap-3 mb-2">
-          <span className="text-sm font-semibold text-[#263A70]">{label}</span>
-          <span className="text-sm font-semibold text-[#263A70] tabular-nums">
+          <span className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">{label}</span>
+          <span className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4] tabular-nums">
             {summaryText ?? `${percentage}%`}
           </span>
         </div>
@@ -45,7 +45,7 @@ export const Progress: React.FC<ProgressProps> = ({
         aria-valuenow={clampedValue}
         aria-valuemin={0}
         aria-valuemax={safeMax}
-        className="w-full h-3 rounded-full bg-[#EFECE3] overflow-hidden border border-[#E5E2D9]"
+        className="w-full h-3 rounded-full bg-[#EFECE3] dark:bg-[#192036] overflow-hidden border border-[#E5E2D9] dark:border-[#2E3859]"
       >
         <motion.div
           className="h-full rounded-full bg-[#24B5A5]"

@@ -51,7 +51,7 @@ export const WordInspectorPopup: React.FC<WordInspectorPopupProps> = ({
       closeOnBackdropClick={true}
       closeOnEscape={true}
       initialFocusRef={closeBtnRef}
-      dialogClassName="w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-[20px] bg-white border-2 border-[#263A70] shadow-xl p-4 sm:p-5 space-y-3.5"
+      dialogClassName="w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-[20px] bg-white dark:bg-[#1B2238] border-2 border-[#263A70] dark:border-[#3A466D] shadow-xl p-4 sm:p-5 space-y-3.5"
     >
       {activeToken && catMeta && groupMeta ? (
         <>
@@ -59,13 +59,13 @@ export const WordInspectorPopup: React.FC<WordInspectorPopupProps> = ({
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1 min-w-0">
               {sentenceLabel ? (
-                <p className="text-[11px] font-semibold text-[#4B5C8A]">
+                <p className="text-[11px] font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
                   {sentenceLabel}
                 </p>
               ) : null}
               <h3
                 id="word-inspector-title"
-                className="font-heading text-base sm:text-lg font-semibold text-[#263A70] leading-snug break-words"
+                className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4] leading-snug break-words"
               >
                 “{activeToken.text}” — {activeToken.roleLabel}
               </h3>
@@ -76,7 +76,7 @@ export const WordInspectorPopup: React.FC<WordInspectorPopupProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close word details"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#E5E2D9] bg-[#FDFCF9] text-[#263A70] hover:bg-[#F5F2EA] inline-flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-[10px] border border-[#E5E2D9] dark:border-[#3A466D] bg-[#FDFCF9] dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] inline-flex items-center justify-center shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -106,7 +106,7 @@ export const WordInspectorPopup: React.FC<WordInspectorPopupProps> = ({
           {/* Meaning & Grammatical Role Explanation */}
           <div
             className={[
-              'rounded-[14px] border p-3.5 text-[15px] sm:text-base text-[#333333] leading-relaxed',
+              'rounded-[14px] border p-3.5 text-[15px] sm:text-base text-[#333333] dark:text-[#E5E2D9] leading-relaxed',
               groupMeta.bgClass,
               groupMeta.borderClass,
             ].join(' ')}
@@ -116,26 +116,30 @@ export const WordInspectorPopup: React.FC<WordInspectorPopupProps> = ({
 
           {/* Optional Tense / Agreement Breakdown (Missions 2 & 3) */}
           {activeToken.verbMeta ? (
-            <div className="rounded-[14px] bg-[#FDFCF9] border border-[#E5E2D9] p-3 space-y-1.5 text-[13px] sm:text-sm">
+            <div className="rounded-[14px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3 space-y-1.5 text-[13px] sm:text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#4B5C8A]">Time communicated:</span>
-                <span className="font-bold text-[#263A70]">
+                <span className="font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
+                  Time communicated:
+                </span>
+                <span className="font-bold text-[#263A70] dark:text-[#F3EFE4]">
                   {activeToken.verbMeta.timeCommunicated}
                 </span>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-[#4B5C8A]">Verb form:</span>
-                <span className="font-bold text-[#0F7F76]">
+                <span className="font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
+                  Verb form:
+                </span>
+                <span className="font-bold text-[#0F7F76] dark:text-[#5EEAD4]">
                   {activeToken.verbMeta.verbForm}
                 </span>
               </div>
-              <p className="text-[#333333] pt-1 border-t border-[#E5E2D9] leading-snug">
-                <strong className="text-[#263A70]">Why this fits: </strong>
+              <p className="text-[#333333] dark:text-[#E5E2D9] pt-1 border-t border-[#E5E2D9] dark:border-[#2E3859] leading-snug">
+                <strong className="text-[#263A70] dark:text-[#F3EFE4]">Why this fits: </strong>
                 {activeToken.verbMeta.whyAppropriate}
               </p>
               {activeToken.verbMeta.subjectLinkNote ? (
-                <p className="text-[#4B5C8A] leading-snug">
-                  <strong className="text-[#263A70]">Subject link: </strong>
+                <p className="text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
+                  <strong className="text-[#263A70] dark:text-[#F3EFE4]">Subject link: </strong>
                   {activeToken.verbMeta.subjectLinkNote}
                 </p>
               ) : null}
@@ -147,7 +151,7 @@ export const WordInspectorPopup: React.FC<WordInspectorPopupProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-5 py-2 rounded-[12px] bg-[#263A70] hover:bg-[#1E2F5C] text-white text-sm font-medium cursor-pointer transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-[12px] bg-[#263A70] hover:bg-[#1E2F5C] dark:bg-[#F6B93B] dark:hover:bg-[#EAA825] text-white dark:text-[#141A2B] text-sm font-medium cursor-pointer transition-colors"
             >
               Close
             </button>

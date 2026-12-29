@@ -11,18 +11,18 @@ interface WelcomePageProps {
 export const WelcomePage: React.FC<WelcomePageProps> = ({ onStartLearning, onStartTour }) => (
   <AppShell
     ariaLabelledBy="welcome-title"
-    className="gq-welcome bg-[#1E2966] text-white"
+    className="gq-welcome bg-[#1E2966] dark:bg-[#111626] text-white"
     showScrollHint={false}
     utilityMaxWidthClassName="max-w-[430px]"
   >
     <main className="gq-welcome-layout relative isolate flex h-full min-h-0 w-full flex-col overflow-hidden px-8">
       <div className="mx-auto flex h-full min-h-0 w-full max-w-[390px] flex-col items-center">
         <div className="gq-welcome-content flex min-h-0 w-full flex-1 flex-col items-center justify-center">
-          <div className="gq-welcome-bubble relative z-20 w-full max-w-[280px] rounded-[22px] bg-white px-[18px] py-[14px] text-center text-[15px] font-bold leading-[1.4] text-[#1E2966]">
+          <div className="gq-welcome-bubble relative z-20 w-full max-w-[280px] rounded-[22px] bg-white dark:bg-[#1B2238] dark:border dark:border-[#3A466D] px-[18px] py-[14px] text-center text-[15px] font-bold leading-[1.4] text-[#1E2966] dark:text-[#F3EFE4]">
             Namaskāraḥ, learner! I’m Śukadeva, call me Śukaji.
             <span
               aria-hidden="true"
-              className="absolute -bottom-[7px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 rounded-[3px] bg-white"
+              className="absolute -bottom-[7px] left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 rounded-[3px] bg-white dark:bg-[#1B2238] dark:border-r dark:border-b dark:border-[#3A466D]"
             />
           </div>
 

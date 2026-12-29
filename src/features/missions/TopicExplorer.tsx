@@ -139,7 +139,7 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
       <div
         style={enterStyle}
         className={[
-          'min-h-[60px] rounded-[16px] border-[1.5px] border-[#E9E1CB] bg-[#FAF6EC] px-3 py-2.5 flex items-center justify-between gap-2.5 opacity-[0.62]',
+          'min-h-[60px] rounded-[16px] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] bg-[#FAF6EC] dark:bg-[#161C2E] px-3 py-2.5 flex items-center justify-between gap-2.5 opacity-[0.62]',
           enterClass,
         ]
           .filter(Boolean)
@@ -148,15 +148,15 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
         <div className="flex items-center gap-3 min-w-0 flex-1">
           {badge}
           <div className="min-w-0 flex-1">
-            <p className="text-[14.5px] leading-[1.25] font-bold text-[#1B2559] break-words">
+            <p className="text-[14.5px] leading-[1.25] font-bold text-[#1B2559] dark:text-[#F3EFE4] break-words">
               {topic.title}
             </p>
-            <p className="text-[12px] leading-[1.3] font-medium text-[#5A554A] mt-0.5 truncate">
+            <p className="text-[12px] leading-[1.3] font-medium text-[#5A554A] dark:text-[#9CA3BD] mt-0.5 truncate">
               {subtitleText}
             </p>
           </div>
         </div>
-        <span className="shrink-0 inline-flex items-center justify-center min-h-[28px] px-3 rounded-full bg-[#EDE5CF] text-[#4A5170] text-[12px] font-extrabold whitespace-nowrap">
+        <span className="shrink-0 inline-flex items-center justify-center min-h-[28px] px-3 rounded-full bg-[#EDE5CF] dark:bg-[#232C4A] text-[#4A5170] dark:text-[#B4B9CE] text-[12px] font-extrabold whitespace-nowrap">
           Soon
         </span>
       </div>
@@ -165,9 +165,9 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
 
   const pillLabel = isCompleted ? 'Completed' : isInProgress ? 'Continue' : 'Start';
   const pillClasses = isCompleted
-    ? 'bg-[#8CE6D3] text-[#0B4A41]'
+    ? 'bg-[#8CE6D3] dark:bg-[#132C2B] text-[#0B4A41] dark:text-[#5EEAD4] dark:border dark:border-[#227C74]'
     : isInProgress
-      ? 'bg-[#1B2559] text-white'
+      ? 'bg-[#1B2559] dark:bg-[#324A8C] text-white'
       : 'bg-[#F6B93B] text-[#1B2559]';
 
   if (isTestUnlocked && onOpenAssessment) {
@@ -175,7 +175,7 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
       <div
         style={enterStyle}
         className={[
-          'min-h-[60px] rounded-[16px] border-[1.5px] border-[#E9E1CB] bg-white flex items-stretch overflow-hidden',
+          'min-h-[60px] rounded-[16px] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] bg-white dark:bg-[#1B2238] flex items-stretch overflow-hidden',
           enterClass,
         ]
           .filter(Boolean)
@@ -184,15 +184,15 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
         <button
           type="button"
           onClick={() => onStartLesson(missionId)}
-          className="min-w-0 flex-1 min-h-[60px] px-3 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-[#FFF9EB] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559]"
+          className="min-w-0 flex-1 min-h-[60px] px-3 py-2.5 flex items-center justify-between gap-2.5 text-left hover:bg-[#FFF9EB] dark:hover:bg-[#222B47] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
             {badge}
             <div className="min-w-0 flex-1">
-              <p className="text-[14.5px] leading-[1.25] font-bold text-[#1B2559] break-words">
+              <p className="text-[14.5px] leading-[1.25] font-bold text-[#1B2559] dark:text-[#F3EFE4] break-words">
                 {topic.title}
               </p>
-              <p className="text-[12px] leading-[1.3] font-medium text-[#6B6557] mt-0.5 truncate">
+              <p className="text-[12px] leading-[1.3] font-medium text-[#6B6557] dark:text-[#B4B9CE] mt-0.5 truncate">
                 {subtitleText}
               </p>
             </div>
@@ -210,7 +210,7 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
           </span>
         </button>
 
-        <div className="flex items-center pr-2.5 pl-1 border-l border-[#EFE8D5] bg-[#FFFDF6] shrink-0">
+        <div className="flex items-center pr-2.5 pl-1 border-l border-[#EFE8D5] dark:border-[#2E3859] bg-[#FFFDF6] dark:bg-[#181F33] shrink-0">
           <button
             type="button"
             onClick={() => onOpenAssessment(missionId)}
@@ -221,7 +221,7 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
                   ? `Resume test for ${topic.title}`
                   : `Take test for ${topic.title}`
             }
-            className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-[12px] border-[1.5px] border-[#E5A21F] bg-white hover:bg-[#FFF1D5] text-[#1B2559] text-[12px] font-extrabold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+            className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-[12px] border-[1.5px] border-[#E5A21F] bg-white dark:bg-[#1B2238] hover:bg-[#FFF1D5] dark:hover:bg-[#2C2314] text-[#1B2559] dark:text-[#F3EFE4] text-[12px] font-extrabold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
           >
             <ClipboardCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{isSubmitted ? 'Results' : attempt?.status === 'in-progress' ? 'Resume' : 'Test'}</span>
@@ -237,8 +237,8 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
       onClick={() => onStartLesson(missionId)}
       style={enterStyle}
       className={[
-        'w-full min-h-[60px] rounded-[16px] border-[1.5px] border-[#E9E1CB] bg-white hover:bg-[#FFF9EB] px-3 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer',
-        'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+        'w-full min-h-[60px] rounded-[16px] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] bg-white dark:bg-[#1B2238] hover:bg-[#FFF9EB] dark:hover:bg-[#222B47] px-3 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer',
+        'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
         enterClass,
       ]
         .filter(Boolean)
@@ -247,10 +247,10 @@ const LessonRowCard: React.FC<LessonRowCardProps> = ({
       <div className="flex items-center gap-3 min-w-0 flex-1">
         {badge}
         <div className="min-w-0 flex-1">
-          <p className="text-[14.5px] leading-[1.25] font-bold text-[#1B2559] break-words">
+          <p className="text-[14.5px] leading-[1.25] font-bold text-[#1B2559] dark:text-[#F3EFE4] break-words">
             {topic.title}
           </p>
-          <p className="text-[12px] leading-[1.3] font-medium text-[#6B6557] mt-0.5 truncate">
+          <p className="text-[12px] leading-[1.3] font-medium text-[#6B6557] dark:text-[#B4B9CE] mt-0.5 truncate">
             {subtitleText}
           </p>
         </div>
@@ -384,10 +384,10 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
     <div className="gq-lessons-floor space-y-2 sm:space-y-3">
       {/* Header */}
       <header>
-        <h1 className="text-[26px] leading-[1.15] font-extrabold tracking-[-0.02em] text-[#1B2559]">
+        <h1 className="text-[26px] leading-[1.15] font-extrabold tracking-[-0.02em] text-[#1B2559] dark:text-[#F3EFE4]">
           Lessons
         </h1>
-        <p className="text-[13px] leading-[1.32] font-medium text-[#6B6557] mt-0.5">
+        <p className="text-[13px] leading-[1.32] font-medium text-[#6B6557] dark:text-[#B4B9CE] mt-0.5">
           {viewModel.totalLessonCount} grammar lessons, laid out like a tiled floor. Tap a tile.
         </p>
       </header>
@@ -399,7 +399,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
             Search lessons
           </label>
           <Search
-            className="w-[18px] h-[18px] text-[#6B6557] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-[18px] h-[18px] text-[#6B6557] dark:text-[#9CA3BD] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -408,14 +408,14 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search lessons"
-            className="w-full h-[46px] pl-10 pr-10 rounded-[16px] bg-white border-[1.5px] border-[#E4DCC6] text-[14.5px] font-medium text-[#1B2559] placeholder:text-[#6B6557] focus:outline-none focus:border-[#1B2559] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] [&::-webkit-search-cancel-button]:appearance-none"
+            className="w-full h-[46px] pl-10 pr-10 rounded-[16px] bg-white dark:bg-[#1B2238] border-[1.5px] border-[#E4DCC6] dark:border-[#333E63] text-[14.5px] font-medium text-[#1B2559] dark:text-[#F3EFE4] placeholder:text-[#6B6557] dark:placeholder:text-[#9CA3BD] focus:outline-none focus:border-[#1B2559] dark:focus:border-[#FFC64B] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B] [&::-webkit-search-cancel-button]:appearance-none"
           />
           {searchQuery.length > 0 ? (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-0.5 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded-[14px] text-[#6B6557] hover:text-[#1B2559] cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+              className="absolute right-0.5 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded-[14px] text-[#6B6557] dark:text-[#9CA3BD] hover:text-[#1B2559] dark:hover:text-[#F3EFE4] cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -433,13 +433,13 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
           }
           aria-haspopup="dialog"
           aria-expanded={isFilterSheetOpen}
-          className="relative w-[46px] h-[46px] shrink-0 rounded-[16px] bg-[#1B2559] hover:bg-[#141D47] text-white inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+          className="relative w-[46px] h-[46px] shrink-0 rounded-[16px] bg-[#1B2559] dark:bg-[#25315E] hover:bg-[#141D47] dark:hover:bg-[#314078] dark:border dark:border-[#3E4B73] text-white inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
         >
           <SlidersHorizontal className="w-[18px] h-[18px]" aria-hidden="true" />
           {hasActiveClassFilter ? (
             <span
               aria-hidden="true"
-              className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#F6B93B] ring-2 ring-[#FBF6EA]"
+              className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#F6B93B] ring-2 ring-[#FBF6EA] dark:ring-[#141A2B]"
             />
           ) : null}
         </button>
@@ -449,7 +449,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
       <div
         role="tablist"
         aria-label="Filter lessons by status"
-        className="grid grid-cols-4 gap-1 p-1 rounded-[16px] bg-[#F1E9D2]"
+        className="grid grid-cols-4 gap-1 p-1 rounded-[16px] bg-[#F1E9D2] dark:bg-[#192036]"
       >
         {STATUS_TABS.map(({ id, label }) => {
           const isSelected = statusFilter === id;
@@ -463,16 +463,16 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
               onClick={() => setStatusFilter(id)}
               className={[
                 'min-h-[46px] px-1 py-1 rounded-[12px] flex flex-col items-center justify-center text-center transition-colors cursor-pointer min-w-0',
-                'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                 isSelected
-                  ? 'bg-[#1B2559] text-white'
-                  : 'bg-transparent text-[#1B2559] hover:bg-[#E7DEC7]/60',
+                  ? 'bg-[#1B2559] dark:bg-[#28345C] dark:border dark:border-[#3E4B73] text-white'
+                  : 'bg-transparent text-[#1B2559] dark:text-[#E5E2D9] hover:bg-[#E7DEC7]/60 dark:hover:bg-[#232C4A]',
               ].join(' ')}
             >
               <span
                 className={[
                   'text-[16px] leading-[1.1] font-extrabold tabular-nums',
-                  isSelected ? 'text-[#F6B93B]' : 'text-[#1B2559]',
+                  isSelected ? 'text-[#F6B93B]' : 'text-[#1B2559] dark:text-[#F3EFE4]',
                 ].join(' ')}
               >
                 {count}
@@ -480,7 +480,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
               <span
                 className={[
                   'text-[10.5px] min-[375px]:text-[11px] leading-tight font-bold whitespace-nowrap mt-0.5',
-                  isSelected ? 'text-white' : 'text-[#5D574B]',
+                  isSelected ? 'text-white' : 'text-[#5D574B] dark:text-[#B4B9CE]',
                 ].join(' ')}
               >
                 {label}
@@ -494,8 +494,8 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
       {isSearching ? (
         <section aria-label="Search results" className="space-y-2.5 pt-0.5">
           {viewModel.visibleSearchMatches.length === 0 ? (
-            <div className="rounded-[20px] border-[1.5px] border-dashed border-[#D6CBAE] bg-[#FFFDF6] px-5 py-7 text-center space-y-2.5">
-              <p className="text-[14.5px] font-bold text-[#1B2559]">
+            <div className="rounded-[20px] border-[1.5px] border-dashed border-[#D6CBAE] dark:border-[#3D4A70] bg-[#FFFDF6] dark:bg-[#1B2238] px-5 py-7 text-center space-y-2.5">
+              <p className="text-[14.5px] font-bold text-[#1B2559] dark:text-[#F3EFE4]">
                 No lesson matches “{searchQuery.trim()}”. Try a shorter word.
               </p>
               {(statusFilter !== 'all' || hasActiveClassFilter) ? (
@@ -503,7 +503,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                   <button
                     type="button"
                     onClick={resetAllFilters}
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1B2559] hover:bg-[#141D47] text-white text-[13.5px] font-extrabold transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                    className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1B2559] dark:bg-[#FFC64B] hover:bg-[#141D47] dark:hover:bg-[#F7B831] text-white dark:text-[#1B2559] text-[13.5px] font-extrabold transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                   >
                     Show all lessons
                   </button>
@@ -525,7 +525,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                 ))}
               </div>
               {viewModel.searchMatches.length > 8 ? (
-                <p className="text-[12px] text-center font-semibold text-[#6B6557]">
+                <p className="text-[12px] text-center font-semibold text-[#6B6557] dark:text-[#B4B9CE]">
                   Showing top 8 of {viewModel.searchMatches.length} matches. Type a more specific word to narrow results.
                 </p>
               ) : null}
@@ -535,20 +535,20 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
       ) : showEmptyFloorState ? (
         <section
           aria-label="Empty filter results"
-          className="rounded-[20px] border-[1.5px] border-dashed border-[#D6CBAE] bg-[#FFFDF6] px-5 py-7 text-center space-y-2.5"
+          className="rounded-[20px] border-[1.5px] border-dashed border-[#D6CBAE] dark:border-[#3D4A70] bg-[#FFFDF6] dark:bg-[#1B2238] px-5 py-7 text-center space-y-2.5"
         >
           <span
             aria-hidden="true"
-            className="mx-auto w-11 h-11 rounded-full bg-[#D9FAF5] text-[#0F7F76] flex items-center justify-center"
+            className="mx-auto w-11 h-11 rounded-full bg-[#D9FAF5] dark:bg-[#132C2B] text-[#0F7F76] dark:text-[#5EEAD4] flex items-center justify-center"
           >
             <Check className="w-5 h-5" strokeWidth={2.7} />
           </span>
-          <h2 className="text-[16px] font-extrabold text-[#1B2559]">
+          <h2 className="text-[16px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
             {statusFilter === 'completed'
               ? 'No completed lessons yet'
               : 'No lessons match these filters'}
           </h2>
-          <p className="text-[13px] text-[#6B6557] max-w-[290px] mx-auto">
+          <p className="text-[13px] text-[#6B6557] dark:text-[#B4B9CE] max-w-[290px] mx-auto">
             {statusFilter === 'completed'
               ? 'Finish Learn, Guided and Practice in a ready lesson and it will show up here.'
               : 'Switch status or class filter, or view every lesson on the floor.'}
@@ -557,7 +557,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1B2559] hover:bg-[#141D47] text-white text-[13.5px] font-extrabold transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1B2559] dark:bg-[#FFC64B] hover:bg-[#141D47] dark:hover:bg-[#F7B831] text-white dark:text-[#1B2559] text-[13.5px] font-extrabold transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
             >
               Show all lessons
             </button>
@@ -593,7 +593,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                     className={[
                       'relative flex flex-col justify-between text-left overflow-hidden select-none cursor-pointer',
                       'transition-[transform,filter,opacity] duration-[120ms] ease-out active:scale-[0.97] active:brightness-95',
-                      'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                      'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                       tile.isFullSpan
                         ? 'col-span-2 min-h-[124px] min-[380px]:h-[128px] px-3.5 py-2.5'
                         : 'min-h-[154px] min-[380px]:h-[160px] px-3 sm:px-3.5 py-3',
@@ -708,7 +708,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
           </section>
 
           {/* Caption */}
-          <p className="text-[11.5px] leading-[1.3] font-semibold text-[#6B6557] text-center">
+          <p className="text-[11.5px] leading-[1.3] font-semibold text-[#6B6557] dark:text-[#B4B9CE] text-center">
             Solid squares are ready. Outlined squares are coming soon.
           </p>
         </>
@@ -723,17 +723,17 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
         closeOnBackdropClick={true}
         closeOnEscape={true}
         returnFocusRef={filterTriggerRef}
-        dialogClassName="gq-floor-sheet w-full max-w-[480px] max-h-[78dvh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] bg-[#FFFDF6] shadow-[0_-12px_32px_rgba(27,37,89,0.22)]"
+        dialogClassName="gq-floor-sheet w-full max-w-[480px] max-h-[78dvh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] bg-[#FFFDF6] dark:bg-[#1B2238] dark:border dark:border-[#3A466D] shadow-[0_-12px_32px_rgba(27,37,89,0.22)] dark:shadow-[0_-12px_36px_rgba(0,0,0,0.5)]"
       >
-        <div className="px-4 sm:px-5 pt-3 pb-2.5 shrink-0 space-y-2 border-b border-[#E5E2D9]/80">
+        <div className="px-4 sm:px-5 pt-3 pb-2.5 shrink-0 space-y-2 border-b border-[#E5E2D9]/80 dark:border-[#2E3859]">
           <div
-            className="w-10 h-1 rounded-full bg-[#D8CEB3] mx-auto"
+            className="w-10 h-1 rounded-full bg-[#D8CEB3] dark:bg-[#3E4B73] mx-auto"
             aria-hidden="true"
           />
           <div className="flex items-center justify-between gap-2">
             <h2
               id="class-filter-sheet-title"
-              className="text-[18px] font-extrabold text-[#1B2559]"
+              className="text-[18px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]"
             >
               Filter by class
             </h2>
@@ -742,7 +742,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                 <button
                   type="button"
                   onClick={() => setClassFilter('all')}
-                  className="min-h-[44px] px-2.5 rounded-[10px] text-[13.5px] font-bold text-[#9C4F08] hover:text-[#783B04] cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                  className="min-h-[44px] px-2.5 rounded-[10px] text-[13.5px] font-bold text-[#9C4F08] dark:text-[#FFC64B] hover:text-[#783B04] dark:hover:text-[#FFD67A] cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                 >
                   Reset
                 </button>
@@ -751,7 +751,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                 type="button"
                 onClick={() => setIsFilterSheetOpen(false)}
                 aria-label="Close class filter"
-                className="w-11 h-11 rounded-full inline-flex items-center justify-center text-[#1B2559] hover:bg-[#F1E9D2] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                className="w-11 h-11 rounded-full inline-flex items-center justify-center text-[#1B2559] dark:text-[#F3EFE4] hover:bg-[#F1E9D2] dark:hover:bg-[#252E4A] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -760,7 +760,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 space-y-3">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#6B6557]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#6B6557] dark:text-[#B4B9CE]">
             CLASS LEVEL
           </p>
           <div
@@ -779,10 +779,10 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                   onClick={() => setClassFilter(id)}
                   className={[
                     'min-h-[46px] px-3 rounded-[14px] border-[1.5px] text-[14px] font-extrabold transition-colors cursor-pointer whitespace-nowrap',
-                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                     isSelected
-                      ? 'bg-[#1B2559] border-[#1B2559] text-white'
-                      : 'bg-white border-[#E4DCC6] text-[#1B2559] hover:border-[#1B2559]/40',
+                      ? 'bg-[#1B2559] dark:bg-[#F6B93B] border-[#1B2559] dark:border-[#F6B93B] text-white dark:text-[#1B2559]'
+                      : 'bg-white dark:bg-[#141A2B] border-[#E4DCC6] dark:border-[#333E63] text-[#1B2559] dark:text-[#E5E2D9] hover:border-[#1B2559]/40 dark:hover:border-[#556496]',
                   ].join(' ')}
                 >
                   {label}
@@ -792,11 +792,11 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
           </div>
         </div>
 
-        <div className="px-4 sm:px-5 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shrink-0 border-t border-[#E5E2D9]/80 bg-[#FFFDF6]">
+        <div className="px-4 sm:px-5 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shrink-0 border-t border-[#E5E2D9]/80 dark:border-[#2E3859] bg-[#FFFDF6] dark:bg-[#1B2238]">
           <button
             type="button"
             onClick={() => setIsFilterSheetOpen(false)}
-            className="w-full h-[50px] rounded-full bg-[#1B2559] hover:bg-[#141D47] text-white text-[15px] font-extrabold transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+            className="w-full h-[50px] rounded-full bg-[#1B2559] dark:bg-[#FFC64B] hover:bg-[#141D47] dark:hover:bg-[#F7B831] text-white dark:text-[#1B2559] text-[15px] font-extrabold transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
           >
             Show {viewModel.filteredCount}{' '}
             {viewModel.filteredCount === 1 ? 'lesson' : 'lessons'}
@@ -813,7 +813,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
         closeOnBackdropClick={true}
         closeOnEscape={true}
         returnFocusRef={lastTappedTileRef}
-        dialogClassName="gq-floor-sheet w-full max-w-[480px] max-h-[78dvh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] bg-[#FFFDF6] shadow-[0_-12px_32px_rgba(27,37,89,0.22)]"
+        dialogClassName="gq-floor-sheet w-full max-w-[480px] max-h-[78dvh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] bg-[#FFFDF6] dark:bg-[#1B2238] dark:border dark:border-[#3A466D] shadow-[0_-12px_32px_rgba(27,37,89,0.22)] dark:shadow-[0_-12px_36px_rgba(0,0,0,0.5)]"
       >
         {selectedTile ? (
           <>
@@ -887,7 +887,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
             {/* Scrollable Lesson List */}
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2.5">
               {selectedTile.filteredEntries.length === 0 ? (
-                <div className="rounded-[14px] bg-[#F1E9D2]/70 px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#1B2559]">
+                <div className="rounded-[14px] bg-[#F1E9D2]/70 dark:bg-[#141A2B] px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#1B2559] dark:text-[#F3EFE4]">
                   <span>
                     No lessons in this group match {activeFilterSummary || 'your filter'}. Showing all {selectedTile.totalInGroup}:
                   </span>
@@ -897,7 +897,7 @@ export const TopicExplorer: React.FC<TopicExplorerProps> = ({
                       setStatusFilter('all');
                       setClassFilter('all');
                     }}
-                    className="shrink-0 min-h-[44px] px-3 rounded-full bg-[#1B2559] text-white text-[12px] font-extrabold cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                    className="shrink-0 min-h-[44px] px-3 rounded-full bg-[#1B2559] dark:bg-[#FFC64B] text-white dark:text-[#1B2559] text-[12px] font-extrabold cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                   >
                     Reset
                   </button>

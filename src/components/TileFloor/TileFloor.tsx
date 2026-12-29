@@ -57,7 +57,7 @@ export const TileGroutFloor: React.FC<TileGroutFloorProps> = ({
   <div
     aria-label={ariaLabel}
     className={[
-      'bg-[#D9CCA6] p-[3px] rounded-[22px] overflow-hidden gq-floor-grout',
+      'bg-[#D9CCA6] dark:bg-[#2A3350] p-[3px] rounded-[22px] overflow-hidden gq-floor-grout',
       className,
     ]
       .filter(Boolean)

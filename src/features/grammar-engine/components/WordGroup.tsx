@@ -50,7 +50,7 @@ export const WordGroup: React.FC<WordGroupProps> = ({
         'rounded-[16px] border-2 p-3.5 sm:p-4 space-y-2.5 transition-shadow duration-150',
         meta.bgClass,
         meta.borderClass,
-        isActive ? 'ring-2 ring-[#263A70]/25 shadow-sm' : '',
+        isActive ? 'ring-2 ring-[#263A70]/25 dark:ring-[#F6B93B]/30 shadow-sm' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -69,7 +69,7 @@ export const WordGroup: React.FC<WordGroupProps> = ({
           <span>{titleOverride ?? meta.label}</span>
         </button>
 
-        <span className="text-xs font-medium text-[#4B5C8A]">
+        <span className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
           {questionPrompt ?? meta.questionCue}
         </span>
       </div>
@@ -80,8 +80,10 @@ export const WordGroup: React.FC<WordGroupProps> = ({
           <span
             key={t.id}
             className={[
-              'inline-flex items-center gap-1 px-2.5 py-1 rounded-[10px] bg-white border text-sm sm:text-base font-semibold text-[#263A70]',
-              t.isHeadWord ? 'border-[#263A70]' : 'border-[#E5E2D9]',
+              'inline-flex items-center gap-1 px-2.5 py-1 rounded-[10px] bg-white dark:bg-[#1D253E] border text-sm sm:text-base font-semibold text-[#263A70] dark:text-[#F3EFE4]',
+              t.isHeadWord
+                ? 'border-[#263A70] dark:border-[#F6B93B]'
+                : 'border-[#E5E2D9] dark:border-[#3A466D]',
             ].join(' ')}
           >
             <span>
@@ -89,20 +91,24 @@ export const WordGroup: React.FC<WordGroupProps> = ({
               {t.punctuationAfter ?? ''}
             </span>
             {t.isHeadWord ? (
-              <span className="text-[10px] font-semibold text-[#A15C00]">Head</span>
+              <span className="text-[10px] font-semibold text-[#A15C00] dark:text-[#FBBF24]">
+                Head
+              </span>
             ) : null}
           </span>
         ))}
       </div>
 
       {explanation ? (
-        <p className="text-xs sm:text-sm text-[#333333] leading-snug">{explanation}</p>
+        <p className="text-xs sm:text-sm text-[#333333] dark:text-[#E5E2D9] leading-snug">
+          {explanation}
+        </p>
       ) : null}
 
       {headWord ? (
-        <p className="text-xs font-medium text-[#4B5C8A]">
+        <p className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
           {coreLabelOverride ?? 'Core word:'}{' '}
-          <span className="font-semibold text-[#263A70]">{headWord}</span>
+          <span className="font-semibold text-[#263A70] dark:text-[#F3EFE4]">{headWord}</span>
         </p>
       ) : null}
     </motion.div>

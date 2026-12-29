@@ -75,9 +75,9 @@ export const GuideNotePopup: React.FC<GuideNotePopupProps> = ({
       returnFocusRef={returnFocusRef}
       dialogRef={dialogRef}
       dialogStyle={{
-        backgroundColor: theme.tint,
-        border: `2px solid ${theme.border}`,
-        boxShadow: '0 18px 42px rgba(27, 37, 89, 0.24)',
+        backgroundColor: theme.tintVar,
+        border: `2px solid ${theme.borderVar}`,
+        boxShadow: '0 18px 42px rgba(4, 7, 18, 0.36)',
       }}
       dialogClassName="w-full max-w-[400px] max-h-[82dvh] rounded-[26px] flex flex-col overflow-hidden select-text"
     >
@@ -105,13 +105,13 @@ export const GuideNotePopup: React.FC<GuideNotePopupProps> = ({
               </span>
               <span
                 className="text-[13px] font-semibold"
-                style={{ color: theme.solid }}
+                style={{ color: theme.fgVar }}
               >
                 {theme.roleLabel}
               </span>
             </div>
 
-            <p className="text-xs font-semibold text-[#4B5C8A] leading-snug">
+            <p className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
               {badgeLabel}
             </p>
           </div>
@@ -121,22 +121,22 @@ export const GuideNotePopup: React.FC<GuideNotePopupProps> = ({
         <div className="space-y-2">
           <div
             className="inline-flex items-center gap-1.5 text-xs font-bold"
-            style={{ color: theme.solid }}
+            style={{ color: theme.fgVar }}
           >
             <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Grammar note</span>
           </div>
 
-          <h2 className="font-heading text-[20px] sm:text-[21px] font-extrabold text-[#1B2559] leading-[1.25]">
+          <h2 className="font-heading text-[20px] sm:text-[21px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-[1.25]">
             {title}
           </h2>
 
           <div className="space-y-2.5 pt-0.5">
-            <p className="text-[15px] sm:text-base font-semibold text-[#1B2559] leading-[1.5]">
+            <p className="text-[15px] sm:text-base font-semibold text-[#1B2559] dark:text-[#F3EFE4] leading-[1.5]">
               {shortPrompt}
             </p>
             {showSecondParagraph ? (
-              <p className="text-[15px] sm:text-base font-normal text-[#3B446B] leading-[1.5]">
+              <p className="text-[15px] sm:text-base font-normal text-[#3B446B] dark:text-[#D5DAE8] leading-[1.5]">
                 {explanation}
               </p>
             ) : null}
@@ -151,7 +151,7 @@ export const GuideNotePopup: React.FC<GuideNotePopupProps> = ({
           type="button"
           onClick={onDismiss}
           style={{ backgroundColor: theme.solid }}
-          className="w-full h-[52px] min-h-[44px] rounded-full text-white text-[15.5px] font-bold shadow-sm hover:brightness-95 active:scale-[0.99] transition-[filter] duration-150 cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+          className="w-full h-[52px] min-h-[44px] rounded-full text-white text-[15.5px] font-bold shadow-sm hover:brightness-95 active:scale-[0.99] transition-[filter] duration-150 cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]"
         >
           Okay, got it
         </button>

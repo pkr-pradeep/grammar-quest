@@ -529,16 +529,16 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
     <>
       {/* Region C: Step Progress Row + Expandable Step Switcher */}
       <AppShellSubHeader>
-        <div className="bg-white/95 backdrop-blur-md border-b border-[#E5E2D9] px-3 sm:px-6 py-2">
+        <div className="bg-white/95 dark:bg-[#1B2238]/95 backdrop-blur-md border-b border-[#E5E2D9] dark:border-[#2E3859] px-3 sm:px-6 py-2">
           <div className="max-w-[920px] mx-auto relative">
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                <span className="text-xs font-bold text-[#263A70] tabular-nums whitespace-nowrap">
+                <span className="text-xs font-bold text-[#263A70] dark:text-[#F3EFE4] tabular-nums whitespace-nowrap">
                   Step {stepIndex + 1} of {steps.length}
                 </span>
                 <div
                   aria-hidden="true"
-                  className="flex-1 max-w-[180px] h-2 rounded-full bg-[#F2EFE7] overflow-hidden"
+                  className="flex-1 max-w-[180px] h-2 rounded-full bg-[#F2EFE7] dark:bg-[#2A3350] overflow-hidden"
                 >
                   <div
                     className="h-full rounded-full bg-[#F6B93B] transition-all duration-200"
@@ -546,7 +546,7 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
                   />
                 </div>
 
-                <span className="text-xs font-semibold text-[#4B5C8A] tabular-nums">
+                <span className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] tabular-nums">
                   {percent}%
                 </span>
               </div>
@@ -556,7 +556,7 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
                 onClick={() => setStepsDrawerOpen((prev) => !prev)}
                 aria-expanded={stepsDrawerOpen}
                 aria-controls="lesson-steps-popover"
-                className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-[10px] border border-[#E5E2D9] bg-[#FDFCF9] text-xs font-bold text-[#263A70] hover:bg-[#F5F2EA] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-[10px] border border-[#E5E2D9] dark:border-[#3A466D] bg-[#FDFCF9] dark:bg-[#141A2B] text-xs font-bold text-[#263A70] dark:text-[#F3EFE4] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]"
               >
                 <ListOrdered className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Steps</span>
@@ -569,12 +569,12 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
             </div>
 
             {currentPageCount > 1 ? (
-              <div className="mt-1 flex min-h-8 items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#E9E1CB] bg-white px-2.5 py-1">
+              <div className="mt-1 flex min-h-8 items-center justify-between gap-2 rounded-[10px] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] bg-white dark:bg-[#141A2B] px-2.5 py-1">
                 <span
                   role="status"
                   aria-live="polite"
                   aria-atomic="true"
-                  className="min-w-0 truncate text-[11px] font-semibold text-[#4B5C8A]"
+                  className="min-w-0 truncate text-[11px] font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]"
                 >
                   Page {currentPageIndex + 1} of {currentPageCount} ·{' '}
                   {currentPage?.name ?? 'Content'}
@@ -591,10 +591,10 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
                         className={[
                           'h-2 rounded-full transition-all',
                           isCurrent
-                            ? 'w-5 bg-[#1B2559]'
+                            ? 'w-5 bg-[#1B2559] dark:bg-[#F6B93B]'
                             : isVisited
                               ? 'w-2 bg-[#1FA89A]'
-                              : 'w-2 border border-[#A69C85] bg-transparent',
+                              : 'w-2 border border-[#A69C85] dark:border-[#4A5A8F] bg-transparent',
                         ].join(' ')}
                       />
                     );
@@ -609,7 +609,7 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
                 id="lesson-steps-popover"
                 role="region"
                 aria-label="Jump to lesson step"
-                className="absolute left-0 right-0 top-full mt-2 max-h-[50dvh] overflow-y-auto overscroll-contain rounded-[14px] bg-white border border-[#CFC9BA] shadow-lg p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5"
+                className="absolute left-0 right-0 top-full mt-2 max-h-[50dvh] overflow-y-auto overscroll-contain rounded-[14px] bg-white dark:bg-[#1B2238] border border-[#CFC9BA] dark:border-[#3A466D] shadow-lg p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5"
               >
                 {steps.map((s, idx) => {
                   const isCurrent = idx === stepIndex;
@@ -626,10 +626,10 @@ export const TeachingSequence: React.FC<TeachingSequenceProps> = ({
                       className={[
                         'min-h-[44px] px-3 py-1.5 rounded-[10px] text-left flex items-center gap-2 text-xs transition-colors cursor-pointer',
                         isCurrent
-                          ? 'bg-[#263A70] text-white font-semibold'
+                          ? 'bg-[#263A70] dark:bg-[#F6B93B] text-white dark:text-[#141A2B] font-semibold'
                           : isVisited
-                            ? 'bg-[#D9FAF5] text-[#263A70] hover:bg-[#C3F5EE]'
-                            : 'bg-[#FDFCF9] text-[#263A70] border border-[#E5E2D9] hover:bg-[#F5F2EA]',
+                            ? 'bg-[#D9FAF5] dark:bg-[#132C2B] text-[#263A70] dark:text-[#D9FAF5] hover:bg-[#C3F5EE] dark:hover:bg-[#193B39]'
+                            : 'bg-[#FDFCF9] dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] border border-[#E5E2D9] dark:border-[#2E3859] hover:bg-[#F5F2EA] dark:hover:bg-[#232C47]',
                       ].join(' ')}
                     >
                       <span className="tabular-nums font-semibold shrink-0">

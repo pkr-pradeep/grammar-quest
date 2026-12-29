@@ -340,7 +340,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   // Dynamic primary button label and style
   let primaryLabel = activeDelegate?.primaryLabel || 'Check Answer';
   let primaryBtnStyle =
-    'bg-[#C9CDDC] text-[#5B6178] cursor-not-allowed shadow-none';
+    'bg-[#C9CDDC] text-[#5B6178] dark:bg-[#2A3350] dark:text-[#8E96B0] cursor-not-allowed shadow-none';
   let isPrimaryDisabled = true;
 
   if (checkedState === 'incorrect') {
@@ -352,7 +352,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
     primaryLabel =
       activeIndex < activities.length - 1 ? 'Next activity →' : 'Finish';
     primaryBtnStyle =
-      'bg-[#1B2250] text-white shadow-[0_4px_0_#111738] hover:bg-[#262F66] active:translate-y-0.5 cursor-pointer';
+      'bg-[#1B2250] text-white shadow-[0_4px_0_#111738] hover:bg-[#262F66] dark:bg-[#F6B93B] dark:text-[#141A2B] dark:shadow-[0_4px_0_#C98D14] dark:hover:brightness-105 active:translate-y-0.5 cursor-pointer';
     isPrimaryDisabled = false;
   } else if (hasSelection) {
     primaryBtnStyle =
@@ -361,12 +361,12 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
   }
 
   return (
-    <div className="relative bg-[#FBF6EA]">
+    <div className="relative bg-[#FBF6EA] dark:bg-[#111626]">
       {/* ----------------------------------------------------------------------
           TOP LAYER 1: STAGE SUB-HEADER (Compact Stepper Chips A–F)
           ---------------------------------------------------------------------- */}
       <AppShellSubHeader isActive={isActive}>
-        <div className="sticky top-0 z-30 bg-[#FBF6EA]/95 backdrop-blur-md border-b border-[#E6DFCF] px-3 sm:px-6 py-2.5">
+        <div className="sticky top-0 z-30 bg-[#FBF6EA]/95 dark:bg-[#111626]/95 backdrop-blur-md border-b border-[#E6DFCF] dark:border-[#2E3859] px-3 sm:px-6 py-2.5">
           <div
             data-tour="guided-stepper"
             className="max-w-[920px] mx-auto flex items-center gap-1.5 w-full overflow-x-auto no-scrollbar"
@@ -392,10 +392,10 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                   className={[
                     'h-[40px] min-h-[40px] rounded-[14px] border flex items-center justify-center transition-all cursor-pointer touch-manipulation px-2.5',
                     isCurrent
-                      ? 'flex-1 min-w-[120px] bg-[#1B2250] text-white border-[#1B2250] shadow-sm text-xs font-bold'
+                      ? 'flex-1 min-w-[120px] bg-[#1B2250] text-white border-[#1B2250] dark:bg-[#F6B93B] dark:text-[#141A2B] dark:border-[#F6B93B] shadow-sm text-xs font-bold'
                       : isDone
-                        ? 'w-10 sm:w-11 shrink-0 bg-[#E1F7EE] text-[#0F4A33] border-[#7CCBA6] hover:border-[#0F4A33]'
-                        : 'w-10 sm:w-11 shrink-0 bg-[#FFFDF8] text-[#5B6178] border-[#E6DFCF] hover:border-[#1B2250]/40',
+                        ? 'w-10 sm:w-11 shrink-0 bg-[#E1F7EE] text-[#0F4A33] border-[#7CCBA6] hover:border-[#0F4A33] dark:bg-[#132C2B] dark:text-[#62D6C8] dark:border-[#227C74] dark:hover:border-[#62D6C8]'
+                        : 'w-10 sm:w-11 shrink-0 bg-[#FFFDF8] text-[#5B6178] border-[#E6DFCF] hover:border-[#1B2250]/40 dark:bg-[#1B2238] dark:text-[#B4B9CE] dark:border-[#2E3859] dark:hover:border-[#6A7CB5]',
                   ].join(' ')}
                 >
                   {isCurrent ? (
@@ -419,7 +419,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           ---------------------------------------------------------------------- */}
       <main className="max-w-[920px] mx-auto px-3 sm:px-6 pt-4 pb-3 space-y-4">
         {/* Arjun / ShukaJi Collapsible Speech Bubble */}
-        <div className="rounded-[18px] bg-[#FFFDF8] border border-[#E6DFCF] p-3.5 shadow-xs flex items-center gap-3">
+        <div className="rounded-[18px] bg-[#FFFDF8] dark:bg-[#1B2238] border border-[#E6DFCF] dark:border-[#2E3859] p-3.5 shadow-xs flex items-center gap-3">
           <SpeakerPortrait
             characterId="shuka"
             expression={
@@ -436,7 +436,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           <div className="min-w-0 flex-1">
             <p
               className={[
-                'text-xs sm:text-sm font-semibold text-[#1B2250] leading-snug',
+                'text-xs sm:text-sm font-semibold text-[#1B2250] dark:text-[#F3EFE4] leading-snug',
                 isBubbleCollapsed ? 'truncate' : '',
               ].join(' ')}
             >
@@ -448,7 +448,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
         </div>
 
         {/* Active Activity View */}
-        <div className="rounded-[18px] bg-[#FFFDF8] border border-[#E6DFCF] p-4 sm:p-5 shadow-xs">
+        <div className="rounded-[18px] bg-[#FFFDF8] dark:bg-[#1B2238] border border-[#E6DFCF] dark:border-[#2E3859] p-4 sm:p-5 shadow-xs">
           {currentActivity.kind === 'categorise' ? (
             isSentencePurposeCategories(currentActivity) ? (
               <SortSentencesMcqActivity
@@ -554,7 +554,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       {/* Optional Light Scrim when feedback sheet is expanded */}
       {currentFeedback && !isSheetCollapsed ? (
         <div
-          className="fixed inset-0 z-30 bg-[#1B2250]/8 transition-opacity pointer-events-none"
+          className="fixed inset-0 z-30 bg-[#1B2250]/8 dark:bg-black/40 transition-opacity pointer-events-none"
           aria-hidden="true"
         />
       ) : null}
@@ -570,9 +570,9 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           className={[
             'fixed left-0 right-0 z-35 transition-all duration-300 ease-[cubic-bezier(.2,.8,.2,1)]',
             (currentFeedback ?? exitingFeedback)!.status === 'correct'
-              ? 'bg-[#E1F7EE] border-t-2 border-[#7CCBA6] text-[#173A2D]'
-              : 'bg-[#FDECEC] border-t-2 border-[#E9A3A3] text-[#5E1A1A]',
-            'rounded-t-[24px] shadow-[0_-8px_24px_rgba(27,34,80,0.14)]',
+              ? 'bg-[#E1F7EE] border-t-2 border-[#7CCBA6] text-[#173A2D] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#E5E2D9]'
+              : 'bg-[#FDECEC] border-t-2 border-[#E9A3A3] text-[#5E1A1A] dark:bg-[#311A1D] dark:border-[#A8484D] dark:text-[#F3EFE4]',
+            'rounded-t-[24px] shadow-[0_-8px_24px_rgba(27,34,80,0.14)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)]',
             !currentFeedback || isSheetCollapsed
               ? 'bottom-[126px] max-h-[56px] overflow-hidden'
               : 'bottom-[126px] max-h-[60dvh]',
@@ -588,23 +588,25 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
             }
             aria-label={isSheetCollapsed ? 'Expand feedback sheet' : 'Collapse feedback sheet'}
           >
-            <div className="w-10 h-1 rounded-full bg-black/20" />
+            <div className="w-10 h-1 rounded-full bg-black/20 dark:bg-white/25" />
           </div>
 
           <div className="px-5 pb-5 pt-1 space-y-2 overflow-y-auto max-h-[calc(60dvh-36px)]">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {(currentFeedback ?? exitingFeedback)!.status === 'correct' ? (
-                  <div className="w-7 h-7 rounded-full bg-[#7CCBA6] text-white flex items-center justify-center shrink-0 font-bold text-sm">
+                  <div className="w-7 h-7 rounded-full bg-[#7CCBA6] dark:bg-[#197268] text-white flex items-center justify-center shrink-0 font-bold text-sm">
                     ✓
                   </div>
                 ) : (
-                  <AlertCircle className="w-6 h-6 text-[#8F1D1D] shrink-0" aria-hidden="true" />
+                  <AlertCircle className="w-6 h-6 text-[#8F1D1D] dark:text-[#F5897E] shrink-0" aria-hidden="true" />
                 )}
                 <h4
                   className={[
                     'font-heading text-base sm:text-lg font-extrabold',
-                    (currentFeedback ?? exitingFeedback)!.status === 'correct' ? 'text-[#0F4A33]' : 'text-[#8F1D1D]',
+                    (currentFeedback ?? exitingFeedback)!.status === 'correct'
+                      ? 'text-[#0F4A33] dark:text-[#62D6C8]'
+                      : 'text-[#8F1D1D] dark:text-[#F5897E]',
                   ].join(' ')}
                 >
                   {(currentFeedback ?? exitingFeedback)!.title}
@@ -617,7 +619,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                   setSheetCollapsedMap((m) => ({ ...m, [currentId]: !isSheetCollapsed }))
                 }
                 aria-label={isSheetCollapsed ? 'Expand feedback' : 'Collapse feedback'}
-                className="p-1.5 rounded-full hover:bg-black/5 cursor-pointer touch-manipulation"
+                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer touch-manipulation"
               >
                 {isSheetCollapsed ? (
                   <ChevronUp className="w-4 h-4" />
@@ -642,7 +644,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
       <AppShellFooter isActive={isActive}>
       <footer
         data-tour="guided-action-bar"
-        className="relative z-40 w-full bg-white border-t border-[#E6DFCF] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(27,34,80,0.08)]"
+        className="relative z-40 w-full bg-white dark:bg-[#1B2238] border-t border-[#E6DFCF] dark:border-[#2E3859] px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(27,34,80,0.08)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.35)]"
       >
         <div className="max-w-[920px] mx-auto space-y-2.5">
           <div className="flex items-center gap-3">
@@ -655,8 +657,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
               className={[
                 'w-[56px] h-[56px] min-w-[56px] min-h-[56px] rounded-[16px] border flex items-center justify-center transition-colors touch-manipulation shadow-xs shrink-0',
                 canReset || checkedState !== 'idle'
-                  ? 'bg-[#FDFCF9] border-[#E6DFCF] text-[#1B2250] hover:bg-[#F5EFE0] cursor-pointer'
-                  : 'bg-[#F5F4EE] border-[#E6DFCF] text-[#9A9EA7] cursor-not-allowed',
+                  ? 'bg-[#FDFCF9] border-[#E6DFCF] text-[#1B2250] hover:bg-[#F5EFE0] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#232D4B] cursor-pointer'
+                  : 'bg-[#F5F4EE] border-[#E6DFCF] text-[#9A9EA7] dark:bg-[#141A2B] dark:border-[#2E3859] dark:text-[#5F6782] cursor-not-allowed',
               ].join(' ')}
             >
               <RotateCcw className="w-5 h-5" aria-hidden="true" />
@@ -678,7 +680,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
           </div>
 
           {/* Slim row: Previous | progress dots + count | Next */}
-          <div className="flex items-center justify-between text-xs font-semibold text-[#5B6178]">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#5B6178] dark:text-[#B4B9CE]">
             <button
               type="button"
               onClick={() => {
@@ -689,7 +691,7 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                   onBackToLesson();
                 }
               }}
-              className="min-h-[44px] px-2 flex items-center gap-1 hover:text-[#1B2250] cursor-pointer touch-manipulation"
+              className="min-h-[44px] px-2 flex items-center gap-1 hover:text-[#1B2250] dark:hover:text-[#F3EFE4] cursor-pointer touch-manipulation"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{activeIndex === 0 ? 'Back to Lesson' : 'Previous'}</span>
@@ -703,15 +705,15 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
                     className={[
                       'h-1.5 rounded-full transition-all',
                       i === activeIndex
-                        ? 'bg-[#1B2250] w-3.5'
+                        ? 'bg-[#1B2250] dark:bg-[#F6B93B] w-3.5'
                         : solvedIds.includes(a.id)
-                          ? 'bg-[#7CCBA6] w-1.5'
-                          : 'bg-[#C9CDDC] w-1.5',
+                          ? 'bg-[#7CCBA6] dark:bg-[#62D6C8] w-1.5'
+                          : 'bg-[#C9CDDC] dark:bg-[#3A466D] w-1.5',
                     ].join(' ')}
                   />
                 ))}
               </div>
-              <span className="tabular-nums font-bold text-[#1B2250]">
+              <span className="tabular-nums font-bold text-[#1B2250] dark:text-[#F3EFE4]">
                 {solvedIds.length}/{activities.length}
               </span>
             </div>
@@ -730,8 +732,8 @@ export const WordLaboratory: React.FC<WordLaboratoryProps> = ({
               className={[
                 'min-h-[44px] px-2 flex items-center gap-1 touch-manipulation',
                 !isCurrentSolved && activeIndex < activities.length - 1
-                  ? 'text-[#C9CDDC] cursor-not-allowed'
-                  : 'text-[#1B2250] hover:underline cursor-pointer',
+                  ? 'text-[#C9CDDC] dark:text-[#5F6782] cursor-not-allowed'
+                  : 'text-[#1B2250] dark:text-[#F3EFE4] hover:underline cursor-pointer',
               ].join(' ')}
             >
               <span>{activeIndex === activities.length - 1 ? 'Finish' : 'Next'}</span>

@@ -18,11 +18,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-[#F5F2EA] text-[#263A70] border border-[#E5E2D9]',
+  neutral: 'bg-[#F5F2EA] dark:bg-[#1E2640] text-[#263A70] dark:text-[#E5E2D9] border border-[#E5E2D9] dark:border-[#384468]',
   sunshine: 'bg-[#FFC64B] text-[#263A70] border border-[#EAB030]',
-  turquoise: 'bg-[#8DECE0] text-[#263A70] border border-[#65D8CA]',
-  coral: 'bg-[#FEE8E7] text-[#9E2A25] border border-[#F7C2BF]',
-  navy: 'bg-[#263A70] text-white border border-[#263A70]',
+  turquoise: 'bg-[#8DECE0] dark:bg-[#132C2B] text-[#263A70] dark:text-[#5EEAD4] border border-[#65D8CA] dark:border-[#227C74]',
+  coral: 'bg-[#FEE8E7] dark:bg-[#311A1D] text-[#9E2A25] dark:text-[#FCA5A5] border border-[#F7C2BF] dark:border-[#7F3439]',
+  navy: 'bg-[#263A70] dark:bg-[#2B3D75] text-white border border-[#263A70] dark:border-[#445B9E]',
 };
 
 export const Badge: React.FC<BadgeProps> = ({

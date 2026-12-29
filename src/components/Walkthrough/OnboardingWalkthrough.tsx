@@ -550,29 +550,29 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
               initial={{ scale: 0.92, opacity: 0, y: 12 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.92, opacity: 0, y: 12 }}
-              className="pointer-events-auto w-full max-w-md rounded-[24px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-6 shadow-2xl space-y-5 text-center relative"
+              className="pointer-events-auto w-full max-w-md rounded-[24px] bg-[#FFFDF6] dark:bg-[#1B2238] border-2 border-[#E9E1CB] dark:border-[#3A466D] p-6 shadow-2xl space-y-5 text-center relative"
             >
               <button
                 type="button"
                 onClick={handleSkipTour}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F5F2EA] flex items-center justify-center text-[#4B5C8A] hover:bg-[#E9E1CB] transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F5F2EA] dark:bg-[#252E4A] flex items-center justify-center text-[#4B5C8A] dark:text-[#B4B9CE] hover:bg-[#E9E1CB] dark:hover:bg-[#323E63] transition-colors cursor-pointer"
                 aria-label="Skip tour"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="mx-auto w-24 h-24 rounded-full bg-[#FFF1D5] border-2 border-[#F59B19]/30 flex items-center justify-center shadow-inner">
+              <div className="mx-auto w-24 h-24 rounded-full bg-[#FFF1D5] dark:bg-[#2C2314] border-2 border-[#F59B19]/30 flex items-center justify-center shadow-inner">
                 <Character characterId="shuka" expression="happy" pose="waving" size={80} />
               </div>
 
               <div className="space-y-2">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFF1D5] text-[#9C4F08] text-xs font-extrabold uppercase tracking-wide">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-[#FFF1D5] dark:bg-[#2C2314] text-[#9C4F08] dark:text-[#FFC64B] text-xs font-extrabold uppercase tracking-wide">
                   Śukaji&apos;s Welcome
                 </span>
-                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#1B2559]">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#1B2559] dark:text-[#F3EFE4]">
                   Namaste! Welcome to Grammar Quest
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#4A5170] leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#4A5170] dark:text-[#B4B9CE] leading-relaxed">
                   I&apos;m Śukaji, your parrot guide. Let me show you around and help you begin your
                   grammar adventure!
                 </p>
@@ -595,20 +595,20 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
               initial={{ scale: 0.92, opacity: 0, y: 12 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.92, opacity: 0, y: 12 }}
-              className="pointer-events-auto w-full max-w-md rounded-[24px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-6 shadow-2xl space-y-5 text-center relative"
+              className="pointer-events-auto w-full max-w-md rounded-[24px] bg-[#FFFDF6] dark:bg-[#1B2238] border-2 border-[#E9E1CB] dark:border-[#3A466D] p-6 shadow-2xl space-y-5 text-center relative"
             >
-              <div className="mx-auto w-24 h-24 rounded-full bg-[#D7F5EE] border-2 border-[#1FA89B]/30 flex items-center justify-center shadow-inner">
+              <div className="mx-auto w-24 h-24 rounded-full bg-[#D7F5EE] dark:bg-[#132C2B] border-2 border-[#1FA89B]/30 flex items-center justify-center shadow-inner">
                 <Character characterId="shuka" expression="celebrating" pose="celebrating" size={80} />
               </div>
 
               <div className="space-y-2">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-[#D7F5EE] text-[#0B5F58] text-xs font-extrabold uppercase tracking-wide">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-[#D7F5EE] dark:bg-[#132C2B] text-[#0B5F58] dark:text-[#5EEAD4] text-xs font-extrabold uppercase tracking-wide">
                   Tour Complete
                 </span>
-                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#1B2559]">
+                <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#1B2559] dark:text-[#F3EFE4]">
                   You&apos;re All Set!
                 </h2>
-                <p className="text-sm sm:text-[15px] text-[#4A5170] leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#4A5170] dark:text-[#B4B9CE] leading-relaxed">
                   That&apos;s your quick tour! You&apos;re ready to explore Grammar Quest. Let&apos;s
                   begin learning!
                 </p>
@@ -658,9 +658,9 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
               ref={popupRef}
               className={
                 computedLayout
-                  ? 'fixed z-[55] pointer-events-auto flex flex-col rounded-[20px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-3.5 sm:p-4 shadow-2xl transition-opacity duration-150 ease-out'
+                  ? 'fixed z-[55] pointer-events-auto flex flex-col rounded-[20px] bg-[#FFFDF6] dark:bg-[#1B2238] border-2 border-[#E9E1CB] dark:border-[#3A466D] p-3.5 sm:p-4 shadow-2xl transition-opacity duration-150 ease-out'
                   : [
-                      'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[55] w-[min(360px,calc(100vw-24px))] flex flex-col rounded-[20px] bg-[#FFFDF6] border-2 border-[#E9E1CB] p-3.5 sm:p-4 shadow-2xl transition-opacity duration-150 ease-out',
+                      'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[55] w-[min(360px,calc(100vw-24px))] flex flex-col rounded-[20px] bg-[#FFFDF6] dark:bg-[#1B2238] border-2 border-[#E9E1CB] dark:border-[#3A466D] p-3.5 sm:p-4 shadow-2xl transition-opacity duration-150 ease-out',
                       isPopupVisibleNow ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none',
                     ].join(' ')
               }
@@ -678,7 +678,7 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
               {/* Compact Header with Śukaji & Step Count */}
               <div className="flex items-start justify-between gap-2.5 shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF1D5] border border-[#F59B19]/35 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#FFF1D5] dark:bg-[#2C2314] border border-[#F59B19]/35 flex items-center justify-center shrink-0">
                     <Character
                       characterId="shuka"
                       expression={currentStep.expression}
@@ -686,10 +686,10 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
                     />
                   </div>
                   <div className="min-w-0">
-                    <span className="block text-[10.5px] font-extrabold uppercase tracking-wide text-[#9C4F08] leading-tight">
+                    <span className="block text-[10.5px] font-extrabold uppercase tracking-wide text-[#9C4F08] dark:text-[#FFC64B] leading-tight">
                       Śukaji&apos;s Guide · Step {currentStepIndex + 1} of {TOUR_STEPS.length}
                     </span>
-                    <h3 className="font-heading text-[16px] sm:text-[17px] font-bold text-[#1B2559] leading-snug">
+                    <h3 className="font-heading text-[16px] sm:text-[17px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug">
                       {currentStep.title}
                     </h3>
                   </div>
@@ -698,7 +698,7 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
                 <button
                   type="button"
                   onClick={handleSkipTour}
-                  className="text-xs font-bold text-[#4B5C8A] hover:text-[#1B2559] underline cursor-pointer px-1 py-0.5 shrink-0 whitespace-nowrap"
+                  className="text-xs font-bold text-[#4B5C8A] dark:text-[#B4B9CE] hover:text-[#1B2559] dark:hover:text-[#F3EFE4] underline cursor-pointer px-1 py-0.5 shrink-0 whitespace-nowrap"
                 >
                   Skip Tour
                 </button>
@@ -706,7 +706,7 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
 
               {/* Scrollable Message Body (auto-sizes naturally, scrolls only on ultra-tight viewports) */}
               <div className="mt-2.5 min-h-0 flex-1 overflow-y-auto overscroll-contain">
-                <p className="text-[13.5px] sm:text-[14.5px] text-[#333333] leading-relaxed bg-white rounded-[13px] border border-[#E5E2D9] px-3 py-2.5 shadow-2xs">
+                <p className="text-[13.5px] sm:text-[14.5px] text-[#333333] dark:text-[#E5E2D9] leading-relaxed bg-white dark:bg-[#141A2B] rounded-[13px] border border-[#E5E2D9] dark:border-[#2E3859] px-3 py-2.5 shadow-2xs">
                   {currentStep.message}
                 </p>
               </div>
@@ -729,7 +729,7 @@ export const OnboardingWalkthrough: React.FC<OnboardingWalkthroughProps> = ({
                       key={idx}
                       className={[
                         'h-2 rounded-full transition-all duration-200',
-                        idx === currentStepIndex ? 'w-5 bg-[#FFC64B]' : 'w-2 bg-[#E9E1CB]',
+                        idx === currentStepIndex ? 'w-5 bg-[#FFC64B]' : 'w-2 bg-[#E9E1CB] dark:bg-[#384468]',
                       ].join(' ')}
                     />
                   ))}

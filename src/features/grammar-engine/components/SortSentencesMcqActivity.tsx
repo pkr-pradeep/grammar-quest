@@ -62,32 +62,32 @@ const SENTENCE_PURPOSE_META: Record<string, CategoryDisplayMeta> = {
     wrongFeedback:
       'Not declarative. This sentence does not simply state a neutral fact. Try another option.',
     Icon: FileText,
-    iconBg: 'bg-[#FEF3D6]',
-    iconColor: 'text-[#9A5B00]',
+    iconBg: 'bg-[#FEF3D6] dark:bg-[#2C2314]',
+    iconColor: 'text-[#9A5B00] dark:text-[#F6B93B]',
   },
   interrogative: {
     meaning: 'Asks a question.',
     wrongFeedback:
       'Not interrogative. It does not ask a direct question for information. Try another option.',
     Icon: HelpCircle,
-    iconBg: 'bg-[#E5F2FF]',
-    iconColor: 'text-[#1D4E89]',
+    iconBg: 'bg-[#E5F2FF] dark:bg-[#162744]',
+    iconColor: 'text-[#1D4E89] dark:text-[#7BB0FF]',
   },
   imperative: {
     meaning: 'Gives a command.',
     wrongFeedback:
       'Not imperative. It does not give an order, advice, or request. Try another option.',
     Icon: Megaphone,
-    iconBg: 'bg-[#DFF6F1]',
-    iconColor: 'text-[#0E6B5E]',
+    iconBg: 'bg-[#DFF6F1] dark:bg-[#132C2B]',
+    iconColor: 'text-[#0E6B5E] dark:text-[#62D6C8]',
   },
   exclamatory: {
     meaning: 'Shows strong feeling.',
     wrongFeedback:
       'Not exclamatory. It does not express sudden strong feeling or wonder. Try another option.',
     Icon: Sparkles,
-    iconBg: 'bg-[#F0EBFC]',
-    iconColor: 'text-[#5B43C2]',
+    iconBg: 'bg-[#F0EBFC] dark:bg-[#261D42]',
+    iconColor: 'text-[#5B43C2] dark:text-[#B8A3F5]',
   },
 };
 
@@ -107,8 +107,8 @@ function getCategoryMeta(category: CategoriseCategory): CategoryDisplayMeta {
     meaning: category.helperText,
     wrongFeedback: `Not ${category.label.toLowerCase()}. Check the purpose of this sentence and try another option.`,
     Icon: FileText,
-    iconBg: 'bg-[#F5EFE0]',
-    iconColor: 'text-[#1B2559]',
+    iconBg: 'bg-[#F5EFE0] dark:bg-[#232B45]',
+    iconColor: 'text-[#1B2559] dark:text-[#F3EFE4]',
   };
 }
 
@@ -272,11 +272,11 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
       {/* Title & Segmented Progress Bar */}
       <div className="space-y-2">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="font-heading text-[18px] sm:text-[20px] font-semibold text-[#1B1B1F] leading-snug">
+          <h2 className="font-heading text-[18px] sm:text-[20px] font-semibold text-[#1B1B1F] dark:text-[#F3EFE4] leading-snug">
             {cleanTitle}
           </h2>
           <span
-            className="text-xs font-semibold text-[#4A5170] tabular-nums shrink-0"
+            className="text-xs font-semibold text-[#4A5170] dark:text-[#B4B9CE] tabular-nums shrink-0"
             aria-label={
               showCompletion
                 ? `Completed all ${total} sentences`
@@ -313,10 +313,10 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
                 className={[
                   'h-1.5 flex-1 rounded-full transition-colors duration-200',
                   isSegmentDone
-                    ? 'bg-[#1E8E5A]'
+                    ? 'bg-[#1E8E5A] dark:bg-[#227C74]'
                     : isSegmentCurrent
-                      ? 'bg-[#F2B63A]'
-                      : 'bg-[#E4DCC8]',
+                      ? 'bg-[#F2B63A] dark:bg-[#F6B93B]'
+                      : 'bg-[#E4DCC8] dark:bg-[#2A3350]',
                 ].join(' ')}
               />
             );
@@ -328,7 +328,7 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
         /* Completion Result Card */
         <section
           aria-label="Activity result"
-          className="rounded-[18px] bg-white border border-[#E4DCC8] px-5 py-6 sm:px-6 sm:py-7 text-center shadow-[0_1px_4px_rgba(27,37,89,0.05)] space-y-4"
+          className="rounded-[18px] bg-white dark:bg-[#1B2238] border border-[#E4DCC8] dark:border-[#2E3859] px-5 py-6 sm:px-6 sm:py-7 text-center shadow-[0_1px_4px_rgba(27,37,89,0.05)] space-y-4"
         >
           <div
             className="flex items-center justify-center gap-2"
@@ -343,8 +343,8 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
                   className={[
                     'w-9 h-9',
                     filled
-                      ? 'text-[#D99B16] fill-[#F2B63A]'
-                      : 'text-[#CFC6B2] fill-[#F5EFE0]',
+                      ? 'text-[#D99B16] fill-[#F2B63A] dark:text-[#F6B93B] dark:fill-[#F6B93B]'
+                      : 'text-[#CFC6B2] fill-[#F5EFE0] dark:text-[#3A466D] dark:fill-[#232B45]',
                     filled && !prefersReducedMotion ? 'gq-sort-star-pop' : '',
                   ]
                     .filter(Boolean)
@@ -361,17 +361,17 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
           </div>
 
           <div className="space-y-1.5">
-            <h3 className="font-heading text-[22px] font-semibold text-[#1B1B1F]">
+            <h3 className="font-heading text-[22px] font-semibold text-[#1B1B1F] dark:text-[#F3EFE4]">
               All {total} sorted
             </h3>
-            <p className="text-[13px] font-semibold text-[#1E8E5A]">
+            <p className="text-[13px] font-semibold text-[#1E8E5A] dark:text-[#62D6C8]">
               {mistakes === 0
                 ? 'Zero mistakes — every sentence matched on the first try.'
                 : mistakes === 1
                   ? 'Finished with 1 mistake.'
                   : `Finished with ${mistakes} mistakes.`}
             </p>
-            <p className="text-sm text-[#4A5170] leading-relaxed max-w-[46ch] mx-auto pt-1">
+            <p className="text-sm text-[#4A5170] dark:text-[#B4B9CE] leading-relaxed max-w-[46ch] mx-auto pt-1">
               {activity.completeFeedback}
             </p>
           </div>
@@ -380,7 +380,7 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-[12px] border border-[#E4DCC8] bg-[#FBF8F1] hover:bg-[#F3EBD8] text-[#1B1B1F] text-sm font-semibold cursor-pointer transition-colors touch-manipulation"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-[12px] border border-[#E4DCC8] dark:border-[#3A466D] bg-[#FBF8F1] dark:bg-[#232B45] hover:bg-[#F3EBD8] dark:hover:bg-[#2B3554] text-[#1B1B1F] dark:text-[#F3EFE4] text-sm font-semibold cursor-pointer transition-colors touch-manipulation"
             >
               <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Retry Activity</span>
@@ -391,11 +391,11 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
         /* Active Sequential Question Stage */
         <div className="space-y-2.5">
           {/* Sentence Card — shows only the current sentence */}
-          <div className="rounded-[16px] bg-white border border-[#E4DCC8] px-4 py-4 sm:px-5 sm:py-5 shadow-[0_1px_3px_rgba(27,37,89,0.05)] space-y-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6478]">
+          <div className="rounded-[16px] bg-white dark:bg-[#1B2238] border border-[#E4DCC8] dark:border-[#2E3859] px-4 py-4 sm:px-5 sm:py-5 shadow-[0_1px_3px_rgba(27,37,89,0.05)] space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5A6478] dark:text-[#B4B9CE]">
               Sentence {currentIndex + 1}
             </p>
-            <p className="text-[18px] sm:text-[20px] font-semibold leading-snug text-[#1B1B1F]">
+            <p className="text-[18px] sm:text-[20px] font-semibold leading-snug text-[#1B1B1F] dark:text-[#F3EFE4]">
               &ldquo;{currentItem.text}&rdquo;
             </p>
           </div>
@@ -407,16 +407,16 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
             className="min-h-[68px] flex items-center"
           >
             {isAnsweredCorrectly && activeCorrectCategory ? (
-              <div className="w-full rounded-[12px] bg-[#EDF9F3] border border-[#1E8E5A]/40 px-3.5 py-2.5 text-[13px] leading-snug text-[#145334]">
-                <span className="font-bold">Correct — {activeCorrectCategory.label}. </span>
+              <div className="w-full rounded-[12px] bg-[#EDF9F3] dark:bg-[#132C2B] border border-[#1E8E5A]/40 dark:border-[#227C74] px-3.5 py-2.5 text-[13px] leading-snug text-[#145334] dark:text-[#E5E2D9]">
+                <span className="font-bold dark:text-[#62D6C8]">Correct — {activeCorrectCategory.label}. </span>
                 <span>{currentItem.explanation}</span>
               </div>
             ) : activeWrongCategory ? (
-              <div className="w-full rounded-[12px] bg-[#FFF4EE] border border-[#C2410C]/35 px-3.5 py-2.5 text-[13px] leading-snug text-[#7C2D12]">
+              <div className="w-full rounded-[12px] bg-[#FFF4EE] dark:bg-[#311A1D] border border-[#C2410C]/35 dark:border-[#A8484D] px-3.5 py-2.5 text-[13px] leading-snug text-[#7C2D12] dark:text-[#F5897E]">
                 {getCategoryMeta(activeWrongCategory).wrongFeedback}
               </div>
             ) : (
-              <div className="w-full rounded-[12px] bg-[#F6F1E5]/70 border border-transparent px-3.5 py-2.5 text-[13px] leading-snug text-[#4A5170]">
+              <div className="w-full rounded-[12px] bg-[#F6F1E5]/70 dark:bg-[#141A2B] border border-transparent dark:border-[#2E3859] px-3.5 py-2.5 text-[13px] leading-snug text-[#4A5170] dark:text-[#B4B9CE]">
                 Choose the sentence type that matches the purpose of this sentence.
               </div>
             )}
@@ -459,12 +459,12 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
                     'w-full min-h-[56px] px-3.5 py-2.5 rounded-[14px] border-2 text-left',
                     'flex items-center gap-3 transition-colors duration-150 touch-manipulation',
                     isCorrectOption
-                      ? 'bg-[#EDF9F3] border-[#1E8E5A] text-[#1B1B1F] cursor-default'
+                      ? 'bg-[#EDF9F3] dark:bg-[#132C2B] border-[#1E8E5A] dark:border-[#227C74] text-[#1B1B1F] dark:text-[#F3EFE4] cursor-default'
                       : isWrongOption
-                        ? 'bg-[#FFF4EE] border-[#C2410C] text-[#1B1B1F] cursor-default'
+                        ? 'bg-[#FFF4EE] dark:bg-[#311A1D] border-[#C2410C] dark:border-[#A8484D] text-[#1B1B1F] dark:text-[#F3EFE4] cursor-default'
                         : isAnsweredCorrectly
-                          ? 'bg-white/75 border-[#E4DCC8] text-[#5A6478] opacity-65 cursor-default'
-                          : 'bg-white border-[#E4DCC8] text-[#1B1B1F] hover:border-[#1B2559] active:bg-[#FBF8F1] cursor-pointer',
+                          ? 'bg-white/75 dark:bg-[#141A2B] border-[#E4DCC8] dark:border-[#2E3859] text-[#5A6478] dark:text-[#8E96B0] opacity-65 cursor-default'
+                          : 'bg-white dark:bg-[#1B2238] border-[#E4DCC8] dark:border-[#3A466D] text-[#1B1B1F] dark:text-[#F3EFE4] hover:border-[#1B2559] dark:hover:border-[#F6B93B] active:bg-[#FBF8F1] dark:active:bg-[#232B45] cursor-pointer',
                     isShaking ? 'gq-sort-shake' : '',
                   ]
                     .filter(Boolean)
@@ -474,9 +474,9 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
                     className={[
                       'w-9 h-9 rounded-[10px] shrink-0 flex items-center justify-center',
                       isCorrectOption
-                        ? 'bg-[#D6F3E4] text-[#146C43]'
+                        ? 'bg-[#D6F3E4] dark:bg-[#193F3C] text-[#146C43] dark:text-[#62D6C8]'
                         : isWrongOption
-                          ? 'bg-[#FDE4D8] text-[#9A3412]'
+                          ? 'bg-[#FDE4D8] dark:bg-[#422226] text-[#9A3412] dark:text-[#F5897E]'
                           : `${meta.iconBg} ${meta.iconColor}`,
                     ].join(' ')}
                     aria-hidden="true"
@@ -485,10 +485,10 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-bold leading-tight text-[#1B1B1F]">
+                    <span className="block text-[15px] font-bold leading-tight text-[#1B1B1F] dark:text-[#F3EFE4]">
                       {category.label}
                     </span>
-                    <span className="block text-[12.5px] leading-snug text-[#4A5170] mt-0.5 break-words">
+                    <span className="block text-[12.5px] leading-snug text-[#4A5170] dark:text-[#B4B9CE] mt-0.5 break-words">
                       {meta.meaning}
                     </span>
                   </span>
@@ -522,7 +522,7 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
             <button
               type="button"
               onClick={onBackToLesson}
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[12px] border border-[#E4DCC8] bg-white hover:bg-[#F5EFE0] text-[#1B1B1F] text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors touch-manipulation"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[12px] border border-[#E4DCC8] dark:border-[#3A466D] bg-white dark:bg-[#232B45] hover:bg-[#F5EFE0] dark:hover:bg-[#2B3554] text-[#1B1B1F] dark:text-[#F3EFE4] text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors touch-manipulation"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Back to Lesson</span>
@@ -535,8 +535,8 @@ export const SortSentencesMcqActivity: React.FC<SortSentencesMcqActivityProps> =
               className={[
                 'inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 rounded-[12px] text-[13px] font-bold whitespace-nowrap transition-colors touch-manipulation',
                 isPrimaryDisabled
-                  ? 'bg-[#D6DAE6] text-[#4A5170] cursor-not-allowed'
-                  : 'bg-[#1B2559] text-white hover:bg-[#263A70] cursor-pointer',
+                  ? 'bg-[#D6DAE6] dark:bg-[#2A3350] text-[#4A5170] dark:text-[#8E96B0] cursor-not-allowed'
+                  : 'bg-[#1B2559] dark:bg-[#F6B93B] text-white dark:text-[#141A2B] hover:bg-[#263A70] dark:hover:bg-[#FFC64B] cursor-pointer',
               ].join(' ')}
             >
               <span>{primaryButtonLabel}</span>

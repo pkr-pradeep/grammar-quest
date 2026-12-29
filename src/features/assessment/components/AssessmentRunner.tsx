@@ -169,7 +169,7 @@ export const AssessmentRunner: React.FC<AssessmentRunnerProps> = ({
 
   if (isLoading) {
     return (
-      <div className="rounded-[20px] bg-white border border-[#E5E2D9] p-6 text-sm text-[#4B5C8A]">
+      <div className="rounded-[20px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-6 text-sm text-[#4B5C8A] dark:text-[#B4B9CE]">
         Loading test…
       </div>
     );
@@ -182,9 +182,9 @@ export const AssessmentRunner: React.FC<AssessmentRunnerProps> = ({
       {storageWarning ? (
         <div
           role="status"
-          className="rounded-[14px] bg-[#FFF1D5] border border-[#F2DFB6] px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#263A70]"
+          className="rounded-[14px] bg-[#FFF1D5] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#B4771E] px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm text-[#263A70] dark:text-[#F3EFE4]"
         >
-          <AlertCircle className="w-4 h-4 shrink-0 text-[#C46B00] mt-0.5" aria-hidden="true" />
+          <AlertCircle className="w-4 h-4 shrink-0 text-[#C46B00] dark:text-[#F6B93B] mt-0.5" aria-hidden="true" />
           <span>{storageWarning}</span>
         </div>
       ) : null}
@@ -210,7 +210,7 @@ export const AssessmentRunner: React.FC<AssessmentRunnerProps> = ({
         />
       ) : currentQuestion ? (
         <>
-          <p className="text-xs sm:text-sm text-[#4B5C8A] px-1">
+          <p className="text-xs sm:text-sm text-[#4B5C8A] dark:text-[#B4B9CE] px-1">
             {assessment.subtitle}
           </p>
 
@@ -246,7 +246,7 @@ export const AssessmentRunner: React.FC<AssessmentRunnerProps> = ({
                 Previous
               </Button>
 
-              <span className="text-xs font-semibold text-[#4B5C8A] tabular-nums">
+              <span className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] tabular-nums">
                 Q{currentIndex + 1} / {sanitizedQuestions.length}
               </span>
 

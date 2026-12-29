@@ -58,44 +58,44 @@ export const WordToken: React.FC<WordTokenProps> = ({
   const containerStyle: React.CSSProperties =
     markingState === 'correct'
       ? {
-          backgroundColor: '#E1F7EE',
-          borderColor: '#7CCBA6',
-          color: '#0F4A33',
+          backgroundColor: 'var(--gq-token-correct-bg)',
+          borderColor: 'var(--gq-token-correct-border)',
+          color: 'var(--gq-token-correct-fg)',
         }
       : markingState === 'wrong'
         ? {
-            backgroundColor: '#FDECEC',
-            borderColor: '#E9A3A3',
-            color: '#8F1D1D',
+            backgroundColor: 'var(--gq-token-wrong-bg)',
+            borderColor: 'var(--gq-token-wrong-border)',
+            color: 'var(--gq-token-wrong-fg)',
           }
         : markingState === 'selected' || isSelected || isHighlighted
           ? {
-              backgroundColor: '#DDF6EC',
-              borderColor: '#1B2250',
-              color: '#1B2250',
+              backgroundColor: 'var(--gq-token-selected-bg)',
+              borderColor: 'var(--gq-token-selected-border)',
+              color: 'var(--gq-token-selected-fg)',
             }
           : isSpotlightHead
             ? {
-                backgroundColor: '#FFF4D6',
-                borderColor: '#263A70',
-                color: '#263A70',
+                backgroundColor: 'var(--gq-token-head-bg)',
+                borderColor: 'var(--gq-token-head-border)',
+                color: 'var(--gq-token-head-fg)',
               }
             : isSubjectHighlight
               ? {
-                  backgroundColor: '#FFF4D6',
-                  borderColor: '#F59B19',
-                  color: '#263A70',
+                  backgroundColor: 'var(--gq-token-subject-bg)',
+                  borderColor: 'var(--gq-token-subject-border)',
+                  color: 'var(--gq-token-subject-fg)',
                 }
               : isPredicateHighlight
                 ? {
-                    backgroundColor: '#D9FAF5',
-                    borderColor: '#1FA89A',
-                    color: '#263A70',
+                    backgroundColor: 'var(--gq-token-predicate-bg)',
+                    borderColor: 'var(--gq-token-predicate-border)',
+                    color: 'var(--gq-token-predicate-fg)',
                   }
                 : {
-                    backgroundColor: '#FFFFFF',
-                    borderColor: '#CFC9BA',
-                    color: '#263A70',
+                    backgroundColor: 'var(--gq-token-bg)',
+                    borderColor: 'var(--gq-token-border)',
+                    color: 'var(--gq-token-fg)',
                   };
 
   const shouldAnimate = animateEntrance && !prefersReducedMotion && !isPaused;
@@ -124,26 +124,26 @@ export const WordToken: React.FC<WordTokenProps> = ({
         isSpotlightHead
           ? 'ring-3 ring-[#F59B19]/45 shadow-sm'
           : markingState === 'selected' || isSelected || isHighlighted
-            ? 'ring-2 ring-[#1B2250]/25 shadow-xs'
-            : 'hover:border-[#263A70]',
+            ? 'ring-2 ring-[#1B2250]/25 dark:ring-[#5EEAD4]/25 shadow-xs'
+            : 'hover:border-[#263A70] dark:hover:border-[#7B8DB8]',
       ]
         .filter(Boolean)
         .join(' ')}
     >
       {isSpotlightHead ? (
-        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-[6px] bg-[#263A70] text-white text-[9px] font-semibold tracking-wide uppercase whitespace-nowrap">
+        <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-[6px] bg-[#263A70] dark:bg-[#F6B93B] text-white dark:text-[#141A2B] text-[9px] font-semibold tracking-wide uppercase whitespace-nowrap">
           Core
         </span>
       ) : null}
 
       <span className="text-[15px] sm:text-base font-semibold leading-tight flex items-center gap-1 whitespace-nowrap">
-        {markingState === 'correct' ? <span className="font-bold text-[#0F4A33]">✓</span> : null}
-        {markingState === 'wrong' ? <span className="font-bold text-[#8F1D1D]">✕</span> : null}
-        <span className={markingState === 'correct' ? 'text-[#0F4A33]' : markingState === 'wrong' ? 'text-[#8F1D1D]' : 'text-[#263A70]'}>
-          {token.text}
-        </span>
+        {markingState === 'correct' ? <span className="font-bold">✓</span> : null}
+        {markingState === 'wrong' ? <span className="font-bold">✕</span> : null}
+        <span>{token.text}</span>
         {token.punctuationAfter ? (
-          <span className="font-normal text-[#4B5C8A]">{token.punctuationAfter}</span>
+          <span className="font-normal text-[#4B5C8A] dark:text-[#B4B9CE]">
+            {token.punctuationAfter}
+          </span>
         ) : null}
       </span>
 
@@ -155,7 +155,7 @@ export const WordToken: React.FC<WordTokenProps> = ({
           <span aria-hidden="true">{catMeta.symbol}</span>
           <span>{catMeta.shortLabel}</span>
           {showHeadWordMarker && token.isHeadWord ? (
-            <span className="text-[#263A70] font-semibold">· Head</span>
+            <span className="text-[#263A70] dark:text-[#F3EFE4] font-semibold">· Head</span>
           ) : null}
         </span>
       ) : null}

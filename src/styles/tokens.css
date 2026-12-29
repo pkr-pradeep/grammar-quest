@@ -126,4 +126,127 @@
   --gq-mobile-header-height: 54px;
   --gq-mobile-nav-height: 60px;
   --gq-container-max: 1120px;
+
+  /* ------------------------------------------------------------------------
+     8. Speaker & Interactive Token Surfaces (Light Mode Defaults)
+     ------------------------------------------------------------------------ */
+  --gq-speaker-mira-solid: #c94a3a;
+  --gq-speaker-mira-tint: #fde6e1;
+  --gq-speaker-mira-border: #f2b8b0;
+  --gq-speaker-mira-fg: #c94a3a;
+
+  --gq-speaker-arjun-solid: #0f7f76;
+  --gq-speaker-arjun-tint: #ddf4f0;
+  --gq-speaker-arjun-border: #a2ddd4;
+  --gq-speaker-arjun-fg: #0f7f76;
+
+  --gq-speaker-shuka-solid: #26734d;
+  --gq-speaker-shuka-tint: #e5f4e9;
+  --gq-speaker-shuka-border: #a8d4b5;
+  --gq-speaker-shuka-fg: #26734d;
+
+  --gq-token-bg: #ffffff;
+  --gq-token-border: #cfc9ba;
+  --gq-token-fg: #263a70;
+  --gq-token-selected-bg: #ddf6ec;
+  --gq-token-selected-border: #1b2250;
+  --gq-token-selected-fg: #1b2250;
+  --gq-token-head-bg: #fff4d6;
+  --gq-token-head-border: #263a70;
+  --gq-token-head-fg: #263a70;
+  --gq-token-subject-bg: #fff4d6;
+  --gq-token-subject-border: #f59b19;
+  --gq-token-subject-fg: #263a70;
+  --gq-token-predicate-bg: #d9faf5;
+  --gq-token-predicate-border: #1fa89a;
+  --gq-token-predicate-fg: #263a70;
+  --gq-token-correct-bg: #e1f7ee;
+  --gq-token-correct-border: #7ccba6;
+  --gq-token-correct-fg: #0f4a33;
+  --gq-token-wrong-bg: #fdecec;
+  --gq-token-wrong-border: #e9a3a3;
+  --gq-token-wrong-fg: #8f1d1d;
+}
+
+.dark {
+  --gq-color-turquoise-soft: #132c2b;
+  --gq-color-sunshine-soft: #2e2412;
+  --gq-color-orange-soft: #2d2115;
+  --gq-color-cream: #292216;
+  --gq-color-cream-subtle: #1e253b;
+
+  --gq-color-navy: #f3efe4;
+  --gq-color-navy-hover: #25335c;
+  --gq-color-navy-muted: #b4b9ce;
+
+  --gq-color-coral-soft: #311a1d;
+
+  /* Dark Midnight Indigo-Slate Neutrals */
+  --gq-color-white: #1b2238;
+  --gq-color-canvas: #111626;
+  --gq-color-charcoal: #e5e2d9;
+  --gq-color-muted: #b4b9ce;
+  --gq-color-border: #2e3859;
+  --gq-color-border-strong: #3e4b73;
+
+  /* Dark Grammar Category Badges (WCAG AA >= 4.5:1) */
+  --gq-grammar-noun-bg: #162b4d;
+  --gq-grammar-noun-fg: #7dd3fc;
+  --gq-grammar-verb-bg: #123124;
+  --gq-grammar-verb-fg: #6ee7b7;
+  --gq-grammar-adj-bg: #332112;
+  --gq-grammar-adj-fg: #fdba74;
+  --gq-grammar-adv-bg: #291a3d;
+  --gq-grammar-adv-fg: #d8b4fe;
+  --gq-grammar-pronoun-bg: #113130;
+  --gq-grammar-pronoun-fg: #5eead4;
+  --gq-grammar-det-bg: #36182a;
+  --gq-grammar-det-fg: #f9a8d4;
+  --gq-grammar-prep-bg: #38191d;
+  --gq-grammar-prep-fg: #fca5a5;
+  --gq-grammar-conj-bg: #312912;
+  --gq-grammar-conj-fg: #fde047;
+
+  /* Dark Elevation */
+  --gq-shadow-card: 0 2px 12px -2px rgba(4, 7, 18, 0.45), 0 1px 3px rgba(4, 7, 18, 0.35);
+  --gq-shadow-elevated: 0 12px 28px -6px rgba(4, 7, 18, 0.6), 0 2px 8px rgba(4, 7, 18, 0.4);
+
+  /* Dark Speaker Card Tints & Accessible Foregrounds */
+  --gq-speaker-mira-solid: #c94a3a;
+  --gq-speaker-mira-tint: #2a191c;
+  --gq-speaker-mira-border: #8f3d35;
+  --gq-speaker-mira-fg: #fca5a5;
+
+  --gq-speaker-arjun-solid: #0f7f76;
+  --gq-speaker-arjun-tint: #122b2a;
+  --gq-speaker-arjun-border: #227c74;
+  --gq-speaker-arjun-fg: #6ee7db;
+
+  --gq-speaker-shuka-solid: #26734d;
+  --gq-speaker-shuka-tint: #152a20;
+  --gq-speaker-shuka-border: #378b60;
+  --gq-speaker-shuka-fg: #7fe3ae;
+
+  /* Dark Word Token Surfaces */
+  --gq-token-bg: #1d253e;
+  --gq-token-border: #3b486e;
+  --gq-token-fg: #f3efe4;
+  --gq-token-selected-bg: #163631;
+  --gq-token-selected-border: #5eead4;
+  --gq-token-selected-fg: #e8fcf8;
+  --gq-token-head-bg: #342914;
+  --gq-token-head-border: #ffc64b;
+  --gq-token-head-fg: #fff1d5;
+  --gq-token-subject-bg: #302514;
+  --gq-token-subject-border: #f59b19;
+  --gq-token-subject-fg: #ffe7b3;
+  --gq-token-predicate-bg: #132e2c;
+  --gq-token-predicate-border: #2dd4bf;
+  --gq-token-predicate-fg: #d9faf5;
+  --gq-token-correct-bg: #123124;
+  --gq-token-correct-border: #34d399;
+  --gq-token-correct-fg: #a7f3d0;
+  --gq-token-wrong-bg: #38191d;
+  --gq-token-wrong-border: #f87171;
+  --gq-token-wrong-fg: #fecaca;
 }

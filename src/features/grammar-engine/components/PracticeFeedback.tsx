@@ -26,18 +26,18 @@ export const PracticeFeedback: React.FC<PracticeFeedbackProps> = ({
 
   const styles =
     status === 'correct'
-      ? 'bg-[#D9FAF5] border-[#65D8CA] text-[#263A70]'
+      ? 'bg-[#D9FAF5] border-[#65D8CA] text-[#263A70] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#F3EFE4]'
       : status === 'try-again'
-        ? 'bg-[#FEE8E7] border-[#F7C2BF] text-[#263A70]'
-        : 'bg-[#FFF1D5] border-[#F2DFB6] text-[#263A70]';
+        ? 'bg-[#FEE8E7] border-[#F7C2BF] text-[#263A70] dark:bg-[#311A1D] dark:border-[#7F3439] dark:text-[#F3EFE4]'
+        : 'bg-[#FFF1D5] border-[#F2DFB6] text-[#263A70] dark:bg-[#2C2314] dark:border-[#6E5322] dark:text-[#F3EFE4]';
 
   const Icon = status === 'correct' ? CheckCircle2 : Info;
   const iconColor =
     status === 'correct'
-      ? 'text-[#0F766E]'
+      ? 'text-[#0F766E] dark:text-[#62D6C8]'
       : status === 'try-again'
-        ? 'text-[#9E2A25]'
-        : 'text-[#A15C00]';
+        ? 'text-[#9E2A25] dark:text-[#F5897E]'
+        : 'text-[#A15C00] dark:text-[#F6B93B]';
 
   return (
     <motion.div
@@ -50,8 +50,8 @@ export const PracticeFeedback: React.FC<PracticeFeedbackProps> = ({
     >
       <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${iconColor}`} aria-hidden="true" />
       <div className="space-y-0.5 min-w-0">
-        <p className="text-sm font-semibold text-[#263A70]">{title}</p>
-        <p className="text-sm sm:text-[15px] text-[#333333] leading-relaxed">{message}</p>
+        <p className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">{title}</p>
+        <p className="text-sm sm:text-[15px] text-[#333333] dark:text-[#E5E2D9] leading-relaxed">{message}</p>
       </div>
     </motion.div>
   );

@@ -98,17 +98,17 @@ export const GROUP_ROLE_META: Record<WordGroupRole, GroupRolePresentation> = {
   subject: {
     label: 'Subject',
     questionCue: 'Who or what?',
-    bgClass: 'bg-[#FFF4D6]',
-    borderClass: 'border-[#F59B19]',
-    textClass: 'text-[#263A70]',
+    bgClass: 'bg-[#FFF4D6] dark:bg-[#2C2314]',
+    borderClass: 'border-[#F59B19] dark:border-[#9E6B1E]',
+    textClass: 'text-[#263A70] dark:text-[#F3EFE4]',
     badgeBgClass: 'bg-[#FFC64B] text-[#263A70]',
   },
   predicate: {
     label: 'Predicate',
     questionCue: 'What is said?',
-    bgClass: 'bg-[#D9FAF5]',
-    borderClass: 'border-[#1FA89A]',
-    textClass: 'text-[#263A70]',
+    bgClass: 'bg-[#D9FAF5] dark:bg-[#132C2B]',
+    borderClass: 'border-[#1FA89A] dark:border-[#227C74]',
+    textClass: 'text-[#263A70] dark:text-[#F3EFE4]',
     badgeBgClass: 'bg-[#8DECE0] text-[#263A70]',
   },
 };

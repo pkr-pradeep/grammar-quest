@@ -30,8 +30,8 @@ export const ActivityCharacterNote: React.FC<{
     <div
       className="rounded-[14px] px-3 py-2.5 flex items-center gap-2.5"
       style={{
-        backgroundColor: theme.tint,
-        border: `1.5px solid ${theme.border}`,
+        backgroundColor: theme.tintVar,
+        border: `1.5px solid ${theme.borderVar}`,
       }}
     >
       <SpeakerPortrait
@@ -51,12 +51,12 @@ export const ActivityCharacterNote: React.FC<{
           </span>
           <span
             className="text-xs font-semibold leading-none"
-            style={{ color: theme.solid }}
+            style={{ color: theme.fgVar }}
           >
             {theme.roleLabel}
           </span>
         </div>
-        <p className="text-sm sm:text-[15px] text-[#263A70] leading-[1.45] font-medium">
+        <p className="text-sm sm:text-[15px] text-[#263A70] dark:text-[#F3EFE4] leading-[1.45] font-medium">
           {tip.quote}
         </p>
       </div>
@@ -173,7 +173,7 @@ export const ActivityHintBox: React.FC<ActivityHintBoxProps> = ({
           leftContent ? 'justify-between pt-1' : 'justify-start',
         ].join(' ')}
       >
-        {leftContent ? <div className="text-xs text-[#4B5C8A]">{leftContent}</div> : null}
+        {leftContent ? <div className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">{leftContent}</div> : null}
 
         <button
           type="button"
@@ -183,18 +183,18 @@ export const ActivityHintBox: React.FC<ActivityHintBoxProps> = ({
           className={[
             'inline-flex items-center gap-1.5 min-h-[44px] px-2 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors touch-manipulation',
             canRevealAnswer
-              ? 'text-[#1B2250] bg-[#FEF3C7]/70 hover:bg-[#FDE68A]/80 underline decoration-[#D97706] decoration-2 underline-offset-4 font-bold'
-              : 'text-[#263A70] hover:bg-[#FFF1D5]/70 hover:underline',
+              ? 'text-[#1B2250] bg-[#FEF3C7]/70 hover:bg-[#FDE68A]/80 underline decoration-[#D97706] decoration-2 underline-offset-4 font-bold dark:text-[#F6B93B] dark:bg-[#2C2314] dark:hover:bg-[#3A2E1B] dark:decoration-[#F6B93B]'
+              : 'text-[#263A70] hover:bg-[#FFF1D5]/70 hover:underline dark:text-[#F6B93B] dark:hover:bg-[#2C2314]/80',
           ].join(' ')}
         >
           {canRevealAnswer ? (
             <>
-              <Eye className="w-4 h-4 shrink-0 text-[#B45309]" aria-hidden="true" />
+              <Eye className="w-4 h-4 shrink-0 text-[#B45309] dark:text-[#F6B93B]" aria-hidden="true" />
               <span>Reveal answer</span>
             </>
           ) : (
             <>
-              <HelpCircle className="w-4 h-4 shrink-0 text-[#A15C00]" aria-hidden="true" />
+              <HelpCircle className="w-4 h-4 shrink-0 text-[#A15C00] dark:text-[#F6B93B]" aria-hidden="true" />
               <span>{isOpen ? 'Hide hint' : 'Need a hint?'}</span>
             </>
           )}
@@ -206,14 +206,14 @@ export const ActivityHintBox: React.FC<ActivityHintBoxProps> = ({
           ref={hintBoxRef}
           tabIndex={-1}
           className={[
-            'rounded-[10px] px-3 py-2.5 text-[#333333] leading-snug transition-all duration-300 space-y-1 outline-none',
+            'rounded-[10px] px-3 py-2.5 text-[#333333] dark:text-[#F3EFE4] leading-snug transition-all duration-300 space-y-1 outline-none',
             isHighlighted
-              ? 'bg-[#FFF4D6] border-2 border-[#D97706] ring-4 ring-[#F6B73C]/45 shadow-[0_6px_18px_rgba(217,119,6,0.2)]'
-              : 'bg-[#FFF1D5] border-2 border-[#E9A62B]',
+              ? 'bg-[#FFF4D6] border-2 border-[#D97706] ring-4 ring-[#F6B73C]/45 shadow-[0_6px_18px_rgba(217,119,6,0.2)] dark:bg-[#2C2314] dark:border-[#F6B93B] dark:ring-[#F6B93B]/30'
+              : 'bg-[#FFF1D5] border-2 border-[#E9A62B] dark:bg-[#2C2314] dark:border-[#B4771E]',
           ].join(' ')}
         >
           {onRevealAnswer ? (
-            <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#9A5B00]">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#9A5B00] dark:text-[#F6B93B]">
               <span>
                 Hint ({Math.min(hintTries, maxHintTries)} of {maxHintTries})
               </span>
@@ -221,7 +221,7 @@ export const ActivityHintBox: React.FC<ActivityHintBoxProps> = ({
                 <button
                   type="button"
                   onClick={onToggle}
-                  className="underline hover:text-[#1B2250] cursor-pointer px-1"
+                  className="underline hover:text-[#1B2250] dark:hover:text-[#F3EFE4] cursor-pointer px-1"
                 >
                   Hide
                 </button>

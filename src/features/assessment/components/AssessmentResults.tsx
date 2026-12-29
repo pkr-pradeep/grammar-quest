@@ -88,25 +88,25 @@ export const AssessmentResults: React.FC<AssessmentResultsProps> = ({
       {/* Score & Encouraging Feedback Card */}
       <section
         aria-label="Test score summary"
-        className="rounded-[20px] bg-white border border-[#E5E2D9] p-4 sm:p-6 space-y-4 shadow-[var(--gq-shadow-card)]"
+        className="rounded-[20px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-4 sm:p-6 space-y-4 shadow-[var(--gq-shadow-card)]"
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-[#4B5C8A]">
+            <p className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
               Test Result
             </p>
             <div className="flex items-baseline gap-3 tabular-nums">
-              <span className="font-heading text-3xl sm:text-4xl font-bold text-[#263A70]">
+              <span className="font-heading text-3xl sm:text-4xl font-bold text-[#263A70] dark:text-[#F3EFE4]">
                 {evaluation.score} / {evaluation.totalQuestions}
               </span>
-              <span className="text-lg sm:text-xl font-bold text-[#0F766E]">
+              <span className="text-lg sm:text-xl font-bold text-[#0F766E] dark:text-[#62D6C8]">
                 {evaluation.percentage}%
               </span>
             </div>
             <CelebrationStars
               stars={earnedStars}
               size="lg"
-              mutedColorClass="fill-[#E5DEC9] text-[#B8AE94]"
+              mutedColorClass="fill-[#E5DEC9] text-[#B8AE94] dark:fill-[#2A3350] dark:text-[#4E5A82]"
               ariaLabel={`${earnedStars} out of 3 stars earned for scoring ${evaluation.score} out of ${evaluation.totalQuestions}`}
               className="pt-0.5"
             />
@@ -139,48 +139,48 @@ export const AssessmentResults: React.FC<AssessmentResultsProps> = ({
 
         {/* 3-Stat Breakdown */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="rounded-[14px] bg-[#D9FAF5] border border-[#A8E8DF] p-3 text-center space-y-0.5">
-            <div className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#0E5A42]">
+          <div className="rounded-[14px] bg-[#D9FAF5] dark:bg-[#132C2B] border border-[#A8E8DF] dark:border-[#227C74] p-3 text-center space-y-0.5">
+            <div className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#0E5A42] dark:text-[#62D6C8]">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Correct</span>
             </div>
-            <p className="text-lg sm:text-xl font-bold text-[#263A70] tabular-nums">
+            <p className="text-lg sm:text-xl font-bold text-[#263A70] dark:text-[#F3EFE4] tabular-nums">
               {evaluation.correctCount}
             </p>
           </div>
 
-          <div className="rounded-[14px] bg-[#FEE8E7] border border-[#F7C2BF] p-3 text-center space-y-0.5">
-            <div className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#9E2A25]">
+          <div className="rounded-[14px] bg-[#FEE8E7] dark:bg-[#311A1D] border border-[#F7C2BF] dark:border-[#A8484D] p-3 text-center space-y-0.5">
+            <div className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#9E2A25] dark:text-[#F5897E]">
               <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Incorrect</span>
             </div>
-            <p className="text-lg sm:text-xl font-bold text-[#263A70] tabular-nums">
+            <p className="text-lg sm:text-xl font-bold text-[#263A70] dark:text-[#F3EFE4] tabular-nums">
               {evaluation.incorrectCount}
             </p>
           </div>
 
-          <div className="rounded-[14px] bg-[#FFF1D5] border border-[#F2DFB6] p-3 text-center space-y-0.5">
-            <div className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#8C4D00]">
+          <div className="rounded-[14px] bg-[#FFF1D5] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#B4771E] p-3 text-center space-y-0.5">
+            <div className="inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#8C4D00] dark:text-[#F6B93B]">
               <MinusCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Skipped</span>
             </div>
-            <p className="text-lg sm:text-xl font-bold text-[#263A70] tabular-nums">
+            <p className="text-lg sm:text-xl font-bold text-[#263A70] dark:text-[#F3EFE4] tabular-nums">
               {evaluation.unansweredCount}
             </p>
           </div>
         </div>
 
         {/* Encouraging Message */}
-        <div className="rounded-[16px] bg-[#FDFCF9] border border-[#E5E2D9] p-3.5 sm:p-4 space-y-1">
-          <h3 className="font-heading text-base font-semibold text-[#263A70]">
+        <div className="rounded-[16px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 sm:p-4 space-y-1">
+          <h3 className="font-heading text-base font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             {feedback.headline}
           </h3>
-          <p className="text-sm text-[#333333] leading-relaxed">{feedback.message}</p>
+          <p className="text-sm text-[#333333] dark:text-[#E5E2D9] leading-relaxed">{feedback.message}</p>
         </div>
 
         {/* Read-only Persistence Confirmation */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E5E2D9] text-xs text-[#4B5C8A]">
-          <Lock className="w-3.5 h-3.5 text-[#1FA89A] shrink-0" aria-hidden="true" />
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E5E2D9] dark:border-[#2E3859] text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
+          <Lock className="w-3.5 h-3.5 text-[#1FA89A] dark:text-[#62D6C8] shrink-0" aria-hidden="true" />
           <span>
             {formattedTime
               ? `Submitted ${formattedTime} · Read-only result saved on this device.`

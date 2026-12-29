@@ -17,6 +17,7 @@ import type {
   SentenceToken,
   WordRelationship,
 } from '../../../schemas/grammarEngine.schema';
+import { useTheme } from '../../../hooks/useTheme';
 
 interface ConnectorArc {
   id: string;
@@ -39,7 +40,7 @@ export interface RelationshipConnectorOverlayProps {
   animationSeed?: number;
 }
 
-const RELATIONSHIP_COLORS: Record<RelationshipType, string> = {
+const RELATIONSHIP_COLORS_LIGHT: Record<RelationshipType, string> = {
   'determiner-noun': '#BE185D',
   'adjective-noun': '#C2410C',
   'verb-subject': '#263A70',
@@ -47,6 +48,16 @@ const RELATIONSHIP_COLORS: Record<RelationshipType, string> = {
   'pronoun-noun': '#0F766E',
   'conjunction-elements': '#A16207',
   'preposition-relation': '#B91C1C',
+};
+
+const RELATIONSHIP_COLORS_DARK: Record<RelationshipType, string> = {
+  'determiner-noun': '#F9A8D4',
+  'adjective-noun': '#FDBA74',
+  'verb-subject': '#93C5FD',
+  'adverb-verb': '#D8B4FE',
+  'pronoun-noun': '#5EEAD4',
+  'conjunction-elements': '#FDE047',
+  'preposition-relation': '#FCA5A5',
 };
 
 export const RelationshipConnectorOverlay: React.FC<RelationshipConnectorOverlayProps> = ({
@@ -60,6 +71,8 @@ export const RelationshipConnectorOverlay: React.FC<RelationshipConnectorOverlay
   animationSeed = 0,
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const { isDark } = useTheme();
+  const palette = isDark ? RELATIONSHIP_COLORS_DARK : RELATIONSHIP_COLORS_LIGHT;
   const [arcs, setArcs] = useState<ConnectorArc[]>([]);
   const [boxSize, setBoxSize] = useState<{ width: number; height: number }>({
     width: 0,
@@ -120,7 +133,7 @@ export const RelationshipConnectorOverlay: React.FC<RelationshipConnectorOverlay
           x2,
           y2,
           isHighlighted: selectedRelationshipId === rel.id || !selectedRelationshipId,
-          strokeColor: RELATIONSHIP_COLORS[rel.type] ?? '#263A70',
+          strokeColor: palette[rel.type] ?? (isDark ? '#93C5FD' : '#263A70'),
         });
       }
       setArcs((prev) => {
@@ -157,7 +170,7 @@ export const RelationshipConnectorOverlay: React.FC<RelationshipConnectorOverlay
       window.removeEventListener('resize', measure);
       ro?.disconnect();
     };
-  }, [stageRef, tokenRefs, visibleRelationships, selectedRelationshipId, animationSeed]);
+  }, [stageRef, tokenRefs, visibleRelationships, selectedRelationshipId, animationSeed, palette, isDark]);
 
   if (arcs.length === 0 || boxSize.width === 0) return null;
 
@@ -169,7 +182,7 @@ export const RelationshipConnectorOverlay: React.FC<RelationshipConnectorOverlay
       className="pointer-events-none absolute inset-0 overflow-visible"
     >
       <defs>
-        {Object.entries(RELATIONSHIP_COLORS).map(([type, color]) => (
+        {Object.entries(palette).map(([type, color]) => (
           <marker
             key={type}
             id={`gq-arrow-${type}`}
@@ -240,7 +253,7 @@ export const RelationshipList: React.FC<RelationshipListProps> = ({
 
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold text-[#4B5C8A]">
+      <p className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
         Word connections (tap one to highlight):
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -258,22 +271,24 @@ export const RelationshipList: React.FC<RelationshipListProps> = ({
               className={[
                 'text-left rounded-[12px] border px-3 py-2.5 min-h-[44px] transition-colors duration-150 cursor-pointer',
                 isSelected
-                  ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
-                  : 'bg-[#FDFCF9] border-[#E5E2D9] hover:border-[#263A70] text-[#333333]',
+                  ? 'bg-[#FFF4D6] dark:bg-[#2C2314] border-[#F59B19] dark:border-[#B4771E] text-[#263A70] dark:text-[#FFE7B3]'
+                  : 'bg-[#FDFCF9] dark:bg-[#192036] border-[#E5E2D9] dark:border-[#2E3859] hover:border-[#263A70] dark:hover:border-[#7B8DB8] text-[#333333] dark:text-[#E5E2D9]',
               ].join(' ')}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#263A70]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                   <span>&ldquo;{fromText}&rdquo;</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#F59B19]" aria-hidden="true" />
                   <span>&ldquo;{toText}&rdquo;</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#4B5C8A] whitespace-nowrap">
+                <span className="text-[11px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE] whitespace-nowrap">
                   {rel.label}
                 </span>
               </div>
               {isSelected ? (
-                <p className="mt-1.5 text-xs text-[#333333] leading-snug">{rel.explanation}</p>
+                <p className="mt-1.5 text-xs text-[#333333] dark:text-[#E5E2D9] leading-snug">
+                  {rel.explanation}
+                </p>
               ) : null}
             </button>
           );

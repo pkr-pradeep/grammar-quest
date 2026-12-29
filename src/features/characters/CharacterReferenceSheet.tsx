@@ -227,10 +227,10 @@ const VoiceSamplePreview: React.FC = () => {
   return (
     <Card surface="white" padding="md" className="sm:p-6 space-y-4">
       <div className="space-y-1">
-        <h2 className="font-heading text-lg font-semibold text-[#263A70]">
+        <h2 className="font-heading text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
           Voice Sample Preview
         </h2>
-        <p className="text-xs leading-relaxed text-[#4B5C8A]">
+        <p className="text-xs leading-relaxed text-[#4B5C8A] dark:text-[#B4B9CE]">
           Mira plays the supplied recording. Arjun and Śukaji use installed device
           voices; their age and regional accent are not guaranteed.
         </p>
@@ -244,20 +244,20 @@ const VoiceSamplePreview: React.FC = () => {
           return (
             <Card key={id} surface="cream" padding="sm" className="space-y-3">
               <div>
-                <h3 className="font-heading text-base font-semibold text-[#263A70]">
+                <h3 className="font-heading text-base font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                   {CHARACTER_MASTERS[id].name}
                 </h3>
-                <p className="text-[11px] text-[#A15C00]">{sample.accent}</p>
+                <p className="text-[11px] text-[#A15C00] dark:text-[#F6B93B]">{sample.accent}</p>
               </div>
               {sample.line ? (
-                <p className="text-sm leading-relaxed text-[#333333]">{sample.line}</p>
+                <p className="text-sm leading-relaxed text-[#333333] dark:text-[#E5E2D9]">{sample.line}</p>
               ) : null}
               {id === 'mira' ? (
-                <p className="text-xs text-[#4B5C8A]">
+                <p className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
                   Plays the supplied MP3 recording.
                 </p>
               ) : (
-                <label className="block space-y-1 text-xs font-medium text-[#4B5C8A]">
+                <label className="block space-y-1 text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
                   <span>Installed English voice</span>
                   <select
                     value={
@@ -271,7 +271,7 @@ const VoiceSamplePreview: React.FC = () => {
                       }))
                     }
                     disabled={deviceVoices.length === 0}
-                    className="min-h-[44px] w-full rounded-[10px] border border-[#E5E2D9] bg-white px-3 text-sm text-[#263A70] disabled:opacity-60"
+                    className="min-h-[44px] w-full rounded-[10px] border border-[#E5E2D9] dark:border-[#3A466D] bg-white dark:bg-[#141A2B] px-3 text-sm text-[#263A70] dark:text-[#F3EFE4] disabled:opacity-60"
                   >
                     {deviceVoices.length === 0 ? (
                       <option value="">Loading device voices…</option>
@@ -288,7 +288,7 @@ const VoiceSamplePreview: React.FC = () => {
                 type="button"
                 onClick={() => playSample(id)}
                 aria-label={`${isActive ? 'Stop' : 'Play'} ${CHARACTER_MASTERS[id].name} voice sample`}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#263A70] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1B2559] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#263A70]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-[#263A70] dark:bg-[#F6B93B] px-4 py-2 text-sm font-semibold text-white dark:text-[#141A2B] transition-colors hover:bg-[#1B2559] dark:hover:bg-[#FFC64B] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#263A70] dark:focus-visible:outline-[#F6B93B]"
               >
                 {isActive ? (
                   <Pause className="h-4 w-4" aria-hidden="true" />
@@ -301,10 +301,10 @@ const VoiceSamplePreview: React.FC = () => {
           );
         })}
       </div>
-      <p className="min-h-5 text-xs text-[#4B5C8A]" role="status" aria-live="polite">
+      <p className="min-h-5 text-xs text-[#4B5C8A] dark:text-[#B4B9CE]" role="status" aria-live="polite">
         {status}
       </p>
-      <p className="text-[11px] leading-relaxed text-[#4B5C8A]">
+      <p className="text-[11px] leading-relaxed text-[#4B5C8A] dark:text-[#B4B9CE]">
         For Arjun and Śukaji, automatic choices prefer Indian English and a voice-name
         hint when available. Choose an installed voice above and compare by listening.
         Device TTS does not expose gender or Telugu/Odia-specific English accents.
@@ -341,10 +341,10 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <Badge tone="navy">Internal Development Resource</Badge>
-          <h1 className="font-heading text-2xl sm:text-3xl font-semibold text-[#263A70]">
+          <h1 className="font-heading text-2xl sm:text-3xl font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             Character Reference Sheet
           </h1>
-          <p className="text-sm text-[#4B5C8A]">
+          <p className="text-sm text-[#4B5C8A] dark:text-[#B4B9CE]">
             Master character specifications for Mira, Arjun, and Śukaji. One active pose, one active expression, and independent animation state.
           </p>
         </div>
@@ -364,15 +364,15 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
       {/* 1. Standard Appearance Trio Lineup + Specifications */}
       <Card surface="cream" padding="md" className="sm:p-6 space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-heading text-lg font-semibold text-[#263A70]">
+          <h2 className="font-heading text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             1. Standard Appearance — Trio Lineup
           </h2>
-          <span className="text-xs font-medium text-[#4B5C8A]">
+          <span className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
             Character-specific artwork and expression variants
           </span>
         </div>
 
-        <div className="rounded-[16px] bg-white border border-[#F2DFB6] px-3 py-5 flex flex-wrap items-end justify-center gap-4 sm:gap-10">
+        <div className="rounded-[16px] bg-white dark:bg-[#1B2238] border border-[#F2DFB6] dark:border-[#2E3859] px-3 py-5 flex flex-wrap items-end justify-center gap-4 sm:gap-10">
           {CHARACTER_IDS.map((id) => (
             <div key={id} className="flex flex-col items-center text-center">
               <Character
@@ -382,10 +382,10 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                 animationState="none"
                 size="md"
               />
-              <span className="mt-2 text-sm font-semibold text-[#263A70]">
+              <span className="mt-2 text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                 {CHARACTER_MASTERS[id].name}
               </span>
-              <span className="text-xs text-[#4B5C8A]">
+              <span className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
                 {CHARACTER_MASTERS[id].roleTitle}
               </span>
             </div>
@@ -398,26 +398,26 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
             return (
               <Card key={id} surface="white" padding="sm" className="space-y-2.5">
                 <div>
-                  <h3 className="font-heading text-base font-semibold text-[#263A70]">
+                  <h3 className="font-heading text-base font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                     {spec.name}
                   </h3>
-                  <p className="text-xs font-medium text-[#A15C00]">{spec.roleTitle}</p>
+                  <p className="text-xs font-medium text-[#A15C00] dark:text-[#F6B93B]">{spec.roleTitle}</p>
                 </div>
-                <p className="text-xs text-[#333333] leading-relaxed">{spec.summary}</p>
-                <p className="text-[11px] text-[#4B5C8A]">{spec.proportions}</p>
+                <p className="text-xs text-[#333333] dark:text-[#E5E2D9] leading-relaxed">{spec.summary}</p>
+                <p className="text-[11px] text-[#4B5C8A] dark:text-[#B4B9CE]">{spec.proportions}</p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {spec.palette.map((swatch) => (
                     <div
                       key={swatch.hex + swatch.label}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#263A70] bg-[#FDFCF9] border border-[#E5E2D9] rounded-[8px] px-2 py-1"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#263A70] dark:text-[#F3EFE4] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] rounded-[8px] px-2 py-1"
                     >
                       <span
-                        className="w-3 h-3 rounded-full border border-[#263A70]/30 shrink-0"
+                        className="w-3 h-3 rounded-full border border-[#263A70]/30 dark:border-white/30 shrink-0"
                         style={{ backgroundColor: swatch.hex }}
                         aria-hidden="true"
                       />
                       <span>{swatch.label}</span>
-                      <code className="text-[10px] text-[#4B5C8A]">{swatch.hex}</code>
+                      <code className="text-[10px] text-[#4B5C8A] dark:text-[#B4B9CE]">{swatch.hex}</code>
                     </div>
                   ))}
                 </div>
@@ -432,7 +432,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
       {/* 2. Interactive Single-State Inspector */}
       <Card surface="white" padding="md" className="sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-heading text-lg font-semibold text-[#263A70]">
+          <h2 className="font-heading text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             2. Interactive State Inspector
           </h2>
           <Badge tone="turquoise">Independent Props</Badge>
@@ -440,7 +440,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Preview Stage */}
-          <div className="lg:col-span-5 rounded-[16px] bg-[#FFF1D5] border border-[#F2DFB6] p-5 flex flex-col items-center justify-center min-h-[280px]">
+          <div className="lg:col-span-5 rounded-[16px] bg-[#FFF1D5] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#B4771E] p-5 flex flex-col items-center justify-center min-h-[280px]">
             <Character
               key={`${selectedChar}-${selectedAnim}`}
               characterId={selectedChar}
@@ -450,7 +450,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
               flipHorizontal={flipHorizontal}
               size={selectedSize}
             />
-            <code className="mt-3 px-2.5 py-1 rounded-[8px] bg-white border border-[#F2DFB6] text-[11px] text-[#263A70] text-center break-all">
+            <code className="mt-3 px-2.5 py-1 rounded-[8px] bg-white dark:bg-[#141A2B] border border-[#F2DFB6] dark:border-[#3A466D] text-[11px] text-[#263A70] dark:text-[#F3EFE4] text-center break-all">
               {`<Character characterId="${selectedChar}" pose="${selectedPose}" expression="${selectedExpression}" animationState="${selectedAnim}" size="${selectedSize}"${flipHorizontal ? ' flipHorizontal' : ''} />`}
             </code>
           </div>
@@ -460,7 +460,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Character */}
               <div>
-                <span className="block text-xs font-semibold text-[#4B5C8A] mb-1.5">
+                <span className="block text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] mb-1.5">
                   Character
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -479,7 +479,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
 
               {/* Size & Flip */}
               <div>
-                <span className="block text-xs font-semibold text-[#4B5C8A] mb-1.5">
+                <span className="block text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] mb-1.5">
                   Size &amp; Facing
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -491,8 +491,8 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                       className={[
                         'min-h-[40px] px-3 py-1.5 rounded-[10px] text-xs font-medium uppercase cursor-pointer border',
                         selectedSize === sz
-                          ? 'bg-[#263A70] text-white border-[#263A70]'
-                          : 'bg-white text-[#263A70] border-[#E5E2D9] hover:bg-[#FFF9EC]',
+                          ? 'bg-[#263A70] text-white border-[#263A70] dark:bg-[#F6B93B] dark:text-[#141A2B] dark:border-[#F6B93B]'
+                          : 'bg-white dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] border-[#E5E2D9] dark:border-[#3A466D] hover:bg-[#FFF9EC] dark:hover:bg-[#232B45]',
                       ].join(' ')}
                     >
                       {sz}
@@ -504,8 +504,8 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                     className={[
                       'min-h-[40px] px-3 py-1.5 rounded-[10px] text-xs font-medium cursor-pointer border',
                       flipHorizontal
-                        ? 'bg-[#263A70] text-white border-[#263A70]'
-                        : 'bg-white text-[#263A70] border-[#E5E2D9]',
+                        ? 'bg-[#263A70] text-white border-[#263A70] dark:bg-[#F6B93B] dark:text-[#141A2B] dark:border-[#F6B93B]'
+                        : 'bg-white dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] border-[#E5E2D9] dark:border-[#3A466D]',
                     ].join(' ')}
                   >
                     Flip: {flipHorizontal ? 'Left' : 'Right'}
@@ -516,7 +516,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
 
             {/* Active Expression (1 at a time) */}
             <div>
-              <span className="block text-xs font-semibold text-[#4B5C8A] mb-1.5">
+              <span className="block text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] mb-1.5">
                 Active Expression (1 of {activeMaster.supportedExpressions.length})
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -528,8 +528,8 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                     className={[
                       'min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-medium capitalize cursor-pointer border',
                       selectedExpression === expr
-                        ? 'bg-[#263A70] text-white border-[#263A70]'
-                        : 'bg-white text-[#263A70] border-[#E5E2D9] hover:bg-[#FFF9EC]',
+                        ? 'bg-[#263A70] text-white border-[#263A70] dark:bg-[#F6B93B] dark:text-[#141A2B] dark:border-[#F6B93B]'
+                        : 'bg-white dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] border-[#E5E2D9] dark:border-[#3A466D] hover:bg-[#FFF9EC] dark:hover:bg-[#232B45]',
                     ].join(' ')}
                   >
                     {expr}
@@ -540,7 +540,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
 
             {/* Active Pose (1 at a time) */}
             <div>
-              <span className="block text-xs font-semibold text-[#4B5C8A] mb-1.5">
+              <span className="block text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] mb-1.5">
                 Active Pose (1 of {ALL_POSES.length})
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -552,8 +552,8 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                     className={[
                       'min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-medium cursor-pointer border',
                       selectedPose === p.id
-                        ? 'bg-[#8DECE0] text-[#263A70] border-[#65D8CA]'
-                        : 'bg-white text-[#263A70] border-[#E5E2D9] hover:bg-[#FFF9EC]',
+                        ? 'bg-[#8DECE0] dark:bg-[#132C2B] text-[#263A70] dark:text-[#62D6C8] border-[#65D8CA] dark:border-[#227C74]'
+                        : 'bg-white dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] border-[#E5E2D9] dark:border-[#3A466D] hover:bg-[#FFF9EC] dark:hover:bg-[#232B45]',
                     ].join(' ')}
                   >
                     {p.label}
@@ -564,7 +564,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
 
             {/* Independent Animation State */}
             <div>
-              <span className="block text-xs font-semibold text-[#4B5C8A] mb-1.5">
+              <span className="block text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] mb-1.5">
                 Animation State (separate from pose &amp; expression)
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -576,8 +576,8 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                     className={[
                       'min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-medium cursor-pointer border',
                       selectedAnim === anim.id
-                        ? 'bg-[#FFC64B] text-[#263A70] border-[#EAB030]'
-                        : 'bg-white text-[#263A70] border-[#E5E2D9] hover:bg-[#FFF9EC]',
+                        ? 'bg-[#FFC64B] text-[#263A70] border-[#EAB030] dark:bg-[#F6B93B] dark:text-[#141A2B] dark:border-[#F6B93B]'
+                        : 'bg-white dark:bg-[#141A2B] text-[#263A70] dark:text-[#F3EFE4] border-[#E5E2D9] dark:border-[#3A466D] hover:bg-[#FFF9EC] dark:hover:bg-[#232B45]',
                     ].join(' ')}
                   >
                     {anim.label}
@@ -592,10 +592,10 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
       {/* 3. Isolated Expression Matrix (standing-idle pose fixed) */}
       <Card surface="white" padding="md" className="sm:p-6 space-y-5">
         <div className="space-y-1">
-          <h2 className="font-heading text-lg font-semibold text-[#263A70]">
+          <h2 className="font-heading text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             3. Expressions Reference (Neutral Standing Pose)
           </h2>
-          <p className="text-xs text-[#4B5C8A]">
+          <p className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
             Rendered in fixed standing-idle pose so facial expressions are verified independently.
           </p>
         </div>
@@ -605,14 +605,14 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
             const master = CHARACTER_MASTERS[id];
             return (
               <div key={id} className="space-y-2">
-                <h3 className="text-sm font-semibold text-[#263A70]">
+                <h3 className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                   {master.name} — {master.roleTitle}
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
                   {master.supportedExpressions.map((expr) => (
                     <div
                       key={expr}
-                      className="rounded-[12px] bg-[#FDFCF9] border border-[#E5E2D9] p-2.5 flex flex-col items-center text-center"
+                      className="rounded-[12px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 flex flex-col items-center text-center"
                     >
                       <Character
                         characterId={id}
@@ -621,7 +621,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                         animationState="none"
                         size={76}
                       />
-                      <span className="mt-1 text-xs font-medium capitalize text-[#263A70]">
+                      <span className="mt-1 text-xs font-medium capitalize text-[#263A70] dark:text-[#F3EFE4]">
                         {expr}
                       </span>
                     </div>
@@ -636,10 +636,10 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
       {/* 4. Pose Consistency Matrix (happy expression fixed) */}
       <Card surface="white" padding="md" className="sm:p-6 space-y-5">
         <div className="space-y-1">
-          <h2 className="font-heading text-lg font-semibold text-[#263A70]">
+          <h2 className="font-heading text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             4. Complete Pose Consistency Matrix (Neutral Happy Expression)
           </h2>
-          <p className="text-xs text-[#4B5C8A]">
+          <p className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
             Rendered in a fixed happy expression so the available poses can be compared consistently.
           </p>
         </div>
@@ -648,15 +648,15 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
           {ALL_POSES.map((poseObj, idx) => (
             <div
               key={poseObj.id}
-              className="rounded-[14px] bg-[#FDFCF9] border border-[#E5E2D9] p-3.5 space-y-2.5"
+              className="rounded-[14px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-[#263A70] tabular-nums">
+                <span className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4] tabular-nums">
                   {idx + 1}. {poseObj.label}
                 </span>
                 <Badge tone="neutral">{poseObj.id}</Badge>
               </div>
-              <div className="grid grid-cols-3 gap-2 items-end justify-items-center bg-white rounded-[12px] border border-[#E5E2D9] py-3 px-2">
+              <div className="grid grid-cols-3 gap-2 items-end justify-items-center bg-white dark:bg-[#1B2238] rounded-[12px] border border-[#E5E2D9] dark:border-[#2E3859] py-3 px-2">
                 {CHARACTER_IDS.map((charId) => (
                   <div key={charId} className="flex flex-col items-center">
                     <Character
@@ -666,7 +666,7 @@ export const CharacterReferenceSheet: React.FC<CharacterReferenceSheetProps> = (
                       animationState="none"
                       size={78}
                     />
-                    <span className="text-[11px] font-medium text-[#4B5C8A] mt-1">
+                    <span className="text-[11px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE] mt-1">
                       {CHARACTER_MASTERS[charId].name}
                     </span>
                   </div>

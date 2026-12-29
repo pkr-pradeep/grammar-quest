@@ -23,6 +23,9 @@ export interface PartOfSpeechEntry {
   /** Accessible >= 4.5:1 colour against #FFFFFF */
   color: string;
   tint: string;
+  darkTint: string;
+  /** Accessible >= 4.5:1 colour against dark surface (#111626 / darkTint) */
+  darkHighlight: string;
   job: string;
   sentence: string;
   key: string;
@@ -47,6 +50,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Noun',
     color: '#2F5FC9',
     tint: '#E3ECFC',
+    darkTint: '#192647',
+    darkHighlight: '#93C5FD',
     job: 'Names a person, place, thing or idea.',
     sentence: 'The parrot sat on a branch.',
     key: 'parrot',
@@ -55,6 +60,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Pronoun',
     color: '#B82D62',
     tint: '#FCE4EC',
+    darkTint: '#361828',
+    darkHighlight: '#F9A8D4',
     job: 'Stands in for a noun.',
     sentence: 'She waved at Arjun.',
     key: 'She',
@@ -63,6 +70,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Verb',
     color: '#137A4B',
     tint: '#DFF5E8',
+    darkTint: '#132E23',
+    darkHighlight: '#6EE7B7',
     job: 'Shows an action or a state.',
     sentence: 'Mira reads every night.',
     key: 'reads',
@@ -71,6 +80,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Adjective',
     color: '#8A6500',
     tint: '#FFF1C9',
+    darkTint: '#332711',
+    darkHighlight: '#FCD34D',
     job: 'Describes a noun.',
     sentence: 'A clever robot helped us.',
     key: 'clever',
@@ -79,6 +90,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Adverb',
     color: '#B94D16',
     tint: '#FDE9DC',
+    darkTint: '#361E14',
+    darkHighlight: '#FDBA74',
     job: 'Tells how, when or where.',
     sentence: 'Gyan speaks softly.',
     key: 'softly',
@@ -87,6 +100,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Preposition',
     color: '#5B43C2',
     tint: '#ECE6FB',
+    darkTint: '#251D44',
+    darkHighlight: '#C4B5FD',
     job: 'Links a noun to the rest of the sentence.',
     sentence: 'The book is on the table.',
     key: 'on',
@@ -95,6 +110,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Conjunction',
     color: '#0F7F76',
     tint: '#DDF3EE',
+    darkTint: '#122E2D',
+    darkHighlight: '#5EEAD4',
     job: 'Joins words, phrases or clauses.',
     sentence: 'Tea and snacks are ready.',
     key: 'and',
@@ -103,6 +120,8 @@ export const PARTS_OF_SPEECH: PartOfSpeechEntry[] = [
     name: 'Interjection',
     color: '#C94A3A',
     tint: '#FBE3DF',
+    darkTint: '#371B1A',
+    darkHighlight: '#FCA5A5',
     job: 'Shows a sudden feeling.',
     sentence: 'Wow, that works!',
     key: 'Wow',

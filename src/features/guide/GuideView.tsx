@@ -17,6 +17,7 @@ import {
   Compass,
   List,
   MessageSquareText,
+  Moon,
   Search,
   Shuffle,
   Vibrate,
@@ -27,6 +28,7 @@ import type { StudentProgressRecord } from '../../schemas/lesson.schema';
 import { getAvailableLessons } from '../../content/curriculumCatalog';
 import { getMissionProgressDetail } from '../../storage/progressRepository';
 import { useFeedbackPreferences } from '../../hooks/useFeedbackPreferences';
+import { useTheme } from '../../hooks/useTheme';
 import { updateFeedbackPreferences } from '../../services/feedback/feedbackService';
 import {
   GroupTileIcon,
@@ -71,6 +73,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
   const searchRef = useRef<HTMLInputElement | null>(null);
   const browseRef = useRef<HTMLButtonElement | null>(null);
   const settings = useFeedbackPreferences();
+  const { isDark, toggleTheme } = useTheme();
   const availableLessons = useMemo(() => getAvailableLessons(), []);
 
   useEffect(() => {
@@ -129,11 +132,11 @@ export const GuideView: React.FC<GuideViewProps> = ({
 
   const sectionHeader = (title: string, hint?: string) => (
     <div className="flex items-baseline justify-between gap-2">
-      <h2 className="text-[16.5px] font-extrabold leading-tight text-[#1B2559]">
+      <h2 className="text-[16.5px] font-extrabold leading-tight text-[#1B2559] dark:text-[#F3EFE4]">
         {title}
       </h2>
       {hint ? (
-        <span className="text-[12px] font-bold text-[#6B6557]">{hint}</span>
+        <span className="text-[12px] font-bold text-[#6B6557] dark:text-[#B4B9CE]">{hint}</span>
       ) : null}
     </div>
   );
@@ -142,10 +145,10 @@ export const GuideView: React.FC<GuideViewProps> = ({
     <div className="gq-guide-floor space-y-4">
       {/* Header matching Home, Lessons & Progress */}
       <header>
-        <h1 className="text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em] text-[#1B2559]">
+        <h1 className="text-[26px] leading-[1.1] font-extrabold tracking-[-0.02em] text-[#1B2559] dark:text-[#F3EFE4]">
           Guide
         </h1>
-        <p className="text-[13.5px] leading-[1.35] text-[#6B6557] mt-1">
+        <p className="text-[13.5px] leading-[1.35] text-[#6B6557] dark:text-[#B4B9CE] mt-1">
           Your grammar toolkit. Look things up fast, any time.
         </p>
       </header>
@@ -168,13 +171,21 @@ export const GuideView: React.FC<GuideViewProps> = ({
                       aria-pressed={isSelected}
                       onClick={() => setSelectedPart(part)}
                       style={{
-                        backgroundColor: isSelected ? part.color : part.tint,
-                        color: isSelected ? '#FFFFFF' : '#1B2559',
+                        backgroundColor: isSelected
+                          ? part.color
+                          : isDark
+                            ? part.darkTint
+                            : part.tint,
+                        color: isSelected
+                          ? '#FFFFFF'
+                          : isDark
+                            ? '#F3EFE4'
+                            : '#1B2559',
                       }}
                       className={[
                         'relative flex min-h-[54px] items-center justify-center px-1 text-center text-[11.5px] sm:text-[12px] font-extrabold select-none cursor-pointer',
                         'transition-[transform,filter,background-color,color] duration-[120ms] ease-out active:scale-[0.97]',
-                        'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:-outline-offset-[2px] focus-visible:outline-[#1B2559]',
+                        'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:-outline-offset-[2px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                       ].join(' ')}
                     >
                       <span className="relative z-10">{part.name}</span>
@@ -187,7 +198,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
             {/* Selected Part Detail Tile */}
             <div className="pb-1.5">
               <TileGroutFloor gridClassName="grid-cols-1">
-                <div className="relative flex items-stretch bg-[#FFFDF6] overflow-hidden">
+                <div className="relative flex items-stretch bg-[#FFFDF6] dark:bg-[#1B2238] overflow-hidden">
                   <span
                     aria-hidden="true"
                     className="w-3 shrink-0 self-stretch"
@@ -202,12 +213,16 @@ export const GuideView: React.FC<GuideViewProps> = ({
                         {selectedPart.name}
                       </span>
                     </div>
-                    <p className="text-[14px] font-bold text-[#1B2559] leading-snug">
+                    <p className="text-[14px] font-bold text-[#1B2559] dark:text-[#F3EFE4] leading-snug">
                       {selectedPart.job}
                     </p>
                     <p
-                      className="rounded-[12px] border border-[#EAE2CC] px-3 py-2.5 text-[13.5px] font-medium text-[#1B2559]"
-                      style={{ backgroundColor: selectedPart.tint }}
+                      className="rounded-[12px] border border-[#EAE2CC] dark:border-[#344068] px-3 py-2.5 text-[13.5px] font-medium text-[#1B2559] dark:text-[#F3EFE4]"
+                      style={{
+                        backgroundColor: isDark
+                          ? selectedPart.darkTint
+                          : selectedPart.tint,
+                      }}
                     >
                       {selectedPart.sentence
                         .split(selectedPart.key)
@@ -216,10 +231,14 @@ export const GuideView: React.FC<GuideViewProps> = ({
                             {piece}
                             {i < arr.length - 1 ? (
                               <strong
-                                className="rounded-[4px] border-b-2 bg-white px-1 font-extrabold"
+                                className="rounded-[4px] border-b-2 bg-white dark:bg-[#111626] px-1 font-extrabold"
                                 style={{
-                                  color: selectedPart.color,
-                                  borderColor: selectedPart.color,
+                                  color: isDark
+                                    ? selectedPart.darkHighlight
+                                    : selectedPart.color,
+                                  borderColor: isDark
+                                    ? selectedPart.darkHighlight
+                                    : selectedPart.color,
                                 }}
                               >
                                 {selectedPart.key}
@@ -246,9 +265,9 @@ export const GuideView: React.FC<GuideViewProps> = ({
                 return (
                   <div
                     key={rule.tag}
-                    className="w-[264px] shrink-0 snap-start rounded-[20px] bg-[#D9CCA6] p-[3px] gq-floor-grout"
+                    className="w-[264px] shrink-0 snap-start rounded-[20px] bg-[#D9CCA6] dark:bg-[#2A3350] p-[3px] gq-floor-grout"
                   >
-                    <article className="h-full rounded-[17px] bg-[#FFFDF6] p-3.5 flex flex-col justify-between gap-2.5 relative overflow-hidden">
+                    <article className="h-full rounded-[17px] bg-[#FFFDF6] dark:bg-[#1B2238] p-3.5 flex flex-col justify-between gap-2.5 relative overflow-hidden">
                       <div className="space-y-2">
                         <span
                           className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold tracking-[0.06em] uppercase"
@@ -259,10 +278,10 @@ export const GuideView: React.FC<GuideViewProps> = ({
                         >
                           {rule.tag}
                         </span>
-                        <p className="text-[14.5px] font-extrabold text-[#1B2559] leading-[1.3]">
+                        <p className="text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] leading-[1.3]">
                           {rule.rule}
                         </p>
-                        <p className="rounded-[12px] bg-[#FFF4D6] border border-[#F2E0B0] px-2.5 py-2 text-[13px] font-medium text-[#1B2559]">
+                        <p className="rounded-[12px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F2E0B0] dark:border-[#6E5322] px-2.5 py-2 text-[13px] font-medium text-[#1B2559] dark:text-[#F3EFE4]">
                           {rule.example}
                         </p>
                       </div>
@@ -270,7 +289,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onStartLesson(rule.lessonId)}
-                        className="min-h-[44px] -mb-1.5 inline-flex items-center text-left text-[12px] font-bold text-[#4B5C8A] hover:text-[#1B2559] underline cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                        className="min-h-[44px] -mb-1.5 inline-flex items-center text-left text-[12px] font-bold text-[#4B5C8A] dark:text-[#B4B9CE] hover:text-[#1B2559] dark:hover:text-[#F3EFE4] underline cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                       >
                         From: {lessonTitle}
                       </button>
@@ -294,7 +313,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                 Search glossary terms
               </label>
               <Search
-                className="w-[18px] h-[18px] text-[#6B6557] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-[18px] h-[18px] text-[#6B6557] dark:text-[#9CA3BD] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -304,14 +323,14 @@ export const GuideView: React.FC<GuideViewProps> = ({
                 value={glossaryQuery}
                 onChange={(e) => setGlossaryQuery(e.target.value)}
                 placeholder="Look up a term, e.g. clause"
-                className="w-full h-[46px] pl-10 pr-10 rounded-[16px] bg-white border-[1.5px] border-[#E4DCC6] text-[14.5px] font-medium text-[#1B2559] placeholder:text-[#6B6557] focus:outline-none focus:border-[#1B2559] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] [&::-webkit-search-cancel-button]:appearance-none"
+                className="w-full h-[46px] pl-10 pr-10 rounded-[16px] bg-white dark:bg-[#1B2238] border-[1.5px] border-[#E4DCC6] dark:border-[#333E63] text-[14.5px] font-medium text-[#1B2559] dark:text-[#F3EFE4] placeholder:text-[#6B6557] dark:placeholder:text-[#9CA3BD] focus:outline-none focus:border-[#1B2559] dark:focus:border-[#FFC64B] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B] [&::-webkit-search-cancel-button]:appearance-none"
               />
               {query.length > 0 ? (
                 <button
                   type="button"
                   onClick={() => setGlossaryQuery('')}
                   aria-label="Clear glossary search"
-                  className="absolute right-0.5 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded-[14px] text-[#6B6557] hover:text-[#1B2559] cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded-[14px] text-[#6B6557] dark:text-[#9CA3BD] hover:text-[#1B2559] dark:hover:text-[#F3EFE4] cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -334,7 +353,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                               type="button"
                               role="listitem"
                               onClick={() => loadTerm(item)}
-                              className="w-full min-h-[60px] bg-[#FFFDF6] hover:bg-[#FFF8E6] pr-3 flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559]"
+                              className="w-full min-h-[60px] bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] pr-3 flex items-center justify-between gap-2.5 text-left transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                             >
                               <span className="flex items-stretch min-w-0 flex-1">
                                 <span
@@ -351,16 +370,16 @@ export const GuideView: React.FC<GuideViewProps> = ({
                                   />
                                 </span>
                                 <span className="min-w-0 flex-1 py-2.5 pl-3">
-                                  <strong className="block text-[14.5px] font-extrabold text-[#1B2559]">
+                                  <strong className="block text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                                     {item.term}
                                   </strong>
-                                  <span className="block truncate text-[12px] font-medium text-[#6B6557]">
+                                  <span className="block truncate text-[12px] font-medium text-[#6B6557] dark:text-[#B4B9CE]">
                                     {item.definition}
                                   </span>
                                 </span>
                               </span>
                               <ChevronRight
-                                className="w-4 h-4 text-[#6B6557] shrink-0"
+                                className="w-4 h-4 text-[#6B6557] dark:text-[#9CA3BD] shrink-0"
                                 aria-hidden="true"
                               />
                             </button>
@@ -375,14 +394,14 @@ export const GuideView: React.FC<GuideViewProps> = ({
                           setGlossaryLetter('All');
                           setIsGlossaryOpen(true);
                         }}
-                        className="min-h-[44px] px-1 text-[13.5px] font-extrabold text-[#1B2559] underline cursor-pointer"
+                        className="min-h-[44px] px-1 text-[13.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] underline cursor-pointer"
                       >
                         See all {matches.length} matches in A → Z
                       </button>
                     ) : null}
                   </>
                 ) : (
-                  <p className="rounded-[18px] border-[1.5px] border-dashed border-[#D6CBAE] bg-[#FFFDF6] p-4 text-[13.5px] font-medium text-[#6B6557]">
+                  <p className="rounded-[18px] border-[1.5px] border-dashed border-[#D6CBAE] dark:border-[#3D4A70] bg-[#FFFDF6] dark:bg-[#1B2238] p-4 text-[13.5px] font-medium text-[#6B6557] dark:text-[#B4B9CE]">
                     No term matches “{glossaryQuery}”. Try a shorter word, or browse A → Z.
                   </p>
                 )}
@@ -431,7 +450,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                         </p>
                       </div>
 
-                      <p className="relative z-10 rounded-[12px] bg-white px-3 py-2 text-[13px] font-semibold text-[#1B2559]">
+                      <p className="relative z-10 rounded-[12px] bg-white dark:bg-[#1B2238] px-3 py-2 text-[13px] font-semibold text-[#1B2559] dark:text-[#F3EFE4]">
                         {term.example}
                       </p>
 
@@ -451,7 +470,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
 
                 {startedIds.size > 0 ? (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-extrabold tracking-[0.06em] text-[#6B6557] uppercase">
+                    <p className="text-[11px] font-extrabold tracking-[0.06em] text-[#6B6557] dark:text-[#B4B9CE] uppercase">
                       FROM YOUR LESSONS
                     </p>
                     <div className="flex gap-2 overflow-x-auto pb-1">
@@ -466,10 +485,10 @@ export const GuideView: React.FC<GuideViewProps> = ({
                             onClick={() => loadTerm(item)}
                             className={[
                               'min-h-[40px] shrink-0 rounded-full border-[1.5px] px-3.5 text-[12.5px] font-extrabold transition-colors cursor-pointer',
-                              'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                              'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                               isActive
                                 ? 'border-[#5B43C2] bg-[#5B43C2] text-white'
-                                : 'border-[#E4DCC6] bg-[#FFFDF6] text-[#1B2559] hover:bg-[#FFF8E6]',
+                                : 'border-[#E4DCC6] dark:border-[#333E63] bg-[#FFFDF6] dark:bg-[#1B2238] text-[#1B2559] dark:text-[#E5E2D9] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47]',
                             ].join(' ')}
                           >
                             {item.term}
@@ -487,7 +506,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                     setGlossaryLetter('All');
                     setIsGlossaryOpen(true);
                   }}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-[#D9CCA6] bg-[#FFFDF6] hover:bg-[#FFF8E6] text-[14.5px] font-extrabold text-[#1B2559] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-[#D9CCA6] dark:border-[#3A466D] bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                 >
                   <List className="w-4 h-4" aria-hidden="true" />
                   <span>Browse A → Z</span>
@@ -498,7 +517,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
 
           {/* 4. Help & Settings inside Grout Stack */}
           <section aria-label="Help & settings" className="space-y-2">
-            <h2 className="text-[16.5px] font-extrabold leading-tight text-[#1B2559]">
+            <h2 className="text-[16.5px] font-extrabold leading-tight text-[#1B2559] dark:text-[#F3EFE4]">
               Help &amp; settings
             </h2>
 
@@ -509,7 +528,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                     type="button"
                     onClick={onStartTour}
                     data-tour="replay-tour-btn"
-                    className="flex min-h-[56px] w-full items-center justify-between gap-2.5 bg-[#FFFDF6] hover:bg-[#FFF8E6] pr-3.5 text-left transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559]"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-2.5 bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] pr-3.5 text-left transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                   >
                     <span className="flex items-stretch min-w-0 flex-1">
                       <span
@@ -518,12 +537,12 @@ export const GuideView: React.FC<GuideViewProps> = ({
                       >
                         <Compass className="w-[18px] h-[18px]" strokeWidth={2.2} />
                       </span>
-                      <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559]">
+                      <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                         App tour with Śukaji
                       </span>
                     </span>
                     <ChevronRight
-                      className="w-4 h-4 text-[#6B6557] shrink-0"
+                      className="w-4 h-4 text-[#6B6557] dark:text-[#9CA3BD] shrink-0"
                       aria-hidden="true"
                     />
                   </button>
@@ -532,7 +551,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsFeedbackOpen(true)}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-2.5 bg-[#FFFDF6] hover:bg-[#FFF8E6] pr-3.5 text-left transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559]"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-2.5 bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] pr-3.5 text-left transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                 >
                   <span className="flex items-stretch min-w-0 flex-1">
                     <span
@@ -544,15 +563,53 @@ export const GuideView: React.FC<GuideViewProps> = ({
                         strokeWidth={2.2}
                       />
                     </span>
-                    <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559]">
+                    <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                       Send feedback
                     </span>
                   </span>
                   <ChevronRight
-                    className="w-4 h-4 text-[#6B6557] shrink-0"
+                    className="w-4 h-4 text-[#6B6557] dark:text-[#9CA3BD] shrink-0"
                     aria-hidden="true"
                   />
                 </button>
+
+                <label className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-2.5 bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] pr-3.5 transition-colors">
+                  <span className="flex items-stretch min-w-0 flex-1">
+                    <span
+                      aria-hidden="true"
+                      className="w-11 shrink-0 self-stretch flex items-center justify-center bg-[#1B2559] dark:bg-[#2B3D75] text-[#F6B93B]"
+                    >
+                      <Moon className="w-[18px] h-[18px]" strokeWidth={2.2} />
+                    </span>
+                    <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
+                      Dark mode
+                    </span>
+                  </span>
+
+                  <span
+                    className={[
+                      'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-[3px] transition-colors duration-200',
+                      isDark ? 'bg-[#0F7F76]' : 'bg-[#B9B9B9] dark:bg-[#3A466D]',
+                    ].join(' ')}
+                  >
+                    <input
+                      role="switch"
+                      aria-label="Dark mode"
+                      aria-checked={isDark}
+                      type="checkbox"
+                      checked={isDark}
+                      onChange={toggleTheme}
+                      className="peer sr-only"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={[
+                        'h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-transform duration-200',
+                        isDark ? 'translate-x-5' : 'translate-x-0',
+                      ].join(' ')}
+                    />
+                  </span>
+                </label>
 
                 {(['soundEnabled', 'hapticsEnabled'] as const).map((key) => {
                   const isSound = key === 'soundEnabled';
@@ -561,7 +618,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                   return (
                     <label
                       key={key}
-                      className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-2.5 bg-[#FFFDF6] hover:bg-[#FFF8E6] pr-3.5 transition-colors"
+                      className="flex min-h-[56px] w-full cursor-pointer items-center justify-between gap-2.5 bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] pr-3.5 transition-colors"
                     >
                       <span className="flex items-stretch min-w-0 flex-1">
                         <span
@@ -577,7 +634,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                             <Vibrate className="w-[18px] h-[18px]" strokeWidth={2.2} />
                           )}
                         </span>
-                        <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559]">
+                        <span className="flex items-center pl-3.5 text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                           {label}
                         </span>
                       </span>
@@ -585,7 +642,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
                       <span
                         className={[
                           'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-[3px] transition-colors duration-200',
-                          checked ? 'bg-[#0F7F76]' : 'bg-[#B9B9B9]',
+                          checked ? 'bg-[#0F7F76]' : 'bg-[#B9B9B9] dark:bg-[#3A466D]',
                         ].join(' ')}
                       >
                         <input
@@ -627,7 +684,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
         closeOnBackdropClick={true}
         closeOnEscape={true}
         returnFocusRef={browseRef}
-        dialogClassName="gq-floor-sheet w-full max-w-[520px] max-h-[82dvh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] bg-[#FFFDF6] shadow-[0_-12px_32px_rgba(27,37,89,0.22)]"
+        dialogClassName="gq-floor-sheet w-full max-w-[520px] max-h-[82dvh] flex flex-col overflow-hidden rounded-t-[24px] sm:rounded-[24px] bg-[#FFFDF6] dark:bg-[#1B2238] dark:border dark:border-[#3A466D] shadow-[0_-12px_32px_rgba(27,37,89,0.22)] dark:shadow-[0_-12px_36px_rgba(0,0,0,0.5)]"
       >
         <div
           className="px-4 sm:px-5 pt-3 pb-3.5 shrink-0"
@@ -663,7 +720,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
         <div
           role="tablist"
           aria-label="Filter glossary by letter"
-          className="px-4 sm:px-5 py-2.5 flex gap-1 overflow-x-auto border-b border-[#E5E2D9] bg-[#FBF6EA] shrink-0"
+          className="px-4 sm:px-5 py-2.5 flex gap-1 overflow-x-auto border-b border-[#E5E2D9] dark:border-[#2E3859] bg-[#FBF6EA] dark:bg-[#141A2B] shrink-0"
         >
           {letters.map((letter) => {
             const isSelected = glossaryLetter === letter;
@@ -676,10 +733,10 @@ export const GuideView: React.FC<GuideViewProps> = ({
                 onClick={() => setGlossaryLetter(letter)}
                 className={[
                   'min-h-[44px] min-w-[44px] rounded-full px-2.5 text-[12px] font-extrabold transition-colors cursor-pointer shrink-0',
-                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                  'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                   isSelected
-                    ? 'bg-[#1B2559] text-white'
-                    : 'bg-white border border-[#E4DCC6] text-[#1B2559] hover:bg-[#FFF8E6]',
+                    ? 'bg-[#1B2559] dark:bg-[#F6B93B] text-white dark:text-[#1B2559]'
+                    : 'bg-white dark:bg-[#1B2238] border border-[#E4DCC6] dark:border-[#333E63] text-[#1B2559] dark:text-[#E5E2D9] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47]',
                 ].join(' ')}
               >
                 {letter}
@@ -694,7 +751,7 @@ export const GuideView: React.FC<GuideViewProps> = ({
               {index === 0 ||
               byLetter[index - 1].term[0].toUpperCase() !==
                 item.term[0].toUpperCase() ? (
-                <h3 className="pt-2 pb-1 text-[13px] font-extrabold text-[#5B43C2]">
+                <h3 className="pt-2 pb-1 text-[13px] font-extrabold text-[#5B43C2] dark:text-[#C4B5FD]">
                   {item.term[0].toUpperCase()}
                 </h3>
               ) : null}
@@ -704,12 +761,12 @@ export const GuideView: React.FC<GuideViewProps> = ({
                   loadTerm(item);
                   setIsGlossaryOpen(false);
                 }}
-                className="w-full min-h-[48px] border-b border-[#E5E2D9] py-2 text-left hover:bg-[#FFF8E6] px-1 rounded-[8px] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[2px] focus-visible:outline-[#1B2559]"
+                className="w-full min-h-[48px] border-b border-[#E5E2D9] dark:border-[#2E3859] py-2 text-left hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] px-1 rounded-[8px] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[2px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
               >
-                <strong className="block text-[14.5px] font-extrabold text-[#1B2559]">
+                <strong className="block text-[14.5px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                   {item.term}
                 </strong>
-                <span className="block truncate text-[12.5px] text-[#6B6557]">
+                <span className="block truncate text-[12.5px] text-[#6B6557] dark:text-[#B4B9CE]">
                   {item.definition}
                 </span>
               </button>

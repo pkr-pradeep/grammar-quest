@@ -34,6 +34,9 @@ describe('Guide Data & Contrast Palette', () => {
     for (const part of PARTS_OF_SPEECH) {
       const fillVsWhite = contrastRatio(part.color, '#FFFFFF');
       const navyVsTint = contrastRatio('#1B2559', part.tint);
+      const darkHighlightVsBg = contrastRatio(part.darkHighlight, '#111626');
+      const darkHighlightVsTint = contrastRatio(part.darkHighlight, part.darkTint);
+      const ivoryVsDarkTint = contrastRatio('#F3EFE4', part.darkTint);
       assert.ok(
         fillVsWhite >= 4.5,
         `${part.name} color ${part.color} vs #FFFFFF contrast ${fillVsWhite.toFixed(2)} is below 4.5`,
@@ -41,6 +44,18 @@ describe('Guide Data & Contrast Palette', () => {
       assert.ok(
         navyVsTint >= 4.5,
         `${part.name} tint ${part.tint} vs #1B2559 contrast ${navyVsTint.toFixed(2)} is below 4.5`,
+      );
+      assert.ok(
+        darkHighlightVsBg >= 4.5,
+        `${part.name} darkHighlight ${part.darkHighlight} vs #111626 contrast ${darkHighlightVsBg.toFixed(2)} is below 4.5`,
+      );
+      assert.ok(
+        darkHighlightVsTint >= 4.5,
+        `${part.name} darkHighlight ${part.darkHighlight} vs ${part.darkTint} contrast ${darkHighlightVsTint.toFixed(2)} is below 4.5`,
+      );
+      assert.ok(
+        ivoryVsDarkTint >= 4.5,
+        `${part.name} darkTint ${part.darkTint} vs #F3EFE4 contrast ${ivoryVsDarkTint.toFixed(2)} is below 4.5`,
       );
       assert.ok(
         part.sentence.includes(part.key),

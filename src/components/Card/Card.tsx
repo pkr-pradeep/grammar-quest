@@ -19,9 +19,9 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const SURFACE_CLASSES: Record<CardSurface, string> = {
-  white: 'bg-white border border-[#E5E2D9]',
-  cream: 'bg-[#FFF1D5] border border-[#F2DFB6]',
-  turquoise: 'bg-[#D9FAF5] border border-[#A8E8DF]',
+  white: 'bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859]',
+  cream: 'bg-[#FFF1D5] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#6E5322]',
+  turquoise: 'bg-[#D9FAF5] dark:bg-[#132C2B] border border-[#A8E8DF] dark:border-[#227C74]',
 };
 
 const PADDING_CLASSES: Record<CardPadding, string> = {

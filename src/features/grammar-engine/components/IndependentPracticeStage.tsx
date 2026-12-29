@@ -298,7 +298,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
     <div className="space-y-4">
       {/* Region C: Compact Progress Pills */}
       <AppShellSubHeader isActive={isActive}>
-        <div className="bg-white/95 backdrop-blur-md border-b border-[#E5E2D9] px-3 sm:px-6 py-2">
+        <div className="bg-white/95 dark:bg-[#1B2238]/95 backdrop-blur-md border-b border-[#E5E2D9] dark:border-[#2E3859] px-3 sm:px-6 py-2">
           <div className="max-w-[920px] mx-auto flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-1.5 flex-wrap" aria-label="Independent practice challenges">
               {items.map((item, idx) => {
@@ -313,10 +313,10 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
                     className={[
                       'inline-flex items-center gap-1 min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap',
                       isCurrent
-                        ? 'bg-[#263A70] text-white'
+                        ? 'bg-[#263A70] text-white dark:bg-[#F6B93B] dark:text-[#141A2B]'
                         : isDone
-                          ? 'bg-[#D9FAF5] text-[#263A70] border border-[#65D8CA]'
-                          : 'bg-white text-[#4B5C8A] border border-[#E5E2D9] hover:border-[#263A70]',
+                          ? 'bg-[#D9FAF5] dark:bg-[#132C2B] text-[#263A70] dark:text-[#62D6C8] border border-[#65D8CA] dark:border-[#227C74]'
+                          : 'bg-white dark:bg-[#232B45] text-[#4B5C8A] dark:text-[#B4B9CE] border border-[#E5E2D9] dark:border-[#3A466D] hover:border-[#263A70] dark:hover:border-[#F6B93B]',
                     ].join(' ')}
                   >
                     {isDone ? <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> : null}
@@ -326,7 +326,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
               })}
             </div>
 
-            <span className="text-xs font-medium text-[#4B5C8A] tabular-nums">
+            <span className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE] tabular-nums">
               {solvedIds.length} of {items.length} solved
             </span>
           </div>
@@ -334,20 +334,20 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
       </AppShellSubHeader>
 
       {/* Main Independent Practice Card */}
-      <div className="rounded-[20px] bg-white border border-[#E5E2D9] p-4 sm:p-5 space-y-4">
+      <div className="rounded-[20px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-4 sm:p-5 space-y-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#A15C00]">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#A15C00] dark:text-[#F6B93B]">
               Independent Practice · {itemIndex + 1} of {items.length}
             </span>
             <div className="flex items-center gap-2">
               {isCurrentSolved ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] bg-[#D9FAF5] border border-[#65D8CA] text-[11px] font-semibold text-[#0E5A42]">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] bg-[#D9FAF5] dark:bg-[#132C2B] border border-[#65D8CA] dark:border-[#227C74] text-[11px] font-semibold text-[#0E5A42] dark:text-[#62D6C8]">
                   <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
                   <span>Completed</span>
                 </span>
               ) : null}
-              <span className="text-[11px] font-medium text-[#4B5C8A]">
+              <span className="text-[11px] font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">
                 {currentItem.cueLevel === 'gentle'
                   ? 'Light cue'
                   : currentItem.cueLevel === 'minimal'
@@ -357,13 +357,13 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
             </div>
           </div>
 
-          <h2 className="font-heading text-base sm:text-lg font-semibold text-[#263A70]">
+          <h2 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
             {currentItem.title}
           </h2>
-          <p className="text-[15px] sm:text-base text-[#333333]">{currentItem.instruction}</p>
+          <p className="text-[15px] sm:text-base text-[#333333] dark:text-[#E5E2D9]">{currentItem.instruction}</p>
 
           {currentItem.cueText && currentItem.cueLevel !== 'none' ? (
-            <p className="text-[13px] sm:text-sm rounded-[10px] bg-[#FFF9EC] border border-[#F2DFB6] px-3 py-1.5 text-[#4B5C8A]">
+            <p className="text-[13px] sm:text-sm rounded-[10px] bg-[#FFF9EC] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#B4771E] px-3 py-1.5 text-[#4B5C8A] dark:text-[#F3EFE4]">
               {currentItem.cueText}
             </p>
           ) : null}
@@ -376,8 +376,8 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
               className={[
                 'rounded-[12px] border px-3 py-2 flex items-center gap-2 text-xs font-semibold',
                 currentPhase === 'subject'
-                  ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
-                  : 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]',
+                  ? 'bg-[#FFF4D6] dark:bg-[#2C2314] border-[#F59B19] dark:border-[#B4771E] text-[#263A70] dark:text-[#F3EFE4]'
+                  : 'bg-[#D9FAF5] dark:bg-[#132C2B] border-[#1FA89A] dark:border-[#227C74] text-[#263A70] dark:text-[#62D6C8]',
               ].join(' ')}
             >
               {currentPhase === 'subject' ? (
@@ -395,7 +395,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
             </div>
 
             {/* Interactive Word Tokens (no pre-revealed categories before solving) */}
-            <div className="rounded-[16px] bg-[#FDFCF9] border border-[#E5E2D9] p-3.5 sm:p-4">
+            <div className="rounded-[16px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 sm:p-4">
               <div className="flex flex-wrap items-center gap-2">
                 {currentItem.sentence.tokens.map((token, idx) => {
                   const isConfirmedSubject =
@@ -465,8 +465,8 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
               className={[
                 'rounded-[12px] border px-3 py-2 flex items-center gap-2 text-xs font-semibold',
                 !targetConfirmed
-                  ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
-                  : 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]',
+                  ? 'bg-[#FFF4D6] dark:bg-[#2C2314] border-[#F59B19] dark:border-[#B4771E] text-[#263A70] dark:text-[#F3EFE4]'
+                  : 'bg-[#D9FAF5] dark:bg-[#132C2B] border-[#1FA89A] dark:border-[#227C74] text-[#263A70] dark:text-[#62D6C8]',
               ].join(' ')}
             >
               <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -479,7 +479,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
               </span>
             </div>
 
-            <div className="rounded-[16px] bg-[#FDFCF9] border border-[#E5E2D9] p-3.5 sm:p-4">
+            <div className="rounded-[16px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 sm:p-4">
               <div className="flex flex-wrap items-center gap-2">
                 {currentItem.sentence.tokens.map((token, idx) => {
                   const isTarget =
@@ -525,7 +525,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
             ) : (
               <div className="space-y-2.5">
                 {currentItem.imperativeQuestion ? (
-                  <p className="text-sm font-semibold text-[#263A70]">
+                  <p className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                     {currentItem.imperativeQuestion}
                   </p>
                 ) : null}
@@ -544,11 +544,11 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
                           currentPhase === 'done' ? 'cursor-default' : 'cursor-pointer',
                           isSelected
                             ? opt.isCorrect
-                              ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]'
-                              : 'bg-[#FEE8E7] border-[#F36F68] text-[#263A70]'
+                              ? 'bg-[#D9FAF5] dark:bg-[#132C2B] border-[#1FA89A] dark:border-[#227C74] text-[#263A70] dark:text-[#62D6C8]'
+                              : 'bg-[#FEE8E7] dark:bg-[#311A1D] border-[#F36F68] dark:border-[#A8484D] text-[#263A70] dark:text-[#F5897E]'
                             : currentPhase === 'done'
-                              ? 'bg-[#FDFCF9] border-[#E5E2D9] text-[#4B5C8A] opacity-70'
-                              : 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#263A70]',
+                              ? 'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#2E3859] text-[#4B5C8A] dark:text-[#8E96B0] opacity-70'
+                              : 'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#3A466D] text-[#263A70] dark:text-[#F3EFE4] hover:border-[#263A70] dark:hover:border-[#F6B93B]',
                         ].join(' ')}
                       >
                         {opt.label}
@@ -562,14 +562,14 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
         ) : (
           /* Imperative Check or Choice-Diagnose */
           <div className="space-y-3">
-            <div className="rounded-[16px] bg-[#FDFCF9] border border-[#E5E2D9] p-3.5 sm:p-4">
-              <p className="text-base sm:text-lg font-semibold text-[#263A70]">
+            <div className="rounded-[16px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 sm:p-4">
+              <p className="text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                 {currentItem.sentence.rawText}
               </p>
             </div>
 
             {currentItem.imperativeQuestion ? (
-              <p className="text-sm font-semibold text-[#263A70]">
+              <p className="text-sm font-semibold text-[#263A70] dark:text-[#F3EFE4]">
                 {currentItem.imperativeQuestion}
               </p>
             ) : null}
@@ -589,11 +589,11 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
                       currentPhase === 'done' ? 'cursor-default' : 'cursor-pointer',
                       isSelected
                         ? opt.isCorrect
-                          ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]'
-                          : 'bg-[#FEE8E7] border-[#F36F68] text-[#263A70]'
+                          ? 'bg-[#D9FAF5] dark:bg-[#132C2B] border-[#1FA89A] dark:border-[#227C74] text-[#263A70] dark:text-[#62D6C8]'
+                          : 'bg-[#FEE8E7] dark:bg-[#311A1D] border-[#F36F68] dark:border-[#A8484D] text-[#263A70] dark:text-[#F5897E]'
                         : currentPhase === 'done'
-                          ? 'bg-[#FDFCF9] border-[#E5E2D9] text-[#4B5C8A] opacity-70'
-                          : 'bg-[#FDFCF9] border-[#E5E2D9] text-[#263A70] hover:border-[#263A70]',
+                          ? 'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#2E3859] text-[#4B5C8A] dark:text-[#8E96B0] opacity-70'
+                          : 'bg-[#FDFCF9] dark:bg-[#141A2B] border-[#E5E2D9] dark:border-[#3A466D] text-[#263A70] dark:text-[#F3EFE4] hover:border-[#263A70] dark:hover:border-[#F6B93B]',
                     ].join(' ')}
                   >
                     {opt.label}
@@ -654,7 +654,7 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
       {allSolved ? (
         <div
           role="status"
-          className="rounded-[20px] bg-[#E4F6EC] border-2 border-[#8FD9AE] p-3.5 sm:p-4 flex items-center justify-between gap-3"
+          className="rounded-[20px] bg-[#E4F6EC] dark:bg-[#132C2B] border-2 border-[#8FD9AE] dark:border-[#227C74] p-3.5 sm:p-4 flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3 min-w-0">
             <SpeakerPortrait
@@ -666,10 +666,10 @@ export const IndependentPracticeStage: React.FC<IndependentPracticeStageProps> =
               animatePop={!prefersReducedMotion}
             />
             <div className="min-w-0">
-              <p className="text-[15px] font-extrabold text-[#144D2E] leading-tight">
+              <p className="text-[15px] font-extrabold text-[#144D2E] dark:text-[#62D6C8] leading-tight">
                 All {items.length} questions answered!
               </p>
-              <p className="text-xs font-semibold text-[#1E6B42]">
+              <p className="text-xs font-semibold text-[#1E6B42] dark:text-[#E5E2D9]">
                 Great work! Tap Complete Lesson below to save your progress.
               </p>
             </div>

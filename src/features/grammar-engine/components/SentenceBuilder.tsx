@@ -135,11 +135,11 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70]">
+        <h3 className="font-heading text-base sm:text-lg font-semibold text-[#263A70] dark:text-[#F3EFE4]">
           {activity.title}
         </h3>
-        <p className="text-sm text-[#333333]">{activity.instruction}</p>
-        <p className="text-xs font-medium text-[#4B5C8A]">{activity.promptContext}</p>
+        <p className="text-sm text-[#333333] dark:text-[#E5E2D9]">{activity.instruction}</p>
+        <p className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">{activity.promptContext}</p>
       </div>
 
       {activity.characterTip ? (
@@ -151,9 +151,9 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
       ) : null}
 
       {/* Sentence Assembly Tray */}
-      <div className="rounded-[16px] bg-white border-2 border-dashed border-[#CFC9BA] p-4 min-h-[76px] flex flex-wrap items-center gap-2">
+      <div className="rounded-[16px] bg-white dark:bg-[#1B2238] border-2 border-dashed border-[#CFC9BA] dark:border-[#3A466D] p-4 min-h-[76px] flex flex-wrap items-center gap-2">
         {placedIds.length === 0 ? (
-          <span className="text-xs sm:text-sm text-[#5A6478]">
+          <span className="text-xs sm:text-sm text-[#5A6478] dark:text-[#B4B9CE]">
             Tap word tiles below in order to build your sentence here…
           </span>
         ) : (
@@ -176,8 +176,8 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
 
       {/* Scrambled Tile Bank */}
       {remainingTiles.length > 0 ? (
-        <div className="rounded-[16px] bg-[#FDFCF9] border border-[#E5E2D9] p-3.5 space-y-2">
-          <p className="text-xs font-medium text-[#4B5C8A]">Available word tiles:</p>
+        <div className="rounded-[16px] bg-[#FDFCF9] dark:bg-[#141A2B] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 space-y-2">
+          <p className="text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE]">Available word tiles:</p>
           <div className="flex flex-wrap gap-2">
             {remainingTiles.map((tile) => (
               <WordTile
@@ -229,17 +229,17 @@ export const SentenceBuilder: React.FC<SentenceBuilderProps> = ({
             />
           ) : null}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div className="rounded-[12px] bg-[#FFF4D6] border border-[#F59B19] p-3">
-              <span className="text-xs font-semibold text-[#8A4B08]">
+            <div className="rounded-[12px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F59B19] dark:border-[#B4771E] p-3">
+              <span className="text-xs font-semibold text-[#8A4B08] dark:text-[#F6B93B]">
                 {activity.part1Label ?? 'Subject'}:
               </span>
-              <p className="font-semibold text-[#263A70] mt-0.5">{activity.subjectText}</p>
+              <p className="font-semibold text-[#263A70] dark:text-[#F3EFE4] mt-0.5">{activity.subjectText}</p>
             </div>
-            <div className="rounded-[12px] bg-[#D7F5EE] border border-[#1FA89B] p-3">
-              <span className="text-xs font-semibold text-[#0A5C55]">
+            <div className="rounded-[12px] bg-[#D7F5EE] dark:bg-[#132C2B] border border-[#1FA89B] dark:border-[#227C74] p-3">
+              <span className="text-xs font-semibold text-[#0A5C55] dark:text-[#62D6C8]">
                 {activity.part2Label ?? 'Predicate'}:
               </span>
-              <p className="font-semibold text-[#263A70] mt-0.5">{activity.predicateText}</p>
+              <p className="font-semibold text-[#263A70] dark:text-[#F3EFE4] mt-0.5">{activity.predicateText}</p>
             </div>
           </div>
         </div>

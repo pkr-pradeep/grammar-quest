@@ -58,7 +58,7 @@ export const FloatingGuideButton: React.FC<FloatingGuideButtonProps> = ({
           role="status"
           aria-live="polite"
           className={[
-            'pointer-events-none absolute bottom-full right-0 mb-2 px-3 py-1.5 rounded-full bg-[#1B2559] text-white text-xs font-semibold shadow-md whitespace-nowrap transition-opacity duration-300',
+            'pointer-events-none absolute bottom-full right-0 mb-2 px-3 py-1.5 rounded-full bg-[#1B2559] dark:bg-[#232E56] dark:border dark:border-[#4A5A8F] text-white dark:text-[#F3EFE4] text-xs font-semibold shadow-md whitespace-nowrap transition-opacity duration-300',
             hintFadingOut ? 'opacity-0' : 'opacity-100',
           ].join(' ')}
         >
@@ -102,7 +102,7 @@ export const FloatingGuideButton: React.FC<FloatingGuideButtonProps> = ({
             boxShadow: '0 8px 20px rgba(27, 37, 89, 0.2)',
           }}
           className={[
-            'relative w-[56px] h-[56px] min-h-[44px] min-w-[44px] rounded-full bg-white flex items-center justify-center cursor-pointer transition-transform active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#1B2559]',
+            'relative w-[56px] h-[56px] min-h-[44px] min-w-[44px] rounded-full bg-white dark:bg-[#1E2744] flex items-center justify-center cursor-pointer transition-transform active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#F3EFE4]',
             isPopping ? 'gq-guide-btn-pop' : '',
           ]
             .filter(Boolean)
@@ -134,7 +134,7 @@ export const FloatingGuideButton: React.FC<FloatingGuideButtonProps> = ({
           <span
             aria-hidden="true"
             data-tour="lesson-info-badge"
-            className="absolute -top-1 -right-1 w-[22px] h-[22px] rounded-full bg-[#FFC64B] text-[#1B2559] text-[12px] font-extrabold border-2 border-white flex items-center justify-center shadow-xs pointer-events-none"
+            className="absolute -top-1 -right-1 w-[22px] h-[22px] rounded-full bg-[#FFC64B] text-[#1B2559] text-[12px] font-extrabold border-2 border-white dark:border-[#1B2238] flex items-center justify-center shadow-xs pointer-events-none"
           >
             i
           </span>

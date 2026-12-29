@@ -219,12 +219,12 @@ export interface AppShellProps {
 
 export const AppShell: React.FC<AppShellProps> = ({
   header,
-  headerWrapperClassName = 'bg-white/95 backdrop-blur-md border-b border-[#E5E2D9]',
+  headerWrapperClassName = 'bg-white/95 dark:bg-[#161D31]/95 backdrop-blur-md border-b border-[#E5E2D9] dark:border-[#2E3859]',
   subHeader,
   children,
   footer,
   bottomNav,
-  className = 'bg-[#FDFCF9] text-[#333333]',
+  className = 'bg-[#FDFCF9] dark:bg-[#111626] text-[#333333] dark:text-[#E5E2D9]',
   scrollContainerClassName = '',
   utilityMaxWidthClassName = 'max-w-[1120px]',
   scrollContainerRef: externalScrollRef,
@@ -448,7 +448,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         {footer ? (
           <div
             className={[
-              'shrink-0 z-20 bg-white/95 backdrop-blur-md border-t border-[#E5E2D9]',
+              'shrink-0 z-20 bg-white/95 dark:bg-[#161D31]/95 backdrop-blur-md border-t border-[#E5E2D9] dark:border-[#2E3859]',
               hasBottomNav ? '' : 'pb-[env(safe-area-inset-bottom,0px)]',
             ]
               .filter(Boolean)
@@ -460,7 +460,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         <div
           ref={setFooterHost}
           className={[
-            'shrink-0 z-20 empty:hidden bg-white/95 backdrop-blur-md border-t border-[#E5E2D9]',
+            'shrink-0 z-20 empty:hidden bg-white/95 dark:bg-[#161D31]/95 backdrop-blur-md border-t border-[#E5E2D9] dark:border-[#2E3859]',
             hasBottomNav ? '' : 'pb-[env(safe-area-inset-bottom,0px)]',
             footerPortalClassName,
           ]
@@ -470,7 +470,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
         {/* F. Application Bottom Navigation (mobile only, bottom safe-area aware) */}
         {bottomNav ? (
-          <div className="md:hidden shrink-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E5E2D9] pb-[env(safe-area-inset-bottom,0px)]">
+          <div className="md:hidden shrink-0 z-30 bg-white/95 dark:bg-[#161D31]/95 backdrop-blur-md border-t border-[#E5E2D9] dark:border-[#2E3859] pb-[env(safe-area-inset-bottom,0px)]">
             {bottomNav}
           </div>
         ) : null}

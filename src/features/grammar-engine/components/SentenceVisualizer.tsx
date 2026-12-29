@@ -405,15 +405,15 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
         data-tour="learn-sentence-workspace"
         data-paginate-block
         data-paginate-name={sentence.title}
-        className="rounded-[18px] bg-white border border-[#E5E2D9] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
+        className="rounded-[18px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 sm:p-4 space-y-3 shadow-[var(--gq-shadow-card)]"
       >
         {/* Header Title */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-[15px] sm:text-base font-bold text-[#1B2559]">
+            <span className="text-[15px] sm:text-base font-bold text-[#1B2559] dark:text-[#F3EFE4]">
               {sentence.title}
             </span>
-            <span className="text-xs text-[#4B5C8A]">
+            <span className="text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
               {isGuidedLocked ? '· Guided challenge' : '· Tap any word'}
             </span>
           </div>
@@ -428,7 +428,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                 onSelectRelationship(null);
               }}
               aria-label="Reset selection"
-              className="inline-flex items-center gap-1 min-h-[32px] px-2 py-1 rounded-[9px] text-xs font-medium text-[#4B5C8A] hover:text-[#1B2559] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 min-h-[32px] px-2 py-1 rounded-[9px] text-xs font-medium text-[#4B5C8A] dark:text-[#B4B9CE] hover:text-[#1B2559] dark:hover:text-[#F3EFE4] cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -448,8 +448,8 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
               className={[
                 'inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-[12px] border text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap',
                 highlightedGroupRole === 'subject'
-                  ? 'bg-[#FFC64B] border-[#EAB030] text-[#1B2559]'
-                  : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#FFF4D6]',
+                  ? 'bg-[#FFC64B] border-[#EAB030] text-[#1B2559] dark:bg-[#B4771E] dark:border-[#F6B93B] dark:text-[#F3EFE4]'
+                  : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#FFF4D6] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#2C2314]',
               ].join(' ')}
             >
               <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -465,8 +465,8 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
               className={[
                 'inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-[12px] border text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap',
                 highlightedGroupRole === 'predicate'
-                  ? 'bg-[#8DECE0] border-[#65D8CA] text-[#1B2559]'
-                  : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#D9FAF5]',
+                  ? 'bg-[#8DECE0] border-[#65D8CA] text-[#1B2559] dark:bg-[#16504A] dark:border-[#227C74] dark:text-[#F3EFE4]'
+                  : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#D9FAF5] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#132C2B]',
               ].join(' ')}
             >
               <MessageSquare className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -480,8 +480,8 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
               className={[
                 'inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-[12px] border text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap',
                 showStructureSplit
-                  ? 'bg-[#1B2559] border-[#1B2559] text-white'
-                  : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#F5F2EA]',
+                  ? 'bg-[#1B2559] border-[#1B2559] text-white dark:bg-[#F6B93B] dark:border-[#F6B93B] dark:text-[#141A2B]'
+                  : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#F5F2EA] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#232D4B]',
               ].join(' ')}
             >
               <ListTree className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -496,8 +496,8 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                 className={[
                   'inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-[12px] border text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap',
                   showCompare
-                    ? 'bg-[#1B2559] border-[#1B2559] text-white'
-                    : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#F5F2EA]',
+                    ? 'bg-[#1B2559] border-[#1B2559] text-white dark:bg-[#F6B93B] dark:border-[#F6B93B] dark:text-[#141A2B]'
+                    : 'bg-[#FDFCF9] border-[#CFC9BA] text-[#1B2559] hover:bg-[#F5F2EA] dark:bg-[#141A2B] dark:border-[#3A466D] dark:text-[#F3EFE4] dark:hover:bg-[#232D4B]',
                 ].join(' ')}
               >
                 <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -513,8 +513,8 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             className={[
               'rounded-[12px] border px-3 py-2 text-xs font-semibold flex items-center gap-2',
               guidedPhase === 'subject'
-                ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
-                : 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]',
+                ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70] dark:bg-[#2C2314] dark:border-[#B4771E] dark:text-[#F3EFE4]'
+                : 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#F3EFE4]',
             ].join(' ')}
           >
             {guidedPhase === 'subject' ? (
@@ -698,13 +698,13 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             transition={{ duration: 0.22 }}
             className="grid grid-cols-2 gap-2 pt-0.5"
           >
-            <div className="rounded-[12px] border-2 border-dashed border-[#F59B19] bg-[#FFF9EC] px-2.5 py-2 text-center">
-              <p className="text-[11px] font-semibold text-[#A15C00]">Part 1 · Subject</p>
-              <p className="text-xs font-medium text-[#263A70]">Who / What?</p>
+            <div className="rounded-[12px] border-2 border-dashed border-[#F59B19] dark:border-[#B4771E] bg-[#FFF9EC] dark:bg-[#2C2314] px-2.5 py-2 text-center">
+              <p className="text-[11px] font-semibold text-[#A15C00] dark:text-[#F6B93B]">Part 1 · Subject</p>
+              <p className="text-xs font-medium text-[#263A70] dark:text-[#F3EFE4]">Who / What?</p>
             </div>
-            <div className="rounded-[12px] border-2 border-dashed border-[#1FA89A] bg-[#F2FCFA] px-2.5 py-2 text-center">
-              <p className="text-[11px] font-semibold text-[#137268]">Part 2 · Predicate</p>
-              <p className="text-xs font-medium text-[#263A70]">What is said?</p>
+            <div className="rounded-[12px] border-2 border-dashed border-[#1FA89A] dark:border-[#227C74] bg-[#F2FCFA] dark:bg-[#132C2B] px-2.5 py-2 text-center">
+              <p className="text-[11px] font-semibold text-[#137268] dark:text-[#62D6C8]">Part 2 · Predicate</p>
+              <p className="text-xs font-medium text-[#263A70] dark:text-[#F3EFE4]">What is said?</p>
             </div>
           </motion.div>
         ) : null}
@@ -717,7 +717,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="rounded-[14px] border border-[#E5E2D9] bg-[#FDFCF9] p-3 space-y-2.5"
+            className="rounded-[14px] border border-[#E5E2D9] dark:border-[#2E3859] bg-[#FDFCF9] dark:bg-[#141A2B] p-3 space-y-2.5"
           >
             {/* 3-Node Time Bar */}
             <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Time phase on timeline">
@@ -725,16 +725,18 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                 const isActive = timelineData.activePhase === phaseItem.id;
                 const activeClasses =
                   phaseItem.id === 'past'
-                    ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70]'
+                    ? 'bg-[#FFF4D6] border-[#F59B19] text-[#263A70] dark:bg-[#2C2314] dark:border-[#B4771E] dark:text-[#F3EFE4]'
                     : phaseItem.id === 'present'
-                      ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70]'
-                      : 'bg-[#ECE6FB] border-[#5B43C2] text-[#263A70]';
+                      ? 'bg-[#D9FAF5] border-[#1FA89A] text-[#263A70] dark:bg-[#132C2B] dark:border-[#227C74] dark:text-[#F3EFE4]'
+                      : 'bg-[#ECE6FB] border-[#5B43C2] text-[#263A70] dark:bg-[#261D42] dark:border-[#7A63D9] dark:text-[#F3EFE4]';
                 return (
                   <div
                     key={phaseItem.id}
                     className={[
                       'rounded-[10px] border-2 px-2 py-1.5 text-center transition-colors',
-                      isActive ? activeClasses : 'bg-white border-[#E5E2D9] opacity-65 text-[#4B5C8A]',
+                      isActive
+                        ? activeClasses
+                        : 'bg-white border-[#E5E2D9] opacity-65 text-[#4B5C8A] dark:bg-[#1B2238] dark:border-[#2E3859] dark:text-[#B4B9CE]',
                     ].join(' ')}
                   >
                     <p className="text-[11px] font-bold uppercase tracking-wide flex items-center justify-center gap-1">
@@ -748,20 +750,20 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             </div>
 
             {/* Active Verb & Time Marker Summary */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-white border border-[#E5E2D9] px-3 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] px-3 py-2">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4B5C8A]">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4B5C8A] dark:text-[#B4B9CE]">
                   {timelineData.timeLabel}
                 </p>
-                <p className="text-sm font-bold text-[#1B2559]">
-                  Verb: <span className="text-[#0F7F76]">{timelineData.verbPhrase}</span>{' '}
-                  <span className="text-xs font-semibold text-[#4B5C8A]">
+                <p className="text-sm font-bold text-[#1B2559] dark:text-[#F3EFE4]">
+                  Verb: <span className="text-[#0F7F76] dark:text-[#62D6C8]">{timelineData.verbPhrase}</span>{' '}
+                  <span className="text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">
                     ({timelineData.verbFormLabel})
                   </span>
                 </p>
               </div>
               {timelineData.aspectLabel ? (
-                <span className="px-2.5 py-0.5 rounded-[8px] bg-[#ECE6FB] text-[#5B43C2] text-[11px] font-bold whitespace-nowrap">
+                <span className="px-2.5 py-0.5 rounded-[8px] bg-[#ECE6FB] dark:bg-[#261D42] text-[#5B43C2] dark:text-[#B8A3F5] text-[11px] font-bold whitespace-nowrap">
                   {timelineData.aspectLabel}
                 </span>
               ) : null}
@@ -769,11 +771,11 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
 
             {timelineData.timeMarkerWords && timelineData.timeMarkerWords.length > 0 ? (
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="font-semibold text-[#4B5C8A]">Time clues:</span>
+                <span className="font-semibold text-[#4B5C8A] dark:text-[#B4B9CE]">Time clues:</span>
                 {timelineData.timeMarkerWords.map((marker) => (
                   <span
                     key={marker}
-                    className="px-2 py-0.5 rounded-[7px] bg-[#FFF4D6] border border-[#F2DFB6] font-semibold text-[#263A70]"
+                    className="px-2 py-0.5 rounded-[7px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F2DFB6] dark:border-[#6E5322] font-semibold text-[#263A70] dark:text-[#F6B93B]"
                   >
                     {marker}
                   </span>
@@ -789,7 +791,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                     type="button"
                     onClick={() => setShowContrastCard((v) => !v)}
                     aria-expanded={showContrastCard}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E2A25] hover:underline py-1 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E2A25] dark:text-[#F5897E] hover:underline py-1 cursor-pointer"
                   >
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{showContrastCard ? 'Hide common mistake' : 'See common mistake'}</span>
@@ -800,7 +802,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                     type="button"
                     onClick={() => setShowBoardModelNote((v) => !v)}
                     aria-expanded={showBoardModelNote}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B43C2] hover:underline py-1 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B43C2] dark:text-[#B8A3F5] hover:underline py-1 cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{showBoardModelNote ? 'Hide grammar note' : 'Other grammar terms'}</span>
@@ -810,21 +812,21 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             ) : null}
 
             {showContrastCard && timelineData.contrastExample ? (
-              <div className="rounded-[10px] bg-white border border-[#E5E2D9] p-2.5 space-y-1.5 text-xs">
-                <p className="text-[#9E2A25] font-semibold">
+              <div className="rounded-[10px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 space-y-1.5 text-xs">
+                <p className="text-[#9E2A25] dark:text-[#F5897E] font-semibold">
                   Avoid: <span className="line-through">{timelineData.contrastExample.incorrectText}</span>
                 </p>
-                <p className="text-[#0E5A42] font-semibold flex items-center gap-1">
+                <p className="text-[#0E5A42] dark:text-[#62D6C8] font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Correct: {timelineData.contrastExample.correctText}</span>
                 </p>
-                <p className="text-[#4B5C8A]">{timelineData.contrastExample.reason}</p>
+                <p className="text-[#4B5C8A] dark:text-[#B4B9CE]">{timelineData.contrastExample.reason}</p>
               </div>
             ) : null}
 
             {showBoardModelNote && timelineData.boardModelNote ? (
-              <div className="rounded-[10px] bg-[#ECE6FB]/60 border border-[#5B43C2]/30 p-2.5 text-xs text-[#263A70] leading-snug">
-                <strong className="font-bold text-[#5B43C2]">Grammar Terminology Note: </strong>
+              <div className="rounded-[10px] bg-[#ECE6FB]/60 dark:bg-[#261D42] border border-[#5B43C2]/30 dark:border-[#5B43C2] p-2.5 text-xs text-[#263A70] dark:text-[#E5E2D9] leading-snug">
+                <strong className="font-bold text-[#5B43C2] dark:text-[#B8A3F5]">Grammar Terminology Note: </strong>
                 {timelineData.boardModelNote}
               </div>
             ) : null}
@@ -839,35 +841,35 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
-            className="rounded-[14px] border border-[#E5E2D9] bg-[#FDFCF9] p-3 space-y-2.5"
+            className="rounded-[14px] border border-[#E5E2D9] dark:border-[#2E3859] bg-[#FDFCF9] dark:bg-[#141A2B] p-3 space-y-2.5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div className="rounded-[10px] bg-[#FFF4D6] border border-[#F59B19] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-[#A15C00]">
+              <div className="rounded-[10px] bg-[#FFF4D6] dark:bg-[#2C2314] border border-[#F59B19] dark:border-[#B4771E] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-[#A15C00] dark:text-[#F6B93B]">
                   Real Subject Head
                 </p>
-                <p className="text-sm font-bold text-[#1B2559]">{agreementData.subjectHeadText}</p>
-                <p className="text-[11px] font-medium text-[#4B5C8A]">
+                <p className="text-sm font-bold text-[#1B2559] dark:text-[#F3EFE4]">{agreementData.subjectHeadText}</p>
+                <p className="text-[11px] font-medium text-[#4B5C8A] dark:text-[#D8CFAF]">
                   {agreementData.subjectNumberPerson}
                 </p>
               </div>
-              <div className="rounded-[10px] bg-[#D9FAF5] border border-[#1FA89A] px-3 py-2">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-[#0F766E]">
+              <div className="rounded-[10px] bg-[#D9FAF5] dark:bg-[#132C2B] border border-[#1FA89A] dark:border-[#227C74] px-3 py-2">
+                <p className="text-[10px] font-bold uppercase tracking-wide text-[#0F766E] dark:text-[#62D6C8]">
                   Locked Verb
                 </p>
-                <p className="text-sm font-bold text-[#1B2559] flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#0F7F76] shrink-0" aria-hidden="true" />
+                <p className="text-sm font-bold text-[#1B2559] dark:text-[#F3EFE4] flex items-center gap-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0F7F76] dark:text-[#62D6C8] shrink-0" aria-hidden="true" />
                   <span>{agreementData.verbText}</span>
                 </p>
-                <p className="text-[11px] font-medium text-[#4B5C8A]">
+                <p className="text-[11px] font-medium text-[#4B5C8A] dark:text-[#B4DDD7]">
                   {agreementData.verbFormTag}
                 </p>
               </div>
             </div>
 
             {agreementData.interveningText ? (
-              <div className="rounded-[10px] bg-[#F5F2EA] border border-dashed border-[#CFC9BA] px-3 py-1.5 text-xs text-[#4B5C8A]">
-                <strong className="text-[#263A70]">Ignore in-between words:</strong>{' '}
+              <div className="rounded-[10px] bg-[#F5F2EA] dark:bg-[#1B2238] border border-dashed border-[#CFC9BA] dark:border-[#3A466D] px-3 py-1.5 text-xs text-[#4B5C8A] dark:text-[#B4B9CE]">
+                <strong className="text-[#263A70] dark:text-[#F3EFE4]">Ignore in-between words:</strong>{' '}
                 <span className="italic">{agreementData.interveningText}</span>
               </div>
             ) : null}
@@ -879,7 +881,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                     type="button"
                     onClick={() => setShowContrastCard((v) => !v)}
                     aria-expanded={showContrastCard}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E2A25] hover:underline py-1 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E2A25] dark:text-[#F5897E] hover:underline py-1 cursor-pointer"
                   >
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{showContrastCard ? 'Hide common trap' : 'See common trap'}</span>
@@ -889,19 +891,19 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             ) : null}
 
             {showContrastCard && agreementData.contrastIncorrectText ? (
-              <div className="rounded-[10px] bg-white border border-[#E5E2D9] p-2.5 space-y-1 text-xs">
-                <p className="text-[#9E2A25] font-semibold">
+              <div className="rounded-[10px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-2.5 space-y-1 text-xs">
+                <p className="text-[#9E2A25] dark:text-[#F5897E] font-semibold">
                   Avoid: <span className="line-through">{agreementData.contrastIncorrectText}</span>
                 </p>
                 {agreementData.contrastReason ? (
-                  <p className="text-[#4B5C8A]">{agreementData.contrastReason}</p>
+                  <p className="text-[#4B5C8A] dark:text-[#B4B9CE]">{agreementData.contrastReason}</p>
                 ) : null}
               </div>
             ) : null}
 
             {agreementData.informalUsageNote ? (
-              <div className="rounded-[10px] bg-[#ECE6FB]/60 border border-[#5B43C2]/30 p-2.5 text-xs text-[#263A70] leading-snug">
-                <strong className="font-bold text-[#5B43C2]">Exam vs Conversational Note: </strong>
+              <div className="rounded-[10px] bg-[#ECE6FB]/60 dark:bg-[#261D42] border border-[#5B43C2]/30 dark:border-[#5B43C2] p-2.5 text-xs text-[#263A70] dark:text-[#E5E2D9] leading-snug">
+                <strong className="font-bold text-[#5B43C2] dark:text-[#B8A3F5]">Exam vs Conversational Note: </strong>
                 {agreementData.informalUsageNote}
               </div>
             ) : null}
@@ -925,7 +927,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
               type="button"
               onClick={() => setLinksExpanded((prev) => !prev)}
               aria-expanded={linksExpanded}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5C8A] hover:text-[#1B2559] py-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4B5C8A] dark:text-[#B4B9CE] hover:text-[#1B2559] dark:hover:text-[#F3EFE4] py-1 cursor-pointer"
             >
               <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
@@ -954,9 +956,9 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
           aria-label="Sentence breakdown result"
           data-paginate-block
           data-paginate-name="Sentence breakdown"
-          className="rounded-[18px] bg-white border border-[#E5E2D9] p-3.5 sm:p-4 space-y-2 shadow-[var(--gq-shadow-card)]"
+          className="rounded-[18px] bg-white dark:bg-[#1B2238] border border-[#E5E2D9] dark:border-[#2E3859] p-3.5 sm:p-4 space-y-2 shadow-[var(--gq-shadow-card)]"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#4B5C8A]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#4B5C8A] dark:text-[#B4B9CE]">
             {resultCardConfig.conceptLabel}
           </p>
 
@@ -980,13 +982,16 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
               let highlightStyle: React.CSSProperties | undefined;
               if (isSubjectHighlight || isLinkFrom) {
                 highlightStyle = {
-                  backgroundColor: '#FDEBC0',
-                  borderColor: isModifierBorder ? '#E5B24A' : 'transparent',
+                  backgroundColor: 'var(--gq-token-subject-bg)',
+                  borderColor: isModifierBorder ? 'var(--gq-token-subject-border)' : 'transparent',
                 };
               } else if (isPredicateHighlight || isLinkTo) {
                 highlightStyle = {
-                  backgroundColor: '#D7F5EE',
-                  borderColor: mode === 'predicate' || isLinkTo ? '#0F7F76' : 'transparent',
+                  backgroundColor: 'var(--gq-token-predicate-bg)',
+                  borderColor:
+                    mode === 'predicate' || isLinkTo
+                      ? 'var(--gq-token-predicate-border)'
+                      : 'transparent',
                 };
               }
 
@@ -1008,8 +1013,8 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
                   className={[
                     'inline-flex items-center px-1.5 py-0.5 rounded-[7px] border text-[15px] sm:text-base transition-colors cursor-pointer',
                     isHighlightedToken
-                      ? 'font-bold text-[#1B2559] hover:brightness-95'
-                      : 'border-transparent font-medium text-[#263A70] hover:bg-[#F5F2EA]',
+                      ? 'font-bold text-[#1B2559] dark:text-[#F3EFE4] hover:brightness-95'
+                      : 'border-transparent font-medium text-[#263A70] dark:text-[#E5E2D9] hover:bg-[#F5F2EA] dark:hover:bg-[#232D4B]',
                   ].join(' ')}
                 >
                   <span>
@@ -1021,7 +1026,7 @@ export const SentenceVisualizer: React.FC<SentenceVisualizerProps> = ({
             })}
           </div>
 
-          <p className="text-[13px] sm:text-sm text-[#4B5C8A] leading-snug">
+          <p className="text-[13px] sm:text-sm text-[#4B5C8A] dark:text-[#B4B9CE] leading-snug">
             {resultCardConfig.explanation}
           </p>
         </section>

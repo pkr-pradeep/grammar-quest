@@ -152,7 +152,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         {isCompleted ? (
           <span
             className={[
-              'absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center border border-white',
+              'absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center border border-white dark:border-[#1B2238]',
               isLightTile
                 ? 'bg-[#1B2559] text-[#F6B93B]'
                 : 'bg-[#0F7F76] text-white',
@@ -172,8 +172,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           isInProgress
             ? 'bg-[#F6B93B] text-[#1B2559]'
             : isCompleted
-              ? 'bg-[#D9FAF5] text-[#0F7F76]'
-              : 'bg-white border-[1.5px] border-[#E5DEC9] text-[#1B2559]',
+              ? 'bg-[#D9FAF5] dark:bg-[#132C2B] text-[#0F7F76] dark:text-[#5EEAD4]'
+              : 'bg-white dark:bg-[#222B47] border-[1.5px] border-[#E5DEC9] dark:border-[#3E4B73] text-[#1B2559] dark:text-[#F3EFE4]',
         ].join(' ')}
       >
         {isCompleted ? (
@@ -186,10 +186,10 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
     const middleContent = (
       <div className="min-w-0 flex-1 py-3 pl-3.5 pr-2">
-        <p className="text-[15.5px] leading-[1.22] font-extrabold text-[#1B2559] line-clamp-2">
+        <p className="text-[15.5px] leading-[1.22] font-extrabold text-[#1B2559] dark:text-[#F3EFE4] line-clamp-2">
           {lesson.title}
         </p>
-        <p className="text-[12.5px] leading-[1.3] font-medium text-[#6B6557] truncate mt-0.5">
+        <p className="text-[12.5px] leading-[1.3] font-medium text-[#6B6557] dark:text-[#B4B9CE] truncate mt-0.5">
           {subtitle}
         </p>
         <div className="flex items-center gap-2 mt-1.5">
@@ -205,13 +205,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                       ? 'bg-[#0F7F76] border border-[#0F7F76]'
                       : isNext
                         ? 'bg-[#F6B93B] border border-[#E5A21F]'
-                        : 'bg-transparent border-[1.5px] border-[#C9BE9C]',
+                        : 'bg-transparent border-[1.5px] border-[#C9BE9C] dark:border-[#49567F]',
                   ].join(' ')}
                 />
               );
             })}
           </span>
-          <span className="text-[12px] leading-none font-bold text-[#1B2559] whitespace-nowrap">
+          <span className="text-[12px] leading-none font-bold text-[#1B2559] dark:text-[#E5E2D9] whitespace-nowrap">
             {nextStepLabel}
           </span>
         </div>
@@ -228,7 +228,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           key={lesson.id}
           style={animationStyle}
           className={[
-            'min-h-[84px] bg-[#FFFDF6] flex items-stretch overflow-hidden',
+            'min-h-[84px] bg-[#FFFDF6] dark:bg-[#1B2238] flex items-stretch overflow-hidden',
             !prefersReducedMotion ? 'gq-progress-row-enter' : '',
           ]
             .filter(Boolean)
@@ -238,7 +238,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             type="button"
             aria-label={`${actionVerb} ${lesson.title}`}
             onClick={() => onStartLesson(lesson.id)}
-            className="min-w-0 flex-1 min-h-[84px] pr-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#FFF8E6] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559]"
+            className="min-w-0 flex-1 min-h-[84px] pr-2.5 flex items-center justify-between gap-2 text-left hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
           >
             <div className="flex items-stretch min-w-0 flex-1">
               {leftColorStrip}
@@ -247,7 +247,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             {actionBadge}
           </button>
 
-          <div className="flex items-center pr-3 pl-1.5 border-l border-[#EFE8D5] bg-[#FFFDF6] shrink-0">
+          <div className="flex items-center pr-3 pl-1.5 border-l border-[#EFE8D5] dark:border-[#2E3859] bg-[#FFFDF6] dark:bg-[#181F33] shrink-0">
             <button
               type="button"
               onClick={() => onOpenAssessment(lesson.id)}
@@ -258,7 +258,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     ? `Resume test for ${lesson.title}`
                     : `Take test for ${lesson.title}`
               }
-              className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-[12px] border-[1.5px] border-[#E5A21F] bg-white hover:bg-[#FFF1D5] text-[#1B2559] text-[12px] font-extrabold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+              className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-[12px] border-[1.5px] border-[#E5A21F] bg-white dark:bg-[#1B2238] hover:bg-[#FFF1D5] dark:hover:bg-[#2C2314] text-[#1B2559] dark:text-[#F3EFE4] text-[12px] font-extrabold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
             >
               <ClipboardCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>
@@ -282,8 +282,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         onClick={() => onStartLesson(lesson.id)}
         style={animationStyle}
         className={[
-          'w-full min-h-[84px] bg-[#FFFDF6] hover:bg-[#FFF8E6] pr-3.5 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer',
-          'focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559]',
+          'w-full min-h-[84px] bg-[#FFFDF6] dark:bg-[#1B2238] hover:bg-[#FFF8E6] dark:hover:bg-[#222B47] pr-3.5 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer',
+          'focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
           !prefersReducedMotion ? 'gq-progress-row-enter' : '',
         ]
           .filter(Boolean)
@@ -302,10 +302,10 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
     <div className="gq-progress-floor space-y-3 sm:space-y-4">
       {/* Header matching attached sample */}
       <header>
-        <h1 className="text-[26px] leading-[1.1] font-extrabold tracking-[-0.01em] text-[#1B2559]">
+        <h1 className="text-[26px] leading-[1.1] font-extrabold tracking-[-0.01em] text-[#1B2559] dark:text-[#F3EFE4]">
           Progress
         </h1>
-        <p className="text-[13.5px] leading-[1.35] text-[#6B6557] mt-1">
+        <p className="text-[13.5px] leading-[1.35] text-[#6B6557] dark:text-[#B4B9CE] mt-1">
           Light up every tile. Saved on this device.
         </p>
       </header>
@@ -316,7 +316,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           {/* Overview + 5-Group Mini-Floor Card */}
           <section
             aria-label="Overview"
-            className="bg-[#FFFDF6] border-[1.5px] border-[#E9E1CB] rounded-[22px] px-3.5 pt-3 pb-3.5 flex flex-col gap-3"
+            className="bg-[#FFFDF6] dark:bg-[#1B2238] border-[1.5px] border-[#E9E1CB] dark:border-[#2E3859] rounded-[22px] px-3.5 pt-3 pb-3.5 flex flex-col gap-3"
           >
             <div className="flex items-center gap-3.5">
               {/* Circular SVG Progress Ring */}
@@ -333,8 +333,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     cy="32"
                     r="26"
                     fill="none"
-                    stroke="#EFE7D0"
                     strokeWidth="8"
+                    className="stroke-[#EFE7D0] dark:stroke-[#2A3350]"
                   />
                   <circle
                     cx="32"
@@ -348,17 +348,17 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     transform="rotate(-90 32 32)"
                   />
                 </svg>
-                <div className="absolute inset-0 flex items-center justify-center text-[13px] font-extrabold tabular-nums text-[#1B2559]">
+                <div className="absolute inset-0 flex items-center justify-center text-[13px] font-extrabold tabular-nums text-[#1B2559] dark:text-[#F3EFE4]">
                   {viewModel.completionPercent}%
                 </div>
               </div>
 
               <div className="flex-1 min-w-0">
-                <p className="text-[16px] font-extrabold leading-[1.25] text-[#1B2559] tabular-nums">
+                <p className="text-[16px] font-extrabold leading-[1.25] text-[#1B2559] dark:text-[#F3EFE4] tabular-nums">
                   {viewModel.completedCount} of {viewModel.totalReadyCount}{' '}
                   {viewModel.totalReadyCount === 1 ? 'lesson' : 'lessons'} completed
                 </p>
-                <p className="mt-0.5 text-[12.5px] leading-[1.35] text-[#6B6557]">
+                <p className="mt-0.5 text-[12.5px] leading-[1.35] text-[#6B6557] dark:text-[#B4B9CE]">
                   {viewModel.overviewHint}
                 </p>
               </div>
@@ -368,7 +368,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             <div
               role="group"
               aria-label="Filter by group"
-              className="rounded-[16px] overflow-hidden bg-[#D9CCA6] p-[3px] shadow-[0_0_0_1.5px_#CDBF96,0_4px_0_#CDBF96]"
+              className="rounded-[16px] overflow-hidden bg-[#D9CCA6] dark:bg-[#2A3350] p-[3px] shadow-[0_0_0_1.5px_#CDBF96,0_4px_0_#CDBF96] dark:shadow-[0_0_0_1.5px_#384468,0_4px_0_#0E1322]"
             >
               <div className="grid grid-cols-5 gap-[3px] rounded-[13px] overflow-hidden">
                 {viewModel.groupTiles.map((tile, idx) => {
@@ -383,7 +383,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   const tileStyle: React.CSSProperties = {
                     ...(tile.isLit
                       ? { backgroundColor: tile.theme.bg, color: tile.theme.text }
-                      : { backgroundColor: '#FAF4E4', color: '#1B2559' }),
+                      : undefined),
                     ...(shouldAnimateEntrance
                       ? { animationDelay: `${idx * 55}ms` }
                       : {}),
@@ -400,9 +400,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                       className={[
                         'relative flex flex-col items-center justify-between gap-1 min-h-[66px] px-1 py-2 text-center select-none cursor-pointer',
                         'transition-[transform,filter,opacity] duration-[120ms] ease-out active:scale-[0.97] active:brightness-95',
-                        'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:-outline-offset-[2px] focus-visible:outline-[#1B2559]',
+                        'focus-visible:z-20 focus-visible:outline-[3px] focus-visible:-outline-offset-[2px] focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
+                        !tile.isLit ? 'bg-[#FAF4E4] dark:bg-[#1F2740] text-[#1B2559] dark:text-[#E5E2D9]' : '',
                         isSelected
-                          ? 'ring-[2.5px] ring-inset ring-[#1B2559]'
+                          ? tile.isLit && !isLightTile
+                            ? 'ring-[2.5px] ring-inset ring-white'
+                            : 'ring-[2.5px] ring-inset ring-[#1B2559] dark:ring-[#F6B93B]'
                           : isAnyFilterActive
                             ? 'opacity-45'
                             : 'opacity-100',
@@ -448,7 +451,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                             ? isLightTile
                               ? 'bg-[#1B2559]/25'
                               : 'bg-white/30'
-                            : 'bg-[#E5DDC5]',
+                            : 'bg-[#E5DDC5] dark:bg-[#323E63]',
                         ].join(' ')}
                       >
                         <span
@@ -458,7 +461,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                               ? isLightTile
                                 ? 'bg-[#1B2559]'
                                 : 'bg-white'
-                              : 'bg-[#1B2559]',
+                              : 'bg-[#1B2559] dark:bg-[#F6B93B]',
                           ].join(' ')}
                           style={{ width: `${fillPercent}%` }}
                         />
@@ -474,7 +477,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           {viewModel.heroEntry ? (
             <section
               aria-labelledby="progress-hero-title"
-              className="relative overflow-hidden rounded-[22px] bg-[#1B2559] px-4 py-3.5 text-white space-y-2.5"
+              className="relative overflow-hidden rounded-[22px] bg-[#1B2559] dark:bg-[#1E2B64] dark:ring-1 dark:ring-[#3D4E8E] px-4 py-3.5 text-white space-y-2.5"
             >
               <TileCornerPattern isLightBg={false} strokeOpacity={0.11} />
               <TileInnerFrame isLightBg={false} />
@@ -603,13 +606,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         <div className="lg:col-span-7 space-y-2.5">
           {viewModel.selectedGroup ? (
             <div className="flex items-center justify-between gap-2 px-0.5">
-              <p className="text-[12.5px] font-bold text-[#1B2559] truncate">
+              <p className="text-[12.5px] font-bold text-[#1B2559] dark:text-[#F3EFE4] truncate">
                 Filtered: {viewModel.selectedGroup.group.title}
               </p>
               <button
                 type="button"
                 onClick={() => setGroupFilter('all')}
-                className="min-h-[44px] -my-2 px-2.5 rounded-[10px] text-[12.5px] font-extrabold text-[#9C4F08] hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                className="min-h-[44px] -my-2 px-2.5 rounded-[10px] text-[12.5px] font-extrabold text-[#9C4F08] dark:text-[#FFC64B] hover:underline whitespace-nowrap cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
               >
                 Show all groups
               </button>
@@ -619,7 +622,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
           <div
             role="tablist"
             aria-label="Lesson status"
-            className="grid grid-cols-3 gap-1 rounded-[16px] bg-[#F1E9D2] p-1"
+            className="grid grid-cols-3 gap-1 rounded-[16px] bg-[#F1E9D2] dark:bg-[#192036] p-1"
           >
             {STATUS_TABS.map(({ id, label }) => {
               const isSelected = progressTab === id;
@@ -639,16 +642,16 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   }}
                   className={[
                     'min-h-[46px] px-1.5 py-1 rounded-[12px] flex flex-col items-center justify-center text-center transition-colors cursor-pointer min-w-0',
-                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]',
+                    'focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]',
                     isSelected
-                      ? 'bg-[#1B2559] text-white'
-                      : 'bg-transparent text-[#1B2559] hover:bg-[#E7DEC7]/60',
+                      ? 'bg-[#1B2559] dark:bg-[#28345C] dark:border dark:border-[#3E4B73] text-white'
+                      : 'bg-transparent text-[#1B2559] dark:text-[#E5E2D9] hover:bg-[#E7DEC7]/60 dark:hover:bg-[#232C4A]',
                   ].join(' ')}
                 >
                   <span
                     className={[
                       'text-[16px] leading-[1.1] font-extrabold tabular-nums',
-                      isSelected ? 'text-[#F6B93B]' : 'text-[#1B2559]',
+                      isSelected ? 'text-[#F6B93B]' : 'text-[#1B2559] dark:text-[#F3EFE4]',
                     ].join(' ')}
                   >
                     {count}
@@ -656,7 +659,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   <span
                     className={[
                       'text-[11px] leading-tight font-bold whitespace-nowrap mt-0.5',
-                      isSelected ? 'text-white' : 'text-[#5D574B]',
+                      isSelected ? 'text-white' : 'text-[#5D574B] dark:text-[#B4B9CE]',
                     ].join(' ')}
                   >
                     {label}
@@ -679,14 +682,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 </TileGroutFloor>
               </div>
             ) : (
-              <div className="rounded-[18px] border-[1.5px] border-dashed border-[#D6CBAE] bg-[#FFFDF6] px-4 py-6 text-center space-y-2">
+              <div className="rounded-[18px] border-[1.5px] border-dashed border-[#D6CBAE] dark:border-[#3D4A70] bg-[#FFFDF6] dark:bg-[#1B2238] px-4 py-6 text-center space-y-2">
                 <span
                   aria-hidden="true"
-                  className="mx-auto w-11 h-11 rounded-full bg-[#D9FAF5] text-[#0F7F76] flex items-center justify-center"
+                  className="mx-auto w-11 h-11 rounded-full bg-[#D9FAF5] dark:bg-[#132C2B] text-[#0F7F76] dark:text-[#5EEAD4] flex items-center justify-center"
                 >
                   <Check className="w-5 h-5" strokeWidth={2.7} />
                 </span>
-                <p className="text-[15px] font-extrabold text-[#1B2559]">
+                <p className="text-[15px] font-extrabold text-[#1B2559] dark:text-[#F3EFE4]">
                   No{' '}
                   {progressTab === 'completed'
                     ? 'completed'
@@ -696,7 +699,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   lessons
                   {viewModel.selectedGroup ? ' in this group' : ' yet'}
                 </p>
-                <p className="text-[13px] text-[#6B6557] max-w-[300px] mx-auto">
+                <p className="text-[13px] text-[#6B6557] dark:text-[#B4B9CE] max-w-[300px] mx-auto">
                   {progressTab === 'completed'
                     ? 'Finish Learn, Guided and Practice in a lesson and it will light up here.'
                     : progressTab === 'in-progress'
@@ -708,7 +711,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setGroupFilter('all')}
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#1B2559] text-white text-[13px] font-extrabold cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
+                      className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-full bg-[#1B2559] dark:bg-[#FFC64B] text-white dark:text-[#1B2559] text-[13px] font-extrabold cursor-pointer focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] dark:focus-visible:outline-[#FFC64B]"
                     >
                       Show all groups
                     </button>
@@ -718,8 +721,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             )}
           </section>
 
-          <p className="flex items-center justify-center gap-1.5 py-1 text-center text-[12px] text-[#6B6557]">
-            <ShieldCheck className="w-4 h-4 text-[#0F7F76] shrink-0" aria-hidden="true" />
+          <p className="flex items-center justify-center gap-1.5 py-1 text-center text-[12px] text-[#6B6557] dark:text-[#B4B9CE]">
+            <ShieldCheck className="w-4 h-4 text-[#0F7F76] dark:text-[#5EEAD4] shrink-0" aria-hidden="true" />
             <span>Progress stays on this device. No account needed.</span>
           </p>
         </div>
