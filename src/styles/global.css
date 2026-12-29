@@ -1188,7 +1188,7 @@ a {
 }
 
 /* ============================================================================
- * LESSONS, HOME & PROGRESS SCREENS — TILED FLOOR LAYOUT & MOTION
+ * LESSONS, HOME, GUIDE & PROGRESS SCREENS — TILED FLOOR LAYOUT & MOTION
  * ============================================================================ */
 .gq-lessons-floor,
 .gq-lessons-floor h1,
@@ -1198,6 +1198,10 @@ a {
 .gq-home-floor h1,
 .gq-home-floor h2,
 .gq-home-floor h3,
+.gq-guide-floor,
+.gq-guide-floor h1,
+.gq-guide-floor h2,
+.gq-guide-floor h3,
 .gq-progress-floor,
 .gq-progress-floor h1,
 .gq-progress-floor h2,

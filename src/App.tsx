@@ -480,6 +480,7 @@ export default function App() {
                 'flex-1 w-full max-w-[1120px] mx-auto pb-8 md:pb-12',
                 (activeSection === 'home' ||
                   activeSection === 'missions' ||
+                  activeSection === 'guide' ||
                   activeSection === 'progress') &&
                 !previewMission
                   ? 'px-3.5 sm:px-6 pt-3 sm:pt-6'
