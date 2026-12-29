@@ -13,14 +13,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
-  BookOpen,
-  BarChart3,
-  ClipboardCheck,
   Clock,
-  MessageSquareText,
   PlayCircle,
-  ShieldCheck,
-  Check,
   Search,
   Shuffle,
   List,
@@ -38,17 +32,15 @@ import {
   resolveUnifiedLessonStatus,
   type UnifiedLessonStatus,
 } from '../../content/curriculumCatalog';
-import { getLessonForMission } from '../../content/lessons/lessonRegistry';
 import { getMissionProgressDetail } from '../../storage/progressRepository';
 import {
   Badge,
   Button,
   Card,
-  Character,
   MissionIllustration,
-  Progress,
 } from '../../components';
 import { TopicExplorer } from '../missions/TopicExplorer';
+import { ProgressView } from '../progress/ProgressView';
 import { FeedbackPreferences } from '../preferences/FeedbackPreferences';
 import { FeedbackFormModal } from './FeedbackFormModal';
 import { useFeedbackPreferences } from '../../hooks/useFeedbackPreferences';
@@ -168,6 +160,7 @@ interface FoundationSectionViewProps {
   onSelectPreview: (mission: PlaceholderMissionSummary) => void;
   onStartLesson: (missionId: string) => void;
   onOpenAssessment?: (missionId: string) => void;
+  onOpenLessons?: () => void;
   onBackHome: () => void;
   onStartTour?: () => void;
 }
@@ -181,6 +174,7 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
   onSelectPreview,
   onStartLesson,
   onOpenAssessment,
+  onOpenLessons,
   onBackHome,
   onStartTour,
 }) => {
@@ -194,12 +188,7 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
   const browseButtonRef = React.useRef<HTMLButtonElement>(null);
   const glossaryCloseRef = React.useRef<HTMLButtonElement>(null);
   const settings = useFeedbackPreferences();
-  const [progressTab, setProgressTab] = React.useState<UnifiedLessonStatus>('in-progress');
-  const progressListRef = React.useRef<HTMLDivElement>(null);
   const availableLessons = getAvailableLessons();
-  const completedCount = availableLessons.filter(
-    (lesson) => resolveUnifiedLessonStatus(progress, lesson.id) === 'completed',
-  ).length;
 
   return (
     <motion.div
@@ -208,7 +197,7 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       className="space-y-4"
     >
-      {!(section === 'missions' && !previewMission) ? (
+      {!((section === 'missions' || section === 'progress') && !previewMission) ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Button
             variant="ghost"
@@ -359,28 +348,15 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
       ) : null}
 
       {/* My Progress Page */}
-      {section === 'progress' && !previewMission ? (() => {
-        const states = availableLessons.map((lesson) => ({ lesson, status: resolveUnifiedLessonStatus(progress, lesson.id), detail: getMissionProgressDetail(progress, lesson.id) }));
-        const counts = { 'in-progress': states.filter((x) => x.status === 'in-progress').length, 'not-started': states.filter((x) => x.status === 'not-started').length, completed: states.filter((x) => x.status === 'completed').length };
-        const done = counts.completed;
-        const inProgress = states.filter((x) => x.status === 'in-progress');
-        const notStarted = states.filter((x) => x.status === 'not-started');
-        const hero = inProgress[0] ?? notStarted[0];
-        const selected = states.filter((x) => x.status === progressTab);
-        const tab = (status: UnifiedLessonStatus, label: string) => <button key={status} role="tab" aria-selected={progressTab === status} onClick={() => { setProgressTab(status); progressListRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }} className={`min-h-11 flex-1 rounded-xl px-1 py-1 transition-colors ${progressTab === status ? 'bg-white shadow-sm' : ''}`}><span className="block text-[15px] font-extrabold text-[#1B2559]">{counts[status]}</span><span className="block text-xs font-bold text-[#6B6557]">{label}</span></button>;
-        return <div className="space-y-3 text-[#1B2559]">
-          <header><h1 className="text-[26px] font-extrabold leading-tight">Progress</h1><p className="text-[13.5px] text-[#6B6557]">Your lessons, saved on this device</p></header>
-          <section className="flex items-center gap-4 rounded-[20px] border-[1.5px] border-[#E9E1CB] bg-[#FFFDF6] p-3.5" aria-label="Overall progress">
-            <div className="relative grid h-16 w-16 shrink-0 place-items-center"><svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90"><circle cx="32" cy="32" r="26" fill="none" stroke="#EFE7D0" strokeWidth="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#F6B93B" strokeWidth="7" strokeLinecap="round" strokeDasharray={`${2*Math.PI*26}`} strokeDashoffset={`${2*Math.PI*26*(1-done/Math.max(1,availableLessons.length))}`}/></svg><span className="text-[15px] font-extrabold">{done}/{availableLessons.length}</span></div><div><p className="text-base font-extrabold">{done} of {availableLessons.length} lessons completed</p><p className="text-[13px] text-[#6B6557]">{done === 0 ? `${inProgress.length} in progress. Finish Practice to complete a lesson.` : `${inProgress.length} in progress, ${notStarted.length} not started.`}</p></div>
-          </section>
-          {hero ? <section className="animate-[progressFade_.4s_ease-out] rounded-[22px] bg-[#1B2559] px-4 py-3.5 text-white"><p className="text-[11px] font-extrabold tracking-[.08em] text-[#F6B93B]">CONTINUE WHERE YOU LEFT OFF</p><h2 className="mt-1 text-lg font-extrabold">{hero.lesson.title}</h2><p className="text-[12.5px] text-white/75">{hero.lesson.categoryTitle} Â· {hero.lesson.estimatedMinutes ?? 0} min</p><div className="mt-2 flex items-center justify-between gap-2"><span className="text-xs">{hero.status === 'in-progress' ? 'Learn is next' : 'Not started'}</span><button onClick={() => onStartLesson(hero.lesson.id)} className="min-h-11 rounded-full bg-[#F6B93B] px-5 text-[15px] font-extrabold text-[#1B2559] motion-safe:animate-pulse">{hero.status === 'in-progress' ? 'Continue' : 'Start'}</button></div></section> : null}
-          <div role="tablist" aria-label="Lesson status" className="flex gap-1 rounded-2xl bg-[#F1E9D2] p-1">{tab('in-progress','In progress')}{tab('not-started','Not started')}{tab('completed','Completed')}</div>
-          <section ref={progressListRef} role="region" aria-label={`${progressTab} lessons`} className="space-y-2 scroll-mt-2">
-            {selected.length ? selected.map(({lesson,status,detail}, index) => { const stageDone=[detail.teachingStagesCompleted,detail.guidedPracticeCompleted,detail.independentPracticeCompleted]; const next=stageDone.findIndex((x)=>!x); const stageLabel=status==='completed'?'Completed':status==='not-started'?'Not started':`${['Learn','Guided','Practice'][Math.max(0,next)]} is next`; const aria=getPrimaryActionText(status); return <button key={lesson.id} aria-label={`${aria} ${lesson.title}`} onClick={()=>onStartLesson(lesson.id)} style={{animationDelay:`${index*50}ms`}} className="flex min-h-[76px] w-full items-center gap-2 rounded-[18px] border-[1.5px] border-[#E9E1CB] bg-[#FFFDF6] px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B2559] motion-safe:animate-[progressFade_.4s_ease-out_both]"><span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl font-bold ${status==='in-progress'?'bg-[#FCE9BE]':'bg-[#F1ECDD'}`}>{lesson.title.charAt(0)}</span><span className="min-w-0 flex-1"><span className="block line-clamp-2 text-[14.5px] font-bold">{lesson.title}</span><span className="block truncate text-xs text-[#6B6557]">{lesson.categoryTitle} Â· {lesson.estimatedMinutes ?? 0} min</span><span className="flex items-center gap-2"><span aria-hidden="true" className="flex w-[84px] gap-0.5">{stageDone.map((complete,i)=><i key={i} className={`h-1.5 flex-1 rounded-full ${complete?'bg-[#0F7F76]':status==='in-progress'&&i===next?'bg-[#F6B93B]':'bg-[#E7DFC7]'}`}/>)}</span><span className="text-[11.5px] font-bold">{stageLabel}</span></span></span><span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${status==='in-progress'?'bg-[#F6B93B]':'border border-[#E9E1CB] bg-white'}`}><PlayCircle className="h-5 w-5"/></span></button>; }) : <div className="rounded-[18px] border border-dashed border-[#E9E1CB] bg-[#FFFDF6] p-4 text-center"><span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#D9FAF5] text-[#0F7F76]"><Check/></span><p className="mt-2 text-[15px] font-extrabold">No {progressTab === 'completed' ? 'completed' : progressTab === 'in-progress' ? 'in-progress' : 'not-started'} lessons yet</p><p className="text-[13px] text-[#6B6557]">Finish Learn, Guided and Practice in a lesson and it will show up here.</p></div>}
-          </section>
-          <div className="flex items-center justify-center gap-2 py-1 text-center text-xs text-[#6B6557]"><ShieldCheck className="h-4 w-4 text-[#0F7F76]" aria-hidden="true"/>Progress stays on this device. No account needed.</div>
-        </div>;
-      })() : null}
+      {section === 'progress' && !previewMission ? (
+        <ProgressView
+          progress={progress}
+          assessmentAttemptsByMission={assessmentAttemptsByMission}
+          onStartLesson={onStartLesson}
+          onOpenAssessment={onOpenAssessment}
+          onOpenLessons={onOpenLessons}
+        />
+      ) : null}
     </motion.div>
   );
 };

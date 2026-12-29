@@ -446,7 +446,8 @@ export default function App() {
             'text-[#333333]',
             (activeSection === 'home' ||
               activeSection === 'missions' ||
-              activeSection === 'guide') &&
+              activeSection === 'guide' ||
+              activeSection === 'progress') &&
             !previewMission
               ? 'bg-[#FBF6EA]'
               : 'bg-[#FDFCF9]',
@@ -477,7 +478,10 @@ export default function App() {
             <main
               className={[
                 'flex-1 w-full max-w-[1120px] mx-auto pb-8 md:pb-12',
-                (activeSection === 'home' || activeSection === 'missions') && !previewMission
+                (activeSection === 'home' ||
+                  activeSection === 'missions' ||
+                  activeSection === 'progress') &&
+                !previewMission
                   ? 'px-3.5 sm:px-6 pt-3 sm:pt-6'
                   : 'px-3.5 sm:px-6 pt-4 sm:pt-7',
               ].join(' ')}
@@ -519,6 +523,7 @@ export default function App() {
                   onSelectPreview={(mission) => setPreviewMission(mission)}
                   onStartLesson={(missionId) => handleStartLesson(missionId)}
                   onOpenAssessment={(missionId) => handleStartLesson(missionId, 'assess')}
+                  onOpenLessons={() => handleNavigate('missions')}
                   onBackHome={() => handleNavigate('home')}
                   onStartTour={handleStartTour}
                 />
