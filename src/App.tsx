@@ -8,6 +8,7 @@ import { MotionConfig } from 'motion/react';
 import { AlertCircle } from 'lucide-react';
 import type {
   AppSection,
+  ClassLevel,
   PlaceholderMissionSummary,
   StudentProgressRecord,
 } from './schemas/lesson.schema';
@@ -21,6 +22,7 @@ import {
   markPracticeCompleted,
   markTeachingCompleted,
   saveIndependentSolvedIds,
+  saveSelectedClass,
   saveWordLabActivityStars,
   saveWordLabSolvedIds,
 } from './storage/progressRepository';
@@ -310,6 +312,12 @@ export default function App() {
     setActiveSection('missions');
   };
 
+  const handleSelectClass = async (classLevel: ClassLevel) => {
+    const result = await saveSelectedClass(classLevel);
+    setProgress(result.progress);
+    setStorageWarning(result.storageAvailable ? null : result.storageMessage ?? null);
+  };
+
   const handleRecordMissionStarted = async (lesson: GrammarLessonDefinition) => {
     const result = await markMissionStarted(lesson.missionId);
     setProgress(result.progress);
@@ -495,6 +503,8 @@ export default function App() {
               ) : activeSection === 'home' ? (
                 <Dashboard
                   progress={progress}
+                  assessmentAttemptsByMission={assessmentAttemptsByMission}
+                  onSelectClass={(classLevel) => void handleSelectClass(classLevel)}
                   onStartLesson={(missionId) => handleStartLesson(missionId)}
                   onPreviewMission={handlePreviewMission}
                   onOpenMissions={() => handleNavigate('missions')}

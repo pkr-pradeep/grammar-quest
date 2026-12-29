@@ -1,0 +1,756 @@
+{
+  "lessonId": "c9-lesson-non-finite-verbs",
+  "missionId": "c9-mission-18",
+  "classLevel": 9,
+  "moduleId": "cat-verbs-agreement",
+  "moduleTitle": "Verbs, Time & Agreement",
+  "missionTitle": "Non-Finite Verb Forms",
+  "topic": "Finite vs Non-Finite Contrast, To-Infinitives, Bare Infinitives, Gerunds & Participles",
+  "estimatedMinutes": 9,
+  "situationBrief": {
+    "title": "Decoding the Unchanging Verb Forms in the Eco-Garden",
+    "description": "Learn why Finite verbs bend for Subject Number and Tense, while Non-Finite forms (to-Infinitive, Bare Infinitive, Gerund, and Participle) stay frozen in any sentence.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Why Didn't 'To Sketch' Change?",
+    "settingLabel": "School Sketching Lawn",
+    "previewSectionTitle": "Finite vs Frozen Non-Finite Strips",
+    "cardPreviewLabel": "Spot the frozen non-finite form",
+    "scatteredFragments": [
+      "Mira likes to sketch neem leaves.",
+      "They liked to sketch neem leaves.",
+      "Sketching leaves sharpens observation.",
+      "Coach Sharma made us warm up."
+    ],
+    "beats": [
+      {
+        "id": "nf-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Tests swapping 'Mira' with 'They' on the board",
+        "dialogue": "Look, Arjun! When I change 'Mira' to 'They' and 'today' to 'yesterday', 'likes' changes to 'like' and 'liked'—yet 'to sketch' never moves at all!"
+      },
+      {
+        "id": "nf-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Notices '-ing' acting as both Subject and Adjective",
+        "dialogue": "And look at '-ing' words too! In 'Sketching calms the mind', it works like a Noun, whereas in 'sparkling water', it describes a noun like an Adjective!",
+        "cardPreviewText": "'likes/liked' changes (Finite); 'to sketch' stays frozen (Non-Finite)!"
+      },
+      {
+        "id": "nf-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Introduces Infinitives, Gerunds, and Participles",
+        "dialogue": "Brilliant spot! Verbs locked to Subject and Tense are Finite Verbs. Verbs stripped of tense—Infinitives, Gerunds, and Participles—are Non-Finite forms working as nouns or modifiers!"
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Separate Finite verbs (which change for Subject Number/Person and Tense) from Non-Finite verbs inside any clause.",
+      "Use To-Infinitives ('to + V1') vs Bare Infinitives (plain 'V1' after modals and 'make / let / see / hear / watch' in active voice) cleanly.",
+      "Distinguish Gerunds (V1+ing functioning as a Noun, including after prepositions like 'look forward to' and 'fond of') from Present/Past Participles (V1+ing / V3 functioning as modifiers)."
+    ],
+    "knowledgeOutcome": "Write clear sports logs, eco-garden notes, and astronomy instructions free from dangling participles or bare-infinitive errors."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od10-ch4-nonfinite",
+      "sourceTextbookId": "odisha-learn-practise-10",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - X",
+      "chapter": "Chapter 4: Non-Finite Verb Forms",
+      "bookPages": "31-38",
+      "pdfPages": "37-44",
+      "provenance": "textbook-derived",
+      "note": "Contrasts Finite agreement with Non-finite 'to+v', bare 'φ+v', '-ing', and '-ed/-en' participle patterns."
+    },
+    {
+      "id": "src-pseb9-ch8-nonfinites",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board (PSEB)",
+      "bookTitle": "A Practice Book of ENGLISH GRAMMAR & COMPOSITION (GRAMMAR IN USE) for Class IX",
+      "chapter": "Chapter 8: Non-Finites",
+      "bookPages": "88-93",
+      "pdfPages": "94-99",
+      "provenance": "textbook-derived",
+      "note": "Teaches Infinitives (with and without 'to'), Gerunds, and Participles with practice exercises."
+    },
+    {
+      "id": "src-assam-ch10-nonfinite",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Chapter 10: Special Verbs (Finite vs Non-Finite)",
+      "bookPages": "148-151",
+      "pdfPages": "157-160",
+      "provenance": "textbook-derived",
+      "note": "Defines finite vs non-finite verb forms and introduces participial transformations."
+    },
+    {
+      "id": "src-nf-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Freeze-Test, Gerund-vs-Participle & Bare-Infinitive Bridge",
+      "chapter": "Non-Finite Verb Forms",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Provides the Subject/Tense Freeze Test, Preposition 'to' + Gerund check, and Active ('made us clean') vs Passive ('were made to clean') rule."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "adjective-noun",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "nf-s1-finite-contrast",
+      "title": "Starter Sentence · Finite vs Non-Finite (To-Infinitive)",
+      "rawText": "Mira wants to build a wooden sundial today.",
+      "contextTag": "Science Craft",
+      "note": "'wants' agrees with singular 'Mira' in Present Tense (Finite), whereas 'to build' stays identical for 'they', 'we', or 'wanted yesterday' (Non-Finite).",
+      "tokens": [
+        { "id": "nf1-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Builder.", "grammaticalRoleExplanation": "Singular Subject governing 'wants'." },
+        { "id": "nf1-t2", "text": "wants", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Desires.", "grammaticalRoleExplanation": "Takes '-s' for 'Mira' and changes to 'wanted' in Past Tense." },
+        { "id": "nf1-t3", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Infinitive Marker", "meaningInSentence": "Marks infinitive.", "grammaticalRoleExplanation": "Part of non-finite 'to build'." },
+        { "id": "nf1-t4", "text": "build", "category": "verb", "groupRole": "predicate", "roleLabel": "To-Infinitive (V1)", "meaningInSentence": "Construct.", "grammaticalRoleExplanation": "Frozen Non-Finite verb—never 'to builds' or 'to built'." },
+        { "id": "nf1-t5", "text": "a", "category": "determiner", "groupRole": "predicate", "roleLabel": "Article", "meaningInSentence": "One.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "nf1-t6", "text": "wooden", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Made of wood.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "nf1-t7", "text": "sundial", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Solar clock.", "grammaticalRoleExplanation": "Object of 'to build'." },
+        { "id": "nf1-t8", "text": "today", "category": "adverb", "groupRole": "predicate", "roleLabel": "Time Adverb", "meaningInSentence": "Today.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nf1-subj", "role": "subject", "label": "Subject", "tokenIds": ["nf1-t1"], "questionPrompt": "Who wants?", "plainExplanation": "'Mira'.", "textbookRule": "A Finite verb bends to match the Subject's Number and Person.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch4-nonfinite"] },
+        { "id": "nf1-pred", "role": "predicate", "label": "Finite + Infinitive Predicate", "tokenIds": ["nf1-t2", "nf1-t3", "nf1-t4", "nf1-t5", "nf1-t6", "nf1-t7", "nf1-t8"], "questionPrompt": "Which verb never bends?", "plainExplanation": "'to build' stays frozen when Subject or Tense shifts.", "textbookRule": "Non-finite verbs are NOT bound by Person, Number, or Tense (Odisha X p. 31).", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch4-nonfinite", "src-pseb9-ch8-nonfinites"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "wants to build a wooden sundial today.", "predicateHeadWord": "wants", "patternNote": "Finite Verb ('wants') bends for Subject & Tense; Non-Finite ('to build') stays frozen." }
+    },
+    {
+      "id": "nf-s2-bare-infinitive",
+      "title": "Starter Sentence · Bare Infinitive (No 'to')",
+      "rawText": "Our coach let Arjun test the stopwatch first.",
+      "contextTag": "Track Practice",
+      "note": "Verbs like 'let', 'make', 'see', and 'hear' (in active voice) take a Bare Infinitive ('test') WITHOUT 'to'.",
+      "tokens": [
+        { "id": "nf2-t1", "text": "Our", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Our.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "nf2-t2", "text": "coach", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Trainer.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "nf2-t3", "text": "let", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Allowed (Past).", "grammaticalRoleExplanation": "Causative/permission verb taking bare infinitive in active voice." },
+        { "id": "nf2-t4", "text": "Arjun", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Object performing 'test'." },
+        { "id": "nf2-t5", "text": "test", "category": "verb", "groupRole": "predicate", "roleLabel": "Bare Infinitive (V1)", "meaningInSentence": "Try out.", "grammaticalRoleExplanation": "Bare infinitive—NEVER write '*let Arjun to test'." },
+        { "id": "nf2-t6", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "nf2-t7", "text": "stopwatch", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Timer.", "grammaticalRoleExplanation": "Object." },
+        { "id": "nf2-t8", "text": "first", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "First.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nf2-subj", "role": "subject", "label": "Subject", "tokenIds": ["nf2-t1", "nf2-t2"], "questionPrompt": "Who allowed?", "plainExplanation": "'Our coach'.", "textbookRule": "Bare infinitives drop 'to'.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch8-nonfinites"] },
+        { "id": "nf2-pred", "role": "predicate", "label": "Verb + Bare Infinitive", "tokenIds": ["nf2-t3", "nf2-t4", "nf2-t5", "nf2-t6", "nf2-t7", "nf2-t8"], "questionPrompt": "Why is there no 'to' before 'test'?", "plainExplanation": "'let' and active 'make' drop 'to' before V1.", "textbookRule": "Use bare V1 after 'let', active 'make', 'bid', 'help', 'see', 'hear', and modals.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch8-nonfinites", "src-od10-ch4-nonfinite"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Our coach", "subjectHeadWord": "coach", "predicateText": "let Arjun test the stopwatch first.", "predicateHeadWord": "let", "patternNote": "Bare Infinitive Rule: 'let / make + Object + V1' (no 'to')." }
+    },
+    {
+      "id": "nf-s3-gerund",
+      "title": "Starter Sentence · Gerund (Verb Acting as Noun)",
+      "rawText": "Cycling every morning strengthens school athletes.",
+      "contextTag": "Healthy Habits",
+      "note": "'Cycling' ends in '-ing' yet fills the Noun Subject slot before Finite verb 'strengthens' ('[Something] strengthens school athletes').",
+      "tokens": [
+        { "id": "nf3-t1", "text": "Cycling", "category": "verb", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Gerund Subject (V1+ing)", "meaningInSentence": "The activity of riding a bicycle.", "grammaticalRoleExplanation": "Verbal Noun filling the singular Subject slot ('takes singular -s verb')." },
+        { "id": "nf3-t2", "text": "every", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Each.", "grammaticalRoleExplanation": "Determiner modifying 'morning' inside Subject phrase." },
+        { "id": "nf3-t3", "text": "morning", "category": "noun", "groupRole": "subject", "roleLabel": "Time Noun", "meaningInSentence": "Morning.", "grammaticalRoleExplanation": "Completes Subject phrase." },
+        { "id": "nf3-t4", "text": "strengthens", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Singular Verb", "meaningInSentence": "Makes stronger.", "grammaticalRoleExplanation": "Gerund Subject is singular, so 'strengthens' takes '-s'." },
+        { "id": "nf3-t5", "text": "school", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "School.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "nf3-t6", "text": "athletes", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Sports students.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nf3-subj", "role": "subject", "label": "Gerund Subject", "tokenIds": ["nf3-t1", "nf3-t2", "nf3-t3"], "questionPrompt": "What strengthens school athletes?", "plainExplanation": "'Cycling every morning' acts as a singular Noun Subject.", "textbookRule": "A Gerund (V1+ing functioning as a Noun) acts as Subject, Object, or Object of a Preposition.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch8-nonfinites"] },
+        { "id": "nf3-pred", "role": "predicate", "label": "Predicate", "tokenIds": ["nf3-t4", "nf3-t5", "nf3-t6"], "questionPrompt": "Notice the '-s' on 'strengthens'!", "plainExplanation": "Gerund subjects take singular verbs.", "textbookRule": "Singular agreement follows gerund subjects.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch8-nonfinites"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Cycling every morning", "subjectHeadWord": "Cycling", "predicateText": "strengthens school athletes.", "predicateHeadWord": "strengthens", "patternNote": "Gerund = V1+ing performing a Noun job (Subject, Object, or Preposition Object)." }
+    },
+    {
+      "id": "nf-s4-participle",
+      "title": "Starter Sentence · Participles as Adjectives (Active -ing vs Passive -en)",
+      "rawText": "Mira fixed the cracked compass and watched the spinning needle.",
+      "contextTag": "Workshop Desk",
+      "note": "Past Participle 'cracked' shows a completed/passive state on 'compass', while Present Participle 'spinning' shows an ongoing active quality on 'needle'.",
+      "tokens": [
+        { "id": "nf4-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "nf4-t2", "text": "fixed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Past Verb", "meaningInSentence": "Repaired.", "grammaticalRoleExplanation": "Finite verb." },
+        { "id": "nf4-t3", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "nf4-t4", "text": "cracked", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Participle (-ed/V3)", "meaningInSentence": "Already damaged.", "grammaticalRoleExplanation": "Non-finite Past Participle acting as an Adjective before 'compass'." },
+        { "id": "nf4-t5", "text": "compass", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Compass.", "grammaticalRoleExplanation": "Object modified by 'cracked'." },
+        { "id": "nf4-t6", "text": "and", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Conjunction", "meaningInSentence": "Joins predicates.", "grammaticalRoleExplanation": "Conjunction." },
+        { "id": "nf4-t7", "text": "watched", "category": "verb", "groupRole": "predicate", "roleLabel": "Finite Past Verb", "meaningInSentence": "Observed.", "grammaticalRoleExplanation": "Second finite verb." },
+        { "id": "nf4-t8", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "nf4-t9", "text": "spinning", "category": "verb", "groupRole": "predicate", "roleLabel": "Present Participle (-ing)", "meaningInSentence": "Currently turning.", "grammaticalRoleExplanation": "Non-finite Present Participle acting as an Adjective before 'needle'." },
+        { "id": "nf4-t10", "text": "needle", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Magnet needle.", "grammaticalRoleExplanation": "Object modified by 'spinning'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nf4-subj", "role": "subject", "label": "Subject", "tokenIds": ["nf4-t1"], "questionPrompt": "Who acted?", "plainExplanation": "'Mira'.", "textbookRule": "Participles are verbal adjectives modifying nouns.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch4-nonfinite", "src-pseb9-ch8-nonfinites"] },
+        { "id": "nf4-pred", "role": "predicate", "label": "Finite Verbs & Participles", "tokenIds": ["nf4-t2", "nf4-t3", "nf4-t4", "nf4-t5", "nf4-t6", "nf4-t7", "nf4-t8", "nf4-t9", "nf4-t10"], "questionPrompt": "How do 'cracked' and 'spinning' behave?", "plainExplanation": "'cracked' describes 'compass' (completed state); 'spinning' describes 'needle' (ongoing action).", "textbookRule": "Present Participle = active/ongoing modifier (-ing); Past Participle = passive/completed modifier (V3).", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch8-nonfinites"] }
+      ],
+      "relationships": [
+        { "id": "nf4-r1", "type": "adjective-noun", "label": "Participle describes noun", "fromTokenIds": ["nf4-t9"], "toTokenIds": ["nf4-t10"], "explanation": "'spinning' modifies 'needle' like an adjective.", "activeInLesson": true }
+      ],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "fixed the cracked compass and watched the spinning needle.", "predicateHeadWord": "fixed", "patternNote": "Participles work as Adjectives: Present (-ing = active/causing) vs Past (V3 = passive/completed)." }
+    },
+    {
+      "id": "nf-s5-prep-gerund",
+      "title": "Starter Sentence · Preposition 'to' + Gerund",
+      "rawText": "The eco-club is looking forward to planting bamboo saplings.",
+      "contextTag": "Eco Club",
+      "note": "Here 'to' belongs to the phrase 'look forward to' as a PREPOSITION—not an infinitive marker—so it takes Gerund 'planting'!",
+      "tokens": [
+        { "id": "nf5-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "nf5-t2", "text": "eco-club", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Club.", "grammaticalRoleExplanation": "Singular Subject." },
+        { "id": "nf5-t3", "text": "is", "category": "verb", "groupRole": "predicate", "roleLabel": "Auxiliary", "meaningInSentence": "Present Progressive.", "grammaticalRoleExplanation": "Finite auxiliary." },
+        { "id": "nf5-t4", "text": "looking", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Anticipating.", "grammaticalRoleExplanation": "Part of 'looking forward to'." },
+        { "id": "nf5-t5", "text": "forward", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb Particle", "meaningInSentence": "Ahead.", "grammaticalRoleExplanation": "Adverb." },
+        { "id": "nf5-t6", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition 'to'", "meaningInSentence": "Expects noun/gerund.", "grammaticalRoleExplanation": "Test by putting a noun ('to Friday')—so a verb becomes Gerund '-ing'!" },
+        { "id": "nf5-t7", "text": "planting", "category": "verb", "groupRole": "predicate", "roleLabel": "Gerund (-ing Noun)", "meaningInSentence": "Act of planting.", "grammaticalRoleExplanation": "Preposition 'to' takes Gerund 'planting', NEVER '*to plant'." },
+        { "id": "nf5-t8", "text": "bamboo", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Bamboo.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "nf5-t9", "text": "saplings", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Young shoots.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "nf5-subj", "role": "subject", "label": "Subject", "tokenIds": ["nf5-t1", "nf5-t2"], "questionPrompt": "Who is looking forward?", "plainExplanation": "'The eco-club'.", "textbookRule": "Prepositions ALWAYS take Noun/Pronoun/Gerund objects.", "provenance": "textbook-derived", "sourceRefIds": ["src-nf-bridge", "src-pseb9-ch8-nonfinites"] },
+        { "id": "nf5-pred", "role": "predicate", "label": "Preposition + Gerund", "tokenIds": ["nf5-t3", "nf5-t4", "nf5-t5", "nf5-t6", "nf5-t7", "nf5-t8", "nf5-t9"], "questionPrompt": "Why '-ing' after 'looking forward to'?", "plainExplanation": "'to' here is a preposition (test: 'looking forward to Friday'), so use Gerund 'planting'.", "textbookRule": "Use V-ing after prepositions like 'fond of, tired of, without, before, look forward to, accustomed to'.", "provenance": "supplementary-bridge", "sourceRefIds": ["src-nf-bridge"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "The eco-club", "subjectHeadWord": "eco-club", "predicateText": "is looking forward to planting bamboo saplings.", "predicateHeadWord": "looking", "patternNote": "Preposition 'to' + Gerund ('look forward to + V-ing')." }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "nf-step-01",
+      "stepNumber": 1,
+      "type": "introduce-objective",
+      "visualMode": "plain-sentence",
+      "title": "Finite vs Non-Finite: The Freeze Test",
+      "badgeLabel": "Topic 1 · Finite vs Non-Finite",
+      "shortPrompt": "Change the Subject ('Mira -> They') or the Tense ('today -> yesterday'): whichever verb form bends is FINITE; whichever form stays frozen is NON-FINITE!",
+      "explanation": "A complete sentence needs at least one Finite verb linked to its Subject. Non-Finite verbs look like verbs, yet never change for Person, Number, or Tense.",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "nf-s1-finite-contrast",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch4-nonfinite", "src-assam-ch10-nonfinite"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 1 · Subject/Tense Freeze Test",
+        "whyItWorks": "In 'Mira WANTS to build', swapping 'Mira' -> 'They' turns 'wants' into 'want', and swapping 'today' -> 'yesterday' turns 'wants' into 'wanted'—while 'to build' never changes.",
+        "ruleSummary": "Finite Verb = shifts with Subject/Tense. Non-Finite Verb (Infinitive / Gerund / Participle) = stays frozen across all Subjects and Tenses.",
+        "keyTerms": [
+          { "term": "Infinitive", "meaning": "'to + V1' or bare 'V1'—the base non-finite form." },
+          { "term": "Gerund", "meaning": "'V1 + ing' performing a NOUN role." },
+          { "term": "Participle", "meaning": "'V1 + ing' or 'V3 (-ed/-en)' performing an ADJECTIVE / modifier role." }
+        ],
+        "segments": [
+          { "label": "Finite Verb (Bends)", "text": "wants / want / wanted", "tone": "verb", "subLabel": "Locked to Subject & Tense" },
+          { "label": "Non-Finite (Frozen)", "text": "to build", "tone": "complement", "subLabel": "Never takes -s or -ed" }
+        ]
+      }
+    },
+    {
+      "id": "nf-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "compare-dual",
+      "title": "To-Infinitive vs Bare Infinitive",
+      "badgeLabel": "Topic 2 · Infinitives",
+      "shortPrompt": "Most verbs take 'to + V1' ('decided to measure'), yet modals and active verbs like 'let, make, see, hear' drop 'to' cleanly!",
+      "explanation": "Notice one subtle flip: Active 'Coach made us RUN' uses a bare infinitive, yet Passive 'We were made TO RUN' brings 'to' back!",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "nf-s2-bare-infinitive",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites", "src-od10-ch4-nonfinite"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 2 · When to Keep vs Drop 'to'",
+        "whyItWorks": "After permission/causative/perception verbs in active voice ('let, make, hear, watch') and 'had better / would rather', English keeps bare V1 directly.",
+        "ruleSummary": "To-Infinitive after 'hope, decide, plan, ask + O'; Bare V1 after 'let, make, see, hear, had better, modals'.",
+        "segments": [
+          { "label": "To-Infinitive", "text": "Mira hopes to build a sundial.", "tone": "independent", "subLabel": "Keeps 'to'" },
+          { "label": "Bare Infinitive", "text": "Our coach let Arjun test the stopwatch.", "tone": "verb", "subLabel": "Drops 'to'" },
+          { "label": "Had Better", "text": "We had better check the battery.", "tone": "adverbial", "subLabel": "Drops 'to'" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Our coach made us to run two extra warm-up laps.",
+          "correctText": "Our coach made us run two extra warm-up laps.",
+          "whyWrong": "Active 'make' and 'let' take Bare Infinitive V1—drop 'to' after 'make us'."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Bare Infinitive Check",
+        "prompt": "Pick the natural sentence using 'let' cleanly:",
+        "options": [
+          { "id": "nf2-a", "label": "Please let Mira explain her weather chart first.", "isCorrect": true, "explanation": "Spot on! 'let + Object + V1 (explain)' drops 'to'." },
+          { "id": "nf2-b", "label": "Please let Mira to explain her weather chart first.", "isCorrect": false, "explanation": "Never place 'to' after 'let + Object'." }
+        ]
+      }
+    },
+    {
+      "id": "nf-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "Gerunds: When '-ing' Acts Like a Noun",
+      "badgeLabel": "Topic 3 · Gerunds",
+      "shortPrompt": "Swap the '-ing' word with 'it' or 'something': if the sentence stays grammatical, that '-ing' word is a GERUND!",
+      "explanation": "Gerunds sit in Noun slots: as Subject ('Cycling strengthens athletes'), as Object after verbs like 'enjoy, avoid, finish', or after Prepositions ('interested in painting').",
+      "characterId": "mira",
+      "characterExpression": "happy",
+      "sentenceId": "nf-s3-gerund",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites", "src-od10-ch4-nonfinite"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 3 · The 'Something' Test for Gerunds",
+        "whyItWorks": "Because a Gerund behaves like a singular Noun Phrase, a Gerund Subject always takes a singular Finite verb ('Cycling strengthens').",
+        "ruleSummary": "Gerund = V1+ing in a Noun role (Subject, Object of verbs like 'enjoy/avoid', or Preposition Object).",
+        "segments": [
+          { "label": "Gerund Subject", "text": "Cycling every morning", "tone": "subject", "subLabel": "Swaps with 'It'" },
+          { "label": "Singular Verb", "text": "strengthens", "tone": "verb", "subLabel": "Takes singular '-s'" },
+          { "label": "Object", "text": "school athletes.", "tone": "object", "subLabel": "Receives benefit" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Arjun enjoys observing Saturn through binoculars.",
+            "highlightBadge": "Verb + Gerund Object",
+            "stepByStep": "1) 'enjoy, finish, keep, avoid, mind' take Gerund objects ('observing'), never '*enjoys to observe'.",
+            "whyCorrect": "'observing' swaps cleanly with 'something'."
+          },
+          {
+            "level": "Medium",
+            "sentence": "She praised my / me arriving before the bell.",
+            "highlightBadge": "Gerund with Determiner",
+            "stepByStep": "1) Formal writing even uses possessive pronouns ('my arriving') before a Gerund because a Gerund acts like a Noun!",
+            "whyCorrect": "Confirms the noun-like identity of a Gerund."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nf-step-04",
+      "stepNumber": 4,
+      "type": "compare-example",
+      "visualMode": "compare-dual",
+      "title": "Participles: Present (-ing) vs Past (V3 / -ed / -en)",
+      "badgeLabel": "Topic 4 · Participles",
+      "shortPrompt": "Unlike Gerunds (nouns), Participles work like ADJECTIVES—describing a noun's ongoing action (-ing) or completed/received state (V3).",
+      "explanation": "Compare 'an exciting science quiz' (-ing: CAUSES excitement) with 'the excited students' (V3/-ed: FEEL or RECEIVE the excitement).",
+      "characterId": "gyan",
+      "characterExpression": "explaining",
+      "sentenceId": "nf-s4-participle",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites", "src-od10-ch4-nonfinite"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 4 · Active (-ing) vs Passive (V3) Participles",
+        "whyItWorks": "In 'the spinning needle', the needle itself is doing the spinning (-ing). In 'the cracked compass', the compass received a crack earlier (V3).",
+        "ruleSummary": "Present Participle (V-ing) = active/ongoing quality or cause; Past Participle (V3) = completed or passive state.",
+        "segments": [
+          { "label": "Past Participle (Completed)", "text": "the cracked compass", "tone": "complement", "subLabel": "Already damaged" },
+          { "label": "Present Participle (Ongoing)", "text": "the spinning needle", "tone": "verb", "subLabel": "Actively turning" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Opening the wooden window, a cool breeze refreshed the classroom.",
+          "correctText": "Opening the wooden window, Mira felt a cool breeze.",
+          "whyWrong": "Dangling Participle! The Subject right after the comma must be WHO opened the window ('Mira', not 'a cool breeze')."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Gerund vs Participle Check",
+        "prompt": "In 'The glowing lantern guided our eco-walk', what job does 'glowing' do?",
+        "options": [
+          { "id": "nf4-a", "label": "Present Participle acting as an Adjective describing 'lantern'", "isCorrect": true, "explanation": "Spot on! 'glowing' describes the noun 'lantern' rather than acting as a standalone noun." },
+          { "id": "nf4-b", "label": "Gerund acting as the Direct Object", "isCorrect": false, "explanation": "'lantern' is the Subject noun; 'glowing' modifies it like an adjective." }
+        ]
+      }
+    },
+    {
+      "id": "nf-step-05",
+      "stepNumber": 5,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "The Preposition 'to' vs Infinitive 'to' Trap",
+      "badgeLabel": "Topic 5 · Preposition + Gerund",
+      "shortPrompt": "Any verb placed directly after ANY preposition—even the preposition 'to' inside 'look forward to'—must be a Gerund (-ing)!",
+      "explanation": "Swap in a plain noun like 'Friday' after 'to': if 'look forward to Friday' works, then 'to' is a Preposition—so use 'planting', never '*to plant'!",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "nf-s5-prep-gerund",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-nf-bridge", "src-pseb9-ch8-nonfinites"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Look Forward To + V-ing",
+        "whyItWorks": "In 'want to plant', 'to' belongs to the verb ('want + what?'). In 'look forward to planting', 'to' is a preposition taking an object ('to + something').",
+        "ruleSummary": "After 'look forward to, be used to, fond of, without, by, before, after', use Gerund (V1+ing).",
+        "segments": [
+          { "label": "Infinitive Marker 'to'", "text": "We plan to plant saplings.", "tone": "independent", "subLabel": "Takes bare V1" },
+          { "label": "Preposition 'to'", "text": "We look forward to planting saplings.", "tone": "object", "subLabel": "Takes Gerund '-ing'" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Mira is accustomed to wake up before sunrise.",
+          "correctText": "Mira is accustomed to waking up before sunrise.",
+          "whyWrong": "In 'be accustomed to' and 'be used to', 'to' is a preposition—pair it with Gerund 'waking up'!"
+        }
+      }
+    },
+    {
+      "id": "nf-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "The Three Non-Finites at One Glance",
+      "badgeLabel": "Topic 6 · Summary Check",
+      "shortPrompt": "Spot the role first, then lock the shape: Noun (-ing / to V1), Modifier (-ing / V3), or Bare V1 after let/make/modals!",
+      "explanation": "Now you are ready to distinguish Infinitives, Gerunds, and Participles inside Guided activities and Practice.",
+      "characterId": "shuka",
+      "characterExpression": "celebrating",
+      "sentenceId": "nf-s1-finite-contrast",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch4-nonfinite", "src-pseb9-ch8-nonfinites"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 6 · Non-Finite Quick Key",
+        "whyItWorks": "Non-Finites never show Tense on their own; they lean on the main Finite verb of the clause while adding rich noun or descriptive roles.",
+        "ruleSummary": "1) Infinitive: to+V1 or bare V1. 2) Gerund: V-ing = Noun. 3) Participle: V-ing / V3 = Modifier (match Subject after opening participle!).",
+        "segments": [
+          { "label": "Infinitive", "text": "to build / let us test", "tone": "verb", "subLabel": "Base non-finite" },
+          { "label": "Gerund (Noun)", "text": "Cycling / look forward to planting", "tone": "subject", "subLabel": "Swaps with 'it'" },
+          { "label": "Participle (Adj)", "text": "spinning needle / cracked lens", "tone": "complement", "subLabel": "Describes noun" }
+        ]
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "nf-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Gerund Subject",
+      "instruction": "Tap the Gerund ('-ing' verb acting as a Noun Subject) that pairs with singular verb 'conserves'.",
+      "hint": "Ask 'WHAT conserves precious groundwater?'—tap that '-ing' verb opening the sentence.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites"],
+      "targetRole": "subject",
+      "sentence": {
+        "id": "nf-lab-a-s1",
+        "title": "Eco Note",
+        "rawText": "Mulching garden beds conserves precious rainwater easily.",
+        "contextTag": "Eco Garden",
+        "tokens": [
+          { "id": "nfa-t1", "text": "Mulching", "category": "verb", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Gerund Subject (V1+ing)", "meaningInSentence": "The act of covering soil.", "grammaticalRoleExplanation": "Gerund filling the Subject slot ('It conserves...')." },
+          { "id": "nfa-t2", "text": "garden", "category": "noun", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Garden.", "grammaticalRoleExplanation": "Modifier." },
+          { "id": "nfa-t3", "text": "beds", "category": "noun", "groupRole": "subject", "roleLabel": "Gerund Object", "meaningInSentence": "Soil beds.", "grammaticalRoleExplanation": "Noun inside gerund phrase." },
+          { "id": "nfa-t4", "text": "conserves", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Singular Verb", "meaningInSentence": "Saves.", "grammaticalRoleExplanation": "Agrees with singular Gerund 'Mulching'." },
+          { "id": "nfa-t5", "text": "precious", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Valuable.", "grammaticalRoleExplanation": "Adjective." },
+          { "id": "nfa-t6", "text": "rainwater", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Rainwater.", "grammaticalRoleExplanation": "Object." },
+          { "id": "nfa-t7", "text": "easily", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Without effort.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "nfa-g1", "role": "subject", "label": "Gerund Subject", "tokenIds": ["nfa-t1", "nfa-t2", "nfa-t3"], "questionPrompt": "Which '-ing' word leads the Subject?", "plainExplanation": "'Mulching' acts as a singular Noun.", "textbookRule": "Gerund = V-ing as Noun.", "provenance": "original-practice", "sourceRefIds": ["src-pseb9-ch8-nonfinites"] },
+          { "id": "nfa-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["nfa-t4", "nfa-t5", "nfa-t6", "nfa-t7"], "questionPrompt": "Action?", "plainExplanation": "conserves precious rainwater easily.", "textbookRule": "Singular verb matches Gerund Subject.", "provenance": "original-practice", "sourceRefIds": ["src-pseb9-ch8-nonfinites"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mulching garden beds", "subjectHeadWord": "Mulching", "predicateText": "conserves precious rainwater easily.", "predicateHeadWord": "conserves" }
+      },
+      "correctTokenIds": ["nfa-t1"],
+      "correctTitle": "Gerund Subject Found!",
+      "incorrectTitle": "Look for the '-ing' Noun",
+      "correctFeedback": "Spot on! 'Mulching' is a Gerund acting as a singular Noun Subject (matching finite verb 'conserves').",
+      "incorrectFeedback": "Tap ONLY the opening '-ing' word ('Mulching') that names the action as a noun.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "nf-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Classify Infinitive, Gerund & Participle",
+      "instruction": "Sort each bracketed Non-Finite form by its exact grammatical role.",
+      "hint": "to+V1 / bare V1 = Infinitive. V-ing acting as 'something' = Gerund. V-ing / V3 describing a noun = Participle.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch4-nonfinite", "src-pseb9-ch8-nonfinites"],
+      "promptText": "Which Non-Finite category is shown in brackets?",
+      "categories": [
+        { "id": "infinitive", "label": "Infinitive", "helperText": "to + V1 or bare V1", "tone": "future" },
+        { "id": "gerund", "label": "Gerund (Noun)", "helperText": "V-ing in noun slot", "tone": "subject" },
+        { "id": "participle", "label": "Participle (Modifier)", "helperText": "V-ing / V3 describing noun", "tone": "present" }
+      ],
+      "items": [
+        { "id": "nfb-1", "text": "Arjun hopes [to chart] Jupiter tonight.", "correctCategory": "infinitive", "explanation": "'to chart' is a to-Infinitive answering what Arjun hopes." },
+        { "id": "nfb-2", "text": "Our science teacher let us [measure] the shadow.", "correctCategory": "infinitive", "explanation": "'measure' is a Bare Infinitive following 'let + us'." },
+        { "id": "nfb-3", "text": "[Reading] every morning builds calm focus.", "correctCategory": "gerund", "explanation": "'Reading' serves as the Noun Subject ('Something builds focus')." },
+        { "id": "nfb-4", "text": "Mira enjoys [sketching] wild medicinal herbs.", "correctCategory": "gerund", "explanation": "'sketching' fills the Noun Direct Object slot of 'enjoys'." },
+        { "id": "nfb-5", "text": "Gyan tightened the [loosened] brass screw.", "correctCategory": "participle", "explanation": "'loosened' is a Past Participle describing 'screw'." },
+        { "id": "nfb-6", "text": "The [chirping] sparrows perched near the veranda.", "correctCategory": "participle", "explanation": "'chirping' is a Present Participle describing 'sparrows'." }
+      ],
+      "completeFeedback": "Superb work! You distinguished Infinitives, Gerunds, and Participles with zero guesswork.",
+      "incorrectFeedback": "Ask whether the word ends in '-ing' as a noun (Gerund), describes a noun (Participle), or stays in base V1 form (Infinitive)."
+    },
+    {
+      "id": "nf-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build a Sentence with a Gerund Subject",
+      "instruction": "Arrange the tiles so the Gerund phrase opens as Subject before singular finite verb 'improves'.",
+      "hint": "Start with Gerund Subject 'Planting native trees', followed by 'improves courtyard air.'",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites"],
+      "promptContext": "State a healthy eco-club rule using a Gerund as Subject.",
+      "tiles": [
+        { "id": "nfc-t4", "text": "improves", "groupRole": "predicate", "category": "verb" },
+        { "id": "nfc-t2", "text": "native", "groupRole": "subject", "category": "adjective" },
+        { "id": "nfc-t5", "text": "courtyard", "groupRole": "predicate", "category": "noun" },
+        { "id": "nfc-t1", "text": "Planting", "groupRole": "subject", "category": "verb" },
+        { "id": "nfc-t6", "text": "air.", "groupRole": "predicate", "category": "noun" },
+        { "id": "nfc-t3", "text": "trees", "groupRole": "subject", "category": "noun" }
+      ],
+      "correctOrderIds": ["nfc-t1", "nfc-t2", "nfc-t3", "nfc-t4", "nfc-t5", "nfc-t6"],
+      "subjectText": "Planting native trees",
+      "predicateText": "improves courtyard air.",
+      "part1Label": "Gerund Subject",
+      "part2Label": "Singular Predicate",
+      "correctTitle": "Gerund Sentence Built!",
+      "incorrectTitle": "Check Gerund Subject Order",
+      "correctFeedback": "Exact! Singular Gerund Subject 'Planting native trees' locks cleanly with singular verb 'improves'.",
+      "incorrectFeedback": "Place Subject phrase 'Planting native trees' before finite verb 'improves courtyard air.'."
+    },
+    {
+      "id": "nf-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Bare Infinitive After 'Make'",
+      "instruction": "Test each verb form after active 'made the students' to spot why only bare V1 fits!",
+      "hint": "Active causative 'make + Object' drops 'to' and tense endings completely.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch4-nonfinite", "src-pseb9-ch8-nonfinites"],
+      "beforeText": "Mrs. Nair made the students",
+      "afterText": "the thermometer twice.",
+      "originalWord": "read",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Infinitive Slot",
+      "options": [
+        { "id": "nfd-1", "word": "read", "category": "verb", "meaningEffect": "Clean Bare Infinitive V1 right after active 'made the students'!", "roleImpactNote": "Drops 'to' in active voice.", "isGrammatical": true },
+        { "id": "nfd-2", "word": "to read", "category": "verb", "meaningEffect": "Ungrammatical in active voice—'made us to read' adds forbidden 'to'!", "roleImpactNote": "'to' only returns in Passive ('were made to read').", "isGrammatical": false },
+        { "id": "nfd-3", "word": "reading", "category": "verb", "meaningEffect": "Does not work in the causative action slot after 'made us'.", "roleImpactNote": "Expects bare V1, not '-ing'.", "isGrammatical": false }
+      ],
+      "takeaway": "Active 'make / let + Object' takes a Bare Infinitive ('made them read'), whereas Passive 'be made' brings 'to' back ('were made to read')!"
+    },
+    {
+      "id": "nf-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Complete 'Look Forward To + Gerund'",
+      "instruction": "Pick the exact form needed after the preposition phrase 'looking forward to'.",
+      "hint": "Remember the Friday Test: 'looking forward to Friday' proves 'to' is a preposition taking a Gerund!",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-nf-bridge"],
+      "sentenceBeforeBlank": "Our astronomy club looks forward to",
+      "sentenceAfterBlank": "the lunar eclipse together.",
+      "missingRole": "predicate",
+      "correctTitle": "Preposition + Gerund Matched!",
+      "incorrectTitle": "Beware the 'to' Trap",
+      "options": [
+        { "id": "nfe-1", "text": "observing", "isCorrect": true, "feedback": "Spot on! Here 'to' is a preposition, so it requires Gerund 'observing'!" },
+        { "id": "nfe-2", "text": "observe", "isCorrect": false, "feedback": "Watch out! Even though 'to' precedes it, 'look forward to' ends in a preposition and requires '-ing', not V1." },
+        { "id": "nfe-3", "text": "observed", "isCorrect": false, "feedback": "Past tense 'observed' cannot follow a preposition." },
+        { "id": "nfe-4", "text": "observes", "isCorrect": false, "feedback": "Finite '-s' forms never sit after 'to'." }
+      ]
+    },
+    {
+      "id": "nf-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Fix a Dangling Participle",
+      "instruction": "Inspect why the draft opening phrase produces a funny mistake and pick the accurate fix.",
+      "hint": "Check whether 'the science hall' can actually walk through the gate!",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-nf-bridge", "src-pseb9-ch8-nonfinites"],
+      "draftBadgeLabel": "Dangling Participle",
+      "repairedBadgeLabel": "Matched Subject",
+      "brokenSentence": "Walking through the gate, the science hall looked spotless to Arjun.",
+      "repairedSentence": "Walking through the gate, Arjun noticed that the science hall looked spotless.",
+      "question": "Why must the original draft be revised?",
+      "correctTitle": "Dangling Participle Repaired!",
+      "incorrectTitle": "Check Who Is Walking",
+      "options": [
+        { "id": "nff-1", "label": "The subject after the comma must match who is 'Walking'—make 'Arjun' the main Subject.", "isCorrect": true, "feedback": "Exact! Buildings cannot walk through gates—align the opener's participle with 'Arjun'." },
+        { "id": "nff-2", "label": "Change 'Walking' to 'To walk'.", "isCorrect": false, "feedback": "'To walk' means purpose ('in order to'), which still clashes with 'the science hall' as Subject." },
+        { "id": "nff-3", "label": "Remove the comma after 'gate'.", "isCorrect": false, "feedback": "Dropping the comma leaves the dangling subject mismatch unchanged." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "nf-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Finite vs Non-Finite Recognition",
+      "instruction": "First tap the Finite verb ('hopes'), then explain why 'to win' is Non-Finite.",
+      "sentence": {
+        "id": "nf-p1",
+        "title": "Relay Match",
+        "rawText": "Mira hopes to win the morning relay cleanly.",
+        "contextTag": "Sports Day",
+        "tokens": [
+          { "id": "nfp1-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Runner.", "grammaticalRoleExplanation": "Singular Subject." },
+          { "id": "nfp1-t2", "text": "hopes", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Finite Verb", "meaningInSentence": "Wishes.", "grammaticalRoleExplanation": "Bends for singular 'Mira' and Present Tense." },
+          { "id": "nfp1-t3", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Infinitive Marker", "meaningInSentence": "Infinitive link.", "grammaticalRoleExplanation": "Marks infinitive." },
+          { "id": "nfp1-t4", "text": "win", "category": "verb", "groupRole": "predicate", "roleLabel": "To-Infinitive (Non-Finite)", "meaningInSentence": "Succeed.", "grammaticalRoleExplanation": "Non-finite verb—never bends for Subject or Tense." },
+          { "id": "nfp1-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "nfp1-t6", "text": "morning", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Morning.", "grammaticalRoleExplanation": "Modifier." },
+          { "id": "nfp1-t7", "text": "relay", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Race.", "grammaticalRoleExplanation": "Object." },
+          { "id": "nfp1-t8", "text": "cleanly", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Fairly.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "nfp1-g1", "role": "subject", "label": "Subject", "tokenIds": ["nfp1-t1"], "questionPrompt": "Who hopes?", "plainExplanation": "Mira.", "textbookRule": "Singular Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch4-nonfinite"] },
+          { "id": "nfp1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["nfp1-t2", "nfp1-t3", "nfp1-t4", "nfp1-t5", "nfp1-t6", "nfp1-t7", "nfp1-t8"], "questionPrompt": "Which verb carries '-s'?", "plainExplanation": "'hopes' is Finite; 'to win' is Non-Finite.", "textbookRule": "Finite verbs bend with Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch4-nonfinite"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "hopes to win the morning relay cleanly.", "predicateHeadWord": "hopes" }
+      },
+      "subjectTokenIds": ["nfp1-t1"],
+      "predicateTokenIds": ["nfp1-t2", "nfp1-t3", "nfp1-t4", "nfp1-t5", "nfp1-t6", "nfp1-t7", "nfp1-t8"],
+      "targetTokenIds": ["nfp1-t2"],
+      "targetPrompt": "Step 1: Tap the Finite verb ('hopes') linked to 'Mira'",
+      "imperativeQuestion": "What happens to 'to win' if we change 'Mira hopes' to 'Yesterday the runners hoped'?",
+      "imperativeOptions": [
+        { "id": "nfp1-o1", "label": "'to win' stays completely unchanged because it is a Non-Finite infinitive", "isCorrect": true, "feedback": "Exact! Only Finite verbs change for Subject and Tense; Non-Finite verbs stay frozen." },
+        { "id": "nfp1-o2", "label": "'to win' changes into 'to won' in Past Tense", "isCorrect": false, "feedback": "Never add tense endings to a 'to + V1' infinitive." }
+      ],
+      "successFeedback": "Finite vs Non-Finite freeze test mastered!",
+      "hint": "Tap the verb right after 'Mira' that carries '-s'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch4-nonfinite"]
+    },
+    {
+      "id": "nf-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Passive 'Made' Reintroduces 'To'",
+      "instruction": "Notice that this sentence is PASSIVE ('The volunteers were made ___'). Choose the right infinitive.",
+      "sentence": {
+        "id": "nf-p2",
+        "title": "Lab Inspection",
+        "rawText": "The volunteers were made ___ their aprons neatly before leaving.",
+        "contextTag": "Chemistry Lab",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The volunteers", "subjectHeadWord": "volunteers", "predicateText": "were made to fold their aprons neatly before leaving.", "predicateHeadWord": "made" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which form completes Passive 'were made ___'?",
+      "imperativeOptions": [
+        { "id": "nfp2-o1", "label": "to fold", "isCorrect": true, "feedback": "Spot on! While active 'made us fold' drops 'to', Passive 'were made to fold' brings 'to' right back!" },
+        { "id": "nfp2-o2", "label": "fold", "isCorrect": false, "feedback": "Bare V1 fits active 'made us fold', whereas Passive 'were made' requires 'to fold'." },
+        { "id": "nfp2-o3", "label": "folded", "isCorrect": false, "feedback": "Use infinitive 'to fold', not another past form." }
+      ],
+      "successFeedback": "Nice catch on the Passive 'be made to V1' rule!",
+      "hint": "Check if the verb is Active ('made us fold') or Passive ('were made ___ fold').",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch4-nonfinite", "src-nf-bridge"]
+    },
+    {
+      "id": "nf-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Active (-ing) vs Passive (-ed) Participle Meaning",
+      "instruction": "Pick the participle that describes HOW THE STUDENTS FELT after a brilliant star show.",
+      "sentence": {
+        "id": "nf-p3",
+        "title": "Planetarium Visit",
+        "rawText": "Every ___ student cheered when the night dome lit up.",
+        "contextTag": "Planetarium",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Every fascinated student", "subjectHeadWord": "student", "predicateText": "cheered when the night dome lit up.", "predicateHeadWord": "cheered" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which participle fits before 'student'?",
+      "imperativeOptions": [
+        { "id": "nfp3-o1", "label": "fascinated", "isCorrect": true, "feedback": "Correct! Past Participle 'fascinated' describes how the students felt (the dome was 'fascinating', and the students felt 'fascinated')." },
+        { "id": "nfp3-o2", "label": "fascinating", "isCorrect": false, "feedback": "'fascinating' describes what CAUSES the feeling (like 'a fascinating show'), not how a person feels inside." }
+      ],
+      "successFeedback": "Exact control over '-ed' vs '-ing' participles!",
+      "hint": "Causes the feeling = '-ing'; feels the emotion = '-ed' (V3).",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites"]
+    },
+    {
+      "id": "nf-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Preposition Object Check",
+      "instruction": "Select the clean Non-Finite form following 'fond of'.",
+      "sentence": {
+        "id": "nf-p4",
+        "title": "Eco-Notes",
+        "rawText": "Both Mira and Arjun are fond of ___ rare medicinal plants.",
+        "contextTag": "Herb Garden",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Both Mira and Arjun", "subjectHeadWord": "Mira and Arjun", "predicateText": "are fond of photographing rare medicinal plants.", "predicateHeadWord": "are" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which non-finite form fits directly after preposition 'of'?",
+      "imperativeOptions": [
+        { "id": "nfp4-o1", "label": "photographing", "isCorrect": true, "feedback": "Spot on! Prepositions ('of, in, on, by, without') always take a Noun or Gerund ('photographing')." },
+        { "id": "nfp4-o2", "label": "to photograph", "isCorrect": false, "feedback": "Never place a 'to + V1' infinitive right after a preposition like 'of'." },
+        { "id": "nfp4-o3", "label": "photograph", "isCorrect": false, "feedback": "Preposition 'of' takes a '-ing' Gerund here, not bare V1." }
+      ],
+      "successFeedback": "Non-Finite Verb Forms mastered!",
+      "hint": "'of' is a preposition—what verb shape acts like a noun after prepositions?",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch8-nonfinites"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Non-Finite Verbs Decoded!",
+    "celebrationMessage": "Mira, Arjun, and Śukaji mastered every Non-Finite pattern—telling Finite verbs apart from Infinitives, Gerunds, and Participles at sight.",
+    "learnedPoints": [
+      "Finite verbs change for Subject and Tense; Non-Finite verbs stay frozen across all Subjects and Tenses.",
+      "Active 'let, make, see, hear' + Object use a Bare Infinitive (no 'to'), while Passive 'be made' brings 'to' back.",
+      "Gerunds ('V-ing' acting as Nouns) fill Subject/Object slots and always follow prepositions like 'of' and 'look forward to'.",
+      "Present (-ing) and Past (V3) Participles act as Noun modifiers and must match the main Subject when opening a sentence."
+    ],
+    "restoredSectionLabel": "Indexed non-finite patterns:",
+    "repairedMessages": [
+      "Mira wants to build a wooden sundial today.",
+      "Our coach let Arjun test the stopwatch first.",
+      "Cycling every morning strengthens school athletes.",
+      "The eco-club is looking forward to planting bamboo saplings."
+    ],
+    "rewardLabel": "Non-Finite Navigator Badge"
+  }
+}

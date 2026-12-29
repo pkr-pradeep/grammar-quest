@@ -71,17 +71,22 @@ const PARTS_OF_SPEECH = [
 
 const GLOSSARY_TERMS = [
   ['Agreement','Matching a verb to its subject in number and person.','The box of pens is on the table.','c9-mission-03'],
-  ['Auxiliary verb','A helping verb used with a main verb.','Mira has finished her work.','c9-mission-02'],
+  ['Auxiliary verb','A helping verb used with a main verb.','Mira has finished her work.','c9-mission-17'],
   ['Case','The form of a noun or pronoun showing its role.','She gave him a book.','c9-mission-07'],
   ['Clause','A group of words with a subject and a finite verb.','When it rained, we stayed in.','c9-mission-04'],
   ['Conjunction','A word that joins words, phrases or clauses.','Tea and snacks are ready.','c9-mission-12'],
   ['Countable noun','A noun that can be counted as individual units.','Three apples were on the plate.','c9-mission-08'],
   ['Determiner','A word that introduces or specifies a noun.','Those books belong to Mira.','c9-mission-09'],
   ['Finite verb','A verb form marked for tense and linked to a subject.','The birds sing at dawn.','c9-mission-04'],
+  ['Gerund','A V-ing verb form functioning as a noun.','Reading improves our vocabulary.','c9-mission-18'],
   ['Head word','The central word that determines a phraseâ€™s role.','A box of pens is missing.','c9-mission-03'],
+  ['Infinitive','The base V1 verb form used with or without to.','He wants to join the science club.','c9-mission-18'],
+  ['Modal verb','A special auxiliary showing ability, duty or possibility that never takes -s.','Students must wear helmets on the road.','c9-mission-17'],
   ['Modifier','A word or phrase that adds detail to another element.','The bright star appeared.','c9-mission-10'],
+  ['Non-finite verb','A verb form (infinitive, gerund or participle) that stays frozen when subject or tense changes.','Walking to school builds stamina.','c9-mission-18'],
   ['Object','A sentence element affected by or related to a verb.','Ravi opened the window.','c9-mission-04'],
-  ['Participle','A verb form that can function in a verb phrase or modifier.','The broken window was repaired.','c9-mission-05'],
+  ['Participle','A verb form that can function in a verb phrase or modifier.','The broken window was repaired.','c9-mission-18'],
+  ['Phrasal verb','A verb paired with a particle whose combined meaning differs from the plain verb.','Rain forced them to put off the match.','c9-mission-19'],
   ['Phrase','A group of words functioning together without a finite verb.','The book on the table is mine.','c9-mission-04'],
   ['Predicate','The part of a clause that says something about its subject.','The children played outside.','c9-mission-01'],
   ['Preposition','A word that links a noun or pronoun to another element.','The book is on the table.','c9-mission-06'],
@@ -120,6 +125,12 @@ const GUIDE_CONCEPT_NOTES: Record<string, string> = {
     'Conditionals pair an if/unless Condition Clause with a matching Result Clause across Zero (fact), First (real future), Second (imaginary), and Third (unreal past) levels.',
   'c9-mission-16':
     'Negatives and questions balance helping verbs cleanly, invert auxiliaries before Subjects (except Subject Wh-questions), match question tags, and preserve meaning in transformations.',
+  'c9-mission-17':
+    'Primary auxiliaries (be, have, do) change for tense and subject agreement, while pure modals (can, must, should, may) keep one invariant form plus bare V1 without stacking.',
+  'c9-mission-18':
+    'Non-finite verbs (to-infinitives, bare infinitives, gerunds, and participles) stay frozen when subject or tense changes, acting as nouns, adjectives, or modifiers.',
+  'c9-mission-19':
+    'Phrasal verbs combine a verb with an adverbial or prepositional particle into a single idiomatic meaning; separable phrasals always place object pronouns before the particle.',
 };
 
 function GuideSections({ selectedPart, onSelectPart, glossaryQuery, onGlossaryQuery, selectedTerm, onSelectTerm, isGlossaryOpen, onGlossaryOpen, glossaryLetter, onGlossaryLetter, searchRef, browseRef, closeRef, progress, onStartLesson }: any) {
@@ -197,20 +208,8 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       className="space-y-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        {section === 'missions' && !previewMission ? (
-          <button
-            type="button"
-            onClick={() => {
-              onClearPreview();
-              onBackHome();
-            }}
-            className="inline-flex items-center gap-1.5 min-h-[44px] -ml-1 px-1 text-[14px] font-bold text-[#1B2559] hover:text-[#141D47] cursor-pointer rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B2559]"
-          >
-            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Back to Home</span>
-          </button>
-        ) : (
+      {!(section === 'missions' && !previewMission) ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Button
             variant="ghost"
             size="sm"
@@ -222,8 +221,8 @@ export const FoundationSectionView: React.FC<FoundationSectionViewProps> = ({
           >
             Back to Home
           </Button>
-        )}
-      </div>
+        </div>
+      ) : null}
 
       {/* Upcoming Preview Fallback (if directly navigated) */}
       {previewMission ? (

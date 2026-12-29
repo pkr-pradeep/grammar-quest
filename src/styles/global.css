@@ -1169,5 +1169,98 @@ a {
     stroke-dashoffset: 0 !important;
     opacity: 0.72 !important;
   }
+
+  .gq-tile-enter,
+  .gq-sheet-row-enter,
+  .gq-floor-sheet.gq-modal-content-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .gq-cta-gentle-pulse {
+    animation: none !important;
+  }
 }
+
+/* ============================================================================
+ * LESSONS & HOME SCREEN — TILED FLOOR LAYOUT & MOTION
+ * ============================================================================ */
+.gq-lessons-floor,
+.gq-lessons-floor h1,
+.gq-lessons-floor h2,
+.gq-lessons-floor h3,
+.gq-home-floor,
+.gq-home-floor h1,
+.gq-home-floor h2,
+.gq-home-floor h3,
+.gq-floor-sheet,
+.gq-floor-sheet h1,
+.gq-floor-sheet h2,
+.gq-floor-sheet h3 {
+  font-family: 'Plus Jakarta Sans', var(--gq-font-sans), system-ui, sans-serif;
+}
+
+.gq-floor-grout {
+  box-shadow: 0 0 0 1.5px #cdbf96, 0 6px 0 #cdbf96;
+}
+
+@keyframes gq-tile-drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.gq-tile-enter {
+  animation: gq-tile-drop-in 0.5s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+@keyframes gq-floor-sheet-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.gq-floor-sheet.gq-modal-content-enter {
+  animation: gq-floor-sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gq-sheet-row-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.gq-sheet-row-enter {
+  animation: gq-sheet-row-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gq-cta-gentle-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(27, 37, 89, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(27, 37, 89, 0);
+  }
+}
+
+.gq-cta-gentle-pulse {
+  animation: gq-cta-gentle-pulse 2.2s ease-in-out infinite;
+}
+
 

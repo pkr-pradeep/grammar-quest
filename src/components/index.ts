@@ -53,3 +53,17 @@ export {
   type CharacterSize,
   type CharacterMasterSpec,
 } from './Character';
+export {
+  GroupTileIcon,
+  TileGroutFloor,
+  TileCornerPattern,
+  TileInnerFrame,
+  TileIconChip,
+  TileStickerPill,
+  type TileGroutFloorProps,
+  type TileCornerPatternProps,
+  type TileInnerFrameProps,
+  type TileIconChipProps,
+  type TileStickerPillProps,
+} from './TileFloor/TileFloor';
+

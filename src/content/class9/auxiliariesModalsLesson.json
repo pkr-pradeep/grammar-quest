@@ -1,0 +1,781 @@
+{
+  "lessonId": "c9-lesson-auxiliaries-modals",
+  "missionId": "c9-mission-17",
+  "classLevel": 9,
+  "moduleId": "cat-verbs-agreement",
+  "moduleTitle": "Verbs, Time & Agreement",
+  "missionTitle": "Auxiliaries, Modals & Special Verbs",
+  "topic": "Primary Auxiliaries (be, have, do), Modal Properties, Ability/Duty/Possibility & Semi-Modals",
+  "estimatedMinutes": 9,
+  "situationBrief": {
+    "title": "Balancing the Lab Safety & Helper Rules",
+    "description": "Distinguish Primary Auxiliaries (be, have, do) from Modal Auxiliaries (can, must, may, should, ought to, used to) so every club notice states ability, permission, duty, and advice accurately.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Fixing the Science Club Helper Cards",
+    "settingLabel": "School Science Lab",
+    "previewSectionTitle": "Helper & Modal Slips on the Board",
+    "cardPreviewLabel": "Spot the modal verb slip",
+    "scatteredFragments": [
+      "Mira cans calibrate the microscope.",
+      "We must to lock the cabinet.",
+      "Do Arjun bring the lens?",
+      "Every visitor ought label water bottles."
+    ],
+    "beats": [
+      {
+        "id": "aux-beat-1",
+        "speaker": "mira",
+        "expression": "curious",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Spots extra '-s' and 'to' slips after modals",
+        "dialogue": "Look at these lab rules on the board, Arjun! Someone wrote 'Mira cans calibrate' and 'We must to lock the cabinet'—those helping verbs sound wrong!"
+      },
+      {
+        "id": "aux-beat-2",
+        "speaker": "arjun",
+        "expression": "thinking",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Compares Primary Auxiliaries with Modal verbs",
+        "dialogue": "Aha! Primary helpers like 'be, have, do' change to 'is, has, does' for different subjects—but Modals like 'can' and 'must' never take '-s' or 'to'!",
+        "cardPreviewText": "Primary (is/has/does) changes; Modal (can/must + V1) never changes!"
+      },
+      {
+        "id": "aux-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Sets out the three helping-verb families",
+        "dialogue": "Spot on! Primary auxiliaries build tense, questions, and voice, while Modals express attitude—ability, permission, possibility, or duty—always followed directly by base verb V1."
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Distinguish Primary Auxiliaries (be, have, do—which inflect for subject and tense) from Modal Auxiliaries (can, could, may, might, will, would, shall, should, must, ought to).",
+      "Apply the six core rules of pure Modals: no -s/-ing/-ed endings, bare V1 complement (no 'to' except 'ought to'), direct 'not' negation, direct question inversion, and no two modals together.",
+      "Choose accurately among modals for ability, polite request/permission, logical certainty vs possibility, duty/advice, and semi-modals ('need not', 'dare', 'used to')."
+    ],
+    "knowledgeOutcome": "Write clear science lab safety charters, field-trip permissions, and weather advisories across Indian school clubs."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od9-ch2-ch4-aux",
+      "sourceTextbookId": "odisha-learn-practise-9",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "LEARN AND PRACTISE GRAMMAR CLASS - IX",
+      "chapter": "Ch. 2 Verbs (pp. 27-32) & Ch. 4 Auxiliaries (pp. 62-73)",
+      "bookPages": "27-32, 62-73",
+      "pdfPages": "33-38, 68-79",
+      "provenance": "textbook-derived",
+      "note": "Teaches Primary (be/have/do) vs Modal auxiliaries (paired can/could, may/might, shall/should, will/would + pure/semi must, ought to, used to, need, dare) and the 6 formal properties of modals."
+    },
+    {
+      "id": "src-pseb9-ch2-modals",
+      "sourceTextbookId": "pseb-grammar-in-use-9",
+      "board": "Punjab School Education Board (PSEB)",
+      "bookTitle": "A Practice Book of ENGLISH GRAMMAR & COMPOSITION (GRAMMAR IN USE) for Class IX",
+      "chapter": "Chapter 2: Modals",
+      "bookPages": "12-26",
+      "pdfPages": "18-32",
+      "provenance": "textbook-derived",
+      "note": "Covers modal usage for ability, permission, requests, obligation, necessity, advice, possibility, and semi-modal contractions."
+    },
+    {
+      "id": "src-assam-ch10-anomalous",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Chapter 10: Special Verbs (Anomalous Finites)",
+      "bookPages": "148-159",
+      "pdfPages": "157-168",
+      "provenance": "textbook-derived",
+      "note": "Details operator functions (direct negation, question inversion, short answers) across Primary Auxiliaries and Modals."
+    },
+    {
+      "id": "src-aux-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Modal Guard & Semi-Modal Bridge",
+      "chapter": "Auxiliaries, Modals & Special Verbs",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Contrasts operator 'need not + V1' with main-verb 'do not need + to V1' and 'must / can' future periphrases ('will be able to', 'will have to')."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "aux-s1-primary",
+      "title": "Starter Sentence · Primary Auxiliary vs Main Verb",
+      "rawText": "Mira has checked the lab thermometer twice.",
+      "contextTag": "Science Lab",
+      "note": "'has' acts as a Primary Auxiliary building Present Perfect alongside main verb 'checked'—and matches singular 'Mira'.",
+      "tokens": [
+        { "id": "ax1-t1", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Third-person singular Subject." },
+        { "id": "ax1-t2", "text": "has", "category": "verb", "groupRole": "predicate", "roleLabel": "Primary Auxiliary", "meaningInSentence": "Marks completed present link.", "grammaticalRoleExplanation": "Inflects to match 'Mira' ('have' for plural; 'had' for past)." },
+        { "id": "ax1-t3", "text": "checked", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb (V3)", "meaningInSentence": "Inspected.", "grammaticalRoleExplanation": "Past participle paired with Primary Auxiliary 'has'." },
+        { "id": "ax1-t4", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Points to thermometer.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "ax1-t5", "text": "lab", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Lab.", "grammaticalRoleExplanation": "Modifies 'thermometer'." },
+        { "id": "ax1-t6", "text": "thermometer", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Measuring tool.", "grammaticalRoleExplanation": "Object." },
+        { "id": "ax1-t7", "text": "twice", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Two times.", "grammaticalRoleExplanation": "Frequency adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "ax1-subj", "role": "subject", "label": "Subject", "tokenIds": ["ax1-t1"], "questionPrompt": "Who checked?", "plainExplanation": "'Mira' is singular third-person.", "textbookRule": "Primary auxiliaries (be, have, do) change form to agree with the Subject.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux"] },
+        { "id": "ax1-pred", "role": "predicate", "label": "Auxiliary + Main Verb Predicate", "tokenIds": ["ax1-t2", "ax1-t3", "ax1-t4", "ax1-t5", "ax1-t6", "ax1-t7"], "questionPrompt": "How do 'has' and 'checked' work together?", "plainExplanation": "'has' helps main verb 'checked' show completed present result.", "textbookRule": "Primary auxiliaries mark tense, aspect, passive voice, or do-support.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "has checked the lab thermometer twice.", "predicateHeadWord": "checked", "patternNote": "Primary Auxiliary ('has') inflects + Past Participle Main Verb ('checked')." }
+    },
+    {
+      "id": "aux-s2-modal-rules",
+      "title": "Starter Sentence · Pure Modal Shape",
+      "rawText": "Arjun must label every glass bottle clearly.",
+      "contextTag": "Lab Safety",
+      "note": "Modal 'must' never takes '-s', never changes to past 'musted', and goes straight before base verb 'label' without 'to'.",
+      "tokens": [
+        { "id": "ax2-t1", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Third-person singular Subject." },
+        { "id": "ax2-t2", "text": "must", "category": "verb", "groupRole": "predicate", "roleLabel": "Modal Auxiliary", "meaningInSentence": "Strong obligation.", "grammaticalRoleExplanation": "Invariant modal verb: same form for I, you, he, they." },
+        { "id": "ax2-t3", "text": "label", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Bare Infinitive (V1)", "meaningInSentence": "Mark clearly.", "grammaticalRoleExplanation": "Pure modals take bare V1 with NO 'to' and NO '-s/-ed'." },
+        { "id": "ax2-t4", "text": "every", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Each.", "grammaticalRoleExplanation": "Distributive determiner." },
+        { "id": "ax2-t5", "text": "glass", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Glass.", "grammaticalRoleExplanation": "Modifies 'bottle'." },
+        { "id": "ax2-t6", "text": "bottle", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Container.", "grammaticalRoleExplanation": "Object." },
+        { "id": "ax2-t7", "text": "clearly", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Legibly.", "grammaticalRoleExplanation": "Manner adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "ax2-subj", "role": "subject", "label": "Subject", "tokenIds": ["ax2-t1"], "questionPrompt": "Who has the duty?", "plainExplanation": "'Arjun'.", "textbookRule": "Modals do NOT take '-s' even after 'he/she/Arjun'.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux"] },
+        { "id": "ax2-pred", "role": "predicate", "label": "Modal + Bare V1", "tokenIds": ["ax2-t2", "ax2-t3", "ax2-t4", "ax2-t5", "ax2-t6", "ax2-t7"], "questionPrompt": "What follows 'must'?", "plainExplanation": "Bare base verb 'label'—never 'to label' or 'labels'.", "textbookRule": "Modal Auxiliary + V1 (bare infinitive).", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-pseb9-ch2-modals"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Arjun", "subjectHeadWord": "Arjun", "predicateText": "must label every glass bottle clearly.", "predicateHeadWord": "label", "patternNote": "Modal ('must') + Bare Base Verb V1 ('label') — zero '-s' or 'to'." }
+    },
+    {
+      "id": "aux-s3-permission",
+      "title": "Starter Sentence · Polite Request & Ability",
+      "rawText": "Could you check whether the telescope might mist over?",
+      "contextTag": "Astronomy Club",
+      "note": "'Could' makes a polite request without needing 'do', while 'might' signals gentle possibility.",
+      "tokens": [
+        { "id": "ax3-t1", "text": "Could", "category": "verb", "groupRole": "predicate", "roleLabel": "Inverted Modal", "meaningInSentence": "Polite request.", "grammaticalRoleExplanation": "Inverts directly before Subject 'you'—no 'do' allowed." },
+        { "id": "ax3-t2", "text": "you", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Listener.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "ax3-t3", "text": "check", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Bare Verb (V1)", "meaningInSentence": "Inspect.", "grammaticalRoleExplanation": "Bare infinitive after 'Could'." },
+        { "id": "ax3-t4", "text": "whether", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Clause Connector", "meaningInSentence": "If.", "grammaticalRoleExplanation": "Subordinator." },
+        { "id": "ax3-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "ax3-t6", "text": "telescope", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Optics tube.", "grammaticalRoleExplanation": "Subject 2." },
+        { "id": "ax3-t7", "text": "might", "category": "verb", "groupRole": "predicate", "roleLabel": "Possibility Modal", "meaningInSentence": "Uncertain possibility.", "grammaticalRoleExplanation": "Weaker/tentative possibility than 'may'." },
+        { "id": "ax3-t8", "text": "mist", "category": "verb", "groupRole": "predicate", "roleLabel": "Bare V1", "meaningInSentence": "Cloud up.", "grammaticalRoleExplanation": "V1 after 'might'." },
+        { "id": "ax3-t9", "text": "over", "category": "adverb", "groupRole": "predicate", "roleLabel": "Particle", "meaningInSentence": "Cover with dew.", "grammaticalRoleExplanation": "Completes verb.", "punctuationAfter": "?" }
+      ],
+      "groups": [
+        { "id": "ax3-subj", "role": "subject", "label": "Subject", "tokenIds": ["ax3-t2"], "questionPrompt": "Who is asked?", "plainExplanation": "'you'.", "textbookRule": "Modals invert directly before the Subject in questions (no 'do/does/did').", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch10-anomalous", "src-pseb9-ch2-modals"] },
+        { "id": "ax3-pred", "role": "predicate", "label": "Split Modal Question", "tokenIds": ["ax3-t1", "ax3-t3", "ax3-t4", "ax3-t5", "ax3-t6", "ax3-t7", "ax3-t8", "ax3-t9"], "questionPrompt": "What is asked politely?", "plainExplanation": "'Could ... check whether ... might mist over?'", "textbookRule": "'Could' makes a more polite request than 'Can'; 'might' shows gentle possibility.", "provenance": "textbook-derived", "sourceRefIds": ["src-pseb9-ch2-modals"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "you", "subjectHeadWord": "you", "predicateText": "Could check whether the telescope might mist over?", "predicateHeadWord": "check", "patternNote": "Modal Operator Inversion: Modal ('Could') + Subject ('you') + Bare V1 ('check')." }
+    },
+    {
+      "id": "aux-s4-ought",
+      "title": "Starter Sentence · Duty with Ought to",
+      "rawText": "Every member ought to wash fresh guavas before eating.",
+      "contextTag": "Healthy Food",
+      "note": "'ought' is the ONLY modal auxiliary that keeps 'to' before its base verb ('ought to wash').",
+      "tokens": [
+        { "id": "ax4-t1", "text": "Every", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Each.", "grammaticalRoleExplanation": "Distributive determiner." },
+        { "id": "ax4-t2", "text": "member", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Club student.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "ax4-t3", "text": "ought", "category": "verb", "groupRole": "predicate", "roleLabel": "Duty Modal", "meaningInSentence": "Moral/sensible duty.", "grammaticalRoleExplanation": "Takes 'to' before V1." },
+        { "id": "ax4-t4", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Infinitive Marker", "meaningInSentence": "Links ought + wash.", "grammaticalRoleExplanation": "'ought to + V1' pairs 'should'-like duty with 'to'." },
+        { "id": "ax4-t5", "text": "wash", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Rinse cleanly.", "grammaticalRoleExplanation": "Base V1." },
+        { "id": "ax4-t6", "text": "fresh", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Crisp.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "ax4-t7", "text": "guavas", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Fruits.", "grammaticalRoleExplanation": "Object." },
+        { "id": "ax4-t8", "text": "before", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Prior to.", "grammaticalRoleExplanation": "Preposition." },
+        { "id": "ax4-t9", "text": "eating", "category": "verb", "groupRole": "predicate", "roleLabel": "Gerund", "meaningInSentence": "Eating.", "grammaticalRoleExplanation": "Noun-like verb after preposition 'before'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "ax4-subj", "role": "subject", "label": "Subject", "tokenIds": ["ax4-t1", "ax4-t2"], "questionPrompt": "Who has this duty?", "plainExplanation": "'Every member'.", "textbookRule": "Same modal form across all subjects.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux"] },
+        { "id": "ax4-pred", "role": "predicate", "label": "Ought to + V1 Predicate", "tokenIds": ["ax4-t3", "ax4-t4", "ax4-t5", "ax4-t6", "ax4-t7", "ax4-t8", "ax4-t9"], "questionPrompt": "Why keep 'to' after 'ought'?", "plainExplanation": "'ought to' always keeps 'to', unlike 'should' or 'must'.", "textbookRule": "Should + V1 = Ought + to + V1.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-pseb9-ch2-modals"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Every member", "subjectHeadWord": "member", "predicateText": "ought to wash fresh guavas before eating.", "predicateHeadWord": "wash", "patternNote": "Modal Exception: 'ought' keeps 'to + V1' ('ought to wash'), whereas 'should/must' drop 'to'." }
+    },
+    {
+      "id": "aux-s5-semi-modal",
+      "title": "Starter Sentence · Semi-Modals (Need Not & Used To)",
+      "rawText": "We need not carry heavy books because Gyan used to store them here.",
+      "contextTag": "Study Room",
+      "note": "In negative/question modal role, 'need not' skips 'to' ('need not carry'); 'used to + V1' describes a discontinued past habit.",
+      "tokens": [
+        { "id": "ax5-t1", "text": "We", "category": "pronoun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Students.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "ax5-t2", "text": "need", "category": "verb", "groupRole": "predicate", "roleLabel": "Semi-Modal", "meaningInSentence": "Absence of necessity.", "grammaticalRoleExplanation": "Semi-modal operator taking direct 'not' + bare V1." },
+        { "id": "ax5-t3", "text": "not", "category": "adverb", "groupRole": "predicate", "roleLabel": "Negator", "meaningInSentence": "Not necessary.", "grammaticalRoleExplanation": "Negator." },
+        { "id": "ax5-t4", "text": "carry", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Bare Infinitive (V1)", "meaningInSentence": "Lift/bring.", "grammaticalRoleExplanation": "No 'to' after modal 'need not'." },
+        { "id": "ax5-t5", "text": "heavy", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Weighty.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "ax5-t6", "text": "books", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Volumes.", "grammaticalRoleExplanation": "Object." },
+        { "id": "ax5-t7", "text": "because", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Reason Hook", "meaningInSentence": "Reason.", "grammaticalRoleExplanation": "Subordinator." },
+        { "id": "ax5-t8", "text": "Gyan", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Robot guide.", "grammaticalRoleExplanation": "Subject 2." },
+        { "id": "ax5-t9", "text": "used", "category": "verb", "groupRole": "predicate", "roleLabel": "Past Habit Semi-Modal", "meaningInSentence": "Formerly did.", "grammaticalRoleExplanation": "Pairs with 'to store' for past habit." },
+        { "id": "ax5-t10", "text": "to", "category": "preposition", "groupRole": "predicate", "roleLabel": "Infinitive Marker", "meaningInSentence": "Links used + store.", "grammaticalRoleExplanation": "Part of 'used to'." },
+        { "id": "ax5-t11", "text": "store", "category": "verb", "groupRole": "predicate", "roleLabel": "Base Verb (V1)", "meaningInSentence": "Keep neatly.", "grammaticalRoleExplanation": "V1 after 'used to'." },
+        { "id": "ax5-t12", "text": "them", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "The books.", "grammaticalRoleExplanation": "Pronoun." },
+        { "id": "ax5-t13", "text": "here", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "In this room.", "grammaticalRoleExplanation": "Place adverb.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "ax5-subj", "role": "subject", "label": "Subject", "tokenIds": ["ax5-t1"], "questionPrompt": "Who needs not carry?", "plainExplanation": "'We'.", "textbookRule": "Modal 'need not + V1' means it is NOT necessary.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-aux-bridge"] },
+        { "id": "ax5-pred", "role": "predicate", "label": "Semi-Modal Predicate", "tokenIds": ["ax5-t2", "ax5-t3", "ax5-t4", "ax5-t5", "ax5-t6", "ax5-t7", "ax5-t8", "ax5-t9", "ax5-t10", "ax5-t11", "ax5-t12", "ax5-t13"], "questionPrompt": "Notice 'need not carry' vs 'don't need to carry'!", "plainExplanation": "Both are fine, but NEVER mix them as '*need not to carry'.", "textbookRule": "'used to + V1' marks a past habit that stopped.", "provenance": "textbook-derived", "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-pseb9-ch2-modals"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "We", "subjectHeadWord": "We", "predicateText": "need not carry heavy books because Gyan used to store them here.", "predicateHeadWord": "carry", "patternNote": "Semi-Modal Guard: 'need not + V1' (no 'to') OR main verb 'do not need + to V1'." }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "aux-step-01",
+      "stepNumber": 1,
+      "type": "show-sentence",
+      "visualMode": "plain-sentence",
+      "title": "Primary Auxiliaries vs Main Verbs",
+      "badgeLabel": "Topic 1 · Helping Families",
+      "shortPrompt": "Auxiliaries help a main verb express tense, aspect, voice, questions, or attitude—and fall into two clear families.",
+      "explanation": "Primary Auxiliaries ('be, have, do') change their spelling for Person and Tense ('is/are/was', 'has/have/had', 'do/does/did'). They can also act alone as main verbs ('Mira has a compass').",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "aux-s1-primary",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-assam-ch10-anomalous"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 1 · Primary Auxiliaries (be, have, do)",
+        "whyItWorks": "Unlike Modals, Primary Auxiliaries carry tense and Subject agreement right on the helping word ('has' vs 'have', 'does' vs 'do').",
+        "ruleSummary": "Primary Auxiliaries ('be / have / do') inflect with the Subject; they form questions, negatives, progressive, perfect, and passive.",
+        "keyTerms": [
+          { "term": "Primary Auxiliary", "meaning": "'be', 'have', 'do'—change shape to match Subject and Tense." },
+          { "term": "Operator Function", "meaning": "An auxiliary moves before the Subject in questions and takes direct 'not' in negatives." }
+        ],
+        "segments": [
+          { "label": "Subject (Sg)", "text": "Mira", "tone": "subject", "subLabel": "Matches 'has'" },
+          { "label": "Primary Helper", "text": "has", "tone": "verb", "subLabel": "Marks Present Perfect" },
+          { "label": "Main Verb (V3)", "text": "checked", "tone": "complement", "subLabel": "Core action" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Arjun IS sketching a star chart. (Helper 'be')",
+            "highlightBadge": "Auxiliary 'be'",
+            "stepByStep": "1) 'is' pairs with '-ing' to show ongoing action. 2) Notice 'is' flips to 'Is Arjun sketching?' in questions.",
+            "whyCorrect": "'be' acts as a Primary Auxiliary."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Arjun HAS two prisms. (Main verb 'have') vs Arjun HAS checked the prism. (Helper 'have')",
+            "highlightBadge": "Main vs Helper",
+            "stepByStep": "1) 'has two prisms' = only verb (owns). 2) 'has checked' = helper before V3 'checked'.",
+            "whyCorrect": "Distinguishing main-verb 'be/have/do' from helper 'be/have/do' explains do-support ('Does he have...?')."
+          }
+        ]
+      }
+    },
+    {
+      "id": "aux-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "The Six Golden Rules of Modals",
+      "badgeLabel": "Topic 2 · Modal Shape Rules",
+      "shortPrompt": "Pure Modal verbs ('can, could, may, might, shall, should, will, would, must') follow strict structural locks!",
+      "explanation": "Never add '-s' (*he cans), never add '-ed/-ing' (*musting), never put 'to' after them (*must to go), never use 'do/does/did' with them (*Do you can?), and never stack two modals (*will can).",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "aux-s2-modal-rules",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-aux-bridge"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 2 · Six Properties of Pure Modals",
+        "whyItWorks": "Modals always act only as Finite operators—they do not have infinitives or participles of their own, so English substitutes 'be able to' or 'have to' after 'will'.",
+        "ruleSummary": "Pure Modal + Bare Base Verb (V1): zero '-s', zero 'to', direct 'not', direct inversion, never two modals together.",
+        "segments": [
+          { "label": "Subject", "text": "Arjun", "tone": "subject", "subLabel": "Sg / Pl identical" },
+          { "label": "Pure Modal", "text": "must", "tone": "verb", "subLabel": "Never 'musts'" },
+          { "label": "Bare V1", "text": "label", "tone": "complement", "subLabel": "Never 'to label'" }
+        ],
+        "commonMistake": {
+          "incorrectText": "She will can join the field trip after she musts finish chores.",
+          "correctText": "She will be able to join the field trip after she must finish chores.",
+          "whyWrong": "English never stacks two modals ('*will can') or adds '-s' ('*musts'); pair 'will' with 'be able to'."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Modal Shape Guard",
+        "prompt": "Which sentence applies the pure Modal rules accurately?",
+        "options": [
+          { "id": "aux2-a", "label": "Mira will be able to calibrate the lens tomorrow.", "isCorrect": true, "explanation": "Spot on! Since we cannot write '*will can', English uses 'will be able to + V1'." },
+          { "id": "aux2-b", "label": "Mira will can calibrate the lens tomorrow.", "isCorrect": false, "explanation": "Never place two modal verbs ('will' + 'can') side by side." }
+        ]
+      }
+    },
+    {
+      "id": "aux-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "compare-dual",
+      "title": "Ability, Permission & Possibility (Can / Could / May / Might)",
+      "badgeLabel": "Topic 3 · Can, Could, May, Might",
+      "shortPrompt": "Choose the modal that matches the exact level of ability, politeness, or certainty you intend.",
+      "explanation": "'Can' states present ability or informal permission; 'Could' states past general ability OR a more polite request; 'May' seeks formal permission or ~50% possibility; 'Might' expresses gentler, less certain possibility.",
+      "characterId": "mira",
+      "characterExpression": "curious",
+      "sentenceId": "aux-s3-permission",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch2-modals", "src-od9-ch2-ch4-aux"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 3 · Meaning Ladder: Ability & Possibility",
+        "whyItWorks": "Modals invert directly before the Subject without 'do/did'—so 'Could you check...?' immediately sounds courteous and clear.",
+        "ruleSummary": "Ability = 'can / could'; Formal Permission = 'may'; Polite Request = 'could / would'; Possibility = 'may / might / could'.",
+        "segments": [
+          { "label": "Can / May", "text": "May I enter the observatory?", "tone": "independent", "subLabel": "Formal permission" },
+          { "label": "Could", "text": "Could you check the lens?", "tone": "verb", "subLabel": "Polite request / past ability" },
+          { "label": "Might", "text": "The mirror might mist over.", "tone": "dependent", "subLabel": "Uncertain possibility" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Arjun can name all eight planets in order.",
+            "highlightBadge": "Present Ability ('can')",
+            "stepByStep": "1) 'can + name' (V1) expresses what Arjun knows how to do right now.",
+            "whyCorrect": "Ability uses 'can' in the present and 'could' for general ability in the past."
+          },
+          {
+            "level": "Challenging",
+            "sentence": "Look at those grey clouds—it may rain before assembly ends.",
+            "highlightBadge": "Genuine Possibility ('may')",
+            "stepByStep": "1) Grey clouds make rain likely. 2) 'might rain' sounds slightly more tentative than 'may rain'.",
+            "whyCorrect": "Never write '*may perhaps rain'—'may' already carries 'perhaps'!"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aux-step-04",
+      "stepNumber": 4,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Advice, Duty & Certainty (Should / Must / Ought to)",
+      "badgeLabel": "Topic 4 · Duty & Prohibition",
+      "shortPrompt": "Use 'should / ought to' for sensible advice or moral duty, 'must' for strong necessity, and 'must not' for strict prohibition.",
+      "explanation": "Watch the opposite negatives carefully! 'You must not touch the wire' means PROHIBITED (don't do it), whereas 'You need not bring a spare pen' means NOT NECESSARY (optional).",
+      "characterId": "gyan",
+      "characterExpression": "explaining",
+      "sentenceId": "aux-s4-ought",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-pseb9-ch2-modals"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 4 · Should vs Ought to vs Must",
+        "whyItWorks": "Both 'should' and 'ought to' express recommendation or civic duty—only 'ought' keeps 'to' before V1.",
+        "ruleSummary": "Advice/Duty = 'should + V1' or 'ought to + V1'. Strong rule = 'must + V1'. Forbidden = 'must not + V1'.",
+        "segments": [
+          { "label": "Advice (No 'to')", "text": "We should conserve clean water.", "tone": "independent", "subLabel": "Recommended" },
+          { "label": "Duty (Keeps 'to')", "text": "Members ought to wash guavas first.", "tone": "verb", "subLabel": "Only modal with 'to'" },
+          { "label": "Prohibition", "text": "Students must not spill ink.", "tone": "dependent", "subLabel": "Strictly forbidden" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Every visitor should to read the safety notice first.",
+          "correctText": "Every visitor should read (OR ought to read) the safety notice first.",
+          "whyWrong": "Only 'ought' keeps 'to'; 'should' takes bare V1 directly ('should read')."
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Prohibition vs Unnecessary",
+        "prompt": "A museum sign warns visitors NOT to touch fragile fossils at all. Which modal warning fits?",
+        "options": [
+          { "id": "aux4-a", "label": "Visitors must not touch the fossils.", "isCorrect": true, "explanation": "Exact! 'must not' signals strict prohibition." },
+          { "id": "aux4-b", "label": "Visitors need not touch the fossils.", "isCorrect": false, "explanation": "'need not' means 'it is optional / not required', NOT 'forbidden'!" }
+        ]
+      }
+    },
+    {
+      "id": "aux-step-05",
+      "stepNumber": 5,
+      "type": "compare-example",
+      "visualMode": "compare-dual",
+      "title": "Semi-Modals: Need, Dare & Used to",
+      "badgeLabel": "Topic 5 · Semi-Modals",
+      "shortPrompt": "'need' and 'dare' can play BOTH roles: as negative/question Modals (no 'do', no 'to') OR as ordinary Main Verbs ('do not need to').",
+      "explanation": "And remember 'used to + V1' describes a past habit or state that no longer continues today ('Our school used to hold assembly under the banyan tree.').",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "aux-s5-semi-modal",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-aux-bridge"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Dual-Role Semi-Modals",
+        "whyItWorks": "When 'need' takes direct 'not' or sits at the front of a question ('Need we rush?'), it behaves like a modal and drops 'to' and '-s'.",
+        "ruleSummary": "Modal shape: 'need not + V1' / 'Need he + V1?'. Main-verb shape: 'doesn't need to + V1' / 'used to + V1' (past habit).",
+        "segments": [
+          { "label": "Modal Shape (No 'to')", "text": "She need not worry.", "tone": "independent", "subLabel": "No '-s', no 'to'" },
+          { "label": "Main-Verb Shape", "text": "She does not need to worry.", "tone": "complement", "subLabel": "'does' + 'to V1'" },
+          { "label": "Past Habit", "text": "Gyan used to store books here.", "tone": "adverbial", "subLabel": "Discontinued past" }
+        ],
+        "commonMistake": {
+          "incorrectText": "We need not to carry extra torches.",
+          "correctText": "We need not carry extra torches.",
+          "whyWrong": "When using 'need not' as an operator, drop 'to' before 'carry'."
+        }
+      }
+    },
+    {
+      "id": "aux-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "Auxiliary & Modal Quick-Audit Card",
+      "badgeLabel": "Topic 6 · Final Audit",
+      "shortPrompt": "Before picking any helping verb, check TWO questions: (1) What attitude/time is meant? (2) Does the verb stay bare V1 after it?",
+      "explanation": "Use Primary auxiliaries (be/have/do) for tense, voice, and Subject-agreed questions; use Modals for ability, permission, advice, and certainty—always with clean V1.",
+      "characterId": "shuka",
+      "characterExpression": "celebrating",
+      "sentenceId": "aux-s2-modal-rules",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-aux-bridge", "src-assam-ch10-anomalous"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 6 · Operator Checklist",
+        "whyItWorks": "All 24 anomalous finites (11 Primary forms + 13 Modal/Semi-modal forms) make questions by stepping before the Subject and make negatives by taking 'not' directly.",
+        "ruleSummary": "Inflecting helpers: am/is/are/was/were, have/has/had, do/does/did. Invariant Modals: can/could, may/might, shall/should, will/would, must, ought to, used to.",
+        "segments": [
+          { "label": "Check 1 · Tense / Agreement", "text": "Does / Has / Was + Subject", "tone": "subject", "subLabel": "Primary Helpers inflect" },
+          { "label": "Check 2 · Shape After Modal", "text": "can / must / should + V1", "tone": "verb", "subLabel": "Always bare V1" }
+        ],
+        "boardNote": {
+          "label": "Must vs Have to",
+          "text": "Both express obligation, yet only 'have to' works in past ('had to wait') and future ('will have to wait') because 'must' has no past or future tense form."
+        }
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "aux-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Modal Auxiliary",
+      "instruction": "Tap the Modal auxiliary verb in this school science-fair rule.",
+      "hint": "Find the invariant modal word showing obligation right before base verb 'check'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux"],
+      "targetRole": "predicate",
+      "sentence": {
+        "id": "aux-lab-a-s1",
+        "title": "Lab Rule",
+        "rawText": "Every science team should check the solar switch early.",
+        "contextTag": "Science Fair",
+        "tokens": [
+          { "id": "axa-t1", "text": "Every", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Each.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "axa-t2", "text": "science", "category": "noun", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Science.", "grammaticalRoleExplanation": "Modifies team." },
+          { "id": "axa-t3", "text": "team", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Team.", "grammaticalRoleExplanation": "Singular Subject." },
+          { "id": "axa-t4", "text": "should", "category": "verb", "groupRole": "predicate", "roleLabel": "Modal Auxiliary", "meaningInSentence": "Gives strong advice.", "grammaticalRoleExplanation": "Modal auxiliary guiding bare verb 'check'." },
+          { "id": "axa-t5", "text": "check", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Base Verb (V1)", "meaningInSentence": "Inspect.", "grammaticalRoleExplanation": "Bare V1 after 'should'." },
+          { "id": "axa-t6", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "axa-t7", "text": "solar", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Sun-powered.", "grammaticalRoleExplanation": "Adjective." },
+          { "id": "axa-t8", "text": "switch", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Switch.", "grammaticalRoleExplanation": "Object." },
+          { "id": "axa-t9", "text": "early", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Ahead of time.", "grammaticalRoleExplanation": "Adverb.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "axa-g1", "role": "subject", "label": "Subject", "tokenIds": ["axa-t1", "axa-t2", "axa-t3"], "questionPrompt": "Who?", "plainExplanation": "Every science team.", "textbookRule": "Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch2-ch4-aux"] },
+          { "id": "axa-g2", "role": "predicate", "label": "Modal Predicate", "tokenIds": ["axa-t4", "axa-t5", "axa-t6", "axa-t7", "axa-t8", "axa-t9"], "questionPrompt": "Which word is the modal?", "plainExplanation": "'should' expresses advice before bare verb 'check'.", "textbookRule": "Modals stay invariant before V1.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch2-ch4-aux"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Every science team", "subjectHeadWord": "team", "predicateText": "should check the solar switch early.", "predicateHeadWord": "check" }
+      },
+      "correctTokenIds": ["axa-t4"],
+      "correctTitle": "Modal Auxiliary Found!",
+      "incorrectTitle": "Look Before the Main Verb",
+      "correctFeedback": "Spot on! 'should' is the Modal auxiliary advising bare base verb 'check' (notice 'should' takes no '-s').",
+      "incorrectFeedback": "Tap ONLY the helping modal word ('should') that expresses advice right before 'check'.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "aux-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Sort Auxiliary Types & Meanings",
+      "instruction": "Place each sentence into Primary Auxiliary (be/have/do), Ability/Permission/Possibility, or Duty/Obligation.",
+      "hint": "is/has/do = Primary Auxiliary. can/may/might = Ability or Permission. must/should/ought to = Duty or Rule.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-pseb9-ch2-modals"],
+      "promptText": "Which helper family or modal meaning leads each sentence?",
+      "categories": [
+        { "id": "primary", "label": "Primary (be / have / do)", "helperText": "Tense / Aspect / Question", "tone": "sky" },
+        { "id": "ability", "label": "Ability / May / Might", "helperText": "Can, Could, May, Might", "tone": "present" },
+        { "id": "duty", "label": "Duty & Rule", "helperText": "Must, Should, Ought to", "tone": "future" }
+      ],
+      "items": [
+        { "id": "axb-1", "text": "Does Arjun measure the courtyard rainfall daily?", "correctCategory": "primary", "explanation": "'Does' is a Primary Auxiliary inverted to form a Present Simple question." },
+        { "id": "axb-2", "text": "Mira has prepared fresh cucumber slices for lunch.", "correctCategory": "primary", "explanation": "'has' is a Primary Auxiliary forming Present Perfect with 'prepared'." },
+        { "id": "axb-3", "text": "Could I borrow the pocket lens for five minutes?", "correctCategory": "ability", "explanation": "'Could' softens a polite request / asks permission." },
+        { "id": "axb-4", "text": "Clouds are gathering, so showers might arrive soon.", "correctCategory": "ability", "explanation": "'might' expresses gentle possibility." },
+        { "id": "axb-5", "text": "Cyclists must wear bright reflective strips at dusk.", "correctCategory": "duty", "explanation": "'must' states an urgent safety necessity." },
+        { "id": "axb-6", "text": "Students ought to return library atlases neatly.", "correctCategory": "duty", "explanation": "'ought to' signals moral/civic duty." }
+      ],
+      "completeFeedback": "Excellent! You separated Primary operators cleanly from Ability/Possibility and Duty modals.",
+      "incorrectFeedback": "Check the first finite verb in the sentence: 'be/have/do' builds tense or questions; modals express possibility, permission, ability, or duty."
+    },
+    {
+      "id": "aux-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Build a Polite Modal Question",
+      "instruction": "Arrange the tiles to invert the modal directly before the Subject without inserting 'do'.",
+      "hint": "Put modal 'Should' first, followed by Subject 'we', then bare verb 'plant'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-assam-ch10-anomalous"],
+      "promptContext": "Ask cleanly whether the eco-club should plant saplings now.",
+      "tiles": [
+        { "id": "axc-t4", "text": "neem", "groupRole": "predicate", "category": "noun" },
+        { "id": "axc-t2", "text": "we", "groupRole": "subject", "category": "pronoun" },
+        { "id": "axc-t5", "text": "saplings", "groupRole": "predicate", "category": "noun" },
+        { "id": "axc-t1", "text": "Should", "groupRole": "predicate", "category": "verb" },
+        { "id": "axc-t6", "text": "today?", "groupRole": "predicate", "category": "adverb" },
+        { "id": "axc-t3", "text": "plant", "groupRole": "predicate", "category": "verb" }
+      ],
+      "correctOrderIds": ["axc-t1", "axc-t2", "axc-t3", "axc-t4", "axc-t5", "axc-t6"],
+      "subjectText": "we",
+      "predicateText": "Should plant neem saplings today?",
+      "part1Label": "Subject",
+      "part2Label": "Modal Question Frame",
+      "correctTitle": "Modal Question Inverted!",
+      "incorrectTitle": "Check Modal + Subject + V1",
+      "correctFeedback": "Spot on! Modals like 'Should' jump straight in front of Subject 'we' without any 'do'.",
+      "incorrectFeedback": "Start with 'Should', then place Subject 'we', then 'plant neem saplings today?'."
+    },
+    {
+      "id": "aux-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "Test Logical Certainty vs Possibility",
+      "instruction": "Swap modals inside the slot to see how evidence changes from 95% certainty to weak possibility—or breaks modal grammar!",
+      "hint": "Look for strong evidence ('lights are warm and bags sit inside') vs forbidden 'to'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-pseb9-ch2-modals"],
+      "beforeText": "Mira's bag is on the desk and her notebook is open; she",
+      "afterText": "be nearby.",
+      "originalWord": "must",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Deduction Modal",
+      "options": [
+        { "id": "axd-1", "word": "must", "category": "verb", "meaningEffect": "Strong logical certainty based on clear visual evidence (~95% sure).", "roleImpactNote": "Clean pure modal + bare 'be'.", "isGrammatical": true },
+        { "id": "axd-2", "word": "might", "category": "verb", "meaningEffect": "Shifts tone to weak uncertainty despite clear clues (~30% chance).", "roleImpactNote": "Grammatical, but weaker deduction.", "isGrammatical": true },
+        { "id": "axd-3", "word": "ought", "category": "verb", "meaningEffect": "Breaks structure before bare 'be'—'ought' requires 'to' ('ought to be')!", "roleImpactNote": "Missing required 'to' after 'ought'.", "isGrammatical": false }
+      ],
+      "takeaway": "'must + V1' signals near-certain deduction from evidence, 'might + V1' softens uncertainty, and only 'ought' needs 'to'!"
+    },
+    {
+      "id": "aux-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Complete the Bare Infinitive Slot",
+      "instruction": "Choose the exact verb shape that follows Modal 'can' after third-person singular 'Rohan'.",
+      "hint": "After any pure modal like 'can', keep the main verb in plain base form V1—no '-s', '-ed', or 'to'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux"],
+      "sentenceBeforeBlank": "Rohan can",
+      "sentenceAfterBlank": "all twelve telescope filters in one minute.",
+      "missingRole": "predicate",
+      "correctTitle": "Pure Modal + V1 Matched!",
+      "incorrectTitle": "Check Modal Rule",
+      "options": [
+        { "id": "axe-1", "text": "sort", "isCorrect": true, "feedback": "Spot on! Pure modals always take bare V1 ('sort'), even after singular Subject 'Rohan'." },
+        { "id": "axe-2", "text": "sorts", "isCorrect": false, "feedback": "Never add '-s' to either the modal OR the main verb after a modal!" },
+        { "id": "axe-3", "text": "to sort", "isCorrect": false, "feedback": "Drop 'to' after 'can'—only 'ought to' takes 'to'." },
+        { "id": "axe-4", "text": "sorting", "isCorrect": false, "feedback": "Bare base verb V1 follows 'can', not '-ing'." }
+      ]
+    },
+    {
+      "id": "aux-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Fix Double Modals",
+      "instruction": "Examine the faulty notice draft and select the accurate fix.",
+      "hint": "Count the modal verbs placed side by side before 'speak'.",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-aux-bridge", "src-od9-ch2-ch4-aux"],
+      "draftBadgeLabel": "Double-Modal Draft",
+      "repairedBadgeLabel": "Clean Future Substitute",
+      "brokenSentence": "With practice, our debate team will can speak confidently next month.",
+      "repairedSentence": "With practice, our debate team will be able to speak confidently next month.",
+      "question": "Why must the original draft be repaired?",
+      "correctTitle": "Double Modal Replaced!",
+      "incorrectTitle": "Check Modal Combinations",
+      "options": [
+        { "id": "axf-1", "label": "Two modals ('will' + 'can') cannot appear together—swap 'can' to 'be able to'.", "isCorrect": true, "feedback": "Exact! Future modal 'will' pairs with 'be able to + V1', never '*will can'." },
+        { "id": "axf-2", "label": "Change 'speak' to 'speaks' for singular 'team'.", "isCorrect": false, "feedback": "After 'to' or any modal, the base verb always stays 'speak'." },
+        { "id": "axf-3", "label": "Remove 'will' and write 'cans speak'.", "isCorrect": false, "feedback": "'can' never takes an '-s' ending and lacks a future marker on its own here." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "aux-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Semi-Modal vs Main Verb 'Need'",
+      "instruction": "First tap 'need' in the modal phrase, then choose the rule that keeps the sentence grammatical.",
+      "sentence": {
+        "id": "aux-p1",
+        "title": "Field Note",
+        "rawText": "Arjun need not carry the heavy tripod uphill.",
+        "contextTag": "Eco Club",
+        "tokens": [
+          { "id": "axp1-t1", "text": "Arjun", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Singular Subject." },
+          { "id": "axp1-t2", "text": "need", "category": "verb", "groupRole": "predicate", "roleLabel": "Semi-Modal", "meaningInSentence": "Marks lack of necessity.", "grammaticalRoleExplanation": "Modal operator: no '-s' and no 'to'." },
+          { "id": "axp1-t3", "text": "not", "category": "adverb", "groupRole": "predicate", "roleLabel": "Negator", "meaningInSentence": "Not necessary.", "grammaticalRoleExplanation": "Negator." },
+          { "id": "axp1-t4", "text": "carry", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Bare Verb (V1)", "meaningInSentence": "Lift.", "grammaticalRoleExplanation": "Bare V1." },
+          { "id": "axp1-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "axp1-t6", "text": "heavy", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Heavy.", "grammaticalRoleExplanation": "Adjective." },
+          { "id": "axp1-t7", "text": "tripod", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Stand.", "grammaticalRoleExplanation": "Object." },
+          { "id": "axp1-t8", "text": "uphill", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb", "meaningInSentence": "Up the hill.", "grammaticalRoleExplanation": "Direction.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "axp1-g1", "role": "subject", "label": "Subject", "tokenIds": ["axp1-t1"], "questionPrompt": "Who?", "plainExplanation": "Arjun.", "textbookRule": "Singular Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch2-ch4-aux"] },
+          { "id": "axp1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["axp1-t2", "axp1-t3", "axp1-t4", "axp1-t5", "axp1-t6", "axp1-t7", "axp1-t8"], "questionPrompt": "Why no '-s' or 'to'?", "plainExplanation": "Semi-modal 'need not + V1' takes neither '-s' nor 'to'.", "textbookRule": "Modal 'need not' is invariant.", "provenance": "original-practice", "sourceRefIds": ["src-od9-ch2-ch4-aux"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Arjun", "subjectHeadWord": "Arjun", "predicateText": "need not carry the heavy tripod uphill.", "predicateHeadWord": "carry" }
+      },
+      "subjectTokenIds": ["axp1-t1"],
+      "predicateTokenIds": ["axp1-t2", "axp1-t3", "axp1-t4", "axp1-t5", "axp1-t6", "axp1-t7", "axp1-t8"],
+      "targetTokenIds": ["axp1-t2"],
+      "targetPrompt": "Step 1: Tap the semi-modal word ('need') right after 'Arjun'",
+      "imperativeQuestion": "Why does 'need not carry' avoid both '-s' and 'to' here?",
+      "imperativeOptions": [
+        { "id": "axp1-o1", "label": "Because negative 'need not' works as a modal operator: no '-s' and bare V1 ('carry')", "isCorrect": true, "feedback": "Exact! Modal 'need not + V1' skips '-s' and 'to'—whereas main-verb form uses 'does not need to carry'." },
+        { "id": "axp1-o2", "label": "Because 'Arjun' takes a plural verb", "isCorrect": false, "feedback": "'Arjun' is singular, yet modals stay invariant across all subjects." }
+      ],
+      "successFeedback": "Clean distinction between modal 'need not' and main verb 'need to'!",
+      "hint": "Tap the word right before 'not carry'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux"]
+    },
+    {
+      "id": "aux-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Ought to vs Should",
+      "instruction": "Pick the sentence that forms moral advice accurately.",
+      "sentence": {
+        "id": "aux-p2",
+        "title": "Club Charter",
+        "rawText": "Choose the grammatically clean advisory notice:",
+        "contextTag": "Eco Club",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Volunteers", "subjectHeadWord": "Volunteers", "predicateText": "ought to sort dry paper from wet kitchen peels.", "predicateHeadWord": "sort" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which sentence uses 'should' or 'ought' accurately?",
+      "imperativeOptions": [
+        { "id": "axp2-o1", "label": "Volunteers ought to sort dry paper from kitchen peels.", "isCorrect": true, "feedback": "Spot on! 'ought' is the modal that keeps 'to' before base verb 'sort'." },
+        { "id": "axp2-o2", "label": "Volunteers should to sort dry paper from kitchen peels.", "isCorrect": false, "feedback": "'should' never takes 'to'—write 'should sort'." },
+        { "id": "axp2-o3", "label": "Volunteers ought sorting dry paper from kitchen peels.", "isCorrect": false, "feedback": "'ought' must be followed by 'to + V1', not '-ing'." }
+      ],
+      "successFeedback": "Sharp eye on 'ought to' vs 'should'!",
+      "hint": "Remember which duty modal requires 'to' before V1.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux"]
+    },
+    {
+      "id": "aux-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Past Habit vs Ongoing Past",
+      "instruction": "Choose the semi-modal that expresses an old school tradition that stopped years ago.",
+      "sentence": {
+        "id": "aux-p3",
+        "title": "School Chronicle",
+        "rawText": "Twenty years ago, our school ___ plant ten banyan trees every monsoon.",
+        "contextTag": "Archive",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "our school", "subjectHeadWord": "school", "predicateText": "used to plant ten banyan trees every monsoon.", "predicateHeadWord": "plant" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which choice fills the blank accurately?",
+      "imperativeOptions": [
+        { "id": "axp3-o1", "label": "used to", "isCorrect": true, "feedback": "Correct! 'used to + V1' communicates a regular past habit that no longer happens now." },
+        { "id": "axp3-o2", "label": "use to", "isCorrect": false, "feedback": "For affirmative past habits, keep the past spelling 'used to' (bare 'use to' appears after 'did/didn't')." },
+        { "id": "axp3-o3", "label": "must", "isCorrect": false, "feedback": "'must' expresses present duty or deduction, not a past habit." }
+      ],
+      "successFeedback": "Past-habit semi-modal mastered!",
+      "hint": "Look at 'Twenty years ago' + regular 'every monsoon'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od9-ch2-ch4-aux", "src-pseb9-ch2-modals"]
+    },
+    {
+      "id": "aux-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Modal Question Tag & Negative Choice",
+      "instruction": "Select the accurate negative rule showing that carrying cash is strictly FORBIDDEN on the lab bench.",
+      "sentence": {
+        "id": "aux-p4",
+        "title": "Lab Warning",
+        "rawText": "Students ___ place open water tumblers beside live circuit boards.",
+        "contextTag": "Physics Lab",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Students", "subjectHeadWord": "Students", "predicateText": "must not place open water tumblers beside live circuit boards.", "predicateHeadWord": "place" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which modal best states strict prohibition?",
+      "imperativeOptions": [
+        { "id": "axp4-o1", "label": "must not", "isCorrect": true, "feedback": "Exact! 'must not' expresses clear, strict prohibition." },
+        { "id": "axp4-o2", "label": "need not", "isCorrect": false, "feedback": "'need not' means 'optional / not required', which would make the safety warning dangerously mild!" },
+        { "id": "axp4-o3", "label": "do not must", "isCorrect": false, "feedback": "Pure modals never use 'do/does/did'—negate directly with 'not'." }
+      ],
+      "successFeedback": "All Auxiliary, Modal & Semi-Modal locks mastered!",
+      "hint": "Separate 'prohibited' ('must not') from 'not necessary' ('need not').",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-pseb9-ch2-modals"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Auxiliaries & Modals Locked Cleanly!",
+    "celebrationMessage": "Mira, Arjun, and Śukaji repaired every science-lab rule—separating inflecting Primary auxiliaries from invariant Modals and Semi-modals.",
+    "learnedPoints": [
+      "Primary Auxiliaries ('be, have, do') change shape to match Subject and Tense ('is/are', 'has/have', 'do/does/did').",
+      "Pure Modals ('can, could, may, might, shall, should, will, would, must') take NO '-s', NO 'to', NO 'do', and never stack side by side.",
+      "Only 'ought' keeps 'to' ('ought to + V1'); 'must not' signals prohibition while 'need not + V1' signals no necessity.",
+      "Semi-modal 'used to + V1' describes a discontinued past habit."
+    ],
+    "restoredSectionLabel": "Verified helper & modal rules:",
+    "repairedMessages": [
+      "Mira has checked the lab thermometer twice.",
+      "Arjun must label every glass bottle clearly.",
+      "Every member ought to wash fresh guavas before eating.",
+      "We need not carry heavy books because Gyan used to store them here."
+    ],
+    "rewardLabel": "Modal Master Star"
+  }
+}

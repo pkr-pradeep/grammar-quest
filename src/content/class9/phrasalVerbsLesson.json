@@ -1,0 +1,767 @@
+{
+  "lessonId": "c10-lesson-phrasal-verbs",
+  "missionId": "c9-mission-19",
+  "classLevel": 10,
+  "moduleId": "cat-verbs-agreement",
+  "moduleTitle": "Verbs, Time & Agreement",
+  "missionTitle": "Phrasal Verbs",
+  "topic": "Verb + Particle Meanings, Particle Shifts, Three-Part Phrasal Verbs & Separable Pronoun Rule",
+  "estimatedMinutes": 9,
+  "situationBrief": {
+    "title": "Cracking the Secret Particle Code on the Club Board",
+    "description": "Discover how pairing a common verb like 'look', 'put', or 'call' with a small particle ('after, into, off, out, up') creates a brand-new idiomatic meaning and follows strict pronoun word order.",
+    "characterId": "shuka",
+    "characterExpression": "explaining"
+  },
+  "storyIntro": {
+    "sceneVariant": "noticeboard",
+    "sceneTitle": "Why Does 'Put Off' Differ from 'Put Out'?",
+    "settingLabel": "School Courtyard & Lab",
+    "previewSectionTitle": "Verb + Particle Clues on the Board",
+    "cardPreviewLabel": "Watch how the particle shifts meaning",
+    "scatteredFragments": [
+      "Principal Roy called off the picnic.",
+      "Arjun put out the camp lantern.",
+      "Please turn it off before leaving.",
+      "We ran out of chalk."
+    ],
+    "beats": [
+      {
+        "id": "pv-beat-1",
+        "speaker": "mira",
+        "expression": "surprised",
+        "pose": "pointing",
+        "sceneFocus": "mira-notices",
+        "actionLabel": "Reads four board notes all using 'put' and 'look'",
+        "dialogue": "Arjun! Yesterday our sports captain wrote 'The match was put off', while the lab poster says 'Put out every flame'. Why does changing one tiny word change everything?"
+      },
+      {
+        "id": "pv-beat-2",
+        "speaker": "arjun",
+        "expression": "curious",
+        "pose": "thinking",
+        "sceneFocus": "arjun-picks-up",
+        "actionLabel": "Tests swapping particles and placing 'it'",
+        "dialogue": "Because 'put' + particle behaves like ONE new verb! 'put off' means postpone, 'put out' means extinguish—and notice we say 'turn it off', never '*turn off it'!",
+        "cardPreviewText": "put off (delay) != put out (extinguish) | turn it off (NEVER turn off it!)"
+      },
+      {
+        "id": "pv-beat-3",
+        "speaker": "shuka",
+        "expression": "explaining",
+        "pose": "explaining",
+        "sceneFocus": "shuka-explains",
+        "actionLabel": "Maps core school phrasal verbs & separation rules",
+        "dialogue": "Exactly right! A Phrasal Verb welds a Verb + Particle into a single idiomatic unit. Learn the particle's meaning, conjugate the Verb part normally, and tuck short pronouns right between them!"
+      }
+    ]
+  },
+  "learningObjectives": {
+    "grammarOutcomes": [
+      "Understand how a Phrasal Verb combines a base verb and adverb particle/preposition into a distinct idiomatic unit ('call off' = cancel, 'give up' = stop trying, 'look after' = care for).",
+      "Contrast particle variations around high-frequency verbs ('look after / look for / look into / look up'; 'put on / put off / put out'; 'break down / break out').",
+      "Apply Separable vs Inseparable word-order rules accurately—especially placing short pronoun objects ('it, them, him') BETWEEN verb and particle ('switch it off', never '*switch off it')."
+    ],
+    "knowledgeOutcome": "Interpret and write authentic secondary-school notices, science experiments, and community alerts using exact phrasal verbs."
+  },
+  "sourceReferences": [
+    {
+      "id": "src-od10-ch6-phrasal",
+      "sourceTextbookId": "odisha-learn-practise-10",
+      "board": "Board of Secondary Education, Odisha",
+      "bookTitle": "Learn and Practise Grammar Class - X",
+      "chapter": "Chapter 6: Phrasal Verbs",
+      "bookPages": "58-70",
+      "pdfPages": "64-76",
+      "provenance": "textbook-derived",
+      "note": "Teaches core verb + adverb particle and verb + preposition units, separable vs inseparable order, pronoun-in-the-middle rule, and three-word phrasal verbs."
+    },
+    {
+      "id": "src-assam-ch10-group",
+      "sourceTextbookId": "assam-new-method-9-10",
+      "board": "Board of Secondary Education, Assam (SEBA)",
+      "bookTitle": "A NEW METHOD English Grammar For Class IX & X",
+      "chapter": "Chapter 10: Group Verbs / Phrasal Verbs",
+      "bookPages": "166-185",
+      "pdfPages": "175-194",
+      "provenance": "textbook-derived",
+      "note": "Covers paired verb + particle shifts ('look after/for/into', 'put off/out/on', 'carry on/out', 'set up', 'take after') with usage sentences."
+    },
+    {
+      "id": "src-pv-bridge",
+      "sourceTextbookId": "grammar-quest-supplementary",
+      "board": "Grammar Quest Original Bridge",
+      "bookTitle": "Phrasal Particle Shifts & Pronoun Placement Bridge",
+      "chapter": "Phrasal Verbs",
+      "bookPages": "N/A",
+      "pdfPages": "N/A",
+      "provenance": "supplementary-bridge",
+      "note": "Summarises tense conjugation on the VERB token only, three-part inseparable chains, and pronoun placement rules."
+    }
+  ],
+  "activeRelationshipTypes": [
+    "verb-subject",
+    "determiner-noun"
+  ],
+  "sentences": [
+    {
+      "id": "pv-s1-idiom",
+      "title": "Starter Sentence · Single Idiomatic Meaning",
+      "rawText": "Heavy monsoon showers called off the courtyard cricket match.",
+      "contextTag": "Sports Notice",
+      "note": "'called off' acts together as one verb meaning 'cancelled'—and ONLY 'call -> called' conjugates for Past Tense.",
+      "tokens": [
+        { "id": "pv1-t1", "text": "Heavy", "category": "adjective", "groupRole": "subject", "roleLabel": "Adjective", "meaningInSentence": "Strong.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "pv1-t2", "text": "monsoon", "category": "noun", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Rainy season.", "grammaticalRoleExplanation": "Modifies 'showers'." },
+        { "id": "pv1-t3", "text": "showers", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Rains.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "pv1-t4", "text": "called", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Phrasal Base Verb", "meaningInSentence": "Cancelled (with 'off').", "grammaticalRoleExplanation": "Tense attaches ONLY to the verb ('call -> called'); the particle stays 'off'." },
+        { "id": "pv1-t5", "text": "off", "category": "adverb", "groupRole": "predicate", "roleLabel": "Particle", "meaningInSentence": "Creates 'cancel' meaning.", "grammaticalRoleExplanation": "Adverb particle welded to 'called'—never changes form." },
+        { "id": "pv1-t6", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv1-t7", "text": "courtyard", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Courtyard.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "pv1-t8", "text": "cricket", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Cricket.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "pv1-t9", "text": "match", "category": "noun", "groupRole": "predicate", "roleLabel": "Direct Object", "meaningInSentence": "Game.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pv1-subj", "role": "subject", "label": "Subject", "tokenIds": ["pv1-t1", "pv1-t2", "pv1-t3"], "questionPrompt": "What caused the cancellation?", "plainExplanation": "'Heavy monsoon showers'.", "textbookRule": "A Phrasal Verb replaces a single literal verb ('call off' = cancel).", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal"] },
+        { "id": "pv1-pred", "role": "predicate", "label": "Phrasal Verb Predicate", "tokenIds": ["pv1-t4", "pv1-t5", "pv1-t6", "pv1-t7", "pv1-t8", "pv1-t9"], "questionPrompt": "How does tense work inside 'call off'?", "plainExplanation": "'called' marks past tense while 'off' stays unchanged.", "textbookRule": "Verb + Particle forms one semantic unit (Odisha X p. 58).", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal", "src-assam-ch10-group"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Heavy monsoon showers", "subjectHeadWord": "showers", "predicateText": "called off the courtyard cricket match.", "predicateHeadWord": "called", "patternNote": "Verb + Particle ('called off') = 1 idiomatic meaning ('cancelled')." }
+    },
+    {
+      "id": "pv-s2-particle-shift",
+      "title": "Starter Sentence · Same Verb, Different Particle",
+      "rawText": "Dr. Sen will look into the sensor fault while volunteers look after the saplings.",
+      "contextTag": "Eco-Science Lab",
+      "note": "Changing just the particle after 'look' switches meaning: 'look into' = investigate; 'look after' = take care of; 'look for' = search.",
+      "tokens": [
+        { "id": "pv2-t1", "text": "Dr.", "category": "noun", "groupRole": "subject", "roleLabel": "Title", "meaningInSentence": "Title.", "grammaticalRoleExplanation": "Title." },
+        { "id": "pv2-t2", "text": "Sen", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Teacher.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "pv2-t3", "text": "will", "category": "verb", "groupRole": "predicate", "roleLabel": "Modal", "meaningInSentence": "Future.", "grammaticalRoleExplanation": "Future modal." },
+        { "id": "pv2-t4", "text": "look", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Phrasal Verb Base", "meaningInSentence": "Investigate (with 'into').", "grammaticalRoleExplanation": "'look into' = inspect carefully." },
+        { "id": "pv2-t5", "text": "into", "category": "preposition", "groupRole": "predicate", "roleLabel": "Inseparable Particle", "meaningInSentence": "Forms 'investigate'.", "grammaticalRoleExplanation": "Inseparable prepositional verb—object follows 'into'." },
+        { "id": "pv2-t6", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv2-t7", "text": "sensor", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Sensor.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "pv2-t8", "text": "fault", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Glitch.", "grammaticalRoleExplanation": "Object of 'look into'." },
+        { "id": "pv2-t9", "text": "while", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Conjunction", "meaningInSentence": "Meanwhile.", "grammaticalRoleExplanation": "Time subordinator." },
+        { "id": "pv2-t10", "text": "volunteers", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Helpers.", "grammaticalRoleExplanation": "Subject 2." },
+        { "id": "pv2-t11", "text": "look", "category": "verb", "groupRole": "predicate", "roleLabel": "Phrasal Verb Base", "meaningInSentence": "Care for (with 'after').", "grammaticalRoleExplanation": "'look after' = protect/tend." },
+        { "id": "pv2-t12", "text": "after", "category": "preposition", "groupRole": "predicate", "roleLabel": "Inseparable Particle", "meaningInSentence": "Forms 'take care of'.", "grammaticalRoleExplanation": "Object follows 'after'." },
+        { "id": "pv2-t13", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv2-t14", "text": "saplings", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Young plants.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pv2-subj", "role": "subject", "label": "Subject", "tokenIds": ["pv2-t1", "pv2-t2"], "questionPrompt": "Who will investigate?", "plainExplanation": "'Dr. Sen'.", "textbookRule": "Prepositional phrasal verbs like 'look into / look after / look for' stay together (inseparable).", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal", "src-assam-ch10-group"] },
+        { "id": "pv2-pred", "role": "predicate", "label": "Contrastive Particles", "tokenIds": ["pv2-t3", "pv2-t4", "pv2-t5", "pv2-t6", "pv2-t7", "pv2-t8", "pv2-t9", "pv2-t10", "pv2-t11", "pv2-t12", "pv2-t13", "pv2-t14"], "questionPrompt": "Spot the two 'look' links!", "plainExplanation": "'look into' = investigate; 'look after' = care for.", "textbookRule": "Each particle assigns a completely distinct meaning to the same root verb.", "provenance": "textbook-derived", "sourceRefIds": ["src-assam-ch10-group"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Dr. Sen", "subjectHeadWord": "Sen", "predicateText": "will look into the sensor fault while volunteers look after the saplings.", "predicateHeadWord": "look", "patternNote": "Root + Different Particle -> New Meaning ('look into' vs 'look after' vs 'look for')." }
+    },
+    {
+      "id": "pv-s3-separable-pronoun",
+      "title": "Starter Sentence · Separable Phrasal Verb & Pronoun Rule",
+      "rawText": "The projector stayed bright until Arjun switched it off.",
+      "contextTag": "AV Room",
+      "note": "With a full noun you can say 'switched the projector off' OR 'switched off the projector'—but with a PRONOUN ('it'), ALWAYS put 'it' in the middle ('switched it off')!",
+      "tokens": [
+        { "id": "pv3-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv3-t2", "text": "projector", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Screen lamp.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "pv3-t3", "text": "stayed", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Main Verb", "meaningInSentence": "Remained.", "grammaticalRoleExplanation": "Linking verb." },
+        { "id": "pv3-t4", "text": "bright", "category": "adjective", "groupRole": "predicate", "roleLabel": "Complement", "meaningInSentence": "Lit.", "grammaticalRoleExplanation": "Complement." },
+        { "id": "pv3-t5", "text": "until", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Time Link", "meaningInSentence": "Up to when.", "grammaticalRoleExplanation": "Subordinator." },
+        { "id": "pv3-t6", "text": "Arjun", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Subject 2." },
+        { "id": "pv3-t7", "text": "switched", "category": "verb", "groupRole": "predicate", "roleLabel": "Separable Verb", "meaningInSentence": "Turned off.", "grammaticalRoleExplanation": "Separable verb part." },
+        { "id": "pv3-t8", "text": "it", "category": "pronoun", "groupRole": "predicate", "roleLabel": "Pronoun in Middle", "meaningInSentence": "The projector.", "grammaticalRoleExplanation": "Pronoun objects MUST sit between 'switched' and 'off'." },
+        { "id": "pv3-t9", "text": "off", "category": "adverb", "groupRole": "predicate", "roleLabel": "Adverb Particle", "meaningInSentence": "Power off.", "grammaticalRoleExplanation": "Completes 'switch off' after pronoun 'it'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pv3-subj", "role": "subject", "label": "Subject", "tokenIds": ["pv3-t1", "pv3-t2"], "questionPrompt": "What stayed bright?", "plainExplanation": "'The projector'.", "textbookRule": "Pronoun objects go INSIDE a separable phrasal verb.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"] },
+        { "id": "pv3-pred", "role": "predicate", "label": "Verb + Pronoun + Particle", "tokenIds": ["pv3-t3", "pv3-t4", "pv3-t5", "pv3-t6", "pv3-t7", "pv3-t8", "pv3-t9"], "questionPrompt": "Where did 'it' go?", "plainExplanation": "'switched it off'—NEVER '*switched off it'!", "textbookRule": "If a transitive separable phrasal verb takes 'it/them/him/her', tuck the pronoun between verb and particle (Odisha X p. 60).", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "The projector", "subjectHeadWord": "projector", "predicateText": "stayed bright until Arjun switched it off.", "predicateHeadWord": "stayed", "patternNote": "Pronoun Rule: 'switched the lamp off' OR 'switched off the lamp', YET ONLY 'switched it off'!" }
+    },
+    {
+      "id": "pv-s4-three-part",
+      "title": "Starter Sentence · Three-Part Phrasal Verbs",
+      "rawText": "Our art room ran out of yellow chalk before noon.",
+      "contextTag": "Art Room",
+      "note": "Three-part phrasal verbs ('run out of, put up with, catch up with') have Verb + Particle + Preposition—their object ALWAYS comes at the end.",
+      "tokens": [
+        { "id": "pv4-t1", "text": "Our", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Our.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv4-t2", "text": "art", "category": "noun", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Art.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "pv4-t3", "text": "room", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Room.", "grammaticalRoleExplanation": "Subject." },
+        { "id": "pv4-t4", "text": "ran", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "3-Part Base Verb", "meaningInSentence": "Exhausted supply (with 'out of').", "grammaticalRoleExplanation": "Past tense of 'run' inside 'run out of'." },
+        { "id": "pv4-t5", "text": "out", "category": "adverb", "groupRole": "predicate", "roleLabel": "Particle", "meaningInSentence": "Depleted.", "grammaticalRoleExplanation": "Middle adverb particle." },
+        { "id": "pv4-t6", "text": "of", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Links to supply.", "grammaticalRoleExplanation": "Preposition—cannot separate three-part phrasal verbs!" },
+        { "id": "pv4-t7", "text": "yellow", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Yellow.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "pv4-t8", "text": "chalk", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Chalk sticks.", "grammaticalRoleExplanation": "Object at the end of 'ran out of'." },
+        { "id": "pv4-t9", "text": "before", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Earlier than.", "grammaticalRoleExplanation": "Time preposition." },
+        { "id": "pv4-t10", "text": "noon", "category": "noun", "groupRole": "predicate", "roleLabel": "Time Noun", "meaningInSentence": "12:00 PM.", "grammaticalRoleExplanation": "Object of 'before'.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pv4-subj", "role": "subject", "label": "Subject", "tokenIds": ["pv4-t1", "pv4-t2", "pv4-t3"], "questionPrompt": "What ran out?", "plainExplanation": "'Our art room'.", "textbookRule": "Three-word phrasal verbs never split around an object.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"] },
+        { "id": "pv4-pred", "role": "predicate", "label": "Three-Part Predicate", "tokenIds": ["pv4-t4", "pv4-t5", "pv4-t6", "pv4-t7", "pv4-t8", "pv4-t9", "pv4-t10"], "questionPrompt": "Look at 'ran + out + of'!", "plainExplanation": "Verb + Adverb + Preposition acts as one tight unit meaning 'used up completely'.", "textbookRule": "Three-part phrasal verbs ('run out of, look forward to, put up with') keep the object after the final preposition.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Our art room", "subjectHeadWord": "room", "predicateText": "ran out of yellow chalk before noon.", "predicateHeadWord": "ran", "patternNote": "Three-Part Phrasal Verb (Verb + Adverb + Preposition) = Inseparable." }
+    },
+    {
+      "id": "pv-s5-common-set",
+      "title": "Starter Sentence · High-Frequency Pairs (Set up, Give up, Break down)",
+      "rawText": "When the old pump broke down, Mira set up a clean drip line.",
+      "contextTag": "Eco Garden",
+      "note": "'break down' = stop working (intransitive, no object needed); 'set up' = install/arrange (transitive, separable).",
+      "tokens": [
+        { "id": "pv5-t1", "text": "When", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Time Link", "meaningInSentence": "At the time.", "grammaticalRoleExplanation": "Subordinator." },
+        { "id": "pv5-t2", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv5-t3", "text": "old", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Old.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "pv5-t4", "text": "pump", "category": "noun", "groupRole": "predicate", "roleLabel": "Clause Subject", "meaningInSentence": "Water pump.", "grammaticalRoleExplanation": "Subject 1." },
+        { "id": "pv5-t5", "text": "broke", "category": "verb", "groupRole": "predicate", "roleLabel": "Phrasal Verb Base", "meaningInSentence": "Stopped working (with 'down').", "grammaticalRoleExplanation": "Past tense of 'break'." },
+        { "id": "pv5-t6", "text": "down", "category": "adverb", "groupRole": "predicate", "roleLabel": "Particle", "meaningInSentence": "Failed mechanically.", "grammaticalRoleExplanation": "Completes intransitive 'broke down'.", "punctuationAfter": "," },
+        { "id": "pv5-t7", "text": "Mira", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Main Subject", "meaningInSentence": "Student.", "grammaticalRoleExplanation": "Main Subject." },
+        { "id": "pv5-t8", "text": "set", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Phrasal Verb Base", "meaningInSentence": "Installed (with 'up').", "grammaticalRoleExplanation": "Invariant past form of 'set'." },
+        { "id": "pv5-t9", "text": "up", "category": "adverb", "groupRole": "predicate", "roleLabel": "Particle", "meaningInSentence": "Assembled.", "grammaticalRoleExplanation": "Separable particle ('set a line up' / 'set it up')." },
+        { "id": "pv5-t10", "text": "a", "category": "determiner", "groupRole": "predicate", "roleLabel": "Article", "meaningInSentence": "One.", "grammaticalRoleExplanation": "Determiner." },
+        { "id": "pv5-t11", "text": "clean", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Clean.", "grammaticalRoleExplanation": "Adjective." },
+        { "id": "pv5-t12", "text": "drip", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Drip.", "grammaticalRoleExplanation": "Modifier." },
+        { "id": "pv5-t13", "text": "line", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Irrigation tube.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+      ],
+      "groups": [
+        { "id": "pv5-subj", "role": "subject", "label": "Main Subject", "tokenIds": ["pv5-t7"], "questionPrompt": "Who acted?", "plainExplanation": "'Mira'.", "textbookRule": "Some phrasal verbs take NO object ('break down, give up, wake up'), while others take objects ('set up, put out').", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal"] },
+        { "id": "pv5-pred", "role": "predicate", "label": "Intransitive + Transitive Phrasals", "tokenIds": ["pv5-t1", "pv5-t2", "pv5-t3", "pv5-t4", "pv5-t5", "pv5-t6", "pv5-t8", "pv5-t9", "pv5-t10", "pv5-t11", "pv5-t12", "pv5-t13"], "questionPrompt": "Compare 'broke down' with 'set up'.", "plainExplanation": "'broke down' has no object; 'set up' takes object 'a clean drip line'.", "textbookRule": "Never try to split an intransitive phrasal verb.", "provenance": "textbook-derived", "sourceRefIds": ["src-od10-ch6-phrasal"] }
+      ],
+      "relationships": [],
+      "structureSummary": { "subjectText": "Mira", "subjectHeadWord": "Mira", "predicateText": "set up a clean drip line when the old pump broke down.", "predicateHeadWord": "set", "patternNote": "Intransitive ('break down') needs no object; Transitive ('set up') takes an object." }
+    }
+  ],
+  "teachingSequence": [
+    {
+      "id": "pv-step-01",
+      "stepNumber": 1,
+      "type": "show-sentence",
+      "visualMode": "plain-sentence",
+      "title": "What Is a Phrasal Verb?",
+      "badgeLabel": "Topic 1 · Idiomatic Units",
+      "shortPrompt": "A Phrasal Verb joins a common verb + a small particle (adverb/preposition) to express ONE fresh idiomatic meaning.",
+      "explanation": "'call off' does not mean shouting at a distance—it means CANCEL! Always read the verb and its particle together, while keeping tense ONLY on the verb word ('call -> called').",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "pv-s1-idiom",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-assam-ch10-group"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 1 · Verb + Particle = Single Unit",
+        "whyItWorks": "Think of Verb + Particle as a single two-word verb with its own dictionary meaning ('call off' = cancel, 'give up' = stop trying, 'carry out' = perform).",
+        "ruleSummary": "Phrasal Verb = Base Verb (takes tense/agreement) + Particle (never changes spelling).",
+        "keyTerms": [
+          { "term": "Adverb Particle", "meaning": "Words like 'off, out, up, down, away' that attach to verbs and can often move after noun objects." },
+          { "term": "Literal vs Idiomatic", "meaning": "'Look up at the moon' is literal direction; 'look up a word' is an idiomatic phrasal verb (= search a reference)." }
+        ],
+        "segments": [
+          { "label": "Subject", "text": "Heavy monsoon showers", "tone": "subject", "subLabel": "Who/what" },
+          { "label": "Verb (Conjugates)", "text": "called", "tone": "verb", "subLabel": "Takes Past/Sg endings" },
+          { "label": "Particle (Locked)", "text": "off", "tone": "linker", "subLabel": "Forms 'cancel'" },
+          { "label": "Object", "text": "the match.", "tone": "object", "subLabel": "Receives action" }
+        ]
+      }
+    },
+    {
+      "id": "pv-step-02",
+      "stepNumber": 2,
+      "type": "explain-role",
+      "visualMode": "compare-dual",
+      "title": "Particle Shifts: Look, Put & Carry Families",
+      "badgeLabel": "Topic 2 · Particle Meanings",
+      "shortPrompt": "Swapping just one particle swaps the entire action—watch high-frequency textbook pairs carefully!",
+      "explanation": "'put off' = postpone, 'put out' = extinguish, 'put on' = wear; 'look after' = care for, 'look for' = search, 'look into' = investigate.",
+      "characterId": "mira",
+      "characterExpression": "curious",
+      "sentenceId": "pv-s2-particle-shift",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-assam-ch10-group"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 2 · One Root, Multiple Meanings",
+        "whyItWorks": "Secondary exams frequently test pairs sharing the same root verb ('put', 'look', 'take', 'bring', 'turn')—context clues tell you which particle fits.",
+        "ruleSummary": "'look after' (care) != 'look into' (investigate) != 'look for' (search); 'put off' (postpone) != 'put out' (extinguish).",
+        "segments": [
+          { "label": "Investigate", "text": "look into the fault", "tone": "verb", "subLabel": "Inspect" },
+          { "label": "Care for", "text": "look after the saplings", "tone": "independent", "subLabel": "Tend" },
+          { "label": "Postpone vs Extinguish", "text": "put off (delay) / put out (extinguish)", "tone": "linker", "subLabel": "Crucial 'put' pair" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Volunteers carried out the water survey smoothly.",
+            "highlightBadge": "Carry Out vs Carry On",
+            "stepByStep": "1) 'carry out' = perform/complete a task. 2) 'carry on' = continue.",
+            "whyCorrect": "Distinct particles lock distinct meanings."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Mira turned down the spare plastic wrappers politely.",
+            "highlightBadge": "Turn Down = Refuse",
+            "stepByStep": "1) 'turn down' = refuse an offer OR lower volume; 'turn up' = arrive.",
+            "whyCorrect": "Fits context of rejecting extra plastic."
+          }
+        ]
+      },
+      "checkpointData": {
+        "topicLabel": "Particle Shift Check",
+        "prompt": "Because of thick fog, the principal decided to ___ the morning sports meet until Saturday.",
+        "options": [
+          { "id": "pv2-a", "label": "put off", "isCorrect": true, "explanation": "Spot on! 'put off' means postpone to a later date." },
+          { "id": "pv2-b", "label": "put out", "isCorrect": false, "explanation": "'put out' means extinguish (like a candle or fire), not postpone." }
+        ]
+      }
+    },
+    {
+      "id": "pv-step-03",
+      "stepNumber": 3,
+      "type": "explain-role",
+      "visualMode": "structure-split",
+      "title": "Separable Verbs & The Pronoun Rule",
+      "badgeLabel": "Topic 3 · Word Order Rule",
+      "shortPrompt": "With a Separable Phrasal Verb, short pronouns like 'it, them, him, her' MUST go between the verb and the particle!",
+      "explanation": "Full noun objects have TWO good spots: 'switch off the lamp' OR 'switch the lamp off'. Once you replace 'the lamp' with 'it', ONLY 'switch it off' is grammatical!",
+      "characterId": "arjun",
+      "characterExpression": "explaining",
+      "sentenceId": "pv-s3-separable-pronoun",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 3 · Where Pronouns Sit",
+        "whyItWorks": "Unstressed pronouns ('it, them') feel awkward at the end right after a stressed adverb particle, so English always places them right in the middle.",
+        "ruleSummary": "Full Noun: 'turn off the fan' OR 'turn the fan off'. Pronoun ('it / them'): ONLY 'turn it off' / 'turn them off'.",
+        "segments": [
+          { "label": "Verb", "text": "switched", "tone": "verb", "subLabel": "Separable base" },
+          { "label": "Pronoun Middle", "text": "it", "tone": "object", "subLabel": "MUST sit inside" },
+          { "label": "Particle", "text": "off.", "tone": "linker", "subLabel": "Closes phrase" }
+        ],
+        "commonMistake": {
+          "incorrectText": "Remember to switch off it before locking the lab.",
+          "correctText": "Remember to switch it off before locking the lab.",
+          "whyWrong": "Never leave pronoun 'it' or 'them' AFTER a separable particle—put it right between 'switch' and 'off'!"
+        }
+      },
+      "checkpointData": {
+        "topicLabel": "Pronoun Placement Guard",
+        "prompt": "Arjun handed over three clean glassware notes and told Mira, 'Please ___.'",
+        "options": [
+          { "id": "pv3-a", "label": "put them away carefully", "isCorrect": true, "explanation": "Exact! Pronoun 'them' goes cleanly between 'put' and 'away'." },
+          { "id": "pv3-b", "label": "put away them carefully", "isCorrect": false, "explanation": "Move pronoun 'them' inside between verb 'put' and particle 'away'." }
+        ]
+      }
+    },
+    {
+      "id": "pv-step-04",
+      "stepNumber": 4,
+      "type": "explain-role",
+      "visualMode": "meaning-callout",
+      "title": "Inseparable & Three-Part Phrasal Verbs",
+      "badgeLabel": "Topic 4 · Inseparable Chains",
+      "shortPrompt": "Unlike 'switch off', Inseparable and Three-Part Phrasal Verbs NEVER split around any object—not even pronouns!",
+      "explanation": "Say 'look after it' (NEVER '*look it after'), 'come across them' (never '*come them across'), and 'run out of chalk' / 'put up with it'.",
+      "characterId": "gyan",
+      "characterExpression": "explaining",
+      "sentenceId": "pv-s4-three-part",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 4 · Three-Part & Prepositional Units",
+        "whyItWorks": "When the final word is a true preposition ('look after, look into, come across, run out of, get along with'), its object MUST stay right behind that preposition.",
+        "ruleSummary": "Inseparable / 3-Part Phrasal Verbs keep Verb + Particle + Preposition glued together before both nouns and pronouns.",
+        "segments": [
+          { "label": "Three-Part Unit (Glued)", "text": "ran out of", "tone": "verb", "subLabel": "Never split" },
+          { "label": "Object After Final Word", "text": "yellow chalk / it.", "tone": "object", "subLabel": "Both nouns & pronouns follow" }
+        ],
+        "progressiveExamples": [
+          {
+            "level": "Easy",
+            "sentence": "Arjun came across a rare fern near the greenhouse.",
+            "highlightBadge": "Come Across (Inseparable)",
+            "stepByStep": "1) 'come across' = find by chance. 2) Even with a pronoun: 'Arjun came across it' (never '*came it across').",
+            "whyCorrect": "True prepositional phrasal verb."
+          },
+          {
+            "level": "Medium",
+            "sentence": "Good neighbours put up with sudden monsoon noise patiently.",
+            "highlightBadge": "Put Up With = Tolerate",
+            "stepByStep": "1) 'put + up + with' acts as 1 meaning ('tolerate'). 2) Keep the object right after 'with'.",
+            "whyCorrect": "Three-part phrasal verbs are always inseparable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pv-step-05",
+      "stepNumber": 5,
+      "type": "compare-example",
+      "visualMode": "compare-dual",
+      "title": "Transitive vs Intransitive Phrasal Verbs",
+      "badgeLabel": "Topic 5 · With vs Without Objects",
+      "shortPrompt": "Some phrasal verbs need an object ('set up a line'), while others stand complete without any object ('broke down, gave up').",
+      "explanation": "Watch out: 'The pump broke down' needs NO object (never '*The pump broke down it'). Even the same phrasal verb can sometimes flip ('take off' plane leaves vs 'take off' coat)!",
+      "characterId": "shuka",
+      "characterExpression": "explaining",
+      "sentenceId": "pv-s5-common-set",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 5 · Does It Take an Object?",
+        "whyItWorks": "Checking whether an object follows prevents passive errors—since ONLY transitive phrasal verbs can turn passive ('The event was called off').",
+        "ruleSummary": "Intransitive ('break down, show up, wake up') = no object; Transitive ('set up, give up, bring up') = takes an object.",
+        "segments": [
+          { "label": "Intransitive (Complete)", "text": "The old pump broke down.", "tone": "independent", "subLabel": "No object needed" },
+          { "label": "Transitive (Needs Object)", "text": "Mira set up a clean drip line.", "tone": "verb", "subLabel": "Takes object 'a clean drip line'" }
+        ]
+      }
+    },
+    {
+      "id": "pv-step-06",
+      "stepNumber": 6,
+      "type": "reveal-structure",
+      "visualMode": "practice-ready",
+      "title": "Phrasal Verb Three-Step Audit",
+      "badgeLabel": "Topic 6 · Final Check",
+      "shortPrompt": "Check meaning first, conjugate ONLY the verb root for tense/agreement, and place pronouns cleanly!",
+      "explanation": "Keep a sharp eye on 'put off/out', 'look after/into/for', 'call off', 'carry out/on', 'run out of', and 'switch it off'. Ready for Guided Practice!",
+      "characterId": "shuka",
+      "characterExpression": "celebrating",
+      "sentenceId": "pv-s3-separable-pronoun",
+      "provenance": "supplementary-bridge",
+      "sourceRefIds": ["src-pv-bridge", "src-od10-ch6-phrasal"],
+      "clausePatternData": {
+        "mode": "clause-elements",
+        "categoryBadge": "Topic 6 · Phrasal Mastery Card",
+        "whyItWorks": "Treating each phrasal verb as a single vocabulary entry + two placement patterns (Separable Pronoun-In-Middle vs Inseparable) eliminates 90% of board errors.",
+        "ruleSummary": "1) Match particle meaning. 2) Put tense on the verb root only. 3) Put 'it/them' inside separable verbs ('turn it off').",
+        "segments": [
+          { "label": "1 · Tense on Verb", "text": "called off / broke down", "tone": "verb", "subLabel": "Particle stays fixed" },
+          { "label": "2 · Pronoun Placement", "text": "switched it off / looked after it", "tone": "object", "subLabel": "Separable vs Inseparable" }
+        ]
+      }
+    }
+  ],
+  "wordLabActivities": [
+    {
+      "id": "pv-guided-a-identify",
+      "kind": "identify-group",
+      "tabLabel": "A. Identify",
+      "title": "Spot the Meaning-Changing Particle",
+      "instruction": "Tap the adverb particle right after 'called' that creates the meaning 'cancelled'.",
+      "hint": "Find the short word beside 'called'—not the verb itself—that turns 'call' into 'cancel'.",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch6-phrasal"],
+      "targetRole": "predicate",
+      "sentence": {
+        "id": "pv-lab-a-s1",
+        "title": "Field Trip Update",
+        "rawText": "The science coordinator called off the boat trip because of wind.",
+        "contextTag": "Noticeboard",
+        "tokens": [
+          { "id": "pva-t1", "text": "The", "category": "determiner", "groupRole": "subject", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "pva-t2", "text": "science", "category": "noun", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Science.", "grammaticalRoleExplanation": "Modifier." },
+          { "id": "pva-t3", "text": "coordinator", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Organiser.", "grammaticalRoleExplanation": "Subject." },
+          { "id": "pva-t4", "text": "called", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Verb Root", "meaningInSentence": "Cancelled (with 'off').", "grammaticalRoleExplanation": "Carries Past Tense." },
+          { "id": "pva-t5", "text": "off", "category": "adverb", "groupRole": "predicate", "roleLabel": "Particle", "meaningInSentence": "Shifts 'call' -> 'cancel'.", "grammaticalRoleExplanation": "Adverb particle completing 'call off'." },
+          { "id": "pva-t6", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "pva-t7", "text": "boat", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Boat.", "grammaticalRoleExplanation": "Modifier." },
+          { "id": "pva-t8", "text": "trip", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Outing.", "grammaticalRoleExplanation": "Object." },
+          { "id": "pva-t9", "text": "because", "category": "conjunction", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Reason.", "grammaticalRoleExplanation": "Part of 'because of'." },
+          { "id": "pva-t10", "text": "of", "category": "preposition", "groupRole": "predicate", "roleLabel": "Preposition", "meaningInSentence": "Of.", "grammaticalRoleExplanation": "Preposition." },
+          { "id": "pva-t11", "text": "wind", "category": "noun", "groupRole": "predicate", "roleLabel": "Noun", "meaningInSentence": "Wind.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "pva-g1", "role": "subject", "label": "Subject", "tokenIds": ["pva-t1", "pva-t2", "pva-t3"], "questionPrompt": "Who?", "plainExplanation": "The science coordinator.", "textbookRule": "Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch6-phrasal"] },
+          { "id": "pva-g2", "role": "predicate", "label": "Phrasal Predicate", "tokenIds": ["pva-t4", "pva-t5", "pva-t6", "pva-t7", "pva-t8", "pva-t9", "pva-t10", "pva-t11"], "questionPrompt": "Which particle shifts 'call' to 'cancel'?", "plainExplanation": "'off' transforms 'called' into 'cancelled'.", "textbookRule": "Particles lock new idiomatic verb meanings.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch6-phrasal"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "The science coordinator", "subjectHeadWord": "coordinator", "predicateText": "called off the boat trip because of wind.", "predicateHeadWord": "called" }
+      },
+      "correctTokenIds": ["pva-t5"],
+      "correctTitle": "Particle Spotted!",
+      "incorrectTitle": "Look Right After 'called'",
+      "correctFeedback": "Spot on! The adverb particle 'off' welds onto 'called' to create the idiomatic phrasal verb meaning 'cancelled'.",
+      "incorrectFeedback": "Tap ONLY the short particle ('off') sitting directly after 'called'.",
+      "hideRoleGroupsOnSuccess": true
+    },
+    {
+      "id": "pv-guided-b-sort",
+      "kind": "categorise",
+      "tabLabel": "B. Sort",
+      "title": "Match Phrasal Verbs by Meaning",
+      "instruction": "Sort each phrasal verb by what it actually means in context.",
+      "hint": "Cancel/Delay = call off, put off. Start/Perform = set up, carry out. Search/Inspect = look for, look into.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-assam-ch10-group"],
+      "promptText": "Which meaning matches each highlighted phrasal verb?",
+      "categories": [
+        { "id": "delay", "label": "Cancel or Delay", "helperText": "call off / put off", "tone": "past" },
+        { "id": "action", "label": "Start or Perform", "helperText": "set up / carry out", "tone": "present" },
+        { "id": "search", "label": "Search or Investigate", "helperText": "look for / look into", "tone": "sky" }
+      ],
+      "items": [
+        { "id": "pvb-1", "text": "The school put off the quiz until Monday.", "correctCategory": "delay", "explanation": "'put off' means postponed to a later time." },
+        { "id": "pvb-2", "text": "Flooding forced the village team to call off training.", "correctCategory": "delay", "explanation": "'call off' means cancelled." },
+        { "id": "pvb-3", "text": "Mira helped set up the weather station early.", "correctCategory": "action", "explanation": "'set up' means assembled or established." },
+        { "id": "pvb-4", "text": "The scouts carried out every safety test properly.", "correctCategory": "action", "explanation": "'carry out' means completed/executed a task." },
+        { "id": "pvb-5", "text": "Arjun is looking for his missing brass compass.", "correctCategory": "search", "explanation": "'look for' means searching for something." },
+        { "id": "pvb-6", "text": "The lab monitor promised to look into the leak.", "correctCategory": "search", "explanation": "'look into' means investigate carefully." }
+      ],
+      "completeFeedback": "Excellent! Knowing each particle's meaning prevents costly reading and writing slips.",
+      "incorrectFeedback": "Focus on the verb + particle pair together: 'put/call off' delays or stops; 'set up / carry out' builds or executes; 'look for / into' seeks or examines."
+    },
+    {
+      "id": "pv-guided-c-build",
+      "kind": "sentence-construction",
+      "tabLabel": "C. Build",
+      "title": "Follow the Separable Pronoun Rule",
+      "instruction": "Arrange the tiles so short pronoun 'it' sits cleanly BETWEEN verb 'turn' and particle 'off'.",
+      "hint": "Start with 'Please turn it off', then close with 'before noon.'",
+      "provenance": "original-practice",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"],
+      "promptContext": "Give a clean instruction about turning off a lab lamp ('it').",
+      "tiles": [
+        { "id": "pvc-t4", "text": "off", "groupRole": "predicate", "category": "adverb" },
+        { "id": "pvc-t2", "text": "turn", "groupRole": "predicate", "category": "verb" },
+        { "id": "pvc-t5", "text": "before", "groupRole": "predicate", "category": "preposition" },
+        { "id": "pvc-t1", "text": "Please", "groupRole": "predicate", "category": "adverb" },
+        { "id": "pvc-t6", "text": "noon.", "groupRole": "predicate", "category": "noun" },
+        { "id": "pvc-t3", "text": "it", "groupRole": "predicate", "category": "pronoun" }
+      ],
+      "correctOrderIds": ["pvc-t1", "pvc-t2", "pvc-t3", "pvc-t4", "pvc-t5", "pvc-t6"],
+      "subjectText": "(You)",
+      "predicateText": "Please turn it off before noon.",
+      "part1Label": "Understood Subject",
+      "part2Label": "Verb + Pronoun + Particle",
+      "correctTitle": "Pronoun Placement Mastered!",
+      "incorrectTitle": "Put 'it' Inside Verb + Particle",
+      "correctFeedback": "Spot on! Separable phrasal verbs always tuck pronouns like 'it' right between 'turn' and 'off'.",
+      "incorrectFeedback": "Place 'it' between 'turn' and 'off': 'Please turn it off before noon.'."
+    },
+    {
+      "id": "pv-guided-d-swap",
+      "kind": "word-replacement",
+      "tabLabel": "D. Swap",
+      "title": "See How One Particle Flips the Scene",
+      "instruction": "Tap each particle after 'put' to compare what happens to the camp lantern!",
+      "hint": "Notice how 'out' = extinguish, 'off' = postpone, 'on' = wear/switch on.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch10-group", "src-od10-ch6-phrasal"],
+      "beforeText": "Before entering the tent, Arjun remembered to put",
+      "afterText": "the spirit lamp safely.",
+      "originalWord": "out",
+      "slotGroupRole": "predicate",
+      "slotLabel": "Particle Slot",
+      "options": [
+        { "id": "pvd-1", "word": "out", "category": "adverb", "meaningEffect": "Makes 'put out' = extinguish a flame or light safely!", "roleImpactNote": "Exact safety meaning for a lamp.", "isGrammatical": true },
+        { "id": "pvd-2", "word": "off", "category": "adverb", "meaningEffect": "Makes 'put off' = postpone (works for meetings, yet confusing on a lamp—or sounds like switching off electric).", "roleImpactNote": "'put off' primarily means postpone an event.", "isGrammatical": false },
+        { "id": "pvd-3", "word": "away", "category": "adverb", "meaningEffect": "Makes 'put away' = store neatly in its box after extinguishing it.", "roleImpactNote": "Valid only if it is already cold and unlit.", "isGrammatical": true }
+      ],
+      "takeaway": "Matching the exact particle matters: 'put out' extinguishes a flame, 'put away' stores items neatly, and 'put off' postpones an event!"
+    },
+    {
+      "id": "pv-guided-e-fill",
+      "kind": "missing-words",
+      "tabLabel": "E. Complete",
+      "title": "Pick the Fitting Three-Part Phrasal Verb",
+      "instruction": "Complete the science supply message with the phrasal verb meaning 'used up completely'.",
+      "hint": "Which 3-word phrasal verb means having none left in stock?",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal"],
+      "sentenceBeforeBlank": "Check the locker today because our lab has",
+      "sentenceAfterBlank": "litmus paper strips.",
+      "missingRole": "predicate",
+      "correctTitle": "Supply Alert Completed!",
+      "incorrectTitle": "Check Phrasal Meaning",
+      "options": [
+        { "id": "pve-1", "text": "run out of", "isCorrect": true, "feedback": "Spot on! 'has run out of' uses Past Participle 'run' + 'out of' meaning 'exhausted all supplies'." },
+        { "id": "pve-2", "text": "looked up to", "isCorrect": false, "feedback": "'look up to' means admire/respect someone, not running short on strips." },
+        { "id": "pve-3", "text": "given in to", "isCorrect": false, "feedback": "'give in to' means surrender, not exhaust stock." },
+        { "id": "pve-4", "text": "dropped out of", "isCorrect": false, "feedback": "'drop out of' means withdraw from a group or course." }
+      ]
+    },
+    {
+      "id": "pv-guided-f-fix",
+      "kind": "error-identification",
+      "tabLabel": "F. Fix",
+      "title": "Repair Misplaced Pronoun Object",
+      "instruction": "Inspect this faulty lab note and pick the grammatical repair.",
+      "hint": "Look at where pronoun 'them' sits next to separable 'switched off'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"],
+      "draftBadgeLabel": "Broken Pronoun Order",
+      "repairedBadgeLabel": "Pronoun in Middle",
+      "brokenSentence": "After checking the solar batteries, Mira switched off them neatly.",
+      "repairedSentence": "After checking the solar batteries, Mira switched them off neatly.",
+      "question": "Why does the original sentence break phrasal-verb word order?",
+      "correctTitle": "Pronoun Rule Fixed!",
+      "incorrectTitle": "Check 'switched off them'",
+      "options": [
+        { "id": "pvf-1", "label": "Short pronoun objects ('them') MUST sit between 'switched' and 'off' ('switched them off').", "isCorrect": true, "feedback": "Exact! Say 'switched the batteries off' OR 'switched off the batteries', yet ONLY 'switched them off'." },
+        { "id": "pvf-2", "label": "Change 'switched' to 'switch'.", "isCorrect": false, "feedback": "Past tense 'switched' fits the narrative cleanly; only pronoun position is broken." },
+        { "id": "pvf-3", "label": "Remove 'off' altogether.", "isCorrect": false, "feedback": "Removing 'off' changes the meaning completely." }
+      ]
+    }
+  ],
+  "independentPractice": [
+    {
+      "id": "pv-ind-1",
+      "mode": "token-and-choice",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "mira",
+      "title": "Particle & Meaning Recognition",
+      "instruction": "First tap the particle ('after') in 'look after', then confirm its exact meaning.",
+      "sentence": {
+        "id": "pv-p1",
+        "title": "Garden Duty",
+        "rawText": "Sixth-grade monitors look after the young neem saplings.",
+        "contextTag": "Eco Garden",
+        "tokens": [
+          { "id": "pvp1-t1", "text": "Sixth-grade", "category": "adjective", "groupRole": "subject", "roleLabel": "Modifier", "meaningInSentence": "Grade level.", "grammaticalRoleExplanation": "Adjective." },
+          { "id": "pvp1-t2", "text": "monitors", "category": "noun", "groupRole": "subject", "isHeadWord": true, "roleLabel": "Subject Head", "meaningInSentence": "Student helpers.", "grammaticalRoleExplanation": "Plural Subject." },
+          { "id": "pvp1-t3", "text": "look", "category": "verb", "groupRole": "predicate", "isHeadWord": true, "roleLabel": "Phrasal Verb", "meaningInSentence": "Care for (with 'after').", "grammaticalRoleExplanation": "Plural Present Simple verb." },
+          { "id": "pvp1-t4", "text": "after", "category": "preposition", "groupRole": "predicate", "roleLabel": "Inseparable Particle", "meaningInSentence": "Completes 'look after'.", "grammaticalRoleExplanation": "Changes 'look' into 'take care of'." },
+          { "id": "pvp1-t5", "text": "the", "category": "determiner", "groupRole": "predicate", "roleLabel": "Determiner", "meaningInSentence": "Determiner.", "grammaticalRoleExplanation": "Determiner." },
+          { "id": "pvp1-t6", "text": "young", "category": "adjective", "groupRole": "predicate", "roleLabel": "Adjective", "meaningInSentence": "Young.", "grammaticalRoleExplanation": "Adjective." },
+          { "id": "pvp1-t7", "text": "neem", "category": "noun", "groupRole": "predicate", "roleLabel": "Modifier", "meaningInSentence": "Neem.", "grammaticalRoleExplanation": "Modifier." },
+          { "id": "pvp1-t8", "text": "saplings", "category": "noun", "groupRole": "predicate", "roleLabel": "Object", "meaningInSentence": "Young trees.", "grammaticalRoleExplanation": "Object.", "punctuationAfter": "." }
+        ],
+        "groups": [
+          { "id": "pvp1-g1", "role": "subject", "label": "Subject", "tokenIds": ["pvp1-t1", "pvp1-t2"], "questionPrompt": "Who?", "plainExplanation": "Sixth-grade monitors.", "textbookRule": "Plural Subject.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch6-phrasal"] },
+          { "id": "pvp1-g2", "role": "predicate", "label": "Predicate", "tokenIds": ["pvp1-t3", "pvp1-t4", "pvp1-t5", "pvp1-t6", "pvp1-t7", "pvp1-t8"], "questionPrompt": "What does 'look after' mean?", "plainExplanation": "To take care of / protect.", "textbookRule": "'look after' = take care of.", "provenance": "original-practice", "sourceRefIds": ["src-od10-ch6-phrasal"] }
+        ],
+        "relationships": [],
+        "structureSummary": { "subjectText": "Sixth-grade monitors", "subjectHeadWord": "monitors", "predicateText": "look after the young neem saplings.", "predicateHeadWord": "look" }
+      },
+      "subjectTokenIds": ["pvp1-t1", "pvp1-t2"],
+      "predicateTokenIds": ["pvp1-t3", "pvp1-t4", "pvp1-t5", "pvp1-t6", "pvp1-t7", "pvp1-t8"],
+      "targetTokenIds": ["pvp1-t4"],
+      "targetPrompt": "Step 1: Tap the particle ('after') directly after 'look'",
+      "imperativeQuestion": "What does 'look after' mean here, and can you write 'look the saplings after'?",
+      "imperativeOptions": [
+        { "id": "pvp1-o1", "label": "It means 'take care of' and is INSEPARABLE—always keep 'after' before 'the saplings' or 'them'", "isCorrect": true, "feedback": "Exact! Prepositional 'look after' stays glued together before nouns and pronouns alike." },
+        { "id": "pvp1-o2", "label": "It means 'watch later' and separates to 'look them after'", "isCorrect": false, "feedback": "Unlike 'switch off', 'look after' is inseparable and means 'take care of'." }
+      ],
+      "successFeedback": "Clean grip on 'look after' meaning & order!",
+      "hint": "Tap the word right after 'look'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal"]
+    },
+    {
+      "id": "pv-ind-2",
+      "mode": "choice-diagnose",
+      "cueLevel": "gentle",
+      "speakerCharacterId": "arjun",
+      "title": "Dictionary Look-Up Phrasal",
+      "instruction": "Pick the exact phrasal verb meaning 'consult a reference or dictionary for information'.",
+      "sentence": {
+        "id": "pv-p2",
+        "title": "Library Check",
+        "rawText": "Whenever Mira finds an unfamiliar star name, she ___ in our astronomy atlas.",
+        "contextTag": "Library",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "she", "subjectHeadWord": "she", "predicateText": "looks it up in our astronomy atlas.", "predicateHeadWord": "looks" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which phrase fits cleanly both in meaning AND pronoun placement?",
+      "imperativeOptions": [
+        { "id": "pvp2-o1", "label": "looks it up", "isCorrect": true, "feedback": "Spot on! 'look up' means search in a reference—and separable pronoun 'it' sits right between 'looks' and 'up'." },
+        { "id": "pvp2-o2", "label": "looks up it", "isCorrect": false, "feedback": "Move pronoun 'it' between verb 'looks' and particle 'up'!" },
+        { "id": "pvp2-o3", "label": "gives it up", "isCorrect": false, "feedback": "'give up' means stop trying/quit, not checking a book." }
+      ],
+      "successFeedback": "Great work combining meaning + pronoun order!",
+      "hint": "Check both the right particle ('up' = consult reference) AND where 'it' sits.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-assam-ch10-group"]
+    },
+    {
+      "id": "pv-ind-3",
+      "mode": "choice-diagnose",
+      "cueLevel": "minimal",
+      "speakerCharacterId": "shuka",
+      "title": "Give Up vs Carry On",
+      "instruction": "Choose the phrasal verb meaning 'continue steadily despite wind'.",
+      "sentence": {
+        "id": "pv-p3",
+        "title": "Sports Practice",
+        "rawText": "Even when dust blew across the track, the runners decided to ___.",
+        "contextTag": "Track",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "the runners", "subjectHeadWord": "runners", "predicateText": "decided to carry on.", "predicateHeadWord": "decided" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which phrasal verb means 'continue'?",
+      "imperativeOptions": [
+        { "id": "pvp3-o1", "label": "carry on", "isCorrect": true, "feedback": "Correct! 'carry on' means keep going / continue." },
+        { "id": "pvp3-o2", "label": "give up", "isCorrect": false, "feedback": "'give up' means stop trying or quit." },
+        { "id": "pvp3-o3", "label": "break down", "isCorrect": false, "feedback": "'break down' means fail mechanically or lose composure." }
+      ],
+      "successFeedback": "Crisp textbook phrasal distinction!",
+      "hint": "Which phrase means 'keep going'?",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-assam-ch10-group"]
+    },
+    {
+      "id": "pv-ind-4",
+      "mode": "choice-diagnose",
+      "cueLevel": "none",
+      "speakerCharacterId": "gyan",
+      "title": "Three-Part Inseparable Check",
+      "instruction": "Select the clean response using three-part phrasal verb 'put up with' (= tolerate).",
+      "sentence": {
+        "id": "pv-p4",
+        "title": "Study Room",
+        "rawText": "The radiator hummed loudly, yet nobody wanted to ___ any longer.",
+        "contextTag": "Lab",
+        "tokens": [],
+        "groups": [],
+        "relationships": [],
+        "structureSummary": { "subjectText": "nobody", "subjectHeadWord": "nobody", "predicateText": "wanted to put up with it any longer.", "predicateHeadWord": "wanted" }
+      },
+      "subjectTokenIds": [],
+      "predicateTokenIds": [],
+      "imperativeQuestion": "Which ordering works for a three-part phrasal verb + pronoun 'it'?",
+      "imperativeOptions": [
+        { "id": "pvp4-o1", "label": "put up with it", "isCorrect": true, "feedback": "Spot on! Three-part phrasal verbs are ALWAYS inseparable—pronoun 'it' follows final preposition 'with'." },
+        { "id": "pvp4-o2", "label": "put it up with", "isCorrect": false, "feedback": "Never split a three-part phrasal verb around its object." },
+        { "id": "pvp4-o3", "label": "put up it with", "isCorrect": false, "feedback": "Keep 'put up with' glued together before 'it'." }
+      ],
+      "successFeedback": "All Verbs, Time & Agreement lessons completed!",
+      "hint": "Three-part phrasal verbs keep the object at the very end after 'with'.",
+      "provenance": "textbook-derived",
+      "sourceRefIds": ["src-od10-ch6-phrasal", "src-pv-bridge"]
+    }
+  ],
+  "completionSummary": {
+    "sceneVariant": "noticeboard",
+    "headline": "Phrasal Verb Code Cracked!",
+    "celebrationMessage": "Mira, Arjun, and Śukaji unlocked every Verb + Particle puzzle—completing the entire Verbs, Time & Agreement track!",
+    "learnedPoints": [
+      "Phrasal Verbs fuse a verb and particle into a single idiomatic meaning ('call off' = cancel, 'give up' = quit).",
+      "Conjugate ONLY the verb word for Person and Tense ('called off', 'broke down'); particles never change shape.",
+      "Separable phrasal verbs put pronoun objects in the middle ('switch it off'), never at the end ('*switch off it').",
+      "Prepositional and Three-Part phrasal verbs ('look after, look into, run out of, put up with') keep all parts together before the object."
+    ],
+    "restoredSectionLabel": "Verified phrasal-verb patterns:",
+    "repairedMessages": [
+      "Heavy monsoon showers called off the courtyard cricket match.",
+      "Dr. Sen will look into the sensor fault while volunteers look after the saplings.",
+      "The projector stayed bright until Arjun switched it off.",
+      "Our art room ran out of yellow chalk before noon."
+    ],
+    "rewardLabel": "Phrasal Pathfinder Badge"
+  }
+}

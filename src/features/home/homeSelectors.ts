@@ -3,9 +3,9 @@
  * GRAMMAR QUEST — HOME DASHBOARD SELECTORS
  * ============================================================================
  * Pure, deterministic view-model builders for the compact Home dashboard.
- * Computes dynamic progress counts, learning journey steps, step progress,
- * Up next selection, and Also ready recommendations strictly from verified
- * catalog and lesson definitions plus local progress state.
+ * Computes dynamic progress counts & catalog square states, group tile themes
+ * and icons, step completion squares, Up next selection, and Also ready tiles
+ * strictly from verified catalog and lesson definitions plus local progress.
  * ============================================================================
  */
 
@@ -13,11 +13,18 @@ import type {
   MissionProgressDetail,
   StudentProgressRecord,
 } from '../../schemas/lesson.schema';
+import type { AssessmentAttemptRecord } from '../../schemas/assessment.schema';
 import {
+  CURRICULUM_TOPIC_CATALOG,
+  getAllCatalogLessons,
   getAvailableLessons,
   getCanonicalMissionId,
+  resolveGroupIconKey,
+  resolveGroupTileTheme,
   resolveUnifiedLessonStatus,
   type CatalogLessonSummary,
+  type CurriculumGroupIconKey,
+  type CurriculumGroupTileTheme,
   type UnifiedLessonStatus,
 } from '../../content/curriculumCatalog';
 import { getLessonForMission } from '../../content/lessons/lessonRegistry';
@@ -36,19 +43,30 @@ export interface HomeStepProgress {
   total: number;
 }
 
+export interface HomeCatalogProgressSquare {
+  id: string;
+  completed: boolean;
+}
+
 export interface HomeLessonCardItem {
   lesson: CatalogLessonSummary;
   status: UnifiedLessonStatus;
   flavourTitle: string | null;
+  groupTheme: CurriculumGroupTileTheme;
+  groupIconKey: CurriculumGroupIconKey;
   journeySteps: LearningJourneyStageLabel[];
+  stepCompletedFlags: boolean[];
+  stepsSummaryLabel: string;
   journeySummary: string;
   stepProgress: HomeStepProgress | null;
 }
 
 export interface HomeDashboardViewModel {
+  totalCatalogCount: number;
   eligibleCount: number;
   completedCount: number;
   completionPercent: number;
+  catalogSquares: HomeCatalogProgressSquare[];
   allEligibleCompleted: boolean;
   upNext: HomeLessonCardItem | null;
   alsoReady: HomeLessonCardItem[];
@@ -86,6 +104,33 @@ export function getLessonJourneySteps(
   }
 
   return steps;
+}
+
+export function getLessonJourneyStepFlags(
+  journeySteps: LearningJourneyStageLabel[],
+  detail: MissionProgressDetail,
+  assessmentAttempt?: AssessmentAttemptRecord | null,
+): boolean[] {
+  return journeySteps.map((step) => {
+    switch (step) {
+      case 'Story':
+        return Boolean(
+          detail.completed ||
+            detail.teachingStagesCompleted ||
+            detail.guidedPracticeCompleted ||
+            detail.independentPracticeCompleted ||
+            (detail.wordLabSolvedIds?.length ?? 0) > 0,
+        );
+      case 'Learn':
+        return Boolean(detail.completed || detail.teachingStagesCompleted);
+      case 'Guided':
+        return Boolean(detail.completed || detail.guidedPracticeCompleted);
+      case 'Practice':
+        return Boolean(detail.completed || detail.independentPracticeCompleted);
+      case 'Test':
+        return assessmentAttempt?.status === 'submitted';
+    }
+  });
 }
 
 export function getLessonStepProgress(
@@ -156,17 +201,47 @@ function parseTimestampMs(iso?: string | null): number {
   return Number.isFinite(ms) ? ms : Number.NaN;
 }
 
+function resolveGroupVisuals(categoryId: string): {
+  groupTheme: CurriculumGroupTileTheme;
+  groupIconKey: CurriculumGroupIconKey;
+} {
+  const idx = CURRICULUM_TOPIC_CATALOG.findIndex((g) => g.id === categoryId);
+  const safeIdx = idx >= 0 ? idx : 0;
+  const group = CURRICULUM_TOPIC_CATALOG[safeIdx];
+  return {
+    groupTheme: resolveGroupTileTheme(group, safeIdx),
+    groupIconKey: resolveGroupIconKey(group, safeIdx),
+  };
+}
+
 function buildLessonCardItem(
   lesson: CatalogLessonSummary,
   status: UnifiedLessonStatus,
   detail: MissionProgressDetail,
+  assessmentAttempt?: AssessmentAttemptRecord | null,
 ): HomeLessonCardItem {
   const journeySteps = getLessonJourneySteps(lesson);
+  const stepCompletedFlags = getLessonJourneyStepFlags(
+    journeySteps,
+    detail,
+    assessmentAttempt,
+  );
+  const { groupTheme, groupIconKey } = resolveGroupVisuals(lesson.categoryId);
+  const stepWord = journeySteps.length === 1 ? 'step' : 'steps';
+  const stepsSummaryLabel =
+    journeySteps.length > 0
+      ? `${journeySteps.length} ${stepWord}: ${journeySteps.join(', ')}`
+      : '';
+
   return {
     lesson,
     status,
     flavourTitle: getOptionalFlavourTitle(lesson),
+    groupTheme,
+    groupIconKey,
     journeySteps,
+    stepCompletedFlags,
+    stepsSummaryLabel,
     journeySummary: journeySteps.join(' · '),
     stepProgress: getLessonStepProgress(lesson, detail),
   };
@@ -239,8 +314,19 @@ function normalizeProgressForHome(
 
 export function buildHomeDashboardViewModel(
   rawProgress: StudentProgressRecord,
+  assessmentAttemptsByMission: Record<string, AssessmentAttemptRecord> = {},
 ): HomeDashboardViewModel {
   const progress = normalizeProgressForHome(rawProgress);
+  const allCatalogLessons = getAllCatalogLessons();
+  const totalCatalogCount = allCatalogLessons.length;
+
+  const catalogSquares: HomeCatalogProgressSquare[] = allCatalogLessons.map((lesson) => ({
+    id: lesson.id,
+    completed:
+      lesson.status === 'ready' &&
+      resolveUnifiedLessonStatus(progress, lesson.id) === 'completed',
+  }));
+
   const eligibleLessons = getAvailableLessons();
   const eligibleCount = eligibleLessons.length;
 
@@ -259,7 +345,7 @@ export function buildHomeDashboardViewModel(
     (entry) => entry.status === 'completed',
   ).length;
   const completionPercent =
-    eligibleCount > 0 ? Math.round((completedCount / eligibleCount) * 100) : 0;
+    totalCatalogCount > 0 ? Math.round((completedCount / totalCatalogCount) * 100) : 0;
   const allEligibleCompleted =
     eligibleCount > 0 && completedCount === eligibleCount;
 
@@ -306,6 +392,7 @@ export function buildHomeDashboardViewModel(
         upNextEntry.lesson,
         upNextEntry.status,
         upNextEntry.detail,
+        assessmentAttemptsByMission[upNextEntry.lesson.id] ?? null,
       )
     : null;
 
@@ -313,13 +400,20 @@ export function buildHomeDashboardViewModel(
     .filter((entry) => entry.lesson.id !== upNextEntry?.lesson.id)
     .slice(0, 2)
     .map((entry) =>
-      buildLessonCardItem(entry.lesson, entry.status, entry.detail),
+      buildLessonCardItem(
+        entry.lesson,
+        entry.status,
+        entry.detail,
+        assessmentAttemptsByMission[entry.lesson.id] ?? null,
+      ),
     );
 
   return {
+    totalCatalogCount,
     eligibleCount,
     completedCount,
     completionPercent,
+    catalogSquares,
     allEligibleCompleted,
     upNext,
     alsoReady,

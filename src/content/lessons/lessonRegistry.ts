@@ -28,6 +28,9 @@ import class9SimpleCompoundComplex from '../class9/simpleCompoundComplexLesson.j
 import class9Clauses from '../class9/clausesLesson.json';
 import class9Conditionals from '../class9/conditionalsLesson.json';
 import class9NegativesInterrogatives from '../class9/negativesInterrogativesLesson.json';
+import class9AuxiliariesModals from '../class9/auxiliariesModalsLesson.json';
+import class9NonFiniteVerbs from '../class9/nonFiniteVerbsLesson.json';
+import class9PhrasalVerbs from '../class9/phrasalVerbsLesson.json';
 import { adaptLegacyNounLesson } from './legacyNounLessonAdapter';
 
 const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
@@ -63,6 +66,12 @@ const LESSONS_BY_MISSION_ID: Record<string, GrammarLessonDefinition> = {
   'c10-mission-15': class9Conditionals as GrammarLessonDefinition,
   'c9-mission-16': class9NegativesInterrogatives as GrammarLessonDefinition,
   'c10-mission-16': class9NegativesInterrogatives as GrammarLessonDefinition,
+  'c9-mission-17': class9AuxiliariesModals as GrammarLessonDefinition,
+  'c10-mission-17': class9AuxiliariesModals as GrammarLessonDefinition,
+  'c9-mission-18': class9NonFiniteVerbs as GrammarLessonDefinition,
+  'c10-mission-18': class9NonFiniteVerbs as GrammarLessonDefinition,
+  'c9-mission-19': class9PhrasalVerbs as GrammarLessonDefinition,
+  'c10-mission-19': class9PhrasalVerbs as GrammarLessonDefinition,
 };
 
 export function getLessonForMission(missionId: string): GrammarLessonDefinition | null {

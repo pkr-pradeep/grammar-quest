@@ -36,10 +36,44 @@ export interface CurriculumTopicItem {
   iconKind?: LessonIconKind;
 }
 
+export type ClassFilterOption = 'all' | ClassLevel;
+
+export type CurriculumGroupIconKey =
+  | 'blocks'
+  | 'clock'
+  | 'sparkles'
+  | 'link'
+  | 'megaphone';
+
+export interface CurriculumGroupTileTheme {
+  bg: string;
+  text: string;
+  isLightBg?: boolean;
+}
+
+export const GROUP_TILE_FALLBACK_PALETTE: CurriculumGroupTileTheme[] = [
+  { bg: '#F6B93B', text: '#1B2559', isLightBg: true },
+  { bg: '#0F7F76', text: '#FFFFFF', isLightBg: false },
+  { bg: '#5B43C2', text: '#FFFFFF', isLightBg: false },
+  { bg: '#C94A3A', text: '#FFFFFF', isLightBg: false },
+  { bg: '#2F5FC9', text: '#FFFFFF', isLightBg: false },
+];
+
+export const GROUP_ICON_FALLBACK_KEYS: CurriculumGroupIconKey[] = [
+  'blocks',
+  'clock',
+  'sparkles',
+  'link',
+  'megaphone',
+];
+
 export interface CurriculumCategoryGroup {
   id: string;
   title: string;
   subtitle: string;
+  tagline: string;
+  iconKey: CurriculumGroupIconKey;
+  tileTheme: CurriculumGroupTileTheme;
   defaultExpanded: boolean;
   topics: CurriculumTopicItem[];
 }
@@ -63,6 +97,9 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
     id: 'cat-sentence-clauses',
     title: 'Sentence Structure & Clauses',
     subtitle: 'How words combine into complete sentences and clauses',
+    tagline: 'Build sentences brick by brick',
+    iconKey: 'blocks',
+    tileTheme: { bg: '#F6B93B', text: '#1B2559', isLightBg: true },
     defaultExpanded: true,
     topics: [
       {
@@ -165,6 +202,9 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
     id: 'cat-verbs-agreement',
     title: 'Verbs, Time & Agreement',
     subtitle: 'Verb forms, tense frames, and subject–verb concord',
+    tagline: 'Who did what, and when?',
+    iconKey: 'clock',
+    tileTheme: { bg: '#0F7F76', text: '#FFFFFF', isLightBg: false },
     defaultExpanded: false,
     topics: [
       {
@@ -206,7 +246,13 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
         classLevels: [9],
         sourceSummary: 'Odisha IX Ch. 2 & 4 · PSEB IX Ch. 2 · Assam Ch. 10',
         conceptSummary: 'Helping verbs and modals for ability, duty, and possibility',
-        status: 'upcoming',
+        status: 'ready',
+        missionIdByClass: {
+          9: 'c9-mission-17',
+        },
+        missionTitle: 'Auxiliaries, Modals & Special Verbs',
+        estimatedMinutes: 9,
+        iconKind: 'scroll',
       },
       {
         id: 'topic-non-finite',
@@ -215,7 +261,14 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
         classLevels: [9, 10],
         sourceSummary: 'Odisha X Ch. 4 · PSEB IX Ch. 8 · Assam Ch. 10',
         conceptSummary: 'Infinitives, gerunds, and participles that do not show tense',
-        status: 'upcoming',
+        status: 'ready',
+        missionIdByClass: {
+          9: 'c9-mission-18',
+          10: 'c10-mission-18',
+        },
+        missionTitle: 'Non-Finite Verb Forms',
+        estimatedMinutes: 9,
+        iconKind: 'magnifier',
       },
       {
         id: 'topic-phrasal-verbs',
@@ -224,7 +277,13 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
         classLevels: [10],
         sourceSummary: 'Odisha X Ch. 6 · Assam Ch. 10',
         conceptSummary: 'Verbs combined with particles to create distinct meanings',
-        status: 'upcoming',
+        status: 'ready',
+        missionIdByClass: {
+          10: 'c10-mission-19',
+        },
+        missionTitle: 'Phrasal Verbs',
+        estimatedMinutes: 9,
+        iconKind: 'scroll',
       },
     ],
   },
@@ -232,6 +291,9 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
     id: 'cat-nouns-modifiers',
     title: 'Nouns, Pronouns & Modifiers',
     subtitle: 'Noun groups, determiners, adjectives, and adverbs',
+    tagline: 'Name it. Swap it. Dress it up.',
+    iconKey: 'sparkles',
+    tileTheme: { bg: '#5B43C2', text: '#FFFFFF', isLightBg: false },
     defaultExpanded: false,
     topics: [
       {
@@ -337,6 +399,9 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
     id: 'cat-connectors',
     title: 'Connectors & Prepositions',
     subtitle: 'Linking words that show position, time, and relation',
+    tagline: 'The glue between words',
+    iconKey: 'link',
+    tileTheme: { bg: '#C94A3A', text: '#FFFFFF', isLightBg: false },
     defaultExpanded: false,
     topics: [
       {
@@ -377,6 +442,9 @@ export const CURRICULUM_TOPIC_CATALOG: CurriculumCategoryGroup[] = [
     id: 'cat-voice-speech',
     title: 'Voice, Speech & Mechanics',
     subtitle: 'Active/passive voice, reported speech, and punctuation',
+    tagline: 'Say it loud, say it right',
+    iconKey: 'megaphone',
+    tileTheme: { bg: '#2F5FC9', text: '#FFFFFF', isLightBg: false },
     defaultExpanded: false,
     topics: [
       {
@@ -482,4 +550,39 @@ export function resolveUnifiedLessonStatus(
   if (detail.started) return 'in-progress';
   return 'not-started';
 }
+
+export function resolveGroupTileTheme(
+  group: Pick<CurriculumCategoryGroup, 'tileTheme'>,
+  index: number,
+): CurriculumGroupTileTheme {
+  return (
+    group.tileTheme ??
+    GROUP_TILE_FALLBACK_PALETTE[index % GROUP_TILE_FALLBACK_PALETTE.length]
+  );
+}
+
+export function resolveGroupIconKey(
+  group: Pick<CurriculumCategoryGroup, 'iconKey'>,
+  index: number,
+): CurriculumGroupIconKey {
+  return (
+    group.iconKey ??
+    GROUP_ICON_FALLBACK_KEYS[index % GROUP_ICON_FALLBACK_KEYS.length]
+  );
+}
+
+export function formatTopicClassLevels(classLevels: ClassLevel[]): string {
+  const sorted = Array.from(new Set(classLevels)).sort((a, b) => a - b);
+  if (sorted.length === 0) return '';
+  return `Class ${sorted.join(' · ')}`;
+}
+
+export function topicMatchesClassFilter(
+  topic: CurriculumTopicItem,
+  classFilter: ClassFilterOption,
+): boolean {
+  if (classFilter === 'all') return true;
+  return topic.classLevels.includes(classFilter);
+}
+
 
